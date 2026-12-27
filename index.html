@@ -81,7 +81,7 @@ body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#1b373b;backgr
 #up22{position:fixed;bottom:12px;right:14px;background:#115d59;color:white;z-index:20;border-radius:50%;box-shadow:0 2px 8px #09292a35;text-align:center;width:38px;height:38px;line-height:38px;text-decoration:none}
 :focus-visible{outline:3px solid #d58933;outline-offset:3px}
 @media(max-width:760px){#guide a{font-size:13px}#opt>h2,#old>h2{margin-top:26px;font-size:21px}#opt h3,#old h3{font-size:17px}#opt details[open],#old details[open]{padding:0 10px 10px}#opt details[open]>summary,#old details[open]>summary{margin:0 -10px 9px}#opt .eq8{padding:10px;font-size:15px}#hero13{padding-top:18px}body{font-size:15px}#up22{width:32px;height:32px;line-height:32px}}
-</style><nav id="guide" aria-label="章节导航"><a href="#field">01 成像基础</a><a href="#wave13a">02 波前与视场</a><a href="#sim">03 像差与位移</a><a href="#orders">04 多项式</a><a href="#lineLab">05 成像与曝光</a><a href="#euv">06 六镜物镜</a><a href="#arc18">07 弧缝优化</a><a href="#mask21">08 掩模 3D</a><a href="#old">09 圆镜校正</a></nav><style>#opt #sol23 canvas{max-width:240px;cursor:default;touch-action:auto;margin:auto}#sol23[hidden],#compare23[hidden]{display:none!important}#contrib23 tfoot{background:#d8f1ea}</style><style>#contrib23.hide24 .zero24{display:none}#contrib23 thead th{position:sticky;top:0;background:#edf6f5}#contrib23 tfoot th{position:sticky;bottom:0;background:#d8f1ea}#quick24 button{font-size:14px;padding:3px 8px}</style><style>
+</style><nav id="guide" aria-label="章节导航"><a href="#field">01 成像基础</a><a href="#wave13a">02 波前与视场</a><a href="#sim">03 像差与位移</a><a href="#orders">04 多项式</a><a href="#lineLab">05 成像与曝光</a><a href="#euv">06 六镜物镜</a><a href="#arc18">07 弧缝优化</a><a href="#mask21">08 掩模 3D</a><a href="#apo63">09 切趾</a><a href="#old">10 圆镜校正</a></nav><style>#opt #sol23 canvas{max-width:240px;cursor:default;touch-action:auto;margin:auto}#sol23[hidden],#compare23[hidden]{display:none!important}#contrib23 tfoot{background:#d8f1ea}</style><style>#contrib23.hide24 .zero24{display:none}#contrib23 thead th{position:sticky;top:0;background:#edf6f5}#contrib23 tfoot th{position:sticky;bottom:0;background:#d8f1ea}#quick24 button{font-size:14px;padding:3px 8px}</style><style>
 canvas[hidden],.bar25 button[hidden]{display:none!important}
 #opt canvas.rot25,#old canvas.rot25{display:block;cursor:grab!important;touch-action:none!important;max-width:440px;margin:auto;aspect-ratio:1}
 #opt canvas.rot25:active,#old canvas.rot25:active{cursor:grabbing!important}
@@ -567,6 +567,32 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <div id="table21" style="overflow:auto"></div>
 <p>青线为平面基准，金线为有限高度，竖线是当前晶圆位置。两幅晶圆图同尺度、同亮度标尺，均显示约 245 nm 见方的区域。掩模俯视单独放大。聚焦曲线都使用平面目标在无像差、零离焦时的中心光强作分母，遮掉的能量不会被重新归一化。</p>
 <details><summary>这个计算覆盖了哪些 3D 效应？</summary><p>先将几何可见区域缩小到晶圆，再沿用 05 B 的空间非相干强度卷积和逐场曝光积分。每一场都使用自己的 Zernike 波前。扫焦比较的是中心剂量阈值，不是光刻胶线宽。遮挡改变参与积分的区域，可能改变焦深，也可能让整个扫描区间不达标。</p><p>实际 EUV 掩模还涉及吸收体复折射率、边缘衍射、多层膜相位、偏振与照明角谱。本模型没有求解电磁边界条件，无法据此定量预测真实掩模的最佳焦移、图形偏移或 CD。要评估这些量，需要严谨的电磁场求解及实际工艺参数。</p></details></section></div>
+<h2 id="apo63">09　切趾如何改变成像？</h2>
+<style>
+#opt .ag63{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+#opt .ag63>div{min-width:0;padding:12px;border-radius:13px;background:#edf6f4;text-align:center}
+#opt .ag63 canvas{display:block;width:100%;height:auto;max-width:320px;margin:8px auto;border-radius:9px;background:#08202c;cursor:default}
+#opt .ag63 #plot63{max-width:600px}
+#opt .row63{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#opt .row63 input{width:min(300px,72vw);accent-color:#04796e}
+#opt .read63{padding:12px 16px;border-left:4px solid #079789;background:#edf6f4;line-height:1.8}
+@media(max-width:700px){#opt .first63{grid-template-columns:1fr}#opt .ag63{gap:6px}#opt .ag63>div{padding:6px;font-size:14px}}
+</style>
+<section><h3>09.1　同一束光，边缘弱一点会怎样？</h3>
+<p>上一节的遮挡发生在掩模上。现在固定掩模，换到出瞳看。圆心附近的光线与边缘光线以不同角度汇向像点。如果越靠边缘的光越弱，即使波前完全理想，光斑也会变。这样改变瞳面振幅分布，叫作<b>切趾（apodization）</b>。</p>
+<p>想想机械振动测试中的加窗。截取一段振动记录时，若把两端逐渐压低，频谱峰旁的小波纹往往会减弱，峰本身却变宽了。把时间轴换成圆形光瞳，把频谱换成焦面光场，就能理解这里的取舍。</p>
+<div class="row63"><label for="amp63">瞳缘振幅 / 中心振幅</label><input id="amp63" type="range" min="0" max="100" step="1" value="30"><b id="val63"></b><button id="off63">均匀瞳</button><button id="mid63">轻度切趾</button><button id="max63">边缘降至零</button></div>
+<div class="ag63 first63"><div>出瞳振幅 · 越亮振幅越大<canvas id="pup63" width="240" height="240"></canvas><span id="edge63"></span></div><div>焦面点像剖面 · 各自峰值归一化<canvas id="plot63" width="600" height="300"></canvas>金色虚线为均匀瞳，青色实线为当前瞳。<br>纵轴每降一格，强度缩小十倍。</div></div>
+<div id="stats63" class="read63"></div>
+<p>从“均匀瞳”开始，慢慢降低瞳缘振幅。中央最亮的一瓣叫主瓣，两边较小的峰对应外围光环，叫旁瓣。边缘光减弱后，第一圈光环通常变淡，主瓣却变宽。弱小目标可能少受邻近亮点的光环干扰，两条靠得很近的细线却可能更难分开。</p>
+<details class="read"><summary>为什么要区分振幅、光强和通光量？</summary><p>用 ρ 表示离瞳心的距离除以瞳半径，令 a 为滑块读数。这里取 A(ρ) = 1 − (1 − a)ρ²。光强与 A² 成正比，所以边缘振幅减半，那里只剩四分之一的光强。对整个单位圆做面积平均，相对通光量为 (1+a+a²)/3。理想焦点处各处电场同相相加，峰值比为 [(1+a)/2]²。</p><p>有像差时，复瞳函数为 P = A exp(i 2πW/λ)。Zernike 系数描述光程差 W，切趾改变前面的振幅 A。先把各处复振幅相加，再取模平方，即 PSF = |ℱ{P}|²。PSF 是一个点在像面留下的强度分布。上图用圆瞳数值积分计算，λ = 13.5 nm，NA = 0.33。半高全宽指主瓣两侧降到各自峰值一半的位置间距。</p></details>
+</section>
+<section><h3>09.2　同一张掩模，曝光后还剩多少亮度？</h3>
+<p>这里直接沿用<a href="#mask21">第 08 节</a>有限高度掩模和<a href="#scan16">第 05 B 节</a>各场的波前、权重与焦面。每个视场先计算点像，再与掩模可见图形卷积，最后按曝光权重累加。滑块只改变这一组对照图，前面各节保持原样。</p>
+<div class="row63"><label for="view63">显示方式</label><select id="view63"><option>同一曝光 · 共用亮度标尺</option><option>各自归一化 · 比较形状</option></select><a href="#amp63">返回调节振幅 ↑</a></div>
+<div class="ag63"><div>均匀瞳<canvas id="base63" width="320" height="320"></canvas></div><div>当前瞳<canvas id="new63" width="320" height="320"></canvas></div></div>
+<div class="read63" id="result63"></div>
+<details class="read"><summary>怎样把这个实验用到六镜系统？</summary><p>在 07 节把一列视场送入 05 B，再到 08 节选择横线或竖线，回到这里比较。镜面反射率可能随入射角而变，六次反射累积后，不同光路的振幅就可能不同。真实瞳面还可能不对称，并随视场、偏振改变。这里使用共同的径向权重和标量非相干模型，未模拟真实多层膜。显示归一化只改变色标，不补回损失的光子，也不代表光刻胶显影后的线宽。</p></details></section>
 <script>
 (()=>{
 const el=id=>document.getElementById(id),pi=Math.PI,sq=Math.sqrt,hyp=Math.hypot
@@ -1269,9 +1295,60 @@ function prepare16(s){
 let W=wf16(s.a),bins=new Map();s.rays=geoR16(s.a)
 s.phase=pupil16.map(([x,y,k,r])=>{let v=W(x,y)*rate16,bin=bins.get(r)||[0,0];bin[0]+=Math.cos(v);bin[1]+=Math.sin(v);bins.set(r,bin);return v})
 curve17(s)}
-function psf16(s,z){
+function initApo63(){
+const E=el,pc=v=>(100*v).toFixed(2)+'%'
+const basis=Array.from({length:801},(_,i)=>{
+ let u=0,v=0
+ for(let j=0;j<800;j++){
+ let x=(j+.5)/800,y=Math.sqrt(1-x*x),w=y*Math.cos(2*pi*na16*i*.2*x/lambda16)
+ u+=w;v+=w*(x*x+y*y/3)}
+ return [u,v]})
+function profile(a){
+ let d=basis[0][0]-(1-a)*basis[0][1]
+ return basis.map(([u,v])=>((u-(1-a)*v)/d)**2)}
+const ref=profile(1)
+function width(p){let i=p.findIndex(x=>x<.5);return (.4*(i-1+(p[i-1]-.5)/(p[i-1]-p[i]))).toFixed(1)}
+function ring(p){return p.find((x,i)=>i>1&&x>p[i-1]&&x>=p[i+1])}
+let state,frame
+function draw(){
+ let a=+E('amp63').value/100,p=profile(a)
+ E('val63').textContent=Math.round(a*100)+'%'
+ E('edge63').textContent='边缘光强为中心的 '+pc(a*a)
+ let g=E('pup63').getContext('2d')
+ for(let i=108;i>=0;i--){
+ let t=1-(1-a)*(i/108)**2
+ g.fillStyle='rgb('+[8+105*t,32+205*t,44+170*t].join(',')+')'
+ g.beginPath();g.arc(120,120,i,0,2*pi);g.fill()}
+ g=E('plot63').getContext('2d')
+ g.fillStyle='#08202c';g.fillRect(0,0,600,300);g.font='18px sans-serif';g.fillStyle='#dfefec'
+ g.textAlign='right'
+ for(let i=0;i<5;i++){g.fillText(['100%','10%','1%','0.1%','0.01%'][i],78,30+i*54);g.fillStyle='#31515f';g.fillRect(87,24+i*54,486,1);g.fillStyle='#dfefec'}
+ g.textAlign='center'
+ for(let i=-2;i<=2;i++)g.fillText(i*80,330+120*i,265)
+ g.fillText('距中心的位置 / nm',330,290)
+ for(let q of [ref,p]){
+ g.strokeStyle=q===ref?'#ffd17c':'#47dfd1';g.lineWidth=2.5;g.setLineDash(q===ref?[7,5]:[]);g.beginPath()
+ for(let i=-800;i<=800;i++)g.lineTo(330+i*.3,24-54*Math.log10(Math.max(.0001,q[Math.abs(i)])))
+ g.stroke()}
+ E('stats63').textContent='半高全宽 '+width(ref)+' → '+width(p)+' nm　｜　第一旁瓣 / 主峰 '+pc(ring(ref))+' → '+pc(ring(p))+'　｜　通光量 '+pc((1+a+a*a)/3)+'　｜　理想点像峰值保留 '+pc(((1+a)/2)**2)
+ if(!state)return
+ let [P,z,W]=state,B=new Float64Array(P.length)
+ for(let s of sets16){if(!s.w)continue;let q=psf16(s,z,a);for(let i=0;i<B.length;i++)B[i]+=s.w/W*q[i]}
+ let u=image17(P,thickK21),v=image17(B,thickK21),m=Math.max(...u),n=Math.max(...v),sep=E('view63').selectedIndex
+ heat16(E('base63'),u,sep?m:Math.max(m,n),32);heat16(E('new63'),v,sep?n:Math.max(m,n),32)
+ E('result63').textContent=sets16.length+' 个视场 · 离焦 '+z+' nm · 同曝光峰值比 '+(m?pc(n/m):'无有效信号')+'。图宽约 245 nm，亮度按强度平方根显示。'+(sep?'两图分别放大到各自峰值。':'两图使用同一标尺。')
+}
+function refresh(){cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}
+E('amp63').oninput=E('view63').onchange=refresh
+for(let [id,v] of [['off63',100],['mid63',60],['max63',0]])E(id).onclick=()=>{E('amp63').value=v;refresh()}
+refresh()
+return (P,z,W)=>{state=[P,z,W];refresh()}
+}
+const updateApo63=initApo63()
+
+function psf16(s,z,edge=1){
 let a=new Float64Array(16384),b=a.slice()
-pupil16.forEach(([x,y,k,r],i)=>{let t=s.phase[i]-z*def16*r;a[k]=Math.cos(t);b[k]=Math.sin(t)})
+pupil16.forEach(([x,y,k,r],i)=>{let t=s.phase[i]-z*def16*r;let amp=1-(1-edge)*r/576;a[k]=amp*Math.cos(t);b[k]=amp*Math.sin(t)})
 fft16(a,b)
 let out=new Float64Array(16384)
 for(let i=0;i<a.length;i++)out[i^8256]=(a[i]**2+b[i]**2)/pupil16.length**2
@@ -1315,7 +1392,7 @@ s.curve.forEach((v,j)=>curve16[j]+=w*v)
 for(let [u,v,a,c] of s.rays){let x=Math.round(128+(a-z*.33*u)*256/245.455),y=Math.round(128-(c-z*.33*v)*256/245.455)
 if(x>=0&&x<256&&y>=0&&y<256)G[256*y+x]+=w}
 })
-compare21(P21,z,cut,W);G=maskOn21?geo21(G):geo17(G);el('flow16').innerHTML=flow+'</g>';heat16(el('all16'),A,1,32);heat16(el('geo16'),G,G.reduce((a,b)=>Math.max(a,b)),256)
+compare21(P21,z,cut,W);updateApo63(P21,z,W);G=maskOn21?geo21(G):geo17(G);el('flow16').innerHTML=flow+'</g>';heat16(el('all16'),A,1,32);heat16(el('geo16'),G,G.reduce((a,b)=>Math.max(a,b)),256)
 let peak=Math.max(...curve16);peak16=curve16.indexOf(peak);el("best16").disabled=peak<1e-12
 let lo=peak16,hi=peak16
 while(lo>0&&curve16[lo-1]>=cut)lo--
@@ -1787,7 +1864,7 @@ build18()
 run30()
 })()
 </script>
-<section id="review59"><h3>回到最初的光点</h3><button class="jump34" data-watch34="58">▶ 回看成像的三个判断</button><p><a href="#bench">位置</a>　光点中心偏了多少？调焦时，最小光斑在哪里？</p><p><a href="#scan16">清晰度</a>　中心不偏也可能拖尾。把横线和竖线放到同一焦面，检查曝光后两者能否同时分清。</p><p><a href="#arc18">全场一致性</a>　中心清楚时，弧缝边缘呢？比较全场平均误差与最差视场，再决定是否继续调镜。</p></section><div id="old"><h2>09　拓展实验 · 圆镜面形测量与主动校正</h2><div class="mini22"><a href="#arc18">回顾五镜刚体调整 ↑</a><a href="#tabs">面形示例</a><a href="#act13">执行器</a><a href="#loop13">传递波前</a></div><p>第 07 节调的是整面镜子的平移和转动。这里固定整体位姿，改用支撑力让镜面本身弯曲。假设你扫描了一块受支撑力作用的圆镜。先选“混合误差”，去掉装夹引起的整体平移和倾斜，再看有哪些真实弯曲。切到“耦合补偿”后，试着让两个执行器共同减小误差。</p><nav id="tabs"></nav>
+<section id="review59"><h3>回到最初的光点</h3><button class="jump34" data-watch34="58">▶ 回看成像的三个判断</button><p><a href="#bench">位置</a>　光点中心偏了多少？调焦时，最小光斑在哪里？</p><p><a href="#scan16">清晰度</a>　中心不偏也可能拖尾。把横线和竖线放到同一焦面，检查曝光后两者能否同时分清。</p><p><a href="#arc18">全场一致性</a>　中心清楚时，弧缝边缘呢？比较全场平均误差与最差视场，再决定是否继续调镜。</p></section><div id="old"><h2>10　拓展实验 · 圆镜面形测量与主动校正</h2><div class="mini22"><a href="#arc18">回顾五镜刚体调整 ↑</a><a href="#tabs">面形示例</a><a href="#act13">执行器</a><a href="#loop13">传递波前</a></div><p>第 07 节调的是整面镜子的平移和转动。这里固定整体位姿，改用支撑力让镜面本身弯曲。假设你扫描了一块受支撑力作用的圆镜。先选“混合误差”，去掉装夹引起的整体平移和倾斜，再看有哪些真实弯曲。切到“耦合补偿”后，试着让两个执行器共同减小误差。</p><nav id="tabs"></nav>
 <main><aside>面形误差 RMS　<strong id="rms"></strong> μm　
 <canvas width="1100" height="700" id="plot"></canvas>
 −<span id="low"></span>　<i></i>　+<span id="high"></span> μm
@@ -1989,7 +2066,7 @@ matches.href='#'+key;matches.textContent=key==='review59'?'查看成像回顾 �
 Array.from(list.children).forEach((b,j)=>b.classList.toggle('on',i===j))
 let item=list.children[i];if(!item.hidden&&!panel.hidden&&!get('find34').value)list.scrollTop+=item.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight*.32
 }
-const [clips,total,step,digest,version]=[["clip-e443567e21b362d489d3.bin", "clip-8f5a152131ddf5a56cd6.bin", "clip-9d532bc36fd2fcce72bf.bin", "clip-5b8c051928507e2d6200.bin", "clip-906a1d32aa68d550cecb.bin", "clip-b399de2a62d09b318d12.bin", "clip-f6edb3f90033e043f5ab.bin", "clip-19bfd44b4efbfb0b66b0.bin", "clip-09ee4435655318cbd666.bin", "clip-be736e2594e4ff2ffe3d.bin", "clip-6bc8d29a838243bf92c9.bin", "clip-8251cf61a1190b55e326.bin", "clip-c618855fce5a76100a2a.bin", "clip-5dadc09e830629667c76.bin", "clip-d0c20ab6138a3f385d00.bin", "clip-8d3e78ac7f3c8462c731.bin", "clip-cfe7001f073c953fbe37.bin", "clip-9eaca6381cc24d5b1923.bin", "clip-f14315666dd57f9cdf2c.bin", "clip-19d2545a54768b04beaf.bin", "clip-184d00f3604efb87738c.bin", "clip-89151b60aa14f1c5154d.bin", "clip-1efd8a758846d7dc6c35.bin", "clip-3e9de5a22eee99cef687.bin", "clip-a56734a7cbc9172a9ad9.bin", "clip-a494d37bf8065cf6d176.bin", "clip-27549313fa3d4be38e17.bin", "clip-6f8eddd51254adcef374.bin", "clip-7fd7187e4a85161a2bc2.bin", "clip-2f7d7790dbb0b8955111.bin", "clip-a8de1d7830e6523264c5.bin", "clip-335e3ee3e337004b2109.bin", "clip-f8c5ee2d3e38d524c1e7.bin", "clip-2dfe8d25d9fc1256d0c4.bin", "clip-3879bb64b91b277178e5.bin", "clip-4ae5231c35c31bda43c7.bin", "clip-afd1bb13a3ed39e5b388.bin", "clip-7cd6ffb120e5cd5ff45b.bin", "clip-c1abd5f106771c83fb84.bin", "clip-ab766db2aaaadd0f6f18.bin", "clip-c7ae2a9ec15bb0dda1b2.bin", "clip-a9c6606911f0f411faac.bin", "clip-402ccc56e0d63d0dba92.bin", "clip-c1d9f76a5564f13b7cfc.bin", "clip-7d118941cf4f0d1dcfff.bin", "clip-6a79999f124e689ab88d.bin", "clip-60d547904d0e5195ca24.bin", "clip-990b5851e3eb82d9b4cb.bin", "clip-12c5f0cba04f1728f7c5.bin", "clip-fc0d07770c92a482df6f.bin", "clip-e53062c10c250150b643.bin"], 210409267, 4194304, "ce0bce93c65d04d704953c3927ab307b1a17e6b0f9c8d395e545ae8d08ec4e64", "a292bf376fbb79a3"]
+const [clips,total,step,digest,version]=[["clip-e443567e21b362d489d3.bin", "clip-8f5a152131ddf5a56cd6.bin", "clip-9d532bc36fd2fcce72bf.bin", "clip-5b8c051928507e2d6200.bin", "clip-906a1d32aa68d550cecb.bin", "clip-b399de2a62d09b318d12.bin", "clip-f6edb3f90033e043f5ab.bin", "clip-19bfd44b4efbfb0b66b0.bin", "clip-09ee4435655318cbd666.bin", "clip-be736e2594e4ff2ffe3d.bin", "clip-6bc8d29a838243bf92c9.bin", "clip-8251cf61a1190b55e326.bin", "clip-c618855fce5a76100a2a.bin", "clip-5dadc09e830629667c76.bin", "clip-d0c20ab6138a3f385d00.bin", "clip-8d3e78ac7f3c8462c731.bin", "clip-cfe7001f073c953fbe37.bin", "clip-9eaca6381cc24d5b1923.bin", "clip-f14315666dd57f9cdf2c.bin", "clip-19d2545a54768b04beaf.bin", "clip-184d00f3604efb87738c.bin", "clip-89151b60aa14f1c5154d.bin", "clip-1efd8a758846d7dc6c35.bin", "clip-3e9de5a22eee99cef687.bin", "clip-a56734a7cbc9172a9ad9.bin", "clip-a494d37bf8065cf6d176.bin", "clip-27549313fa3d4be38e17.bin", "clip-6f8eddd51254adcef374.bin", "clip-7fd7187e4a85161a2bc2.bin", "clip-2f7d7790dbb0b8955111.bin", "clip-a8de1d7830e6523264c5.bin", "clip-335e3ee3e337004b2109.bin", "clip-f8c5ee2d3e38d524c1e7.bin", "clip-2dfe8d25d9fc1256d0c4.bin", "clip-3879bb64b91b277178e5.bin", "clip-4ae5231c35c31bda43c7.bin", "clip-afd1bb13a3ed39e5b388.bin", "clip-7cd6ffb120e5cd5ff45b.bin", "clip-c1abd5f106771c83fb84.bin", "clip-ab766db2aaaadd0f6f18.bin", "clip-c7ae2a9ec15bb0dda1b2.bin", "clip-a9c6606911f0f411faac.bin", "clip-402ccc56e0d63d0dba92.bin", "clip-c1d9f76a5564f13b7cfc.bin", "clip-7d118941cf4f0d1dcfff.bin", "clip-6a79999f124e689ab88d.bin", "clip-60d547904d0e5195ca24.bin", "clip-990b5851e3eb82d9b4cb.bin", "clip-12c5f0cba04f1728f7c5.bin", "clip-fc0d07770c92a482df6f.bin", "clip-e53062c10c250150b643.bin"], 210409267, 4194304, "fb404a3cfea7cfcbe14a5b4671e5facf6f117a553ff02f9c9e9a444cbe4639a3", "a292bf376fbb79a3"]
 async function readPart(url){
  const r=await fetch(url)
  if(!r.ok)throw Error('下载失败，请刷新重试')
