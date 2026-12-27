@@ -1,4 +1,4 @@
-﻿self.oninstall=()=>self.skipWaiting()
+self.oninstall=()=>self.skipWaiting()
 self.onactivate=e=>e.waitUntil(clients.claim())
 self.onfetch=e=>{
  const u=new URL(e.request.url)
@@ -12,13 +12,29 @@ async function streamVideo(req,q){
  if(pos>end)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}})
  const headers={'Content-Type':'video/mp4','Accept-Ranges':'bytes','Content-Length':end-pos+1}
  if(range)headers['Content-Range']='bytes '+pos+'-'+end+'/'+size
+ let reader,skip=0,remaining=0,stopped=false
  const body=new ReadableStream({async pull(c){
- const i=Math.floor(pos/step),r=await fetch(parts[i])
- if(!r.ok)throw Error()
- const b=new Uint8Array(await r.arrayBuffer()).subarray(pos%step,end-i*step+1)
- if(!b.length)throw Error()
- pos+=b.length;c.enqueue(b)
+ while(!stopped){
+ if(!reader){
+ const i=Math.floor(pos/step),offset=pos%step
+ remaining=Math.min(step-offset,end-pos+1)
+ const r=await fetch(parts[i],offset?{headers:{Range:'bytes='+offset+'-'+(offset+remaining-1)}}:{})
+ if(!r.ok)throw Error('Video unavailable')
+ skip=r.status===206?0:offset
+ reader=r.body.getReader()
+ if(stopped){reader.cancel();return}
+ }
+ const {done,value}=await reader.read()
+ if(stopped)return
+ if(done)throw Error('Incomplete video')
+ if(skip>=value.length){skip-=value.length;continue}
+ const chunk=value.subarray(skip,skip+remaining)
+ skip=0;pos+=chunk.length;remaining-=chunk.length
+ c.enqueue(chunk)
+ if(!remaining){reader.cancel();reader=null}
  if(pos>end)c.close()
- }})
+ return
+ }
+ },cancel(){stopped=true;return reader?.cancel()}})
  return new Response(body,{status:range?206:200,headers})
 }

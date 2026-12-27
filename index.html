@@ -2030,8 +2030,23 @@ get('saveFull').onclick=async function(){
  finally{this.disabled=false}
 }
 const quality=get('quality60'),retry=get('retry60')
-let generation=0
+let generation=0,stallTimer,backupTime=0
+function recover(){
+ if(quality.value!=='4K'||panel.hidden)return
+ quality.value='720p'
+ change60()
+ status.textContent='4K 加载较慢，正在恢复流畅播放…'
+}
+function arm(){
+ clearTimeout(stallTimer)
+ if(quality.value==='4K')stallTimer=setTimeout(recover,15000)
+}
+film.addEventListener('playing',()=>clearTimeout(stallTimer))
+film.addEventListener('pause',()=>{if(film.readyState>=2)clearTimeout(stallTimer)})
+film.addEventListener('error',()=>setTimeout(recover,0))
+
 function bufferMsg(){
+ arm()
  status.textContent='正在缓冲 '+quality.value+'… 如果长时间没有画面，请点“重试”或切换清晰度。'
 }
 function source60(url){
@@ -2041,14 +2056,15 @@ function source60(url){
 }
 async function unpack(){source60('smooth.mp4?v='+version)}
 async function change60(){
- const id=++generation,at=film.currentTime||chapters[Math.max(0,current)][0]
+ const id=++generation,at=film.currentTime||(!film.readyState&&backupTime)||chapters[Math.max(0,current)][0]
+ backupTime=at
  film.pause()
  let url='smooth.mp4?v='+version
  if(quality.value==='4K'){
   try{
    status.textContent='正在连接 4K 视频…'
    await Promise.race([(async()=>{
-    await navigator.serviceWorker.register('./sw.js')
+    await navigator.serviceWorker.register('./sw.js?v=61')
     await navigator.serviceWorker.ready
     if(!navigator.serviceWorker.controller)await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}))
    })(),new Promise((_,reject)=>setTimeout(reject,7000))])
