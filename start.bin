@@ -2356,6 +2356,15 @@ Zₙᵐ 由径向多项式和角向正弦或余弦相乘，再乘归一化系数
 </script>
 </details>
 
+<div style="margin:14px 0;padding:14px;border-radius:14px;background:#e9f6f3;color:#154945;line-height:1.7">
+<strong>分辨率实验 · 两条线何时连成一片？</strong>
+<div class="action"><button class="go" id="ideal68">理想配置</button><button id="near68">试试接近极限的线空</button><button id="restore68" disabled>恢复之前配置</button></div>
+<div id="limit68" style="font-weight:600"></div>
+<small id="state68" role="status">理想配置保留你的图形、波长和 NA。近极限实验另设 7 根等宽线空，宽度取理论半节距的 1.12 倍（限 4～100 nm）。</small>
+<details><summary>怎么判断还能不能分开？</summary>
+<p>先看曝光图中相邻亮条之间有没有暗谷，再看正胶图里开口是否相连，最后核对 H、V 的 CD 和焦深。能看到起伏，也可能达不到胶的开口阈值。可微调剂量，再逐步减小线宽和净空。</p>
+<p>周期 p 等于线宽加净空。把光瞳想成半径为 1 的圆，零级光和一级光相距 λ/(NA·p)。轴上入射从圆心起步，最多相距 1。斜着入射可以从一侧移到另一侧，最多相距 2，因此 p ≥ λ/(2NA)。线和空等宽时各占一半。</p>
+<p>这是无限周期图案的频率边界。有限光源在边界附近能通过的光很少。这里用沿 X、Y 的四极照明兼顾两个方向（中心 0.94、半径 0.04），标量全频带、均匀扫描、零焦偏，关闭像差、掩模高度、切趾损耗、杂散光、带外光、运动误差与胶扩散。剂量 46、阈值 14 mJ/cm²，功率和速度均为 100%。随机粗糙度仍单独估算。实际可印线宽取决于照明和工艺，四极也未必对每种图形都最优。</p></details></div>
 <div class="action"><button class="go" id="runTop68">扫描曝光</button><button id="demo68">恢复示例</button><button id="clean68">① 仅带内主像</button><button id="scatter68">② 加入 flare</button><button id="both68">③ 再加 OOB</button><button id="copy68">读取前面实验</button><button class="jump34" data-watch34="68">▶ 本节示教</button></div>
 <p class="mut">第一次先按 ① → ② → ③，保持其余条件相同，看右侧暗缝收到的剂量及胶上开口。三个快捷键使用下方设置的散射与带外参数。参数修改后点“扫描曝光”。</p>
 <div class="sgrid">
@@ -3137,7 +3146,7 @@ function testFine69(){
  worker.postMessage(finer)
 }
 
-function run(){
+function run(view70){limits70();
  geometry69()
  let c
  try{c=params()}catch(e){status(e.message);return}
@@ -3151,7 +3160,7 @@ function run(){
  if(id!==stamp)return
  if(data.error){stop();status(data.error);return}
  if(data.progress){status('扫描焦面中 · '+Math.round(data.progress*100)+'%');return}
- stop();q69('check69').replaceChildren();result=data.answer;cfg=c;focusIndex=c.steps;doseIndex=15
+ stop();q69('check69').replaceChildren();result=data.answer;cfg=c;focusIndex=Array.isArray(view70)?Math.min(view70[0]??c.steps,2*c.steps):c.steps;doseIndex=Array.isArray(view70)?view70[1]:15
  $('scrub').max=result.all.length-1
  calculate();render();status('已完成 · '+result.all.length+' 个焦面 × '+result.src.length+' 个方向 × 5 场')
  }
@@ -3163,7 +3172,36 @@ form.addEventListener('input',e=>{if(e.target===el('weights'))el('profile').valu
 form.onsubmit=e=>{e.preventDefault();run()}
 $('cancel').onclick=()=>{stop();q69('check69').textContent='';status('计算已停止。')}
 $('runTop').onclick=$('run').onclick=run
-$('demo').onclick=()=>{form.reset();run()}
+const restore70=$('restore'),limit70=$('limit')
+let saved70
+function limits70(){
+ const p=+el('width').value + +el('space').value,a=+el('lambda').value/+el('na').value
+ limit70.textContent=Number.isFinite(a)&&a>0&&p>0?'当前节距 '+p.toFixed(2)+' nm · 轴上照明最小节距 '+a.toFixed(2)+' nm · 极限斜照明最小节距 '+(a/2).toFixed(2)+' nm · 等宽线空理论半节距 '+(a/4).toFixed(2)+' nm':'请填入有效波长、NA 和线空尺寸'
+}
+function ideal70(test){
+ const fields=Array.from(form.elements).filter(e=>e.name)
+ if(!saved70)saved70={fields:fields.map(e=>[e,e.value]),view:[focusIndex,doseIndex]}
+ restore70.disabled=false
+ const settings={wave:'ideal',coeff:'',scale:1,height:0,edge:100,orders:'all',stage:'clean',flare:0,oob:0,jx:0,jy:0,tilt:0,driftX:0,driftY:0,focus:0,profile:'uniform',pol:'scalar',diff:0,source:'quad',pole:.94,radius:.04,power:100,speed:100,dose:46,threshold:14}
+ if(test){
+ const w=Math.max(4,Math.min(100,Math.ceil(1.12*+el('lambda').value/+el('na').value*25)/100))
+ Object.assign(settings,{width:w,space:w,layout:'count',count:7,length:Math.min(700,12*w)})
+ }
+ for(const [k,v] of Object.entries(settings))el(k).value=v
+ $('state').textContent='已载入理想基准，可继续调参。恢复时将取回首次切换前的参数。'
+ run()
+}
+$('ideal').onclick=()=>ideal70(false)
+$('near').onclick=()=>ideal70(true)
+restore70.onclick=()=>{
+ const {fields,view}=saved70
+ for(const [e,v] of fields)e.value=v
+ saved70=null;restore70.disabled=true;$('state').textContent='已恢复切换前的参数。'
+ run(view)
+}
+form.addEventListener('input',limits70)
+limits70()
+$('demo').onclick=()=>{form.reset();$('state').textContent='已载入默认示例。';run()}
 for(let k of ['clean','scatter','both'])$(k).onclick=()=>{el('stage').value=k;run()}
 $('copy').onclick=()=>{
  let f=window.fields68(0)
@@ -3381,7 +3419,86 @@ q69('export69').onclick=report69
 q69('fine69').onclick=testFine69
 new IntersectionObserver((entries,obs)=>{if(entries.some(e=>e.isIntersecting)){obs.disconnect();if(!result&&!worker)run()}},{rootMargin:'450px'}).observe($('sim'))
 })()
+</script><style>
+body .zoom70{display:block!important;width:fit-content!important;margin:7px auto!important;padding:4px 12px!important;font:600 13px/1.6 system-ui!important;color:#12625f!important;background:#edf8f6!important;border:1px solid #afd6cf!important;border-radius:20px!important;cursor:zoom-in}
+canvas[hidden]+.zoom70,canvas[hidden]+.zoom70.zoom70{display:none!important}
+#zoom70{position:fixed;inset:0;margin:auto;padding:0;border:none;border-radius:16px;width:min(94vw,1250px);max-width:96vw;max-height:96dvh;background:#f7faf9;color:#134842;box-shadow:0 15px 70px #001c2666}
+#zoom70::backdrop{background:#051c28cf}
+#zoom70 header,#zoom70 footer{position:static;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:9px;background:none;font:14px system-ui;color:inherit}
+#zoom70 button{color:#134842;background:white;border:1px solid #b6d6d2;padding:6px 12px;border-radius:9px;cursor:pointer;font:600 15px system-ui}
+#zoom70 main{position:relative;display:block;max-width:none;width:100%;height:70vh;height:70dvh;overflow:hidden;padding:0;margin:0;touch-action:none;cursor:grab;background:white}
+#zoom70 main img{position:absolute;left:50%;top:50%;display:block;max-width:none;max-height:none;pointer-events:none;user-select:none;margin:0}
+html:has(#zoom70[open]){overflow:hidden}
+@media(max-height:490px){#zoom70 main{height:60dvh}#zoom70 footer{display:none}}
+</style>
+<script>
+(()=>{
+const d=document.createElement('dialog')
+d.id='zoom70';d.setAttribute('aria-label','成像图放大查看')
+d.innerHTML='<header><button aria-label="缩小">−</button><output>100%</output><button aria-label="放大">＋</button><button>适应窗口</button><button>关闭 ×</button></header><main><img alt="当前仿真图"></main><footer>滚轮缩放 · 拖动查看 · 双击复位 · Esc 关闭</footer>'
+document.body.append(d)
+const v=d.querySelector('main'),img=v.firstChild,out=d.querySelector('output'),[minus,plus,fit,close]=d.querySelectorAll('button')
+let s,x,y,w,h,drag
+function draw(){
+ const clamp=(a,m)=>Math.max(-m,Math.min(m,a))
+ x=clamp(x,Math.max(0,(w*s-v.clientWidth)/2));y=clamp(y,Math.max(0,(h*s-v.clientHeight)/2))
+ img.style.transform='translate(-50%,-50%) translate('+x+'px,'+y+'px) scale('+s+')'
+ out.value=Math.round(s*100)+'%'
+}
+function reset(){
+ if(!d.open||!img.naturalWidth)return
+ const r=Math.min(v.clientWidth/img.naturalWidth,v.clientHeight/img.naturalHeight)
+ w=img.naturalWidth*r;h=img.naturalHeight*r
+ img.style.width=w+'px';img.style.height=h+'px'
+ s=1;x=y=0;draw()
+}
+function zoom(f,a=0,b=0){
+ if(!s)return
+ const n=Math.min(12,Math.max(.35,s*f))
+ x=a-(a-x)*n/s;y=b-(b-y)*n/s;s=n;draw()
+}
+v.onwheel=e=>{e.preventDefault();const r=v.getBoundingClientRect();zoom(Math.exp(-Math.sign(e.deltaY)*.16),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)}
+v.onpointerdown=e=>{v.setPointerCapture(e.pointerId);drag=[e.clientX-x,e.clientY-y]}
+v.onpointermove=e=>{if(drag){x=e.clientX-drag[0];y=e.clientY-drag[1];draw()}}
+v.onlostpointercapture=()=>drag=null
+minus.onclick=()=>zoom(.8);plus.onclick=()=>zoom(1.25);fit.onclick=v.ondblclick=reset
+close.onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}
+d.onclose=()=>{img.removeAttribute('src');s=0;drag=null}
+img.onload=reset;window.addEventListener('resize',reset)
+function show(c){
+ d.showModal()
+ if(c.tagName==='svg'){
+ const a=c.cloneNode(true),r=c.viewBox.baseVal
+ a.setAttribute('width',r.width);a.setAttribute('height',r.height)
+ a.setAttribute('font-family','Microsoft YaHei, sans-serif')
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(a))
+ }else img.src=c.toDataURL()
+}
+function button(label,fn){
+ const b=document.createElement('button');b.type='button';b.className='zoom70';b.textContent=label;b.onclick=fn;return b
+}
+for(const c of document.querySelectorAll('canvas:not(.rot25)')){
+ if(c.closest('button'))continue
+ const alt=c.parentElement.querySelector('.rot25')
+ const b=button('放大显示',()=>show(alt&&!alt.hidden?alt:c))
+ if(alt){alt.after(b);b.style.setProperty('display','block','important')}
+ else c.after(b)
+}
+for(const c of document.querySelectorAll('#front12,#side12,#flow16,#path15,#fold')){
+ if(getComputedStyle(c.parentElement).display==='grid'){
+ const cell=document.createElement('div');cell.style.minWidth='0';c.before(cell);cell.append(c)
+}
+if(c.viewBox.baseVal.width)c.after(button('放大显示',()=>show(c)))
+}
+const row=document.getElementById('row16')
+if(row){
+ const bar=document.createElement('div');bar.style='display:flex;gap:4px;flex-wrap:wrap'
+ for(let i=0;i<5;i++)bar.append(button('放大场 '+(i+1),()=>show(row.querySelectorAll('canvas')[i])))
+ row.after(bar)
+}
+})()
 </script>
+
 <script>
 const $=id=>document.getElementById(id),names=['平移 (0,0)','X 倾斜 (1,1)','Y 倾斜 (1,−1)','碗形 (2,0)','马鞍 A (2,2)','马鞍 B (2,−2)','彗差 (3,1)','三叶 (3,3)','球差 (4,0)']
 const cases=[
