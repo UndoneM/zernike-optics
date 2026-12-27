@@ -566,7 +566,7 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <svg id="curve21" viewBox="0 0 800 235" style="background:#102931;border-radius:12px"></svg>
 <div id="table21" style="overflow:auto"></div>
 <p>青线为平面基准，金线为有限高度，竖线是当前晶圆位置。两幅晶圆图同尺度、同亮度标尺，均显示约 245 nm 见方的区域。掩模俯视单独放大。聚焦曲线都使用平面目标在无像差、零离焦时的中心光强作分母，遮掉的能量不会被重新归一化。</p>
-<details><summary>这个计算覆盖了哪些 3D 效应？</summary><p>先将几何可见区域缩小到晶圆，再沿用 05 B 的空间非相干强度卷积和逐场曝光积分。每一场都使用自己的 Zernike 波前。扫焦比较的是中心剂量阈值，不是光刻胶线宽。遮挡改变参与积分的区域，可能改变焦深，也可能让整个扫描区间不达标。</p><p>实际 EUV 掩模还涉及吸收体复折射率、边缘衍射、多层膜相位、偏振与照明角谱。本模型没有求解电磁边界条件，无法据此定量预测真实掩模的最佳焦移、图形偏移或 CD。要评估这些量，需要严谨的电磁场求解及实际工艺参数。</p></details></section></div>
+<details><summary>这个计算覆盖了哪些 3D 效应？</summary><p>先将几何可见区域缩小到晶圆，再沿用 05 B 的空间非相干强度卷积和逐场曝光积分。每一场都使用自己的 Zernike 波前。扫焦比较的是中心剂量阈值，不是光刻胶线宽。遮挡改变参与积分的区域，可能改变焦深，也可能让整个扫描区间不达标。</p><p>实际 EUV 掩模还涉及吸收体复折射率、边缘衍射、多层膜相位、偏振与照明角谱。本模型没有求解电磁边界条件，无法据此定量预测真实掩模的最佳焦移、图形偏移或 CD。要评估这些量，需要严谨的电磁场求解及实际工艺参数。</p></details></section>
 <h2 id="apo63">09　切趾如何改变成像？</h2>
 <style>
 .ag63{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px auto;max-width:760px}
@@ -1871,7 +1871,7 @@ build18()
 run30()
 })()
 </script>
-<section id="review59"><h3>回到最初的光点</h3><button class="jump34" data-watch34="58">▶ 回看成像的三个判断</button><p><a href="#bench">位置</a>　光点中心偏了多少？调焦时，最小光斑在哪里？</p><p><a href="#scan16">清晰度</a>　中心不偏也可能拖尾。把横线和竖线放到同一焦面，检查曝光后两者能否同时分清。</p><p><a href="#arc18">全场一致性</a>　中心清楚时，弧缝边缘呢？比较全场平均误差与最差视场，再决定是否继续调镜。</p></section><div id="old"><h2>10　拓展实验 · 圆镜面形测量与主动校正</h2><div class="mini22"><a href="#arc18">回顾五镜刚体调整 ↑</a><a href="#tabs">面形示例</a><a href="#act13">执行器</a><a href="#loop13">传递波前</a></div><p>第 07 节调的是整面镜子的平移和转动。这里固定整体位姿，改用支撑力让镜面本身弯曲。假设你扫描了一块受支撑力作用的圆镜。先选“混合误差”，去掉装夹引起的整体平移和倾斜，再看有哪些真实弯曲。切到“耦合补偿”后，试着让两个执行器共同减小误差。</p><nav id="tabs"></nav>
+<section id="review59"><h3>回到最初的光点</h3><button class="jump34" data-watch34="58">▶ 回看成像的三个判断</button><p><a href="#bench">位置</a>　光点中心偏了多少？调焦时，最小光斑在哪里？</p><p><a href="#scan16">清晰度</a>　中心不偏也可能拖尾。把横线和竖线放到同一焦面，检查曝光后两者能否同时分清。</p><p><a href="#arc18">全场一致性</a>　中心清楚时，弧缝边缘呢？比较全场平均误差与最差视场，再决定是否继续调镜。</p></section></div><div id="old"><h2>10　拓展实验 · 圆镜面形测量与主动校正</h2><div class="mini22"><a href="#arc18">回顾五镜刚体调整 ↑</a><a href="#tabs">面形示例</a><a href="#act13">执行器</a><a href="#loop13">传递波前</a></div><p>第 07 节调的是整面镜子的平移和转动。这里固定整体位姿，改用支撑力让镜面本身弯曲。假设你扫描了一块受支撑力作用的圆镜。先选“混合误差”，去掉装夹引起的整体平移和倾斜，再看有哪些真实弯曲。切到“耦合补偿”后，试着让两个执行器共同减小误差。</p><nav id="tabs"></nav>
 <main><aside>面形误差 RMS　<strong id="rms"></strong> μm　
 <canvas width="1100" height="700" id="plot"></canvas>
 −<span id="low"></span>　<i></i>　+<span id="high"></span> μm
