@@ -115,7 +115,34 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 #scope32 #info26{font-size:14px;line-height:1.5}
 #scope32 #controls32 #tune26{margin:7px 0}
 @media(max-width:650px){#scope32 #fold32{gap:6px;padding:7px 8px;font-size:13px}#fold32:before{width:15px}#summary32{font-size:11px}#controls32{padding:0 8px 8px}#scope32 #controls32 select{font-size:14px}#scope32 #info26{font-size:12px}}
-</style><div id="opt"><header id="hero13"><small>交互式仿真与可视化示教</small><h1>Zernike 光学与机械</h1><div style="font-size:clamp(16px,1.55vw,23px);font-weight:600;line-height:1.5;margin:6px 0">波前像差、光学成像与多镜系统调控</div><p>从一个物点出发，观察光线怎样穿过光瞳，再用 Zernike 分解波前，最后用执行器修正圆镜变形。</p><div class="jump22"><button id="watch34">▶ 动态示教</button><a href="#bench">调节 64 项像差</a><a href="#scan16">扫描积分与 DOF</a><a href="#arc18">五镜联合优化</a><button id="open22">展开全部讲解</button><button id="close22">收起讲解</button></div></header><style>
+</style><div id="opt"><style>
+#opt #hero13{display:grid;grid-template-columns:minmax(0,1fr) clamp(335px,31vw,422px);column-gap:32px;align-items:center}
+#hero13 .jump22{grid-column:1/-1}
+#opt #hero13 #watch34{display:flex;align-items:center;text-align:left;gap:17px;padding:18px 22px;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:116px;margin:0;color:white;background:linear-gradient(110deg,#082b39,#0b454c);border:0;border-radius:16px;box-shadow:0 5px 14px #123b401a;cursor:pointer;line-height:1.45;transition:box-shadow .2s}
+#watch34 .beam{position:absolute;inset:0 0 0 auto;width:42%;height:100%;z-index:-1;pointer-events:none}
+#watch34 .play{display:grid;place-items:center;background:#ffcd73;color:#10303a;width:50px;height:50px;border-radius:50%;box-shadow:0 0 0 6px #ffdb861c;flex:none}
+#watch34 .play:before{content:"";margin-left:4px;border:solid transparent;border-width:10px 0 10px 16px;border-left-color:currentColor}
+#watch34 .caption{min-width:0;max-width:calc(100% - 95px);display:grid;gap:4px}
+#watch34 .cap{font-weight:700;font-size:20px;letter-spacing:.025em}
+#watch34 .meta{font-size:13px;color:#baf0e7;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#opt #hero13 #watch34:hover{box-shadow:0 0 0 3px #3bb9a9,0 5px 18px #093b4340}
+#watch34:focus-visible{outline:3px solid #007569;outline-offset:4px}
+#opt #hero13 #saveFull{background:white;color:#00695e}
+#opt #course34{scroll-margin-top:68px}
+#opt #hero13 .intro59 p{line-height:1.65}
+@media(max-width:880px){
+#opt #hero13{display:block;padding:14px 0 4px}
+#opt #hero13 #watch34{min-height:0;margin:12px 0 0;gap:14px;padding:10px 16px;border-radius:12px}
+#watch34 .play{width:36px;height:36px;box-shadow:0 0 0 4px #ffdb861c}
+#watch34 .play:before{border-width:7px 0 7px 12px}
+#watch34 .caption{gap:0;max-width:calc(100% - 68px)}
+#watch34 .cap{font-size:16px}
+#watch34 .meta{font-size:12px}
+#watch34 .beam{width:32%}
+#opt #hero13 .jump22{margin-top:10px;gap:5px}
+#opt #hero13 .jump22>*{padding:6px 8px;font-size:13px}
+}
+</style><header id="hero13"><div class="intro59"><small>交互式仿真与可视化示教</small><h1>Zernike 光学与机械</h1><div style="font-size:clamp(16px,1.55vw,23px);font-weight:600;line-height:1.5;margin:6px 0">波前像差、光学成像与多镜系统调控</div><p>从一个物点出发，观察光线怎样穿过光瞳，再用 Zernike 分解波前，最后用执行器修正圆镜变形。</p></div><button id="watch34" type="button" aria-controls="course34" aria-expanded="false"><svg aria-hidden="true" class="beam" viewBox="0 0 190 120" preserveAspectRatio="none"><defs><linearGradient id="ray59"><stop stop-color="#44dacc" stop-opacity="0"/><stop offset=".7" stop-color="#67f6dc" stop-opacity=".65"/><stop offset="1" stop-color="#61d5bf" stop-opacity=".2"/></linearGradient><radialGradient id="flare59"><stop stop-color="#fff"/><stop offset=".16" stop-color="#ffdf80"/><stop offset="1" stop-color="#ffcb71" stop-opacity="0"/></radialGradient></defs><g fill="none"><path d="M0 4 H52 L146 60 L190 86.3" stroke="url(#ray59)"/><path d="M0 14 H52 L146 60 L190 81.6" stroke="url(#ray59)"/><path d="M0 24 H52 L146 60 L190 76.9" stroke="url(#ray59)"/><path d="M0 34 H52 L146 60 L190 72.2" stroke="url(#ray59)"/><path d="M0 44 H52 L146 60 L190 67.5" stroke="url(#ray59)"/><path d="M0 54 H52 L146 60 L190 62.8" stroke="url(#ray59)"/><path d="M0 64 H52 L146 60 L190 58.1" stroke="url(#ray59)"/><path d="M0 74 H52 L146 60 L190 53.4" stroke="url(#ray59)"/><path d="M0 84 H52 L146 60 L190 48.7" stroke="url(#ray59)"/><path d="M0 94 H52 L146 60 L190 44.0" stroke="url(#ray59)"/><path d="M0 104 H52 L146 60 L190 39.3" stroke="url(#ray59)"/><path d="M0 114 H52 L146 60 L190 34.6" stroke="url(#ray59)"/></g><path d="M52 2 Q23 60 52 118 Q81 60 52 2" fill="#68fbe3" fill-opacity=".09" stroke="#83eada" stroke-opacity=".45"/><circle cx="146" cy="60" r="14" fill="url(#flare59)"/></svg><span class="play" aria-hidden="true"></span><span class="caption"><span class="cap">播放示教视频</span><span class="meta">4K　·　16 分 13 秒　·　59 节</span></span></button><div class="jump22"><a href="#bench">调节 64 项像差</a><a href="#scan16">扫描积分与 DOF</a><a href="#arc18">五镜联合优化</a><button id="open22">展开全部讲解</button><button id="close22">收起讲解</button></div></header><style>
 #course34{margin:12px auto 22px;max-width:1380px;background:#102d39;color:#effaf8;border-radius:16px;padding:16px}
 #course34[hidden],#course34 [hidden]{display:none!important}
 #course34 .grid34{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(270px,1fr);gap:14px}

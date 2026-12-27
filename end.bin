@@ -28,7 +28,7 @@ ready=true
 }
 async function show(i){
 requested=Math.max(0,Math.min(chapters.length-1,i))
-panel.hidden=false;panel.scrollIntoView({block:'start'})
+panel.hidden=false;syncLaunch();panel.scrollIntoView({block:'start'})
 let n=requested
 if(!ready){
 try{if(embedded){task=task||unpack();await task}else{active(n);status.textContent="已选第 "+(n+1)+" 节。请选择配套的 03-Zernike-4K.mp4，视频仅在本机读取。";return}}
@@ -43,10 +43,16 @@ film.onerror=()=>status.textContent='浏览器无法播放此视频，请用桌�
 get('find34').oninput=e=>Array.from(list.children).forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase()))
 get('prev34').onclick=()=>show(current-1);get('next34').onclick=()=>show(current+1)
 get('resume34').onclick=()=>{if(ready)film.play().catch(()=>{});else show(requested)}
-function close(){requested=-1;film.pause();panel.hidden=true}
-get('close34').onclick=close
+const launch=get('watch34')
+function syncLaunch(){
+ launch.setAttribute('aria-expanded',String(!panel.hidden))
+ launch.querySelector('.cap').textContent=!panel.hidden?'收起示教视频':!ready&&!embedded?'加载本地示教视频':ready&&!film.ended?'继续观看': '播放示教视频'
+ launch.querySelector('.meta').textContent=ready&&!film.ended&&current>=0?'第 '+(current+1)+' 节 · '+chapters[current][1]:'4K　·　16 分 13 秒　·　59 节'
+}
+function close(){requested=-1;film.pause();panel.hidden=true;syncLaunch()}
+get('close34').onclick=()=>{close();launch.focus({preventScroll:true});launch.scrollIntoView({block:'nearest'})}
 matches.onclick=()=>{close();setTimeout(()=>get(matches.hash.slice(1)).scrollIntoView(),0)}
-get('watch34').onclick=()=>{if(ready){panel.hidden=false;panel.scrollIntoView();film.play().catch(()=>{})}else show(0)}
+launch.onclick=()=>{if(!panel.hidden){close();return}if(ready&&!film.ended){panel.hidden=false;syncLaunch();panel.scrollIntoView();film.play().catch(()=>{})}else show(0)}
 document.querySelectorAll('[data-watch34]').forEach(b=>b.onclick=()=>show(+b.dataset.watch34))
 if(!embedded){
 let input=get('choose34')

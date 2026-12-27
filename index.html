@@ -115,7 +115,34 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 #scope32 #info26{font-size:14px;line-height:1.5}
 #scope32 #controls32 #tune26{margin:7px 0}
 @media(max-width:650px){#scope32 #fold32{gap:6px;padding:7px 8px;font-size:13px}#fold32:before{width:15px}#summary32{font-size:11px}#controls32{padding:0 8px 8px}#scope32 #controls32 select{font-size:14px}#scope32 #info26{font-size:12px}}
-</style><div id="opt"><header id="hero13"><small>交互式仿真与可视化示教</small><h1>Zernike 光学与机械</h1><div style="font-size:clamp(16px,1.55vw,23px);font-weight:600;line-height:1.5;margin:6px 0">波前像差、光学成像与多镜系统调控</div><p>从一个物点出发，观察光线怎样穿过光瞳，再用 Zernike 分解波前，最后用执行器修正圆镜变形。</p><div class="jump22"><button id="saveFull" class="jump34">下载离线完整版</button><button id="watch34">▶ 动态示教</button><a href="#bench">调节 64 项像差</a><a href="#scan16">扫描积分与 DOF</a><a href="#arc18">五镜联合优化</a><button id="open22">展开全部讲解</button><button id="close22">收起讲解</button></div></header><style>
+</style><div id="opt"><style>
+#opt #hero13{display:grid;grid-template-columns:minmax(0,1fr) clamp(335px,31vw,422px);column-gap:32px;align-items:center}
+#hero13 .jump22{grid-column:1/-1}
+#opt #hero13 #watch34{display:flex;align-items:center;text-align:left;gap:17px;padding:18px 22px;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:116px;margin:0;color:white;background:linear-gradient(110deg,#082b39,#0b454c);border:0;border-radius:16px;box-shadow:0 5px 14px #123b401a;cursor:pointer;line-height:1.45;transition:box-shadow .2s}
+#watch34 .beam{position:absolute;inset:0 0 0 auto;width:42%;height:100%;z-index:-1;pointer-events:none}
+#watch34 .play{display:grid;place-items:center;background:#ffcd73;color:#10303a;width:50px;height:50px;border-radius:50%;box-shadow:0 0 0 6px #ffdb861c;flex:none}
+#watch34 .play:before{content:"";margin-left:4px;border:solid transparent;border-width:10px 0 10px 16px;border-left-color:currentColor}
+#watch34 .caption{min-width:0;max-width:calc(100% - 95px);display:grid;gap:4px}
+#watch34 .cap{font-weight:700;font-size:20px;letter-spacing:.025em}
+#watch34 .meta{font-size:13px;color:#baf0e7;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#opt #hero13 #watch34:hover{box-shadow:0 0 0 3px #3bb9a9,0 5px 18px #093b4340}
+#watch34:focus-visible{outline:3px solid #007569;outline-offset:4px}
+#opt #hero13 #saveFull{background:white;color:#00695e}
+#opt #course34{scroll-margin-top:68px}
+#opt #hero13 .intro59 p{line-height:1.65}
+@media(max-width:880px){
+#opt #hero13{display:block;padding:14px 0 4px}
+#opt #hero13 #watch34{min-height:0;margin:12px 0 0;gap:14px;padding:10px 16px;border-radius:12px}
+#watch34 .play{width:36px;height:36px;box-shadow:0 0 0 4px #ffdb861c}
+#watch34 .play:before{border-width:7px 0 7px 12px}
+#watch34 .caption{gap:0;max-width:calc(100% - 68px)}
+#watch34 .cap{font-size:16px}
+#watch34 .meta{font-size:12px}
+#watch34 .beam{width:32%}
+#opt #hero13 .jump22{margin-top:10px;gap:5px}
+#opt #hero13 .jump22>*{padding:6px 8px;font-size:13px}
+}
+</style><header id="hero13"><div class="intro59"><small>交互式仿真与可视化示教</small><h1>Zernike 光学与机械</h1><div style="font-size:clamp(16px,1.55vw,23px);font-weight:600;line-height:1.5;margin:6px 0">波前像差、光学成像与多镜系统调控</div><p>从一个物点出发，观察光线怎样穿过光瞳，再用 Zernike 分解波前，最后用执行器修正圆镜变形。</p></div><button id="watch34" type="button" aria-controls="course34" aria-expanded="false"><svg aria-hidden="true" class="beam" viewBox="0 0 190 120" preserveAspectRatio="none"><defs><linearGradient id="ray59"><stop stop-color="#44dacc" stop-opacity="0"/><stop offset=".7" stop-color="#67f6dc" stop-opacity=".65"/><stop offset="1" stop-color="#61d5bf" stop-opacity=".2"/></linearGradient><radialGradient id="flare59"><stop stop-color="#fff"/><stop offset=".16" stop-color="#ffdf80"/><stop offset="1" stop-color="#ffcb71" stop-opacity="0"/></radialGradient></defs><g fill="none"><path d="M0 4 H52 L146 60 L190 86.3" stroke="url(#ray59)"/><path d="M0 14 H52 L146 60 L190 81.6" stroke="url(#ray59)"/><path d="M0 24 H52 L146 60 L190 76.9" stroke="url(#ray59)"/><path d="M0 34 H52 L146 60 L190 72.2" stroke="url(#ray59)"/><path d="M0 44 H52 L146 60 L190 67.5" stroke="url(#ray59)"/><path d="M0 54 H52 L146 60 L190 62.8" stroke="url(#ray59)"/><path d="M0 64 H52 L146 60 L190 58.1" stroke="url(#ray59)"/><path d="M0 74 H52 L146 60 L190 53.4" stroke="url(#ray59)"/><path d="M0 84 H52 L146 60 L190 48.7" stroke="url(#ray59)"/><path d="M0 94 H52 L146 60 L190 44.0" stroke="url(#ray59)"/><path d="M0 104 H52 L146 60 L190 39.3" stroke="url(#ray59)"/><path d="M0 114 H52 L146 60 L190 34.6" stroke="url(#ray59)"/></g><path d="M52 2 Q23 60 52 118 Q81 60 52 2" fill="#68fbe3" fill-opacity=".09" stroke="#83eada" stroke-opacity=".45"/><circle cx="146" cy="60" r="14" fill="url(#flare59)"/></svg><span class="play" aria-hidden="true"></span><span class="caption"><span class="cap">播放示教视频</span><span class="meta">4K　·　16 分 13 秒　·　59 节</span></span></button><div class="jump22"><button id="saveFull" class="jump34">下载离线完整版</button><a href="#bench">调节 64 项像差</a><a href="#scan16">扫描积分与 DOF</a><a href="#arc18">五镜联合优化</a><button id="open22">展开全部讲解</button><button id="close22">收起讲解</button></div></header><style>
 #course34{margin:12px auto 22px;max-width:1380px;background:#102d39;color:#effaf8;border-radius:16px;padding:16px}
 #course34[hidden],#course34 [hidden]{display:none!important}
 #course34 .grid34{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(270px,1fr);gap:14px}
@@ -1962,7 +1989,7 @@ matches.href='#'+key;matches.textContent=key==='review59'?'查看成像回顾 �
 Array.from(list.children).forEach((b,j)=>b.classList.toggle('on',i===j))
 let item=list.children[i];if(!item.hidden&&!panel.hidden&&!get('find34').value)list.scrollTop+=item.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight*.32
 }
-const [clips,total,step,digest,version]=[["clip-e443567e21b362d489d3.bin", "clip-8f5a152131ddf5a56cd6.bin", "clip-9d532bc36fd2fcce72bf.bin", "clip-5b8c051928507e2d6200.bin", "clip-906a1d32aa68d550cecb.bin", "clip-b399de2a62d09b318d12.bin", "clip-f6edb3f90033e043f5ab.bin", "clip-19bfd44b4efbfb0b66b0.bin", "clip-09ee4435655318cbd666.bin", "clip-be736e2594e4ff2ffe3d.bin", "clip-6bc8d29a838243bf92c9.bin", "clip-8251cf61a1190b55e326.bin", "clip-c618855fce5a76100a2a.bin", "clip-5dadc09e830629667c76.bin", "clip-d0c20ab6138a3f385d00.bin", "clip-8d3e78ac7f3c8462c731.bin", "clip-cfe7001f073c953fbe37.bin", "clip-9eaca6381cc24d5b1923.bin", "clip-f14315666dd57f9cdf2c.bin", "clip-19d2545a54768b04beaf.bin", "clip-184d00f3604efb87738c.bin", "clip-89151b60aa14f1c5154d.bin", "clip-1efd8a758846d7dc6c35.bin", "clip-3e9de5a22eee99cef687.bin", "clip-a56734a7cbc9172a9ad9.bin", "clip-a494d37bf8065cf6d176.bin", "clip-27549313fa3d4be38e17.bin", "clip-6f8eddd51254adcef374.bin", "clip-7fd7187e4a85161a2bc2.bin", "clip-2f7d7790dbb0b8955111.bin", "clip-a8de1d7830e6523264c5.bin", "clip-335e3ee3e337004b2109.bin", "clip-f8c5ee2d3e38d524c1e7.bin", "clip-2dfe8d25d9fc1256d0c4.bin", "clip-3879bb64b91b277178e5.bin", "clip-4ae5231c35c31bda43c7.bin", "clip-afd1bb13a3ed39e5b388.bin", "clip-7cd6ffb120e5cd5ff45b.bin", "clip-c1abd5f106771c83fb84.bin", "clip-ab766db2aaaadd0f6f18.bin", "clip-c7ae2a9ec15bb0dda1b2.bin", "clip-a9c6606911f0f411faac.bin", "clip-402ccc56e0d63d0dba92.bin", "clip-c1d9f76a5564f13b7cfc.bin", "clip-7d118941cf4f0d1dcfff.bin", "clip-6a79999f124e689ab88d.bin", "clip-60d547904d0e5195ca24.bin", "clip-990b5851e3eb82d9b4cb.bin", "clip-12c5f0cba04f1728f7c5.bin", "clip-fc0d07770c92a482df6f.bin", "clip-e53062c10c250150b643.bin"], 210409267, 4194304, "38e7d6619523fb00bba9fd2a119c8b9f2866fafe11988f068159d959b95c1989", "a292bf376fbb79a3"]
+const [clips,total,step,digest,version]=[["clip-e443567e21b362d489d3.bin", "clip-8f5a152131ddf5a56cd6.bin", "clip-9d532bc36fd2fcce72bf.bin", "clip-5b8c051928507e2d6200.bin", "clip-906a1d32aa68d550cecb.bin", "clip-b399de2a62d09b318d12.bin", "clip-f6edb3f90033e043f5ab.bin", "clip-19bfd44b4efbfb0b66b0.bin", "clip-09ee4435655318cbd666.bin", "clip-be736e2594e4ff2ffe3d.bin", "clip-6bc8d29a838243bf92c9.bin", "clip-8251cf61a1190b55e326.bin", "clip-c618855fce5a76100a2a.bin", "clip-5dadc09e830629667c76.bin", "clip-d0c20ab6138a3f385d00.bin", "clip-8d3e78ac7f3c8462c731.bin", "clip-cfe7001f073c953fbe37.bin", "clip-9eaca6381cc24d5b1923.bin", "clip-f14315666dd57f9cdf2c.bin", "clip-19d2545a54768b04beaf.bin", "clip-184d00f3604efb87738c.bin", "clip-89151b60aa14f1c5154d.bin", "clip-1efd8a758846d7dc6c35.bin", "clip-3e9de5a22eee99cef687.bin", "clip-a56734a7cbc9172a9ad9.bin", "clip-a494d37bf8065cf6d176.bin", "clip-27549313fa3d4be38e17.bin", "clip-6f8eddd51254adcef374.bin", "clip-7fd7187e4a85161a2bc2.bin", "clip-2f7d7790dbb0b8955111.bin", "clip-a8de1d7830e6523264c5.bin", "clip-335e3ee3e337004b2109.bin", "clip-f8c5ee2d3e38d524c1e7.bin", "clip-2dfe8d25d9fc1256d0c4.bin", "clip-3879bb64b91b277178e5.bin", "clip-4ae5231c35c31bda43c7.bin", "clip-afd1bb13a3ed39e5b388.bin", "clip-7cd6ffb120e5cd5ff45b.bin", "clip-c1abd5f106771c83fb84.bin", "clip-ab766db2aaaadd0f6f18.bin", "clip-c7ae2a9ec15bb0dda1b2.bin", "clip-a9c6606911f0f411faac.bin", "clip-402ccc56e0d63d0dba92.bin", "clip-c1d9f76a5564f13b7cfc.bin", "clip-7d118941cf4f0d1dcfff.bin", "clip-6a79999f124e689ab88d.bin", "clip-60d547904d0e5195ca24.bin", "clip-990b5851e3eb82d9b4cb.bin", "clip-12c5f0cba04f1728f7c5.bin", "clip-fc0d07770c92a482df6f.bin", "clip-e53062c10c250150b643.bin"], 210409267, 4194304, "ce0bce93c65d04d704953c3927ab307b1a17e6b0f9c8d395e545ae8d08ec4e64", "a292bf376fbb79a3"]
 async function readPart(url){
  const r=await fetch(url)
  if(!r.ok)throw Error('下载失败，请刷新重试')
@@ -2018,7 +2045,7 @@ async function unpack(){
 }
 async function show(i){
 requested=Math.max(0,Math.min(chapters.length-1,i))
-panel.hidden=false;panel.scrollIntoView({block:'start'})
+panel.hidden=false;syncLaunch();panel.scrollIntoView({block:'start'})
 let n=requested
 if(!ready){
 try{if(embedded){task=task||unpack();await task}else{active(n);status.textContent="已选第 "+(n+1)+" 节。请选择配套的 03-Zernike-4K.mp4，视频仅在本机读取。";return}}
@@ -2033,10 +2060,16 @@ film.onerror=()=>status.textContent='浏览器无法播放此视频，请用桌�
 get('find34').oninput=e=>Array.from(list.children).forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase()))
 get('prev34').onclick=()=>show(current-1);get('next34').onclick=()=>show(current+1)
 get('resume34').onclick=()=>{if(ready)film.play().catch(()=>{});else show(requested)}
-function close(){requested=-1;film.pause();panel.hidden=true}
-get('close34').onclick=close
+const launch=get('watch34')
+function syncLaunch(){
+ launch.setAttribute('aria-expanded',String(!panel.hidden))
+ launch.querySelector('.cap').textContent=!panel.hidden?'收起示教视频':!ready&&!embedded?'加载本地示教视频':ready&&!film.ended?'继续观看': '播放示教视频'
+ launch.querySelector('.meta').textContent=ready&&!film.ended&&current>=0?'第 '+(current+1)+' 节 · '+chapters[current][1]:'4K　·　16 分 13 秒　·　59 节'
+}
+function close(){requested=-1;film.pause();panel.hidden=true;syncLaunch()}
+get('close34').onclick=()=>{close();launch.focus({preventScroll:true});launch.scrollIntoView({block:'nearest'})}
 matches.onclick=()=>{close();setTimeout(()=>get(matches.hash.slice(1)).scrollIntoView(),0)}
-get('watch34').onclick=()=>{if(ready){panel.hidden=false;panel.scrollIntoView();film.play().catch(()=>{})}else show(0)}
+launch.onclick=()=>{if(!panel.hidden){close();return}if(ready&&!film.ended){panel.hidden=false;syncLaunch();panel.scrollIntoView();film.play().catch(()=>{})}else show(0)}
 document.querySelectorAll('[data-watch34]').forEach(b=>b.onclick=()=>show(+b.dataset.watch34))
 if(!embedded){
 let input=get('choose34')
