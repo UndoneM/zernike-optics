@@ -81,7 +81,7 @@ body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#1b373b;backgr
 #up22{position:fixed;bottom:12px;right:14px;background:#115d59;color:white;z-index:20;border-radius:50%;box-shadow:0 2px 8px #09292a35;text-align:center;width:38px;height:38px;line-height:38px;text-decoration:none}
 :focus-visible{outline:3px solid #d58933;outline-offset:3px}
 @media(max-width:760px){#guide a{font-size:13px}#opt>h2,#old>h2{margin-top:26px;font-size:21px}#opt h3,#old h3{font-size:17px}#opt details[open],#old details[open]{padding:0 10px 10px}#opt details[open]>summary,#old details[open]>summary{margin:0 -10px 9px}#opt .eq8{padding:10px;font-size:15px}#hero13{padding-top:18px}body{font-size:15px}#up22{width:32px;height:32px;line-height:32px}}
-</style><nav id="guide" aria-label="章节导航"><a href="#field">01 成像基础</a><a href="#wave13a">02 波前与视场</a><a href="#sim">03 像差与位移</a><a href="#lineLab">04 线条成像</a><a href="#orders">05 多项式</a><a href="#euv">06 六镜物镜</a><a href="#arc18">07 弧缝优化</a><a href="#mask21">08 掩模 3D</a><a href="#old">09 圆镜校正</a></nav><style>#opt #sol23 canvas{max-width:240px;cursor:default;touch-action:auto;margin:auto}#sol23[hidden],#compare23[hidden]{display:none!important}#contrib23 tfoot{background:#d8f1ea}</style><style>#contrib23.hide24 .zero24{display:none}#contrib23 thead th{position:sticky;top:0;background:#edf6f5}#contrib23 tfoot th{position:sticky;bottom:0;background:#d8f1ea}#quick24 button{font-size:14px;padding:3px 8px}</style><style>
+</style><nav id="guide" aria-label="章节导航"><a href="#field">01 成像基础</a><a href="#wave13a">02 波前与视场</a><a href="#sim">03 像差与位移</a><a href="#orders">04 多项式</a><a href="#lineLab">05 成像与曝光</a><a href="#euv">06 六镜物镜</a><a href="#arc18">07 弧缝优化</a><a href="#mask21">08 掩模 3D</a><a href="#old">09 圆镜校正</a></nav><style>#opt #sol23 canvas{max-width:240px;cursor:default;touch-action:auto;margin:auto}#sol23[hidden],#compare23[hidden]{display:none!important}#contrib23 tfoot{background:#d8f1ea}</style><style>#contrib23.hide24 .zero24{display:none}#contrib23 thead th{position:sticky;top:0;background:#edf6f5}#contrib23 tfoot th{position:sticky;bottom:0;background:#d8f1ea}#quick24 button{font-size:14px;padding:3px 8px}</style><style>
 canvas[hidden],.bar25 button[hidden]{display:none!important}
 #opt canvas.rot25,#old canvas.rot25{display:block;cursor:grab!important;touch-action:none!important;max-width:440px;margin:auto;aspect-ratio:1}
 #opt canvas.rot25:active,#old canvas.rot25:active{cursor:grabbing!important}
@@ -300,40 +300,7 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <p>若只有一块近正入射反射镜、足迹与瞳面一一对齐、正向高度增加光程，取 h ≈ W/2。这里画的是这种假设下的一种等效面形。透镜需要折射率和界面参数，六镜还需各自的足迹及灵敏度。不能把这张图当成某块实际镜子的测量结果。</p></details>
 <details><summary>解为何不唯一？还需测什么？</summary>
 <p>Z5 = √6(u²−v²) 给两个方向增加大小相同、符号相反的斜率系数。均匀满瞳上 E[u] = E[v] = 0，质心不动。E[u²] = E[v²]，两个方向对最佳焦移的贡献抵消。最佳面处两解的 RMS 半径分别为 0 与 √12 k |a₅|。这是增加一项光斑宽度测量就能区分的例子。</p>
-<p>完整线性模型写成 d = J a。这里 J 有 3 行、64 列，Z2、Z3、Z4 三列线性独立。任意解加上 J 的零空间向量都得到相同的 d。解 A 采用低阶假设，通常不等于全 64 项的最小范数解。若要区分高阶像差，可采集分区波前斜率、多个离焦截面的完整图像或干涉面形。仅在多个 z 重复测质心，在本模型下仍不够。</p></details></section><h2 id="lineLab">04　从像点到横竖线条</h2><div class="mini22"><button class="jump34" data-watch34="31">▶ 从点成像到线条成像</button><a href="#lines13">两种镜头</a><a href="#scan16">视场积分</a><a href="#panel20">读取弧缝</a><a href="#plane16">焦深曲线</a></div><section id="lines13"><h3>单透镜和六镜物镜，哪一个会把图案倒过来？</h3>
-<a href="#scan16">多视场积分与焦深 ↓</a>　<a href="#residual16">六镜 Z64 系数 ↓</a><div id="sys15"><button class="active">单透镜 · −1×</button><button>六反射镜 · +¼×</button></div>
-<svg id="path15" viewBox="0 0 840 168" style="background:#102931;border-radius:12px;margin:10px auto"></svg>
-<p class="read" id="ex15"></p>
-<details><summary>为什么不能只数镜子？</summary>想象把曲折的光路沿传播方向展开。这里规定物面和像面的 +X 都向右、+Y 都向上，不单独翻转掩模背面的观察方向。假设两段各形成一次倒置实像，横向倍率相乘为正。中间像的大小仅为示意。若改变坐标方向、折叠方式或设计，方向可能不同。仅凭 NA、镜片数和缩小倍数无法确认某台设备的有符号倍率。</details>
-<div class="lineGrid"><aside>物面 · 两条发光短线<canvas id="obj10" width="400" height="400"></canvas><span id="os10"></span></aside><aside>理想像 · 名义像面<canvas id="ideal10" width="400" height="400"></canvas><span id="is10"></span></aside><aside>当前像面 · 光线落点密度<canvas id="real10" width="400" height="400"></canvas><span id="rs10"></span></aside></div>
-<div id="sixctl15" hidden><button id="flat15">六镜归零</button><button id="bend15">M4 弯曲</button><button id="fix15">M6 补偿</button>　<a href="#euv">修改六镜参数 ↓</a><p id="sum15"></p></div><div id="quick10"></div>
-<div class="pair"><div><label>物方长度 μm<input id="len10" type="range" min="10" max="120" value="40"><output></output></label><label>物方宽度 μm<input id="wid10" type="range" min=".5" max="8" step=".5" value="3"><output></output></label></div><div><label>探测面 z / μm<input id="z10" type="range" step="any"><output></output></label><button id="nom10">回名义面</button><button id="best10">最佳点焦</button><button id="ref10">隐藏理想轮廓</button></div></div>
-<p id="stat10" class="read"></p>
-<div id="tune10"></div><p id="help15">单透镜与第 03 节共用同一组系数。按“像散”，试试 z = ±49 μm。横线的宽度沿 Y 量，竖线的宽度沿 X 量，两者最清楚的位置可能不同。金色虚线表示理想轮廓，亮度按各图峰值归一，显示范围会自动适配。</p>
-<details><summary>怎样从一个点推到两条线？</summary>在选中视场附近取很小的物面区域，假定两条线共用相同的波前误差。沿每条线的长度和宽度取样。每个物点的理想坐标先乘所选的有符号倍率，再加上 4608 条瞳光线各自的横向误差和主光线漂移（六镜假设像方远心），累加到像素。宽度报告的是所有光线在垂直于线方向的标准差，包含线自身的有限宽度。这里忽略小区域内放大率随 z 的变化。此处是几何成像实验，未计算掩模衍射、部分相干或光刻胶曝光。</details></section><section id="scan16"><h3>04 B　多视场曝光积分与焦深</h3><button class="jump34" data-watch34="32">▶ 扫描曝光与光强积分</button>
-<p>想象掩模和晶圆同步移动。一个图形依次经过狭缝的不同位置，理想像始终落在同一晶圆坐标。实际光斑会偏移、变形。下面叠加各时刻的曝光剂量，保留真实偏移，不把每张光斑的质心强行对齐。</p>
-<details class="read" id="panel20"><summary style="padding:6px">从 07 读取单列 · 固定 X，沿 +Y 扫描</summary>
-<div class="tools16"><select id="col20" aria-label="弧缝横向列"></select><select id="state20" aria-label="弧缝位姿"><option value="now">当前位姿（含优化）</option><option value="raw">初始零位</option></select><button id="load20" class="active">调用该列并积分</button><button id="follow20">读取 07 当前选列</button><a href="#arc18">调整五镜位姿 ↓</a></div>
-<svg id="mini20" viewBox="0 0 780 168" style="background:#102931;border-radius:12px;max-width:780px;cursor:pointer"></svg>
-<p id="msg20" role="status"></p><div style="overflow:auto" id="detail20"></div>
-<small>点图中任意点即可取该列 5 组 Z1–Z64。按 Y 从小到大排列，H 是相对弧缝中心线的归一化位置。切换列或位姿时保留目标、光强分布和焦面。修改单场系数后转为独立副本。</small></details><div class="tools16"><label style="display:inline-flex;align-items:center"><input style="width:auto" type="checkbox" id="toggleB21">启用 08 的物方 3D 遮挡</label><b id="mode21"></b><a href="#mask21">对比平面和立体掩模 ↓</a></div>
-<div class="tools16">独立组视场数 <select id="num16"><option>5</option><option>7</option><option>9</option></select><button id="mix16">生成不同像差</button><button id="clean16">理想对照</button><button id="copy16">读取当前六镜波前并扫描</button></div>
-<div class="tools16">晶圆面目标 <select id="target17"><option value="dot">● 圆点</option><option value="V">V 竖线</option><option value="H">H 横线</option></select> 光强分布 <select id="dist17"><option value="flat">匀强</option><option value="trap">梯形</option><option value="gauss">高斯</option><option value="custom">自定义</option></select></div>
-<div class="pair"><label><span id="dim17">直径 nm</span><input id="wide17" type="range" min="8" max="48" value="16"><output></output></label><label>线长 nm<input id="long17" type="range" min="56" max="176" value="112"><output></output></label></div>
-<div id="weights17"></div><p class="read" id="hint17"></p>
-<p id="source18"></p><svg id="flow16" viewBox="0 0 900 172" style="background:#102931;border-radius:12px"></svg>
-<div id="row16"></div><p class="mut16">点选缩略图，单独编辑该次曝光。每幅图共用亮度标尺，显示已乘相对光强的衍射像。光强乘驻留时间就是曝光权重，默认各次驻留时间相同。</p>
-<div class="tools16"><b id="which16"></b> 相对光强 <input type="number" id="weight16" min="0" max="100" step="any"><button id="edit16">编辑该场 Z1–Z64</button><button id="use16">仅此场读取六镜</button></div>
-<div id="editor16" hidden></div>
-<div class="lineGrid"><aside>几何落点 · 加权积分<canvas id="geo16" width="256" height="256"></canvas></aside><aside>当前场 · 衍射光强<canvas id="one16" width="128" height="128"></canvas></aside><aside>总曝光 · 衍射积分<canvas id="all16" width="128" height="128"></canvas></aside></div>
-<p class="mut16">三图均显示晶圆面中心附近约 245 nm × 245 nm。十字为理想像点。几何图按本图峰值显示，后两图以同尺寸理想图形的中心强度为共同基准，用平方根色阶显示弱光。下方计算使用线性光强。</p>
-<label>轴向 z / nm<input id="plane16" type="range" min="-600" max="600" step="1" value="0"><output></output></label>
-<div class="tools16"><button id="best16">移到积分最佳焦面</button><button id="zero16">回到 z = 0</button> 判据 ≥ 理想中心光强的 <select id="cut16"><option>80</option><option>70</option><option>60</option><option>50</option><option>90</option></select>%</div>
-<svg id="plot16" viewBox="0 0 850 238" style="background:#102931;border-radius:12px"></svg>
-<div class="note" id="answer16"></div>
-<details><summary>焦深判据、积分方法与模型边界</summary><p>像方焦深（DOF）这里定义为晶圆沿 Z 移动时，理想像点处总剂量仍达到阈值的连续区间宽度。取包含扫描最大值的那一段。青线是积分结果，细灰线是各单场，橙点是当前 z，绿色阴影为合格区。以 2 nm 步长从 −600 到 +600 nm 扫描，边界线性插值。没有达标时不报告虚假的正焦深。</p>
-<p>取 λ = 13.5 nm、NA = 0.33，Pᵢ = 圆孔 × exp[i 2π(Wᵢ − z NA²ρ²/2)/λ]。每一场内先把复振幅经二维傅里叶变换再取模平方，场间用 Σ wᵢ Iᵢ / Σ wᵢ 做非相干积分。目标尺寸按晶圆面定义，掩模尺寸为其四倍。将均匀发光的有限圆点或矩形线条与各场点扩散函数作强度卷积。扫焦时对图形覆盖的采样点积分，以同一图形零像差、零离焦的中心强度为 100%。几何图另用瞳面坡度算落点，光线不会预测衍射极限。几何图也叠加所选图形。</p>
-<p>连线图表示扫描时序与剂量汇合，不代表真实空间光路。这里使用均匀满瞳、标量近轴模型和独立时刻曝光。数值是基于所选图形中心强度的像方焦深示例，不能当作真实线宽、工艺窗口或设备规格。大像差会受 128×128 FFT 采样和显示范围限制。随机场是教学数据，读取六镜时按各场 H 重算低阶项，其余出瞳残差共用。独立扫描组为快照。弧缝单列模式随第 07 节的位姿或基础波前更新。</p></details></section><h2 id="orders">05　Zernike 阶数、编号与对称性</h2><div class="mini22"><button class="jump34" data-watch34="29">▶ 角向周期与径向阶数</button><a href="#radlab">阶数演示</a><a href="#rCompare">径向公式</a><a href="#parity">奇偶像差</a></div>
+<p>完整线性模型写成 d = J a。这里 J 有 3 行、64 列，Z2、Z3、Z4 三列线性独立。任意解加上 J 的零空间向量都得到相同的 d。解 A 采用低阶假设，通常不等于全 64 项的最小范数解。若要区分高阶像差，可采集分区波前斜率、多个离焦截面的完整图像或干涉面形。仅在多个 z 重复测质心，在本模型下仍不够。</p></details></section><h2 id="orders">04　Zernike 阶数、编号与对称性</h2><div class="mini22"><button class="jump34" data-watch34="29">▶ 角向周期与径向阶数</button><a href="#radlab">阶数演示</a><a href="#rCompare">径向公式</a><a href="#parity">奇偶像差</a></div><p>刚才用三个读数反推波前时，几种不同的波前可以给出相同的结果。要说清它们到底差在哪儿，先看每个基本形状沿半径、绕圆周怎样变化。</p>
 <section id="radlab"><h3>沿半径走，再绕圆周走</h3><p>想象给圆板装一个位移传感器。让探头从圆心往外走，得到径向剖面。让探头固定在外缘转一圈，得到角向曲线。对于单个 Zernike 项，这两条曲线相乘，再乘归一化系数，就能恢复整张图。</p>
 <div class="read"><b>Zₙᵐ = N × Rₙᵏ(ρ) × Aₘ(θ)，k = |m|</b><br>ρ 是距中心的距离除以圆盘半径，θ 从 +X 轴逆时针量起。m ≥ 0 时 A = cos(kθ)，m &lt; 0 时 A = sin(kθ)。下图省略正的归一化系数 N，红橙为正，蓝为负。</div>
 <div id="pairs"></div>
@@ -386,7 +353,40 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <p>把每条光线的偏转画成箭头。奇像差波前在对面变号，求梯度后两支箭头同向。它们可能一起推走质心，但相对圆心的一支向外、一支向内，平均调焦作用抵消。偶像差正好相反，两支箭头反向，横移抵消，却可能一起向外扩或向内缩。</p>
 <p>再绕圆周加一整圈。三叶的箭头分成几组互相抵消，像散在一个方向会聚、另一个方向发散。只有保留一个固定横向方向的 m = ±1 或整圈同向收缩的 m = 0 能通过相应的平均运算。多个有贡献的系数也可能互相抵消。</p>
 </details><p>混合波前可拆成两部分。令 P=(u,v)，偶分量为 [W(P)+W(−P)]/2，奇分量为 [W(P)−W(−P)]/2。下面按当前所选系数分别计算两部分的均方根，包含活塞。</p><div id="par10" class="note"></div><div id="proof"></div><p id="proofText" class="note"></p><button id="applyProof">把这一项载入上方实验 ↑</button>
-<p>注意边界条件。中心对称遮挡仍保留奇偶抵消，具体权重可能改变。单侧遮挡、非对称照明会破坏这种抵消。离轴移动芯片还会引入几何横移。若改用最亮点或光刻图形的最佳对比度，这张表不能直接照搬。</p></section><h2 id="euv">06　六反射镜投影与面形误差</h2><div class="mini22"><button class="jump34" data-watch34="39">▶ 极紫外光刻与六镜投影</button><a href="#fold">六镜光路</a><a href="#foot">足迹与波前</a><a href="#residual16">出瞳残差</a></div><p><a href="#arc18">直接进入 13 × 5 弧形视场与五镜联合优化 ↓</a></p>
+<p>注意边界条件。中心对称遮挡仍保留奇偶抵消，具体权重可能改变。单侧遮挡、非对称照明会破坏这种抵消。离轴移动芯片还会引入几何横移。若改用最亮点或光刻图形的最佳对比度，这张表不能直接照搬。</p></section><h2 id="lineLab">05　从点像到线条与扫描曝光</h2><div class="mini22"><button class="jump34" data-watch34="31">▶ 从点成像到线条成像</button><a href="#lines13">两种镜头</a><a href="#scan16">视场积分</a><a href="#panel20">读取弧缝</a><a href="#plane16">焦深曲线</a></div><p>把物体上的一条细线拆成一排亮点。先在同一个视场里看这排点怎样成像，再让同一条线扫过多个视场，比较累积曝光。</p><section id="lines13"><h3>05 A　单透镜和六镜物镜，哪一个会把图案倒过来？</h3>
+<a href="#scan16">多视场积分与焦深 ↓</a>　<a href="#residual16">六镜 Z64 系数 ↓</a><div id="sys15"><button class="active">单透镜 · −1×</button><button>六反射镜 · +¼×</button></div>
+<svg id="path15" viewBox="0 0 840 168" style="background:#102931;border-radius:12px;margin:10px auto"></svg>
+<p class="read" id="ex15"></p>
+<details><summary>为什么不能只数镜子？</summary>想象把曲折的光路沿传播方向展开。这里规定物面和像面的 +X 都向右、+Y 都向上，不单独翻转掩模背面的观察方向。假设两段各形成一次倒置实像，横向倍率相乘为正。中间像的大小仅为示意。若改变坐标方向、折叠方式或设计，方向可能不同。仅凭 NA、镜片数和缩小倍数无法确认某台设备的有符号倍率。</details>
+<div class="lineGrid"><aside>物面 · 两条发光短线<canvas id="obj10" width="400" height="400"></canvas><span id="os10"></span></aside><aside>理想像 · 名义像面<canvas id="ideal10" width="400" height="400"></canvas><span id="is10"></span></aside><aside>当前像面 · 光线落点密度<canvas id="real10" width="400" height="400"></canvas><span id="rs10"></span></aside></div>
+<div id="sixctl15" hidden><button id="flat15">六镜归零</button><button id="bend15">M4 弯曲</button><button id="fix15">M6 补偿</button>　<a href="#euv">修改六镜参数 ↓</a><p id="sum15"></p></div><div id="quick10"></div>
+<div class="pair"><div><label>物方长度 μm<input id="len10" type="range" min="10" max="120" value="40"><output></output></label><label>物方宽度 μm<input id="wid10" type="range" min=".5" max="8" step=".5" value="3"><output></output></label></div><div><label>探测面 z / μm<input id="z10" type="range" step="any"><output></output></label><button id="nom10">回名义面</button><button id="best10">最佳点焦</button><button id="ref10">隐藏理想轮廓</button></div></div>
+<p id="stat10" class="read"></p>
+<div id="tune10"></div><p id="help15">单透镜与第 03 节共用同一组系数。按“像散”，试试 z = ±49 μm。横线的宽度沿 Y 量，竖线的宽度沿 X 量，两者最清楚的位置可能不同。金色虚线表示理想轮廓，亮度按各图峰值归一，显示范围会自动适配。</p>
+<details><summary>怎样从一个点推到两条线？</summary>在选中视场附近取很小的物面区域，假定两条线共用相同的波前误差。沿每条线的长度和宽度取样。每个物点的理想坐标先乘所选的有符号倍率，再加上 4608 条瞳光线各自的横向误差和主光线漂移（六镜假设像方远心），累加到像素。宽度报告的是所有光线在垂直于线方向的标准差，包含线自身的有限宽度。这里忽略小区域内放大率随 z 的变化。此处是几何成像实验，未计算掩模衍射、部分相干或光刻胶曝光。</details></section><section id="scan16"><h3>05 B　多视场曝光积分与焦深</h3><button class="jump34" data-watch34="32">▶ 扫描曝光与光强积分</button>
+<p>光刻机把掩模上的图案投到晶圆上。曝光区域像一条弯曲的窄缝，叫作弧形狭缝。先取其中一列，沿扫描方向选五个位置。想象掩模和晶圆同步移动。一个图形依次经过狭缝的不同位置，理想像始终落在同一晶圆坐标。实际光斑会偏移、变形。下面叠加各时刻的曝光剂量，保留真实偏移，不把每张光斑的质心强行对齐。</p>
+<details class="read" id="panel20"><summary style="padding:6px">从 07 读取单列 · 固定 X，沿 +Y 扫描</summary>
+<div class="tools16"><select id="col20" aria-label="弧缝横向列"></select><select id="state20" aria-label="弧缝位姿"><option value="now">当前位姿（含优化）</option><option value="raw">初始零位</option></select><button id="load20" class="active">调用该列并积分</button><button id="follow20">读取 07 当前选列</button><a href="#arc18">调整五镜位姿 ↓</a></div>
+<svg id="mini20" viewBox="0 0 780 168" style="background:#102931;border-radius:12px;max-width:780px;cursor:pointer"></svg>
+<p id="msg20" role="status"></p><div style="overflow:auto" id="detail20"></div>
+<small>点图中任意点即可取该列 5 组 Z1–Z64。按 Y 从小到大排列，H 是相对弧缝中心线的归一化位置。切换列或位姿时保留目标、光强分布和焦面。修改单场系数后转为独立副本。</small></details><div class="tools16"><label style="display:inline-flex;align-items:center"><input style="width:auto" type="checkbox" id="toggleB21">启用 08 的物方 3D 遮挡</label><b id="mode21"></b><a href="#mask21">对比平面和立体掩模 ↓</a></div>
+<div class="tools16">独立组视场数 <select id="num16"><option>5</option><option>7</option><option>9</option></select><button id="mix16">生成不同像差</button><button id="clean16">理想对照</button><button id="copy16">读取当前六镜波前并扫描</button></div>
+<div class="tools16">晶圆面目标 <select id="target17"><option value="dot">● 圆点</option><option value="V">V 竖线</option><option value="H">H 横线</option></select> 光强分布 <select id="dist17"><option value="flat">匀强</option><option value="trap">梯形</option><option value="gauss">高斯</option><option value="custom">自定义</option></select></div>
+<div class="pair"><label><span id="dim17">直径 nm</span><input id="wide17" type="range" min="8" max="48" value="16"><output></output></label><label>线长 nm<input id="long17" type="range" min="56" max="176" value="112"><output></output></label></div>
+<div id="weights17"></div><p class="read" id="hint17"></p>
+<p id="source18"></p><svg id="flow16" viewBox="0 0 900 172" style="background:#102931;border-radius:12px"></svg>
+<div id="row16"></div><p class="mut16">点选缩略图，单独编辑该次曝光。每幅图共用亮度标尺，显示已乘相对光强的衍射像。光强乘驻留时间就是曝光权重，默认各次驻留时间相同。</p>
+<div class="tools16"><b id="which16"></b> 相对光强 <input type="number" id="weight16" min="0" max="100" step="any"><button id="edit16">编辑该场 Z1–Z64</button><button id="use16">仅此场读取六镜</button></div>
+<div id="editor16" hidden></div>
+<div class="lineGrid"><aside>几何落点 · 加权积分<canvas id="geo16" width="256" height="256"></canvas></aside><aside>当前场 · 衍射光强<canvas id="one16" width="128" height="128"></canvas></aside><aside>总曝光 · 衍射积分<canvas id="all16" width="128" height="128"></canvas></aside></div>
+<p class="mut16">三图均显示晶圆面中心附近约 245 nm × 245 nm。十字为理想像点。几何图按本图峰值显示，后两图以同尺寸理想图形的中心强度为共同基准，用平方根色阶显示弱光。下方计算使用线性光强。</p>
+<label>轴向 z / nm<input id="plane16" type="range" min="-600" max="600" step="1" value="0"><output></output></label>
+<div class="tools16"><button id="best16">移到积分最佳焦面</button><button id="zero16">回到 z = 0</button> 判据 ≥ 理想中心光强的 <select id="cut16"><option>80</option><option>70</option><option>60</option><option>50</option><option>90</option></select>%</div>
+<svg id="plot16" viewBox="0 0 850 238" style="background:#102931;border-radius:12px"></svg>
+<div class="note" id="answer16"></div>
+<details><summary>焦深判据、积分方法与模型边界</summary><p>像方焦深（DOF）这里定义为晶圆沿 Z 移动时，理想像点处总剂量仍达到阈值的连续区间宽度。取包含扫描最大值的那一段。青线是积分结果，细灰线是各单场，橙点是当前 z，绿色阴影为合格区。以 2 nm 步长从 −600 到 +600 nm 扫描，边界线性插值。没有达标时不报告虚假的正焦深。</p>
+<p>取 λ = 13.5 nm、NA = 0.33，Pᵢ = 圆孔 × exp[i 2π(Wᵢ − z NA²ρ²/2)/λ]。每一场内先把复振幅经二维傅里叶变换再取模平方，场间用 Σ wᵢ Iᵢ / Σ wᵢ 做非相干积分。目标尺寸按晶圆面定义，掩模尺寸为其四倍。将均匀发光的有限圆点或矩形线条与各场点扩散函数作强度卷积。扫焦时对图形覆盖的采样点积分，以同一图形零像差、零离焦的中心强度为 100%。几何图另用瞳面坡度算落点，光线不会预测衍射极限。几何图也叠加所选图形。</p>
+<p>连线图表示扫描时序与剂量汇合，不代表真实空间光路。这里使用均匀满瞳、标量近轴模型和独立时刻曝光。数值是基于所选图形中心强度的像方焦深示例，不能当作真实线宽、工艺窗口或设备规格。大像差会受 128×128 FFT 采样和显示范围限制。随机场是教学数据，读取六镜时按各场 H 重算低阶项，其余出瞳残差共用。独立扫描组为快照。弧缝单列模式随第 07 节的位姿或基础波前更新。</p></details></section><h2 id="euv">06　六反射镜投影与面形误差</h2><div class="mini22"><button class="jump34" data-watch34="39">▶ 极紫外光刻与六镜投影</button><a href="#fold">六镜光路</a><a href="#foot">足迹与波前</a><a href="#residual16">出瞳残差</a></div><p>刚才给五个位置分别指定了像差。它们为什么不同？跟着光束走过六面镜，观察不同视场照到了镜面的哪些区域。</p><p><a href="#arc18">直接进入 13 × 5 弧形视场与五镜联合优化 ↓</a></p>
 <section><small>从机械误差到光程误差　 /　单位切换为 nm</small>
 <h3>掩模、投影物镜与晶圆</h3>
 <p>掩模像一张微缩印版，晶圆是涂有感光材料的硅片。照明系统把极紫外光（EUV）送到反射式掩模上，投影物镜负责把反射出来的图形缩小后送到晶圆。13.5 nm 的光在空气和普通玻璃中吸收很强，因此光路在真空中，镜面用许多薄层反射光。先把一个掩模点当作独立点源，后面再讨论它的局限。</p>
@@ -418,7 +418,7 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <p>数值孔径 NA = n sin α，n 是介质折射率，α 是像点接收的光锥半角。真空中 n ≈ 1。为与上文连通，采用近轴估算 k ≈ 1/NA，将六镜的 a₂、a₄ 分别相加，用 ΔX ≈ 2ka₂、ΔZ ≈ 4√3 k²a₄。这两式只覆盖原机械模型。启用附加项后，按第 03 B 节逐项累加 XYZ。M6 补偿按钮仅校正原机械部分。</p>
 <p>真实的掩模线条会衍射，来自多个方向的光互相干涉。需要考虑照明角分布、瞳的振幅与相位、偏振和光刻胶响应。波前误差 W 对应相位误差 2πW/λ。最终常要比较不同 z 位置的图形对比度和线宽。这里的几何估计不能直接预测套刻或线宽。</p></details>
 <h3>动手验证 · M4 弯曲与 M6 补偿</h3><p>先让 M4 弯曲，在右端视场用 M6 抵消，再把 H 拉到左端。为什么误差回来了？两块镜子的足迹随视场移动的速度不同。单点校准只解了两个约束。实际可把多个视场的灵敏度矩阵纵向堆叠，用带行程约束的最小二乘求补偿，检查其他视场残差。</p>
-<p>公开资料　<a href="https://www.asml.com/en/en/products/euv-lithography-systems">ASML 的 EUV 系统</a>　<a href="https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/euv-lithography.html">ZEISS 的反射式投影原理</a></p></section><h2 id="arc18">07　弧形视场与五镜联合优化</h2><div class="mini22"><button class="jump34" data-watch34="41">▶ 从单点调整到全场校正</button><a href="#real18">弧缝图</a><a href="#pick18">镜面微调</a><a href="#derive19">联合优化推导</a><a href="#section27">收敛曲线</a><a href="#jac30">雅可比逐轮变化</a><a href="#compare31">固定还是更新？</a></div><section><h3>07.1　调一个视场，还是调好整条弧缝？</h3>
+<p>公开资料　<a href="https://www.asml.com/en/en/products/euv-lithography-systems">ASML 的 EUV 系统</a>　<a href="https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/euv-lithography.html">ZEISS 的反射式投影原理</a></p></section><h2 id="arc18">07　弧形视场与五镜联合优化</h2><div class="mini22"><button class="jump34" data-watch34="41">▶ 从单点调整到全场校正</button><a href="#real18">弧缝图</a><a href="#pick18">镜面微调</a><a href="#derive19">联合优化推导</a><a href="#section27">收敛曲线</a><a href="#jac30">雅可比逐轮变化</a><a href="#compare31">固定还是更新？</a></div><p>把第 05 B 节的一列五个位置扩展到十三列。调一块镜子会同时改变多列的成像，因此要一起检查 65 个视场。</p><section><h3>07.1　调一个视场，还是调好整条弧缝？</h3>
 <p>每一列代表狭缝横向的一个位置，每列沿扫描方向取 5 个点。点选最左边的视场，先试“只优化选中点”，再试“联合优化 65 点”。两次都从同一零位求解。看哪些点由橙变青，哪些点却比原来更差。</p>
 </section><div id="scope32"><div id="panel26"><button id="fold32" aria-expanded="true" aria-controls="controls32" title="点击或向上拖动收起，向下拖动展开"><b>07 · 六镜模型</b><span id="summary32"></span><span id="action32">收起 ▴</span></button><div id="controls32"><div class="tools16"><select aria-label="六镜模型" id="model26"><option value="ideal">原始教学模型</option><option value="mis">失调模型 · 装配偏差与镜面起伏</option></select></div>
 <div id="tune26" hidden><div class="tools16">初始全场 Z5+ RMS / nm <input id="target26" type="number" min="10" max="200" step="any" required value="18"><span id="presets26"></span><button id="again26">恢复第 1 组</button></div>
@@ -427,8 +427,8 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <details><summary>误差从哪里来？为什么不能全部消掉？</summary><p>幅度控制初始失调量，镜面起伏的取样位置也随之微移。换一组误差会重建偏差方向和六镜面形。选择“联合优化 65 点”查看实际残余。</p>
 <p>原模型的初始误差主要来自调节矩阵的列组合。新模型额外给六块镜子各叠加四个方向和周期不同的正弦面形，单个起伏的峰值高度 0.19 nm。镜面法向高度按 2 倍近似为光程差。把各场光束足迹移到不同位置，再在圆瞳上投影到 Z1–Z64。同一处起伏在不同场内的相对位置不同，五镜刚体位姿很难同时抵消。</p>
 <p>设残余 a = b + αSδ + Sq。b 包含面形起伏及 06 的公共项，δ 是初始装调偏差方向，α 由目标初始 RMS 迭代求出。每组初始装调状态会带来微小的足迹偏心，按 α 的 1.2% 镜面半径量级模拟；求解时固定该组足迹，采用局部线性化。失调模型使用固定的增强响应与平移、倾斜交叉耦合，标度按教学量级设置。原有 30 轴行程、正则化、迭代停止条件和求解器保持不变。残余由计算得到，没有设置 1 nm 下限。切换模型会将位姿归零。</p>
-<p>Z5+ 只统计 Fringe Z5–Z64。联合优化仍最小化 Z2–Z64 的全场均方误差与行程代价之和。初始值是 65 场的平方平均开方，单个视场可以更大。极端失调属于线性模型压力测试，不能作为实机可调范围。04 B 的离散衍射计算在大像差下可能混叠，宜先校正再积分。</p></details><div class="tools16"><span id="configTop27"></span><button id="one18">只优化选中点</button><button class="active" id="all18">联合优化 65 点</button><button id="undo18">撤销上次优化</button><button id="reset18">位姿归零</button><button id="new18">换一组初始误差</button></div>
-<details open><summary>晶圆上的弧形狭缝 · X、Y 等比例</summary><svg id="real18" viewBox="0 0 780 168" style="background:#102931;border-radius:12px"></svg><p class="mut16">原点 O 位于弧缝中心，+X 向右，+Y 向上。中心线 y = 32 − √(32² − x²) mm，范围 −13 ≤ x ≤ 13 mm。沿扫描方向偏移 −1、−0.5、0、0.5、1 mm 得到五行。金色一列可整体送入 04 B，模拟同一图形扫过狭缝。下方两张误差图将纵向再放大 1.75 倍。</p></details><div class="metrics18" id="metrics18"></div>
+<p>Z5+ 只统计 Fringe Z5–Z64。联合优化仍最小化 Z2–Z64 的全场均方误差与行程代价之和。初始值是 65 场的平方平均开方，单个视场可以更大。极端失调属于线性模型压力测试，不能作为实机可调范围。05 B 的离散衍射计算在大像差下可能混叠，宜先校正再积分。</p></details><div class="tools16"><span id="configTop27"></span><button id="one18">只优化选中点</button><button class="active" id="all18">联合优化 65 点</button><button id="undo18">撤销上次优化</button><button id="reset18">位姿归零</button><button id="new18">换一组初始误差</button></div>
+<details open><summary>晶圆上的弧形狭缝 · X、Y 等比例</summary><svg id="real18" viewBox="0 0 780 168" style="background:#102931;border-radius:12px"></svg><p class="mut16">原点 O 位于弧缝中心，+X 向右，+Y 向上。中心线 y = 32 − √(32² − x²) mm，范围 −13 ≤ x ≤ 13 mm。沿扫描方向偏移 −1、−0.5、0、0.5、1 mm 得到五行。金色一列可整体送入 05 B，模拟同一图形扫过狭缝。下方两张误差图将纵向再放大 1.75 倍。</p></details><div class="metrics18" id="metrics18"></div>
 <div class="tools16">着色指标 <select id="map18"><option>波前 RMS · Z2–64</option><option>高阶 RMS · n ≥ 4</option><option>像点横移量</option><option>焦移绝对值</option><option>Z5+ RMS · Z5–64</option></select> <span id="legend18"></span></div>
 <div class="duo18"><aside>初始 · 五镜在零位<svg id="before18" viewBox="0 0 580 226"></svg></aside><aside>当前 · 同一组位姿作用于全场<svg id="after18" viewBox="0 0 580 226"></svg></aside></div>
 <div id="msg18" class="read" role="status"></div>
@@ -439,7 +439,7 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <div><h3 id="title18">选中视场</h3><div class="duo18"><aside>初始波前<canvas id="wa18" width="176" height="176"></canvas></aside><aside>当前波前<canvas id="wb18" width="176" height="176"></canvas></aside></div>
 <div id="spot18"></div><svg id="bars18" viewBox="0 0 560 154" style="background:#102931;border-radius:10px"></svg>
 <p class="mut16">系数谱从 Z1 到 Z64，金色为初始、青色为当前。Z1 为公共相位，取零。高阶按径向阶数 n ≥ 4 统计。</p>
-<button id="use18">将当前列 5 场送入 04 B 积分 ↑</button><button id="send18">将选中点送到 03 ↑</button></div></div>
+<button id="use18">将当前列 5 场送入 05 B 积分 ↑</button><button id="send18">将选中点送到 03 ↑</button></div></div>
 <details><summary>查看五镜的全部位姿和 65 个点的 Z64 系数</summary><div id="pose18"></div><div id="table18"></div></details>
 <div class="topic22" id="derive19"><h3>07.2　从一根调节轴推到五镜联合优化</h3>
 <p>把镜子想成装在微动台上。拧一只旋钮，整片镜面都在动，65 个视场各有一张“希望怎样动”的清单。先只允许一个轴动，把其他 29 轴固定在当前值。下图使用上面同一组灵敏度和残差。</p>
@@ -471,7 +471,7 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <p>假设波前 RMS 为 1 nm，只有两轴各用了半程。光学项为 1² = 1 nm²，动作项为 0.002 × (0.5² + 0.5²) = 0.001 nm²，因此 J = 1.001 nm²。若想从 J 还原波前 RMS，先减去动作项，再开平方。J 下降也不要求每个视场的误差都下降。</p></details></div></div><details><summary>模型来源与适用范围</summary><p>每场的 64 个系数记作 aᵢ。除去活塞，堆叠 65 × 63 = 4095 行。五块镜子各 6 个刚体自由度，共用一个 30 维位姿向量 q。相同动作在不同位置的投影不同，用各自的灵敏度矩阵 Sᵢ 表达。模型为 aᵢ(q) = aᵢ(0) + Sᵢ q。</p>
 <p>先按各轴最大行程把 q 归一到 [−1,1]。求解各场残余系数平方和的平均值加 0.002‖q‖²，采用带行程上下限的逐坐标最小化。全场 RMS 是各场 RMS 的平方平均再开方。优化目标没有直接约束最差点、焦深或单个高阶项，它们可能局部变差。</p>
 <p>原模型以低阶视场多项式构造连续变化的灵敏度及高阶残差，并叠加第 06 节的基础镜面误差与公共出瞳残差。每个点都有自己的 Z64。Rz 假设存在非轴对称误差，理想轴对称面绕自身对称轴转动通常没有该响应。真实系统可对每个轴做正负微扰，逐场取差商得到矩阵列。弧缝、行程、权重与矩阵都是教学参数，没有用实机处方作标定。</p>
-<p>位姿与上方的镜面弯曲是两组独立参数。积分按钮将所选列的 5 个采样点联动到 04 B。调镜会刷新已调用列，改选另一列需再次发送或在 04 B 直接选择。</p></details></section><style>#grid30{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}#grid30 canvas{margin:8px auto;image-rendering:pixelated;cursor:crosshair;touch-action:auto}#jac30 .duo18{display:grid;grid-template-columns:1fr 1fr;gap:16px}#flow30{margin:12px 0;text-align:center}#flow30 button{font-size:14px}#jac30 .metrics18{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#jac30 .metrics18 div{background:#eaf4f0;padding:10px;text-align:center;font-size:14px}#jac30 .metrics18 b{display:block;font-size:18px}#jac30 #body30[hidden]{display:none}@media(max-width:760px){#jac30 .duo18{display:block}#jac30 .metrics18{grid-template-columns:1fr 1fr}#opt #grid30 aside{font-size:12px;padding:4px}#grid30{gap:4px}}</style>
+<p>位姿与上方的镜面弯曲是两组独立参数。积分按钮将所选列的 5 个采样点联动到 05 B。调镜会刷新已调用列，改选另一列需再次发送或在 05 B 直接选择。</p></details></section><style>#grid30{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}#grid30 canvas{margin:8px auto;image-rendering:pixelated;cursor:crosshair;touch-action:auto}#jac30 .duo18{display:grid;grid-template-columns:1fr 1fr;gap:16px}#flow30{margin:12px 0;text-align:center}#flow30 button{font-size:14px}#jac30 .metrics18{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#jac30 .metrics18 div{background:#eaf4f0;padding:10px;text-align:center;font-size:14px}#jac30 .metrics18 b{display:block;font-size:18px}#jac30 #body30[hidden]{display:none}@media(max-width:760px){#jac30 .duo18{display:block}#jac30 .metrics18{grid-template-columns:1fr 1fr}#opt #grid30 aside{font-size:12px;padding:4px}#grid30{gap:4px}}</style>
 <section id="jac30"><small>07.4　 /　六镜系统中的局部线性化</small>
 <h3>每轮调镜以后，雅可比一定会变吗？</h3>
 <p><b>要看模型是否随位姿改变灵敏度。</b> 07.1–07.3 固定了初始灵敏度，包括失调模式，反复更新的是位姿和剩余像差。这里取同一组 65 场初始误差、30 轴灵敏度和行程限制，增加一个可切换的二次响应。M5 固定，调整 M1、M2、M3、M4、M6。</p>
@@ -512,10 +512,10 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <div class="eq8">预测偏差 η = ‖a(q新) − a(q旧) − S所用 Δq实际‖ / max(‖a(q新) − a(q旧)‖, ε)<br>预计总耗时 T ≈ 达标轮数 × 基础耗时 + 额外更新次数 × 单次更新耗时</div>
 <p>局部切线只对附近的变化更准确。每次都取新切线可能减少迭代轮数，也可能在大步长时仍需回溯。实际标定中，若用 30 个轴逐个做正负差分，一次完整刷新需要 60 组扰动响应；解析导数、数值差分和实机测量的成本不能等同。预算模型忽略不同回溯次数和内层计算量的差异。</p>
 <p>这里和 07.4 一样以含行程惩罚的 J 检查是否接受新位姿，RMS 只用于评价达标。步幅很小或回溯失败并不等于满足了光学公差。固定矩阵若与实际导数不符，可能出现剩余偏差。</p></details>
-<details><summary>公开工程资料与算例边界</summary><p><a href="https://patents.google.com/patent/DE102022211459A1/en">ZEISS · 投影曝光系统与操纵器（DE102022211459A1）</a>第 0066–0067 段给出了一种做法：预先标定非线性模型，收到更新的波前偏差时，在当前工作点重新线性化。计算导数和重新做整套实物标定是两件事。专利展示可行方案，不能据此确定量产机台的具体控制程序。网页采用自构的二次响应，未引入测量噪声和热漂移。</p></details></section></div><h2 id="mask21">08　掩模高度、遮挡与晶圆成像</h2><div class="mini22"><button class="jump34" data-watch34="57">▶ 掩模高度与几何遮挡</button><a href="#wall21">掩模剖面</a><a href="#result22">成像与焦深</a></div>
+<details><summary>公开工程资料与算例边界</summary><p><a href="https://patents.google.com/patent/DE102022211459A1/en">ZEISS · 投影曝光系统与操纵器（DE102022211459A1）</a>第 0066–0067 段给出了一种做法：预先标定非线性模型，收到更新的波前偏差时，在当前工作点重新线性化。计算导数和重新做整套实物标定是两件事。专利展示可行方案，不能据此确定量产机台的具体控制程序。网页采用自构的二次响应，未引入测量噪声和热漂移。</p></details></section></div><h2 id="mask21">08　掩模高度、遮挡与晶圆成像</h2><div class="mini22"><button class="jump34" data-watch34="57">▶ 掩模高度与几何遮挡</button><a href="#wall21">掩模剖面</a><a href="#result22">成像与焦深</a></div><p>前面把掩模当成平面。现在保持物镜和曝光权重不变，只给掩模图形加上高度，看看哪些差异来自物体本身。</p>
 <section><h3>08.1　把反射式掩模想成一条有深度的沟槽</h3>
 <p>在前面的平面模型里，掩模只有亮区和暗区。把它从侧面切开，会看到反射多层膜上方还有一层吸收材料。亮区像两堵墙之间的槽底。斜着照进去，光要先越过左墙，反射后还要越过右墙，才能被物镜收集。</p>
-<div class="read">下面是几何遮挡近似。先看平面基准，再增加吸收层高度，最后切换 V、H 方向。目标与 04 B 共用，掩模尺寸为晶圆目标的 4 倍。角度从掩模法线量起。</div>
+<div class="read">下面是几何遮挡近似。先看平面基准，再增加吸收层高度，最后切换 V、H 方向。目标与 05 B 共用，掩模尺寸为晶圆目标的 4 倍。角度从掩模法线量起。</div>
 <div class="tools16"><button id="zero21">平面基准</button><button id="sym21">对称遮挡</button><button id="skew21">非对称收集</button><button id="flip21">旋转入射方位 90°</button></div>
 <div class="pair"><div><svg id="wall21" viewBox="0 0 540 320" style="background:#102931;border-radius:12px"></svg></div><div>
 <label>吸收层 h / nm<input type="range" id="ht21" min="0" max="120" value="60"><output></output></label>
@@ -534,12 +534,12 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <div id="source21" class="read"></div>
 <div class="lineGrid"><aside>掩模俯视 · 青色可见 / 橙色遮挡<canvas id="top21" width="300" height="300"></canvas></aside><aside>平面掩模 · 晶圆光强<canvas id="flat21" width="128" height="128"></canvas></aside><aside>有限高度 · 晶圆光强<canvas id="thick21" width="128" height="128"></canvas></aside></div>
 <label>晶圆 z / nm<input id="z21" type="range" min="-600" max="600" step="1"><output></output></label>
-<div class="tools16"><button id="focus21">移到有限高度最佳面</button><button id="nom21">回名义面</button><button id="toggle21">在 04 B 使用有限高度</button><a href="#scan16">查看 04 B 的积分结果 ↑</a><a href="#arc18">去 07 调镜 ↑</a></div>
+<div class="tools16"><button id="focus21">移到有限高度最佳面</button><button id="nom21">回名义面</button><button id="toggle21">在 05 B 使用有限高度</button><a href="#scan16">查看 05 B 的积分结果 ↑</a><a href="#arc18">去 07 调镜 ↑</a></div>
 <p id="read21" class="note"></p>
 <svg id="curve21" viewBox="0 0 800 235" style="background:#102931;border-radius:12px"></svg>
 <div id="table21" style="overflow:auto"></div>
 <p>青线为平面基准，金线为有限高度，竖线是当前晶圆位置。两幅晶圆图同尺度、同亮度标尺，均显示约 245 nm 见方的区域。掩模俯视单独放大。聚焦曲线都使用平面目标在无像差、零离焦时的中心光强作分母，遮掉的能量不会被重新归一化。</p>
-<details><summary>这个计算覆盖了哪些 3D 效应？</summary><p>先将几何可见区域缩小到晶圆，再沿用 04 B 的空间非相干强度卷积和逐场曝光积分。每一场都使用自己的 Zernike 波前。扫焦比较的是中心剂量阈值，不是光刻胶线宽。遮挡改变参与积分的区域，可能改变焦深，也可能让整个扫描区间不达标。</p><p>实际 EUV 掩模还涉及吸收体复折射率、边缘衍射、多层膜相位、偏振与照明角谱。本模型没有求解电磁边界条件，无法据此定量预测真实掩模的最佳焦移、图形偏移或 CD。要评估这些量，需要严谨的电磁场求解及实际工艺参数。</p></details></section></div>
+<details><summary>这个计算覆盖了哪些 3D 效应？</summary><p>先将几何可见区域缩小到晶圆，再沿用 05 B 的空间非相干强度卷积和逐场曝光积分。每一场都使用自己的 Zernike 波前。扫焦比较的是中心剂量阈值，不是光刻胶线宽。遮挡改变参与积分的区域，可能改变焦深，也可能让整个扫描区间不达标。</p><p>实际 EUV 掩模还涉及吸收体复折射率、边缘衍射、多层膜相位、偏振与照明角谱。本模型没有求解电磁边界条件，无法据此定量预测真实掩模的最佳焦移、图形偏移或 CD。要评估这些量，需要严谨的电磁场求解及实际工艺参数。</p></details></section></div>
 <script>
 (()=>{
 const el=id=>document.getElementById(id),pi=Math.PI,sq=Math.sqrt,hyp=Math.hypot
@@ -1122,7 +1122,7 @@ el('math21').textContent='沿'+(Y?' Y ':' X ')+'方向，晶圆等效开口从 '
 let g=el('top21').getContext('2d'),I=g.createImageData(300,300),scale=Math.max(dx,dy)/125
 for(let j=0;j<300;j++)for(let i=0;i<300;i++){let u=(i-149.5)*scale,v=(j-149.5)*scale;if(inside(u,v))I.data.set(clear(u,v)?[87,216,191,255]:[255,160,74,255],4*(300*j+i))}
 g.putImageData(I,0,0)
-el('toggle21').textContent=maskOn21?'04 B 已用有限高度 · 切回平面':'将有限高度应用到 04 B'
+el('toggle21').textContent=maskOn21?'05 B 已用有限高度 · 切回平面':'将有限高度应用到 05 B'
 el('mode21').textContent=maskOn21?'有限高度 · '+h+' nm':'平面掩模'
 el('toggleB21').checked=maskOn21}
 function geo21(G){
@@ -1140,7 +1140,7 @@ function compare21(P,z,cut,W){
 let a=image17(P,flatK21),b=image17(P,thickK21)
 heat16(el('flat21'),a,1,32);heat16(el('thick21'),b,1,32)
 el('z21').value=z;el('z21').nextElementSibling.value=z
-el('source21').textContent=el('source18').textContent+' · '+sets16.length+' 场 · '+el('dist17').selectedOptions[0].text+' · 04 B 当前使用'+el('mode21').textContent
+el('source21').textContent=el('source18').textContent+' · '+sets16.length+' 场 · '+el('dist17').selectedOptions[0].text+' · 05 B 当前使用'+el('mode21').textContent
 let curves=['flatCurve','thickCurve'].map(k=>Array.from({length:601},(_,i)=>sets16.reduce((t,s)=>t+s.w*s[k][i],0)/W))
 let X=i=>55+700*i/600,Y=v=>187-148*v
 el('curve21').innerHTML='<path stroke="#9bb6ba" stroke-dasharray="5 4" d="M55 '+Y(cut)+'H755 M'+X((z+600)/2)+' 28V187"/><path stroke="white" d="M55 30V187H755" fill="none"/>'+curves.map((v,j)=>'<polyline stroke="'+(j?'#ffbc67':'#7de4d3')+'" stroke-width="3" fill="none" points="'+v.map((p,i)=>X(i)+','+Y(p)).join(' ')+'"/>').join('')+'<g fill="white" font-size="15"><text x="56" y="21">中心光强　青 · 平面　金 · 有限高度</text><text x="7" y="'+Y(cut)+'">'+(100*cut)+'%</text><text x="40" y="213">−600</text><text x="390" y="213">0 nm</text><text x="710" y="213">+600</text></g>'
@@ -1760,7 +1760,7 @@ build18()
 run30()
 })()
 </script>
-<div id="old"><h2>09　圆镜面形测量与主动校正</h2><div class="mini22"><button class="jump34" data-watch34="42">▶ 相关内容：五镜位姿</button><a href="#tabs">面形示例</a><a href="#act13">执行器</a><a href="#loop13">传递波前</a></div><p>假设你扫描了一块受支撑力作用的圆镜。先选“混合误差”，去掉装夹引起的整体平移和倾斜，再看有哪些真实弯曲。切到“耦合补偿”后，试着让两个执行器共同减小误差。</p><nav id="tabs"></nav>
+<section id="review59"><h3>回到最初的光点</h3><button class="jump34" data-watch34="58">▶ 回看成像的三个判断</button><p><a href="#bench">位置</a>　光点中心偏了多少？调焦时，最小光斑在哪里？</p><p><a href="#scan16">清晰度</a>　中心不偏也可能拖尾。把横线和竖线放到同一焦面，检查曝光后两者能否同时分清。</p><p><a href="#arc18">全场一致性</a>　中心清楚时，弧缝边缘呢？比较全场平均误差与最差视场，再决定是否继续调镜。</p></section><div id="old"><h2>09　拓展实验 · 圆镜面形测量与主动校正</h2><div class="mini22"><a href="#arc18">回顾五镜刚体调整 ↑</a><a href="#tabs">面形示例</a><a href="#act13">执行器</a><a href="#loop13">传递波前</a></div><p>第 07 节调的是整面镜子的平移和转动。这里固定整体位姿，改用支撑力让镜面本身弯曲。假设你扫描了一块受支撑力作用的圆镜。先选“混合误差”，去掉装夹引起的整体平移和倾斜，再看有哪些真实弯曲。切到“耦合补偿”后，试着让两个执行器共同减小误差。</p><nav id="tabs"></nav>
 <main><aside>面形误差 RMS　<strong id="rms"></strong> μm　
 <canvas width="1100" height="700" id="plot"></canvas>
 −<span id="low"></span>　<i></i>　+<span id="high"></span> μm
