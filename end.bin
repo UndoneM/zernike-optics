@@ -8,7 +8,7 @@ if(i===current)return
 current=i
 let [t,title,key]=chapters[i]
 get('title34').textContent=(i+1)+' / 59　'+title
-matches.href='#'+key;matches.textContent='去看'+names[key]+' ↓'
+matches.href='#'+key;matches.textContent='进入交互仿真 · '+names[key]+' ↓'
 Array.from(list.children).forEach((b,j)=>b.classList.toggle('on',i===j))
 let item=list.children[i];if(!item.hidden&&!panel.hidden&&!get('find34').value)list.scrollTop+=item.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight*.32
 }
@@ -23,7 +23,7 @@ if(i%8===0){status.textContent='正在读取本页内嵌的 4K 视频… '+Math.
 let blob=new Blob(parts,{type:'video/mp4'})
 if(blob.size!==210555479)throw Error('视频数据不完整，请检查文件是否传输完整。')
 film.src=URL.createObjectURL(blob)
-status.textContent='已读取内嵌视频。点击“去看对应实验”可暂停并跳到网页。'
+status.textContent='已读取内嵌视频。点击“进入交互仿真”可暂停并跳到网页。'
 ready=true
 }
 async function show(i){

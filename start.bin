@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Zernike 光学与机械 · 完整视频课</title>
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Zernike 光学与机械 · 可视化示教</title>
 <style>
 body{background:#edf2ef;color:#153238;font:16px/1.7 "Microsoft YaHei",sans-serif;margin:auto;padding:4%;max-width:1140px}small,b,h3{color:#00756a}small{letter-spacing:2px}h1{font-size:clamp(26px,4vw,46px);margin:6px 0}button{font:inherit;border:1px solid #c5d7d2;background:white;padding:5px 12px;margin:3px;border-radius:8px;cursor:pointer;color:inherit}button:hover,button.active{background:#00695e;color:white}main,article{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin:18px 0}section,aside{padding:20px;border-radius:18px;background:white;min-width:0}aside{background:#102931;color:white;text-align:center}canvas{width:100%;display:block;touch-action:none;cursor:grab}label{display:grid;grid-template-columns:100px 1fr 48px;align-items:center;margin:10px 0;font-size:14px}input{width:95%;accent-color:#008675}output{text-align:right;font-family:monospace}strong{color:#7ce6d1;font-size:24px}i{display:inline-block;background:linear-gradient(90deg,#2779cb,#f2f5ed,#f26435);width:36%;height:10px;border-radius:8px}article{grid-template-columns:1fr 1fr}h3{margin:0 0 8px}#tip{padding:14px;background:#eaf6ef;border-radius:10px;font-size:14px}code{color:#00695e}@media(max-width:800px){main,article{display:block}aside,section{margin-bottom:12px}}
 </style><style>
@@ -115,7 +115,7 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 #scope32 #info26{font-size:14px;line-height:1.5}
 #scope32 #controls32 #tune26{margin:7px 0}
 @media(max-width:650px){#scope32 #fold32{gap:6px;padding:7px 8px;font-size:13px}#fold32:before{width:15px}#summary32{font-size:11px}#controls32{padding:0 8px 8px}#scope32 #controls32 select{font-size:14px}#scope32 #info26{font-size:12px}}
-</style><div id="opt"><header id="hero13"><small>从光学基础到机械控制</small><h1>Zernike 光学与机械</h1><p>从一个物点出发，观察光线怎样穿过光瞳，再用 Zernike 分解波前，最后用执行器修正圆镜变形。</p><div class="jump22"><button id="watch34">▶ 播放 4K 视频课</button><a href="#bench">调节 64 项像差</a><a href="#scan16">扫描积分与 DOF</a><a href="#arc18">五镜联合优化</a><button id="open22">展开全部讲解</button><button id="close22">收起讲解</button></div></header><style>
+</style><div id="opt"><header id="hero13"><small>交互式仿真与可视化示教</small><h1>Zernike 光学与机械</h1><div style="font-size:clamp(16px,1.55vw,23px);font-weight:600;line-height:1.5;margin:6px 0">波前像差、光学成像与多镜系统调控</div><p>从一个物点出发，观察光线怎样穿过光瞳，再用 Zernike 分解波前，最后用执行器修正圆镜变形。</p><div class="jump22"><button id="watch34">▶ 动态示教</button><a href="#bench">调节 64 项像差</a><a href="#scan16">扫描积分与 DOF</a><a href="#arc18">五镜联合优化</a><button id="open22">展开全部讲解</button><button id="close22">收起讲解</button></div></header><style>
 #course34{margin:12px auto 22px;max-width:1380px;background:#102d39;color:#effaf8;border-radius:16px;padding:16px}
 #course34[hidden],#course34 [hidden]{display:none!important}
 #course34 .grid34{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(270px,1fr);gap:14px}
@@ -135,11 +135,11 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 @media(max-width:800px){#course34 .grid34{grid-template-columns:1fr}#list34{max-height:245px}#course34{padding:10px}}
 </style>
 <div id="course34" hidden>
-<div class="tools34"><b>4K 视频课　·　59 节　/　16 分 13 秒</b><button id="prev34">上一节</button><button id="next34">下一节</button><button id="close34">暂停并收起</button></div>
+<div class="tools34"><b>4K 可视化示教　·　59 节　/　16 分 13 秒</b><button id="prev34">上一节</button><button id="next34">下一节</button><button id="close34">暂停并收起</button></div>
 <div class="grid34"><div><video id="film34" controls playsinline preload="metadata"></video>
-<div class="tools34"><b id="title34"></b><a id="match34" href="#field">对应实验 ↓</a><button id="resume34">继续播放</button></div>
+<div class="tools34"><b id="title34"></b><a id="match34" href="#field">进入交互仿真 ↓</a><button id="resume34">继续播放</button></div>
 <div id="status34" role="status"></div></div>
-<div><input type="search" id="find34" aria-label="搜索视频章节" placeholder="搜索章节，如 离焦、五镜、焦深"><div id="list34"></div></div></div></div>
+<div><input type="search" id="find34" aria-label="搜索示教章节" placeholder="示教目录 · 搜索 离焦、五镜、焦深"><div id="list34"></div></div></div></div>
 
 
 <h2 id="field">01　从物点到像面</h2><div class="mini22"><button class="jump34" data-watch34="0">▶ 光点的位置与清晰度</button><a href="#pupil">光阑与光瞳</a><a href="#tele">远心性</a></div><section><h3>选一个物点，追踪它的理想像</h3><p>想象相机正对着一张发光十字靶。选中靶上的一个亮点，看看它在芯片上落在哪里。</p>
@@ -220,7 +220,7 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <details><summary>为什么波前位移有负号，偏转角却有正号？</summary><p>设固定时刻的理想波前在 z₀。相同相位对应相同的光程。若在理想位置多积累了 W 的光程，就要沿传播方向后退 W/n 的几何距离，才能找到同一波峰。因此局部近轴条件下，W + nδz ≈ 0。这里 n 是介质折射率，与 Zernike 的径向阶数无关。</p>
 <p>把剖面写成 z = f(x)。切向量为 (1, f′)，向前的法向量为 (−f′, 1)，两者点积是零。所以光线相对 +Z 的倾角满足 tan θ = −f′。用实际波前减去理想波前，近轴时 δθ ≈ −δz′ ≈ W′/n。两个负号抵消了。若软件把光程差定义为理想减实际，含 W 的两条公式都要换符号。</p>
 <p>这里使用均匀、各向同性介质，光程差在甲乙间线性插值。严格说 −W/n 是局部沿参考法线的一阶位移，近轴时可近似成轴向高度差。弯曲示例取 z理想 = −4x²（x 用 mm，z 用 μm），基准面本身也有斜率。即使 W 是常量，各处光线仍然可以会聚。</p></details>
-<a href="#bench">到第 03 节比较活塞和 X 倾斜 ↓</a>　<button class="jump34" data-watch34="14">▶ 本段视频</button></div></section><section><div id="compare11"><h3>不同视场的光斑对比</h3>
+<a href="#bench">到第 03 节比较活塞和 X 倾斜 ↓</a>　<button class="jump34" data-watch34="14">▶ 本节演示</button></div></section><section><div id="compare11"><h3>不同视场的光斑对比</h3>
 <p>第 01 节画的是理想光路。现在把每个理想像点 Q 都移到各自图框中心，再放大看落点。这样能排除正常倒像的毫米级移动，专看微米级误差。</p>
 <div class="modes11"><button id="auto11">各视场用各自的示例系数</button><button id="hold11">三个视场共用当前波前</button></div>
 <div id="cards11"></div>
@@ -257,7 +257,7 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <details><summary>多视场如何选焦面？</summary><p>每个视场都可能有自己的最佳 z。若中心清晰时边缘需要把芯片移远，最佳像面就可能像一只浅碗，这叫场曲。平面芯片通常只能选一个 z，可按各视场的重要性最小化加权 RMS 半径平方和。本例的三组系数是人为构造的，不能据此判断你的实际镜头。</p></details><h3>各项贡献</h3><a href="#math">查看计算过程 ↓</a><p id="selection" style="max-height:11em;overflow:auto"></p><details><summary>本节参数与近轴假设</summary><p>近轴是把小角度的正切近似为角度本身（弧度）。本例在空气中使用这个近似，出瞳半径 R = 10 mm，出瞳至参考像面距离 L = 100 mm。均匀满圆瞳表示整个圆孔没有遮挡、相同面积的光线权重相同，系数单位 μm。颜色与点列图自动缩放，箭头长度按同图最大梯度归一化。点列图为几何近似，未计算衍射、干涉或真实亮度。</p></details></section>
 <section id="math"><small>03 B　 /　正算</small><h3>从波前系数求像点位移</h3>
 <p>先从 03 A 选择一组波前，下面三行会跟着变化。横向用名义面质心，轴向用最小光斑的位置。只移动芯片不会改变这三个定义好的量。</p>
-<div class="tools16"><button id="eg33">载入视频算例（替换当前波前）</button><button id="go33">用当前 XYZ 做三项反算 ↓</button><a href="#bench">回到点列图 ↑</a>　<button class="jump34" data-watch34="23">▶ 本段视频</button></div>
+<div class="tools16"><button id="eg33">载入示教算例（替换当前波前）</button><button id="go33">用当前 XYZ 做三项反算 ↓</button><a href="#bench">回到点列图 ↑</a>　<button class="jump34" data-watch34="23">▶ 本节演示</button></div>
 <div id="numbers33" class="read"></div><p>以单位 RMS 基函数为准，系数与位移都用 μm。三项算例只含 Fringe Z2、Z3、Z4。加载后先验证 2、−1、69.282，再把三个读数传给 03 C，比较三项解和多项解。</p><p>符号速查　E 是求平均，∇ 是两个方向的偏导数组成的向量，δₘ₀ 在 m 为零时等于 1，其余为零。n 描述多项式阶数，|m| 描述绕圆一周的重复次数。正 m 用余弦，负 m 用正弦。</p>
 <h3>从光线落点到三个位置读数</h3><div class="eq8">光线落点　r = k∇W − zp/k<br>名义面质心　(ΔX, ΔY) = E[k∇W]<br>最佳焦移　ΔZ = k² E[p·∇W] / E[‖p‖²]</div><p>p 是归一化瞳坐标，k = L/R。采用均匀圆瞳与几何最小弥散判据。</p><details><summary>① 从波前斜率求落点</summary><h3>第一步　局部斜率改变光线方向</h3>
 记 p = (u,v) = (x瞳/R,y瞳/R)，k = L/R = 10。用正相位梯度对应正方向偏转的约定，正 z 沿光传播方向。W = Σ aⱼ Zⱼ，理想会聚光线本来具有斜率 −p/k。扰动斜率约为 ∇ₚW/R。传播至名义像面再移动 z，忽略 z 与扰动斜率乘积，得到
@@ -475,7 +475,7 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <section id="jac30"><small>07.4　 /　六镜系统中的局部线性化</small>
 <h3>每轮调镜以后，雅可比一定会变吗？</h3>
 <p><b>要看模型是否随位姿改变灵敏度。</b> 07.1–07.3 固定了初始灵敏度，包括失调模式，反复更新的是位姿和剩余像差。这里取同一组 65 场初始误差、30 轴灵敏度和行程限制，增加一个可切换的二次响应。M5 固定，调整 M1、M2、M3、M4、M6。</p>
-<div class="tools16"><select id="model30"><option value="1">非线性 · 每轮重算雅可比</option><option value="0">线性 · 雅可比不变</option></select> 最多轮数 <input type="number" min="1" max="60" step="1" value="12" required id="limit30"><button class="active" id="solve30">从零位计算</button><button id="play30">▶ 逐步播放</button><button class="jump34" data-watch34="45">▶ 本段视频</button></div>
+<div class="tools16"><select id="model30"><option value="1">非线性 · 每轮重算雅可比</option><option value="0">线性 · 雅可比不变</option></select> 最多轮数 <input type="number" min="1" max="60" step="1" value="12" required id="limit30"><button class="active" id="solve30">从零位计算</button><button id="play30">▶ 逐步播放</button><button class="jump34" data-watch34="45">▶ 本节演示</button></div>
 <div id="flow30"></div><div class="read" id="step30"></div>
 <div id="body30"><div class="tools16"><button id="prev30">上一轮</button><label style="display:flex;gap:6px;flex:1">轮次<input type="range" min="1" max="1" value="1" id="round30"><output></output></label><button id="next30">下一轮</button></div>
 <div id="result30" class="metrics18"></div>
@@ -1064,7 +1064,7 @@ el('res19').textContent='两解正算的 (ΔX, ΔY, ΔZ) 均为 ('+[20*a,20*b,40
 for(let id of ['ix19','iy19','iz19','extra19'])el(id).oninput=inverse19
 function read19(x,y,z){el('ix19').value=x;el('iy19').value=y;el('iz19').value=z;inverse19()}
 el('read19').onclick=()=>read19(cx,cy,best)
-el('eg33').onclick=()=>{stop12();lock11();el('gallery').value='F';el('gallery').onchange();A=new Map([[2,.1],[1,-.05],[4,.1]]);setup('视频算例 · Z2 = 0.10，Z3 = −0.05，Z4 = 0.10 μm。')}
+el('eg33').onclick=()=>{stop12();lock11();el('gallery').value='F';el('gallery').onchange();A=new Map([[2,.1],[1,-.05],[4,.1]]);setup('示教算例 · Z2 = 0.10，Z3 = −0.05，Z4 = 0.10 μm。')}
 el('go33').onclick=()=>{el('mode23').value='three';read19(cx,cy,best);el('inverse19').scrollIntoView()}
 el('demo19').onclick=()=>{el('extra19').value=.08;read19(2,-1,40*sq(3))}
 for(let name of ['A','B'])el('put'+name).onclick=()=>{stop12();lock11();el('gallery').value='F';el('gallery').onchange();A=new Map(inverseMap19.slice(0,name==='A'?3:4));setup('已载入反算解 '+name+'。比较三截面读数，注意最佳面 RMS。');el('focus').click();el('bench').scrollIntoView()}
