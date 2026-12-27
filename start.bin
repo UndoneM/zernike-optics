@@ -569,14 +569,21 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <details><summary>这个计算覆盖了哪些 3D 效应？</summary><p>先将几何可见区域缩小到晶圆，再沿用 05 B 的空间非相干强度卷积和逐场曝光积分。每一场都使用自己的 Zernike 波前。扫焦比较的是中心剂量阈值，不是光刻胶线宽。遮挡改变参与积分的区域，可能改变焦深，也可能让整个扫描区间不达标。</p><p>实际 EUV 掩模还涉及吸收体复折射率、边缘衍射、多层膜相位、偏振与照明角谱。本模型没有求解电磁边界条件，无法据此定量预测真实掩模的最佳焦移、图形偏移或 CD。要评估这些量，需要严谨的电磁场求解及实际工艺参数。</p></details></section></div>
 <h2 id="apo63">09　切趾如何改变成像？</h2>
 <style>
-#opt .ag63{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
-#opt .ag63>div{min-width:0;padding:12px;border-radius:13px;background:#edf6f4;text-align:center}
-#opt .ag63 canvas{display:block;width:100%;height:auto;max-width:320px;margin:8px auto;border-radius:9px;background:#08202c;cursor:default}
-#opt .ag63 #plot63{max-width:600px}
-#opt .row63{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-#opt .row63 input{width:min(300px,72vw);accent-color:#04796e}
-#opt .read63{padding:12px 16px;border-left:4px solid #079789;background:#edf6f4;line-height:1.8}
-@media(max-width:700px){#opt .first63{grid-template-columns:1fr}#opt .ag63{gap:6px}#opt .ag63>div{padding:6px;font-size:14px}}
+.ag63{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px auto;max-width:760px}
+.ag63>div{min-width:0;padding:12px;border-radius:13px;background:#edf6f4;text-align:center}
+.ag63 canvas{display:block;width:100%;height:auto;max-width:240px;margin:8px auto;border-radius:9px;background:#08202c;cursor:default}
+.ag63 #plot63{max-width:500px}
+.row63{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.row63 input{width:min(300px,72vw);accent-color:#04796e}
+.read63{padding:12px 16px;border-left:4px solid #079789;background:#edf6f4;line-height:1.8}
+@media(max-width:700px){.first63{grid-template-columns:1fr}.ag63{gap:6px}.ag63>div{padding:6px;font-size:14px}}
+
+.ag63.first63{grid-template-columns:minmax(0,1fr) minmax(0,2fr);max-width:854px}
+.ag63 #pup63{max-width:220px}
+.row63 label{width:auto;display:inline-block}
+.row63 input[type=range]{width:min(300px,65vw)}
+#apo63{scroll-margin-top:76px}
+@media(max-width:700px){.ag63.first63{grid-template-columns:1fr}.ag63 #pup63{max-width:158px}.row63{gap:7px}.row63 label{flex-basis:100%}}
 </style>
 <section><h3>09.1　同一束光，边缘弱一点会怎样？</h3>
 <p>上一节的遮挡发生在掩模上。现在固定掩模，换到出瞳看。圆心附近的光线与边缘光线以不同角度汇向像点。如果越靠边缘的光越弱，即使波前完全理想，光斑也会变。这样改变瞳面振幅分布，叫作<b>切趾（apodization）</b>。</p>
