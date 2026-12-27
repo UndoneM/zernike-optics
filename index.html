@@ -1316,7 +1316,7 @@ let out=new Float64Array(16384)
 for(let [x,y,c] of kernel){
 let shift=x+y*128,t=c/norm17
 for(let j=45;j<=83;j++)for(let i=45;i<=83;i++){let k=j*128+i;out[k]+=p[k-shift]*t}}
-return out}
+out.fine71=()=>fine71(p,kernel,norm17);return out}
 function curve17(s){
 let curve=new Float64Array(601),thick=new Float64Array(601),map=new Map(thickK21.map(([x,y,w])=>[128*y+x,w]))
 for(let [x,y,w] of flatK21){
@@ -1528,7 +1528,44 @@ fft16(a,b)
 let out=new Float64Array(16384)
 for(let i=0;i<a.length;i++)out[i^8256]=(a[i]**2+b[i]**2)/pupil16.length**2
 return out}
-function heat16(canvas,v,max,crop){
+function fine71(ps,kernel,norm){
+ // Fourier interpolation of the periodic intensity, with the same object offsets.
+ const a=ps.slice(),b=new Float64Array(16384),k=b.slice(),l=b.slice()
+ for(const [x,y,t] of kernel)k[((y+128)%128)*128+(x+128)%128]+=t/norm
+ fft16(a,b);fft16(k,l)
+ for(let i=0;i<a.length;i++){let r=a[i];a[i]=r*k[i]-b[i]*l[i];b[i]=r*l[i]+b[i]*k[i]}
+ const N=512,C=new Float64Array(N*128),S=C.slice(),R=C.slice(),I=C.slice(),out=new Float64Array(N*N)
+ for(let j=0;j<N;j++)for(let i=0;i<128;i++){
+ let t=2*Math.PI*(48+j/16)*(i<64?i:i-128)/128
+ C[j*128+i]=Math.cos(t)/128;S[j*128+i]=Math.sin(t)/128}
+ for(let x=0;x<N;x++)for(let y=0;y<128;y++){
+ let r=0,t=0
+ for(let i=0;i<128;i++){let f=x*128+i,g=y*128+i;r+=a[g]*C[f]-b[g]*S[f];t+=a[g]*S[f]+b[g]*C[f]}
+ R[x*128+y]=r;I[x*128+y]=t}
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+ let r=0
+ for(let i=0;i<128;i++)r+=R[x*128+i]*C[y*128+i]-I[x*128+i]*S[y*128+i]
+ out[y*N+x]=Math.max(0,r)}
+ return out
+}
+function rays71(z,W){
+ let paths='',strokes='',count=0
+ for(const [i,s] of sets16.entries()){
+ if(!(s.w>0))continue
+ let dots='',lines='',color=['#ffc871','#69f3dc','#fa9bae','#9bceff','#dfb2ff'][i%5]
+ for(const [j,[u,v,a,c]] of s.rays.entries()){
+ let x=128+(a-z*.33*u)*256/245.455,y=128-(c-z*.33*v)*256/245.455
+ if(x<0||x>=256||y<0||y>=256)continue
+ count++;dots+='M'+x.toFixed(4)+' '+y.toFixed(4)+'h.001'
+ if(j%137===0)lines+='M'+x.toFixed(4)+' '+y.toFixed(4)+'l'+(u*10*.33*256/245.455).toFixed(4)+' '+(-v*10*.33*256/245.455).toFixed(4)
+ }
+ paths+='<path stroke="'+color+'" opacity="'+Math.min(.9,.18+2*s.w/W)+'" stroke-width=".105" stroke-linecap="round" d="'+dots+'"/>'
+ strokes+='<path stroke="'+color+'" opacity=".72" stroke-width=".043" d="'+lines+'"/>'
+ }
+ return [paths+strokes,count]
+}
+
+function heat16(canvas,v,max,crop){if(v.fine71)canvas.fine71=v.fine71;canvas.map71=[v,Math.sqrt(v.length),crop,max];
 let g=canvas.getContext('2d'),n=canvas.width,I=g.createImageData(n,n),w=sq(v.length)
 for(let i=0;i<n*n;i++){let x=Math.floor((i%n-n/2)*crop/n+w/2),y=Math.floor((Math.floor(i/n)-n/2)*crop/n+w/2),p=Math.min(1,sq(v[y*w+x]/(max||1)));I.data.set([8+247*p,27+210*p,39+155*p,255],i*4)}
 g.putImageData(I,0,0);g.fillStyle='#ffffff55';g.fillRect(n/2,0,1,n);g.fillRect(0,n/2,n,1)}
@@ -1561,13 +1598,13 @@ sets16.forEach((s,i)=>{
 let w=s.w/W,ps=psf16(s,z),p=image17(ps),b=el('row16').children[i],y=18+136*i/(n-1)
 flow+='<path d="M96 91 L400 '+y+'H500L800 91" stroke="'+(i===selected16?'#ffbc6a':'#69d6c9')+'" stroke-width="'+(1+8*w)+'" opacity="'+(w?1:.18)+'" fill="none"/><rect x="403" y="'+(y-8)+'" width="94" height="16" fill="#102931"/><text x="450" y="'+(y+5)+'">场 '+(i+1)+' · '+s.w.toFixed(2)+'</text>'
 b.classList.toggle('active',selected16===i);b.lastChild.textContent='权重 '+(100*w).toFixed(1)+'%';heat16(b.querySelector('canvas'),p,Math.max(...sets16.map(d=>d.w))/(s.w||1e-18),24)
-if(i===selected16)heat16(el('one16'),p,1,32)
+if(i===selected16){el('one16').fine71=()=>fine71(ps,offsets17,norm17);heat16(el('one16'),p,1,32)}
 for(let k=0;k<A.length;k++){A[k]+=w*p[k];P21[k]+=w*ps[k]}
 s.curve.forEach((v,j)=>curve16[j]+=w*v)
 for(let [u,v,a,c] of s.rays){let x=Math.round(128+(a-z*.33*u)*256/245.455),y=Math.round(128-(c-z*.33*v)*256/245.455)
 if(x>=0&&x<256&&y>=0&&y<256)G[256*y+x]+=w}
 })
-compare21(P21,z,cut,W);updateApo63(P21,z,W);G=maskOn21?geo21(G):geo17(G);el('flow16').innerHTML=flow+'</g>';heat16(el('all16'),A,1,32);heat16(el('geo16'),G,G.reduce((a,b)=>Math.max(a,b)),256)
+el('geo16').rays71=()=>rays71(z,W);el('all16').fine71=()=>fine71(P21,offsets17,norm17);compare21(P21,z,cut,W);updateApo63(P21,z,W);G=maskOn21?geo21(G):geo17(G);el('flow16').innerHTML=flow+'</g>';heat16(el('all16'),A,1,32);heat16(el('geo16'),G,G.reduce((a,b)=>Math.max(a,b)),256)
 let peak=Math.max(...curve16);peak16=curve16.indexOf(peak);el("best16").disabled=peak<1e-12
 let lo=peak16,hi=peak16
 while(lo>0&&curve16[lo-1]>=cut)lo--
@@ -2193,7 +2230,7 @@ prev:{col:idx18%13+1,height:+el('ht21').value,alpha:+el('in21').value,beta:+el('
        const t=Math.sqrt(v/1.9);
        img.data.set([8+245*t,32+219*t,44+134*t,255],4*i);
      });
-     ctx.putImageData(img,0,0);
+     maps[j].map71=[a,n,n,1.9,p];ctx.putImageData(img,0,0);
      ctx.beginPath();ctx.arc(p%n+.5,Math.floor(p/n)+.5,2,0,2*Math.PI);
      ctx.strokeStyle='white';ctx.stroke();
    });
@@ -2382,7 +2419,7 @@ Zₙᵐ 由径向多项式和角向正弦或余弦相乘，再乘归一化系数
 <div class="strip"><b id="focus68"></b><input id="scrub68" type="range" min="0" max="40" aria-label="浏览已经计算的焦面"><button id="best68">看最佳采样面</button><button id="zero68">回设定面</button></div>
 <div class="sk" id="kpi68"></div><p class="mut" id="progress68" aria-live="polite"></p>
 <canvas id="images68" width="1152" height="764" aria-label="H 和 V 掩模图案、曝光与显影对照"></canvas>
-<p class="mut">左列是目标，中央是折算带外灵敏度后、胶内扩散前的有效曝光，右列浅色为正胶洗掉的区域，深色为留胶。两组测试图形独立计算，视野相同。金色短线标示测量方向。</p>
+<p class="mut">每组依次展示目标、有效曝光和正胶显影。有效曝光已折算带外灵敏度，未计胶内扩散。显影图中浅色为洗掉的区域，深色为留胶。两组测试图形独立计算，视野相同。金色短线标示测量方向。</p>
 <div id="tips68" class="tip"></div>
 <canvas id="profile68" width="1152" height="426" aria-label="横线和竖线的有效剂量与胶阈值"></canvas>
 <p class="mut">横线沿 Y 量，竖线沿 X 量。曲线高于虚线的位置会洗掉。两交点之间就是开口 CD。暗缝太亮会把本应留下的胶也洗掉。</p>
@@ -3288,7 +3325,20 @@ function controls(){
 }
 function images(f,E){
  let g=ctx('images'),N=result.N,dx=result.dx,c=cfg
- const canvas=document.createElement('canvas');canvas.width=canvas.height=336
+ const snapshot=result
+ $('images').detail71=(h,k)=>{
+ const size=1536,t=document.createElement('canvas'),d=f.data[h]
+ t.width=t.height=size;let p=t.getContext('2d')
+  let img=p.createImageData(size,size),q=img.data
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+ let u=(x+.5)/size*N,v=((size-.5)-y)/size*N,X=(u-N/2)*dx,Y=(v-N/2)*dx
+ let i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,K=i+N*j,I=(i+1)%N,J=(j+1)%N
+ let val=A=>(1-b)*((1-a)*A[K]+a*A[I+j*N])+b*((1-a)*A[i+J*N]+a*A[I+J*N])
+ let t=k===0?+(Math.abs(h?Y:X)<=c.length/2&&snapshot.centers.some(z=>Math.abs((h?X:Y)-z)<=c.width/2)):k===1?Math.sqrt(Math.min(1,Math.max(0,val(d.band)+val(d.out)))):+(val(d.dose)*E>=c.threshold)
+ let l=(y*size+x)*4;q[l]=8+t*(k===1?244:135);q[l+1]=24+t*212;q[l+2]=36+t*(k===1?140:176);q[l+3]=255
+ }
+ p.putImageData(img,0,0);return t}
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=336
  let p=canvas.getContext('2d')
  ;['目标开口','有效曝光','正胶显影'].forEach((t,i)=>txt(g,226+366*i,34,t,i===1?gold:jade,26))
  for(let h=0;h<2;h++){
@@ -3307,7 +3357,7 @@ function images(f,E){
  if(h){line(g,x0,y0+168,x0+22,y0+168,gold,4);line(g,x0+314,y0+168,x0+336,y0+168,gold,4)}
  else{line(g,x0+168,y0,x0+168,y0+22,gold,4);line(g,x0+168,y0+314,x0+168,y0+336,gold,4)}
  }}
- g=ctx('profile')
+ $('images').refresh71?.(true);g=ctx('profile')
  let peak=Math.max(c.threshold,...f.data.flatMap(d=>[Math.max(...d.line)*E]))*1.12
  let Y=v=>344-270*v/peak,X=i=>90+1010*i/N
  txt(g,300,31,'H 横线',jade);txt(g,540,31,'V 竖线',gold);txt(g,852,31,'正胶阈值 '+fmt(c.threshold)+' mJ/cm²')
@@ -3353,7 +3403,7 @@ function table(head,rows){
  return '<table><thead><tr>'+head.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
 }
 let spotWorker=null,spotToken=0
-function imageFocus(f,E){ctx('profile');
+function imageFocus(f,E){$('images').refresh71?.(false);ctx('profile');
  const token=++spotToken
  if(spotWorker)spotWorker.terminate()
  $('ledger').textContent=$('inspect').textContent='正在重算该焦面…'
@@ -3420,16 +3470,21 @@ q69('fine69').onclick=testFine69
 new IntersectionObserver((entries,obs)=>{if(entries.some(e=>e.isIntersecting)){obs.disconnect();if(!result&&!worker)run()}},{rootMargin:'450px'}).observe($('sim'))
 })()
 </script><style>
-body .zoom70{display:block!important;width:fit-content!important;margin:7px auto!important;padding:4px 12px!important;font:600 13px/1.6 system-ui!important;color:#12625f!important;background:#edf8f6!important;border:1px solid #afd6cf!important;border-radius:20px!important;cursor:zoom-in}
+body .zoom70{display:block!important;width:fit-content!important;margin:7px auto!important;padding:4px 12px!important;font:600 13px/1.6 system-ui!important;color:inherit!important;opacity:.73;background:transparent!important;border:none!important;box-shadow:none!important;border-radius:20px!important;cursor:zoom-in}
 canvas[hidden]+.zoom70,canvas[hidden]+.zoom70.zoom70{display:none!important}
-#zoom70{position:fixed;inset:0;margin:auto;padding:0;border:none;border-radius:16px;width:min(94vw,1250px);max-width:96vw;max-height:96dvh;background:#f7faf9;color:#134842;box-shadow:0 15px 70px #001c2666}
+#zoom70{position:fixed;inset:0;margin:auto;padding:0;border:none;border-radius:16px;width:min(94vw,1250px);max-width:96vw;max-height:96dvh;background:#102632;color:#c2e1e2;box-shadow:0 15px 70px #001c2666}
 #zoom70::backdrop{background:#051c28cf}
 #zoom70 header,#zoom70 footer{position:static;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:9px;background:none;font:14px system-ui;color:inherit}
-#zoom70 button{color:#134842;background:white;border:1px solid #b6d6d2;padding:6px 12px;border-radius:9px;cursor:pointer;font:600 15px system-ui}
-#zoom70 main{position:relative;display:block;max-width:none;width:100%;height:70vh;height:70dvh;overflow:hidden;padding:0;margin:0;touch-action:none;cursor:grab;background:white}
+#zoom70 button{color:#c2e1e2;background:#081b27;border:1px solid #365563;padding:6px 12px;border-radius:9px;cursor:pointer;font:600 15px system-ui}
+#zoom70 main{position:relative;display:block;max-width:none;width:100%;height:70vh;height:70dvh;overflow:hidden;padding:0;margin:0;touch-action:none;cursor:grab;background:#081b27}
 #zoom70 main img{position:absolute;left:50%;top:50%;display:block;max-width:none;max-height:none;pointer-events:none;user-select:none;margin:0}
 html:has(#zoom70[open]){overflow:hidden}
 @media(max-height:490px){#zoom70 main{height:60dvh}#zoom70 footer{display:none}}
+body .zoom70:hover,body .zoom70:focus-visible{opacity:1;text-decoration:underline}
+#cards71:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center;font-weight:600;font-size:14px}
+#cards71 canvas{display:block;width:100%;margin:5px 0;border-radius:7px}
+#zoom70 footer{text-align:center;font-size:13px}
+@media(max-width:580px){#cards71:not([hidden]){grid-template-columns:1fr}#zoom70 main{height:58dvh}}
 </style>
 <script>
 (()=>{
@@ -3443,7 +3498,7 @@ function draw(){
  const clamp=(a,m)=>Math.max(-m,Math.min(m,a))
  x=clamp(x,Math.max(0,(w*s-v.clientWidth)/2));y=clamp(y,Math.max(0,(h*s-v.clientHeight)/2))
  img.style.transform='translate(-50%,-50%) translate('+x+'px,'+y+'px) scale('+s+')'
- out.value=Math.round(s*100)+'%'
+ layer.style.width=w+'px';layer.style.height=h+'px';layer.style.transform=img.style.transform;out.value=Math.round(s*100)+'%'
 }
 function reset(){
  if(!d.open||!img.naturalWidth)return
@@ -3454,7 +3509,7 @@ function reset(){
 }
 function zoom(f,a=0,b=0){
  if(!s)return
- const n=Math.min(12,Math.max(.35,s*f))
+ const n=Math.min(48,Math.max(.35,s*f))
  x=a-(a-x)*n/s;y=b-(b-y)*n/s;s=n;draw()
 }
 v.onwheel=e=>{e.preventDefault();const r=v.getBoundingClientRect();zoom(Math.exp(-Math.sign(e.deltaY)*.16),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)}
@@ -3465,39 +3520,61 @@ minus.onclick=()=>zoom(.8);plus.onclick=()=>zoom(1.25);fit.onclick=v.ondblclick=
 close.onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}
 d.onclose=()=>{img.removeAttribute('src');s=0;drag=null}
 img.onload=reset;window.addEventListener('resize',reset)
-function show(c){
- d.showModal()
- if(c.tagName==='svg'){
- const a=c.cloneNode(true),r=c.viewBox.baseVal
- a.setAttribute('width',r.width);a.setAttribute('height',r.height)
- a.setAttribute('font-family','Microsoft YaHei, sans-serif')
- img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(a))
- }else img.src=c.toDataURL()
+function raster(a,N,crop,max,mark){
+ const t=document.createElement('canvas'),n=t.width=t.height=1024,g=t.getContext('2d'),im=g.createImageData(n,n),q=im.data
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+ let x=N/2+(i/n-.5)*crop,y=N/2+(j/n-.5)*crop,X=Math.floor(x),Y=Math.floor(y),u=x-X,v=y-Y,k=Y*N+X,r=Math.min(N-1,X+1)+Y*N,d=Y<N-1?N:0
+ let p=Math.sqrt(Math.max(0,Math.min(1,((1-v)*((1-u)*a[k]+u*a[r])+v*((1-u)*a[k+d]+u*a[r+d]))/(max||1))))
+ let m=(j*n+i)*4;q[m]=8+247*p;q[m+1]=27+210*p;q[m+2]=39+155*p;q[m+3]=255
+ }
+ g.putImageData(im,0,0)
+ if(mark!=null){g.beginPath();g.arc(mark%N*n/N,Math.floor(mark/N)*n/N,2*n/N,0,2*Math.PI);g.strokeStyle='white';g.lineWidth=2;g.stroke()}
+ return t
+}
+const layer=document.createElementNS('http://www.w3.org/2000/svg','svg')
+layer.setAttribute('viewBox','0 0 256 256');layer.style.cssText='position:absolute;left:50%;top:50%;pointer-events:none'
+v.append(layer)
+const note=d.querySelector('footer'),toggle=document.createElement('button')
+toggle.textContent='隐藏光线';toggle.onclick=()=>{layer.style.display=layer.style.display==='none'?'block':'none';toggle.textContent=layer.style.display==='none'?'显示光线':'隐藏光线'}
+close.before(toggle)
+function show(c,title=''){
+ let source=c
+ layer.innerHTML='';layer.style.display='none';toggle.hidden=true;toggle.style.display='none'
+ note.textContent=title+'　滚轮缩放 · 拖动查看 · 双击复位'
+ if(c.id==='geo16'){
+ const [paths,n]=c.rays71()
+ layer.innerHTML=paths;layer.style.display='block';toggle.hidden=false;toggle.style.display='';toggle.textContent='隐藏光线'
+ note.textContent='底图为整个图形的积分。彩点为物点中心的 '+n+' 个有效落点，短线为抽样光线在像面前 10 nm 的横向投影。'
+ }else if(c.fine71){
+ source=raster(c.fine71(),512,512,c.map71[3]);note.textContent='原光强频谱重建 · 同一视野 32 → 512 个采样点 / 边 · 滚轮缩放，拖动平移'
+ }else if(c.map71)source=raster(...c.map71)
+ else if(c.detail71)source=c.detail71()
+ d.showModal();img.src=source.toDataURL()
 }
 function button(label,fn){
- const b=document.createElement('button');b.type='button';b.className='zoom70';b.textContent=label;b.onclick=fn;return b
+ const b=document.createElement('button');b.type='button';b.className='zoom70';b.textContent='⤢  '+label;b.onclick=fn;return b
 }
-for(const c of document.querySelectorAll('canvas:not(.rot25)')){
- if(c.closest('button'))continue
- const alt=c.parentElement.querySelector('.rot25')
- const b=button('放大显示',()=>show(alt&&!alt.hidden?alt:c))
- if(alt){alt.after(b);b.style.setProperty('display','block','important')}
- else c.after(b)
+for(const c of document.querySelectorAll('#spot,#invSpot,#ideal10,#real10,#geo16,#one16,#all16,#six67,#old67,#now67,#flat21,#thick21,#dotA65,#dotB65,#p0_67,#p1_67,#hA66,#hB66,#linesA65,#linesB65,#base63,#new63,#dose68 figure canvas')){
+ c.after(button('放大查看',()=>show(c)))
 }
-for(const c of document.querySelectorAll('#front12,#side12,#flow16,#path15,#fold')){
- if(getComputedStyle(c.parentElement).display==='grid'){
- const cell=document.createElement('div');cell.style.minWidth='0';c.before(cell);cell.append(c)
+const main=document.getElementById('images68'),cards=document.createElement('div')
+cards.id='cards71';main.after(cards)
+for(let i=0;i<6;i++){
+ const cell=document.createElement('div'),c=document.createElement('canvas'),title=(i<3?'H':'V')+' · '+['目标开口','有效曝光','正胶显影'][i%3]
+ c.width=c.height=336;c.setAttribute('aria-label',title)
+ cell.append(title,c,button('放大查看',()=>show(c,title)));cards.append(cell)
 }
-if(c.viewBox.baseVal.width)c.after(button('放大显示',()=>show(c)))
+main.refresh71=ready=>{
+ cards.hidden=!ready;main.style.display=ready?'none':'block'
+ if(ready)cards.querySelectorAll('canvas').forEach((c,i)=>{
+ c.getContext('2d').drawImage(main,58+i%3*366,62+Math.floor(i/3)*349,336,336,0,0,336,336)
+ c.detail71=()=>main.detail71(Math.floor(i/3),i%3)
+ })
 }
-const row=document.getElementById('row16')
-if(row){
- const bar=document.createElement('div');bar.style='display:flex;gap:4px;flex-wrap:wrap'
- for(let i=0;i<5;i++)bar.append(button('放大场 '+(i+1),()=>show(row.querySelectorAll('canvas')[i])))
- row.after(bar)
-}
+main.refresh71(!!main.detail71)
 })()
 </script>
+
 
 <script>
 const $=id=>document.getElementById(id),names=['平移 (0,0)','X 倾斜 (1,1)','Y 倾斜 (1,−1)','碗形 (2,0)','马鞍 A (2,2)','马鞍 B (2,−2)','彗差 (3,1)','三叶 (3,3)','球差 (4,0)']
@@ -3668,7 +3745,7 @@ matches.href='#'+key;matches.textContent=key==='review59'?'查看成像回顾 �
 Array.from(list.children).forEach((b,j)=>b.classList.toggle('on',i===j))
 let item=list.children[i];if(!item.hidden&&!panel.hidden&&!get('find34').value)list.scrollTop+=item.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight*.32
 }
-const [clips,total,step,digest,version]=[["clip-986f5b8752b1ccf17deb.bin", "clip-e19aeb9f043a67f8ab52.bin", "clip-d7375f0ebd2b346060c1.bin", "clip-4c6a1c8d44d1b1335e6c.bin", "clip-c121bd886a6e50074763.bin", "clip-f1691bdd1e0308b5bf86.bin", "clip-cea890bae6209b2a411f.bin", "clip-0fa93932c9cf59cdd02f.bin", "clip-7f2a4a8a5afdab3077c6.bin", "clip-e1e10770665538c33d1d.bin", "clip-01a6cbb62c9f7ba00b30.bin", "clip-bc32750a693a1f947f3a.bin", "clip-8122112302f5c34d2d14.bin", "clip-cf8c060c18f99c9483b3.bin", "clip-79c564e7143756a00d94.bin", "clip-9b12bde3724511311fb3.bin", "clip-863aa91a15120058e74a.bin", "clip-8f19d8f5ecf9dfb1e05d.bin", "clip-b6406f06b0a38965a728.bin", "clip-6139764217a8b5b1db48.bin", "clip-a6d6489fa54b415cf3aa.bin", "clip-c9f896554cc855d1411d.bin", "clip-f67bbb79e1cab6ae1af4.bin", "clip-ca571bd1590087b3d5a3.bin", "clip-051a5639766ee459f596.bin", "clip-38d5162b11b59f484101.bin", "clip-d2b06146889abbdd2a9e.bin", "clip-953d8cfad2b5525981ce.bin", "clip-2ca2a39bac1051144ff6.bin", "clip-dde959c29dcdfcc7bdf6.bin", "clip-72e726fd2a0374fe4b1f.bin", "clip-e4f972c4f3d1588b4448.bin", "clip-b070d9b3651df876d5fa.bin", "clip-e9d7354d19c466b210f8.bin", "clip-35913180e3d7725cc883.bin", "clip-e6c96c6e87941a942887.bin", "clip-59289070aca8f0681072.bin", "clip-b6047d1d73bd2cad8b2e.bin", "clip-9d59e09c07b4122acaaa.bin", "clip-ee97e17233a44e94cb51.bin", "clip-b2db4cbd96afbfb22070.bin", "clip-1388653a4c603ee594c9.bin", "clip-2f9de1c8962638c36c1c.bin", "clip-6aa961a4629543ef0250.bin", "clip-a34561bcbda84d5bd459.bin", "clip-f6cc2e40af1ae8aec402.bin", "clip-0327437fcd23e2b5d1ab.bin", "clip-31a136e4a4e6d8d0b562.bin", "clip-8bfee18238289357f3ec.bin", "clip-be92ee438f42975c056e.bin", "clip-5dfd54e92445871fbf1c.bin", "clip-ec30389c81d10bd237f6.bin", "clip-e47cba16aaf08da8cb9e.bin", "clip-27d2ac96b71e8a08279f.bin", "clip-9d19690bfcd9394cf31d.bin", "clip-85770ea5799fcf47a84a.bin", "clip-20ed1fe586b83a39d86c.bin", "clip-256f9b02a20918ea3160.bin", "clip-1b1f82586f00ee4fb5ef.bin", "clip-f8131aecc37c2437bd71.bin", "clip-c276ac92eae72151a4d0.bin", "clip-70fa47177af9e4d71cca.bin", "clip-7b6a4ea995401ba2a28c.bin"], 264000437, 4194304, "882c12c03a42fb3cffc7c0594750f725cfbf5b582b7e5253fc0a3307a1fbf1a2", "6043dee0196507ad"]
+const [clips,total,step,digest,version]=[["clip-986f5b8752b1ccf17deb.bin", "clip-e19aeb9f043a67f8ab52.bin", "clip-d7375f0ebd2b346060c1.bin", "clip-4c6a1c8d44d1b1335e6c.bin", "clip-c121bd886a6e50074763.bin", "clip-f1691bdd1e0308b5bf86.bin", "clip-cea890bae6209b2a411f.bin", "clip-0fa93932c9cf59cdd02f.bin", "clip-7f2a4a8a5afdab3077c6.bin", "clip-e1e10770665538c33d1d.bin", "clip-01a6cbb62c9f7ba00b30.bin", "clip-bc32750a693a1f947f3a.bin", "clip-8122112302f5c34d2d14.bin", "clip-cf8c060c18f99c9483b3.bin", "clip-79c564e7143756a00d94.bin", "clip-9b12bde3724511311fb3.bin", "clip-863aa91a15120058e74a.bin", "clip-8f19d8f5ecf9dfb1e05d.bin", "clip-b6406f06b0a38965a728.bin", "clip-6139764217a8b5b1db48.bin", "clip-a6d6489fa54b415cf3aa.bin", "clip-c9f896554cc855d1411d.bin", "clip-f67bbb79e1cab6ae1af4.bin", "clip-ca571bd1590087b3d5a3.bin", "clip-051a5639766ee459f596.bin", "clip-38d5162b11b59f484101.bin", "clip-d2b06146889abbdd2a9e.bin", "clip-953d8cfad2b5525981ce.bin", "clip-2ca2a39bac1051144ff6.bin", "clip-dde959c29dcdfcc7bdf6.bin", "clip-72e726fd2a0374fe4b1f.bin", "clip-e4f972c4f3d1588b4448.bin", "clip-b070d9b3651df876d5fa.bin", "clip-e9d7354d19c466b210f8.bin", "clip-35913180e3d7725cc883.bin", "clip-e6c96c6e87941a942887.bin", "clip-59289070aca8f0681072.bin", "clip-b6047d1d73bd2cad8b2e.bin", "clip-9d59e09c07b4122acaaa.bin", "clip-ee97e17233a44e94cb51.bin", "clip-b2db4cbd96afbfb22070.bin", "clip-1388653a4c603ee594c9.bin", "clip-2f9de1c8962638c36c1c.bin", "clip-6aa961a4629543ef0250.bin", "clip-a34561bcbda84d5bd459.bin", "clip-f6cc2e40af1ae8aec402.bin", "clip-0327437fcd23e2b5d1ab.bin", "clip-31a136e4a4e6d8d0b562.bin", "clip-8bfee18238289357f3ec.bin", "clip-be92ee438f42975c056e.bin", "clip-5dfd54e92445871fbf1c.bin", "clip-ec30389c81d10bd237f6.bin", "clip-e47cba16aaf08da8cb9e.bin", "clip-27d2ac96b71e8a08279f.bin", "clip-9d19690bfcd9394cf31d.bin", "clip-85770ea5799fcf47a84a.bin", "clip-20ed1fe586b83a39d86c.bin", "clip-256f9b02a20918ea3160.bin", "clip-1b1f82586f00ee4fb5ef.bin", "clip-f8131aecc37c2437bd71.bin", "clip-c276ac92eae72151a4d0.bin", "clip-70fa47177af9e4d71cca.bin", "clip-7b6a4ea995401ba2a28c.bin"], 264000437, 4194304, "12daedb499b88a5447549db2b9956fcaaa557d1794ab8426b206ed86343817ab", "6043dee0196507ad"]
 async function readPart(url){
  const r=await fetch(url)
  if(!r.ok)throw Error('下载失败，请刷新重试')
