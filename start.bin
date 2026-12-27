@@ -607,16 +607,21 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <div id="stats63" class="read63"></div><p>主峰两侧的小峰叫旁瓣，对应图中的光环。半高全宽是亮度降至峰值一半时，两侧之间的距离。</p></details>
 <details class="read"><summary>为什么要区分振幅、光强和通光量？</summary><p>用 ρ 表示离瞳心的距离除以瞳半径，令 a 为滑块读数。这里取 A(ρ) = 1 − (1 − a)ρ²。光强与 A² 成正比，所以边缘振幅减半，那里只剩四分之一的光强。对整个单位圆做面积平均，相对通光量为 (1+a+a²)/3。理想焦点处各处电场同相相加，峰值比为 [(1+a)/2]²。</p><p>有像差时，复瞳函数为 P = A exp(i 2πW/λ)。Zernike 系数描述光程差 W，切趾改变前面的振幅 A。先把各处复振幅相加，再取模平方，即 PSF = |ℱ{P}|²。PSF 是一个点在像面留下的强度分布。上图用圆瞳数值积分计算，λ = 13.5 nm，NA = 0.33。半高全宽指主瓣两侧降到各自峰值一半的位置间距。</p></details>
 </section>
-<section><h3>09.2　两条细线靠得很近，还能分开吗？</h3>
-<p>把上面的小亮点沿竖直方向排成一串，就得到一条细线。再在旁边放一条。每个亮点都向左右铺开一点，两条线之间本该暗的缝也会被照亮。</p>
-<p><b>只看中间的暗缝。</b> 先点“靠近”，再点“强切趾”。每张图下方的曲线，是沿水平方向扫过两条线时读到的亮度。两座山峰之间的谷越深，缝越明显。若谷底消失，就只剩一条宽亮带。</p>
-<div class="row63"><button id="near65">靠近 · 22 nm</button><button id="far65">拉开 · 46 nm</button><label for="gap65">两线中心距</label><input id="gap65" type="range" min="12" max="70" step="2" value="22"><b id="gapRead65"></b></div>
+<section id="hv66"><h3>09.2　同样的切趾，横线 H 和竖线 V 谁先糊？</h3>
+<p>把一个亮点排成一条线，再并排放一条。看横线 H 时，留意光有没有<b>上下</b>铺开，填进中间的暗缝。看竖线 V 时，要看光有没有向<b>左右</b>铺开。沿线的方向多亮一点，对长线中间这段的宽度影响很小。</p>
+<p><b>试一试</b>　先选“靠近”和“强切趾”，再把下方的减光方向从“四周”切到“左右”，最后换成“上下”。上排始终保留原图，下排跟着变化。黄色虚线标出暗缝中心。</p>
+<div class="row63"><button id="near65">靠近 · 26 nm</button><button id="far65">拉开 · 46 nm</button><label for="gap65">两线中心距</label><input id="gap65" type="range" min="12" max="70" step="2" value="26"><b id="gapRead65"></b></div>
 <div class="row63"><button data-edge65="100">不切趾</button><button data-edge65="0">强切趾</button><label for="local65">边缘振幅</label><input id="local65" type="range" min="0" max="100"><b id="lv65"></b></div>
-<div class="ag63 pair65"><div>原来 · 边缘不减光<canvas id="linesA65" width="400" height="218"></canvas></div><div>现在 · 改变边缘亮度<canvas id="linesB65" width="400" height="218"></canvas></div></div>
+
+<div class="row63"><label for="dir66">光瞳哪里变暗？</label><select id="dir66"><option>四周一起减光</option><option>左右减光 · X 方向</option><option>上下减光 · Y 方向</option></select><span>方向选择只用于本节对照</span></div>
+<style>#opt #hv66{scroll-margin-top:82px}#opt #hv66 .hvgrid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:670px;gap:8px}#opt #hv66 .hvgrid canvas{max-width:265px;margin:5px auto}#opt #hv66 .hvgrid>div{padding:7px}#opt #hv66 .hvgrid>div:nth-child(n+3){background:#d9eee7}</style>
+<div class="ag63 hvgrid"><div><b>H 横线 · 原始</b><canvas id="hA66" width="400" height="340"></canvas></div><div><b>V 竖线 · 原始</b><canvas id="linesA65" width="400" height="340"></canvas></div><div><b>H 横线 · 切趾后</b><canvas id="hB66" width="400" height="340"></canvas></div><div><b>V 竖线 · 切趾后</b><canvas id="linesB65" width="400" height="340"></canvas></div></div>
 <div class="read63" id="lineRead65"></div>
-<details class="read"><summary>这里怎样计算？为什么两幅图看起来一样亮？</summary><p>为单独观察分线能力，这里使用两条等亮、极细的长线，理想对焦，忽略掩模高度和像差。把点像强度沿竖直方向数值积分，得到一条线的横向亮度，再把两条线的亮度相加。采用空间非相干近似。每张图都把最高亮度设为 100%，中间暗缝的深度为 1 − 中点亮度 / 最高亮度。它只是这个例子的读图指标，不能直接当作光刻工艺的分辨率。</p></details></section>
+<p>青线是垂直穿过两条亮线测到的亮度。对 H 从上往下扫，对 V 从左往右扫，两条曲线都摊开从左往右读。中间的谷越深，两条线越容易分开。各图都把峰值调到一样亮，便于只看形状。</p>
+<details class="read"><summary>为什么换个方向，结果就反过来了？</summary><p>光瞳左右两端的光能帮助光点在水平方向收紧。削弱它们，亮点就更容易左右铺开，竖线之间的暗缝先被填亮。换成上下减光，横线之间的缝就更受影响。如果整个圆周均匀减光，旋转 90° 后光瞳不变，理想系统中的 H、V 结果也相同。</p>
+<p>此处单独比较理想对焦、无像差的两条极细长线。归一化瞳坐标为 x、y，边缘振幅为 a。三种模式分别取 A = 1 − (1 − a)q，其中 q 为 x²+y²、x² 或 y²。按空间非相干模型，将圆瞳沿垂直于线条的方向分条做一维傅里叶变换，取模平方后沿另一方向积分，得到线扩散函数。平移叠加两条线的强度，暗缝深度 = 1 − 中点亮度 / 峰值亮度。这是图像对比指标，不代表显影后的线宽。</p></details></section>
 <section><h3>09.3　换回第 08 节的掩模，同样曝光时间能收到多少光？</h3>
-<p>前面为了比较形状，把最亮处都调到一样亮。现在把这个操作关掉。想象用同一台相机、同一个快门时间拍两次，第二次加上渐暗滤片。<b>右图比左图暗了多少？</b> 这才是这组实验要测的量。</p>
+<p>这里恢复四周一起减光。前面为了比较形状，把最亮处都调到一样亮。现在把这个操作关掉。想象用同一台相机、同一个快门时间拍两次，第二次加上渐暗滤片。<b>右图比左图暗了多少？</b> 这才是这组实验要测的量。</p>
 <p>下面沿用<a href="#mask21">第 08 节的立体掩模</a>。它决定图案哪些部分能被照到。切趾则决定从不同角度来的光能通过多少。两张图的掩模、焦面、像差与扫描过程完全相同，只改变光瞳。</p>
 <div class="row63"><label for="edge65">边缘振幅</label><input id="edge65" type="range" min="0" max="100"><b id="ev65"></b><label for="view63">比较什么？</label><select id="view63"><option>看亮度 · 相同曝光时间</option><option>看形状 · 各自调到最亮</option></select></div>
 <div class="ag63"><div>原来 · 不切趾<canvas id="base63" width="320" height="320"></canvas></div><div>现在 · 当前设置<canvas id="new63" width="320" height="320"></canvas></div></div>
@@ -1346,26 +1351,49 @@ function dots(id,q){
  im.data.set([7+245*t,29+222*t,41+170*t,255],4*i)}
  g.putImageData(im,0,0)
 }
-function lines(id,q,gap){
- const g=E(id).getContext('2d'),L=[]
+function chord66(){
+ const N=72,rows=[]
  for(let i=0;i<=400;i++){
- let v=q[i]
- for(let j=1;j<=690;j++)v+=2*q[Math.round(Math.hypot(i,j))]
- L.push(v)}
- const y=Array.from({length:401},(_,i)=>L[Math.abs(i-200-2.5*gap)|0]+L[Math.abs(i-200+2.5*gap)|0])
- const top=Math.max(...y)
- g.fillStyle='#08202c';g.fillRect(0,0,400,218)
- for(let i=0;i<400;i++){
- const t=y[i]/top
- g.fillStyle='rgb('+(7+242*t)+','+(29+219*t)+','+(41+160*t)+')';g.fillRect(i,0,1,94)}
- g.strokeStyle='#ffcc79';g.setLineDash([4,4]);g.beginPath();g.moveTo(200,0);g.lineTo(200,193);g.stroke()
- g.setLineDash([]);g.strokeStyle='#72eadb';g.lineWidth=2;g.beginPath()
- y.forEach((v,i)=>g.lineTo(i,190-80*v/top));g.stroke()
- g.fillStyle='white';g.textAlign='center';g.font='16px sans-serif';g.fillText('中点亮度 '+pc(y[200]/top),200,211)
+  let C=0,D=0,F=0,k=2*pi*na16*i*.2/lambda16
+  for(let j=0;j<N;j++){
+   let v=(j+.5)/N,h=Math.sqrt(1-v*v),s=0,t=0
+   for(let m=0;m<N;m++){let u=h*(m+.5)/N,w=Math.cos(k*u)*h/N;s+=w;t+=w*u*u}
+   C+=s*s;D+=s*t;F+=t*t
+   if(!rows[i])rows[i]=[]
+   rows[i].push([s,t,s*v*v])
+  }
+ }
+ return rows
+}
+const table66=chord66()
+function lines(id,horizontal,a,gap,mode){
+ const L=table66.map(row=>{
+ let sum=0
+ for(const [s,t,v] of row){
+ let b=mode===0?t+v:(mode===1?!horizontal:horizontal)?t:v
+ sum+=(s-(1-a)*b)**2
+ }
+ return sum
+ })
+ const y=Array.from({length:401},(_,i)=>L[Math.abs(i-200-2.5*gap)]+L[Math.abs(i-200+2.5*gap)])
+ const top=Math.max(...y),g=E(id).getContext('2d')
+ g.fillStyle='#08202c';g.fillRect(0,0,400,340)
+ g.save();g.translate(200,103);if(horizontal)g.rotate(Math.PI/2)
+ for(let i=0;i<200;i++){
+ const t=y[2*i]/top
+ g.fillStyle='rgb('+(7+242*t)+','+(29+219*t)+','+(41+160*t)+')';g.fillRect(i-100,-98,1,196)}
+ g.restore()
+ g.strokeStyle='#ffca72';g.lineWidth=2;g.setLineDash([5,5]);g.beginPath()
+ if(horizontal){g.moveTo(90,103);g.lineTo(310,103)}else{g.moveTo(200,0);g.lineTo(200,208)}
+ g.moveTo(200,212);g.lineTo(200,302);g.stroke()
+ g.setLineDash([]);g.strokeStyle='#76e5d4';g.lineWidth=3;g.beginPath()
+ y.forEach((v,i)=>g.lineTo(i,298-78*v/top));g.stroke()
+ g.fillStyle='white';g.textAlign='center';g.font='21px sans-serif';g.fillText('暗缝深度 '+pc(1-y[200]/top),200,327)
  return 1-y[200]/top
 }
+E('dir66').onchange=refresh
 E('gap65').oninput=refresh
-for(let [id,n] of [['near65',22],['far65',46]])E(id).onclick=()=>{E('gap65').value=n;refresh()}
+for(let [id,n] of [['near65',26],['far65',46]])E(id).onclick=()=>{E('gap65').value=n;refresh()}
 for(let id of ['local65','edge65'])E(id).oninput=()=>{E('amp63').value=E(id).value;refresh()}
 document.querySelectorAll('[data-edge65]').forEach(b=>b.onclick=()=>{E('amp63').value=b.dataset.edge65;refresh()})
 
@@ -1397,9 +1425,11 @@ function draw(){
  E('lv65').textContent=E('ev65').textContent=E('val63').textContent
  let gap=+E('gap65').value
  E('gapRead65').textContent=gap+' nm'
- let l=lines('linesA65',ref,gap),r=lines('linesB65',p,gap)
- E('lineRead65').textContent='黄色虚线标出两条线的正中间。暗缝深度从 '+pc(l)+' 变为 '+pc(r)+'。'+(a===1?'两边设置一样。点“强切趾”再比较。':r<.001?'右图中间已没有明显低谷。试着拉开两条线。':r>.6?'中间仍然很暗，两条线容易区分。试着把它们靠近。':'中间越亮，越难分辨两条线。试着改变间距。')
-
+ let mode=E('dir66').selectedIndex
+ let before=lines('hA66',true,1,gap,0)
+ lines('linesA65',false,1,gap,0)
+ let H=lines('hB66',true,a,gap,mode),V=lines('linesB65',false,a,gap,mode)
+ E('lineRead65').textContent='原始暗缝深度 '+pc(before)+'。调节后，H 为 '+pc(H)+'，V 为 '+pc(V)+'。'+(a===1?'当前没有减光，点“强切趾”看看变化。':!mode?'四周均匀减光，两个方向一样。试试左右减光。':Math.abs(H-V)<.001?'两个方向差别很小，试试 26 nm 间距。':(H<V?'横线 H':'竖线 V')+' 的暗缝更浅，更难分开。')
  if(!state)return
  let [P,z,W]=state,B=new Float64Array(P.length)
  for(let s of sets16){if(!s.w)continue;let q=psf16(s,z,a);for(let i=0;i<B.length;i++)B[i]+=s.w/W*q[i]}
