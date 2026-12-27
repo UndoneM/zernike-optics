@@ -585,20 +585,43 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 #apo63{scroll-margin-top:76px}
 @media(max-width:700px){.ag63.first63{grid-template-columns:1fr}.ag63 #pup63{max-width:158px}.row63{gap:7px}.row63 label{flex-basis:100%}}
 </style>
-<section><h3>09.1　同一束光，边缘弱一点会怎样？</h3>
-<p>上一节的遮挡发生在掩模上。现在固定掩模，换到出瞳看。圆心附近的光线与边缘光线以不同角度汇向像点。如果越靠边缘的光越弱，即使波前完全理想，光斑也会变。这样改变瞳面振幅分布，叫作<b>切趾（apodization）</b>。</p>
-<p>想想机械振动测试中的加窗。截取一段振动记录时，若把两端逐渐压低，频谱峰旁的小波纹往往会减弱，峰本身却变宽了。把时间轴换成圆形光瞳，把频谱换成焦面光场，就能理解这里的取舍。</p>
-<div class="row63"><label for="amp63">瞳缘振幅 / 中心振幅</label><input id="amp63" type="range" min="0" max="100" step="1" value="30"><b id="val63"></b><button id="off63">均匀瞳</button><button id="mid63">轻度切趾</button><button id="max63">边缘降至零</button></div>
-<div class="ag63 first63"><div>出瞳振幅 · 越亮振幅越大<canvas id="pup63" width="240" height="240"></canvas><span id="edge63"></span></div><div>焦面点像剖面 · 各自峰值归一化<canvas id="plot63" width="600" height="300"></canvas>金色虚线为均匀瞳，青色实线为当前瞳。<br>纵轴每降一格，强度缩小十倍。</div></div>
-<div id="stats63" class="read63"></div>
-<p>从“均匀瞳”开始，慢慢降低瞳缘振幅。中央最亮的一瓣叫主瓣，两边较小的峰对应外围光环，叫旁瓣。边缘光减弱后，第一圈光环通常变淡，主瓣却变宽。弱小目标可能少受邻近亮点的光环干扰，两条靠得很近的细线却可能更难分开。</p>
+<style>
+#opt .tri65{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:880px;gap:12px;margin:16px auto;text-align:center}
+#opt .tri65>div{padding:10px;background:#edf6f4;border-radius:12px}
+#opt .tri65 canvas{display:block;width:100%;max-width:195px;height:auto;margin:8px auto;border-radius:9px}
+#opt .pair65{max-width:850px}
+#opt .pair65 canvas{max-width:380px}
+#opt .row63{margin:12px 0}
+#opt .row63 input[type=range]{max-width:245px}
+@media(max-width:650px){#opt .tri65{grid-template-columns:1fr 1fr;font-size:14px;gap:6px}#opt .tri65>div:first-child{grid-column:1/-1}#opt .tri65 #pup63{width:112px}#opt .pair65{grid-template-columns:1fr}}
+</style>
+<section><h3>09.1　只照一个小亮点，为什么旁边还有一圈光？</h3>
+<p>想象你在晶圆上投一个极小的亮点。把它放大看，中间是一团亮斑，周围还有几圈淡淡的光。即使镜子做得完美，也会有这些光环。因为光像水波，受圆形开口限制后会扩散，来自不同位置的波叠加，有些地方互相加强，有些地方互相抵消。这就是这里看到的衍射图样。</p>
+<p><b>能不能让光环淡一点？</b> 想象给镜头装上一片中间透明、越往外越暗的圆形滤片。它不碰物体，也不调焦，只让从镜头边缘经过的光变弱。这种有意改变光束各处强弱的做法叫<b>切趾</b>。圆片只是帮助想象，实际反射镜的反射率变化也能产生类似效果。</p>
+<div class="row63"><button id="off63">① 不加滤片</button><button id="mid63">② 边缘稍暗</button><button id="max63">③ 边缘最暗</button><label for="amp63">边缘振幅</label><input id="amp63" type="range" min="0" max="100" value="30"><b id="val63"></b></div>
+<div class="tri65"><div>从镜头后面看光束<canvas id="pup63" width="240" height="240"></canvas><span id="edge63"></span></div><div>晶圆上 · 不加滤片<canvas id="dotA65" width="240" height="240"></canvas>盯住第一圈亮环</div><div>晶圆上 · 当前设置<canvas id="dotB65" width="240" height="240"></canvas>再看中心亮斑的大小</div></div>
+<p class="read63" id="dotRead65"></p>
+<p>左图是<b>出瞳</b>，也就是从像方看到的有效通光区域。滑块控制光波起伏的大小，叫作<b>振幅</b>。振幅降到一半，光强就只剩四分之一。两张点像图都把中心调到一样亮，并特意提亮暗环，方便看形状。实际损失多少光，见 09.3。</p>
+<details class="read"><summary>为什么光环淡了，中心却变宽了？用机械振动的加窗来理解</summary><p>从振动信号中硬截一段做频谱分析，频谱峰旁会出现小波纹。给记录的两端逐渐减小权重，波纹会减弱，主峰也会变宽。这里的圆形开口相当于截取范围，切趾相当于给空间信号加窗。边缘的光本来以较大的角度参与会聚，帮助形成尖锐的亮峰。减弱它们，中央亮斑就会铺得更宽。</p>
+<div class="ag63"><div style="grid-column:1/-1">沿亮点中心横切一刀<canvas id="plot63" width="600" height="300"></canvas>金色虚线为原始点像，青色实线为当前点像。纵轴每下降一格，强度缩小十倍。</div></div>
+<div id="stats63" class="read63"></div><p>主峰两侧的小峰叫旁瓣，对应图中的光环。半高全宽是亮度降至峰值一半时，两侧之间的距离。</p></details>
 <details class="read"><summary>为什么要区分振幅、光强和通光量？</summary><p>用 ρ 表示离瞳心的距离除以瞳半径，令 a 为滑块读数。这里取 A(ρ) = 1 − (1 − a)ρ²。光强与 A² 成正比，所以边缘振幅减半，那里只剩四分之一的光强。对整个单位圆做面积平均，相对通光量为 (1+a+a²)/3。理想焦点处各处电场同相相加，峰值比为 [(1+a)/2]²。</p><p>有像差时，复瞳函数为 P = A exp(i 2πW/λ)。Zernike 系数描述光程差 W，切趾改变前面的振幅 A。先把各处复振幅相加，再取模平方，即 PSF = |ℱ{P}|²。PSF 是一个点在像面留下的强度分布。上图用圆瞳数值积分计算，λ = 13.5 nm，NA = 0.33。半高全宽指主瓣两侧降到各自峰值一半的位置间距。</p></details>
 </section>
-<section><h3>09.2　同一张掩模，曝光后还剩多少亮度？</h3>
-<p>这里直接沿用<a href="#mask21">第 08 节</a>有限高度掩模和<a href="#scan16">第 05 B 节</a>各场的波前、权重与焦面。每个视场先计算点像，再与掩模可见图形卷积，最后按曝光权重累加。滑块只改变这一组对照图，前面各节保持原样。</p>
-<div class="row63"><label for="view63">显示方式</label><select id="view63"><option>同一曝光 · 共用亮度标尺</option><option>各自归一化 · 比较形状</option></select><a href="#amp63">返回调节振幅 ↑</a></div>
-<div class="ag63"><div>均匀瞳<canvas id="base63" width="320" height="320"></canvas></div><div>当前瞳<canvas id="new63" width="320" height="320"></canvas></div></div>
+<section><h3>09.2　两条细线靠得很近，还能分开吗？</h3>
+<p>把上面的小亮点沿竖直方向排成一串，就得到一条细线。再在旁边放一条。每个亮点都向左右铺开一点，两条线之间本该暗的缝也会被照亮。</p>
+<p><b>只看中间的暗缝。</b> 先点“靠近”，再点“强切趾”。每张图下方的曲线，是沿水平方向扫过两条线时读到的亮度。两座山峰之间的谷越深，缝越明显。若谷底消失，就只剩一条宽亮带。</p>
+<div class="row63"><button id="near65">靠近 · 22 nm</button><button id="far65">拉开 · 46 nm</button><label for="gap65">两线中心距</label><input id="gap65" type="range" min="12" max="70" step="2" value="22"><b id="gapRead65"></b></div>
+<div class="row63"><button data-edge65="100">不切趾</button><button data-edge65="0">强切趾</button><label for="local65">边缘振幅</label><input id="local65" type="range" min="0" max="100"><b id="lv65"></b></div>
+<div class="ag63 pair65"><div>原来 · 边缘不减光<canvas id="linesA65" width="400" height="218"></canvas></div><div>现在 · 改变边缘亮度<canvas id="linesB65" width="400" height="218"></canvas></div></div>
+<div class="read63" id="lineRead65"></div>
+<details class="read"><summary>这里怎样计算？为什么两幅图看起来一样亮？</summary><p>为单独观察分线能力，这里使用两条等亮、极细的长线，理想对焦，忽略掩模高度和像差。把点像强度沿竖直方向数值积分，得到一条线的横向亮度，再把两条线的亮度相加。采用空间非相干近似。每张图都把最高亮度设为 100%，中间暗缝的深度为 1 − 中点亮度 / 最高亮度。它只是这个例子的读图指标，不能直接当作光刻工艺的分辨率。</p></details></section>
+<section><h3>09.3　换回第 08 节的掩模，同样曝光时间能收到多少光？</h3>
+<p>前面为了比较形状，把最亮处都调到一样亮。现在把这个操作关掉。想象用同一台相机、同一个快门时间拍两次，第二次加上渐暗滤片。<b>右图比左图暗了多少？</b> 这才是这组实验要测的量。</p>
+<p>下面沿用<a href="#mask21">第 08 节的立体掩模</a>。它决定图案哪些部分能被照到。切趾则决定从不同角度来的光能通过多少。两张图的掩模、焦面、像差与扫描过程完全相同，只改变光瞳。</p>
+<div class="row63"><label for="edge65">边缘振幅</label><input id="edge65" type="range" min="0" max="100"><b id="ev65"></b><label for="view63">比较什么？</label><select id="view63"><option>看亮度 · 相同曝光时间</option><option>看形状 · 各自调到最亮</option></select></div>
+<div class="ag63"><div>原来 · 不切趾<canvas id="base63" width="320" height="320"></canvas></div><div>现在 · 当前设置<canvas id="new63" width="320" height="320"></canvas></div></div>
 <div class="read63" id="result63"></div>
+<p>回到第 08 节换一条横线或竖线，再回来试一次。亮度能靠延长曝光时间补偿，但如果两条线已经糊在一起，单纯照得更久并不能让中间重新出现暗缝。</p>
 <details class="read"><summary>怎样把这个实验用到六镜系统？</summary><p>在 07 节把一列视场送入 05 B，再到 08 节选择横线或竖线，回到这里比较。镜面反射率可能随入射角而变，六次反射累积后，不同光路的振幅就可能不同。真实瞳面还可能不对称，并随视场、偏振改变。这里使用共同的径向权重和标量非相干模型，未模拟真实多层膜。显示归一化只改变色标，不补回损失的光子，也不代表光刻胶显影后的线宽。</p></details></section>
 <script>
 (()=>{
@@ -1316,6 +1339,36 @@ function profile(a){
 const ref=profile(1)
 function width(p){let i=p.findIndex(x=>x<.5);return (.4*(i-1+(p[i-1]-.5)/(p[i-1]-p[i]))).toFixed(1)}
 function ring(p){return p.find((x,i)=>i>1&&x>p[i-1]&&x>=p[i+1])}
+function dots(id,q){
+ const g=E(id).getContext('2d'),im=g.createImageData(240,240)
+ for(let i=0;i<57600;i++){
+ let t=q[Math.round(Math.hypot(i%240-119.5,Math.floor(i/240)-119.5)*2.6)]**.32
+ im.data.set([7+245*t,29+222*t,41+170*t,255],4*i)}
+ g.putImageData(im,0,0)
+}
+function lines(id,q,gap){
+ const g=E(id).getContext('2d'),L=[]
+ for(let i=0;i<=400;i++){
+ let v=q[i]
+ for(let j=1;j<=690;j++)v+=2*q[Math.round(Math.hypot(i,j))]
+ L.push(v)}
+ const y=Array.from({length:401},(_,i)=>L[Math.abs(i-200-2.5*gap)|0]+L[Math.abs(i-200+2.5*gap)|0])
+ const top=Math.max(...y)
+ g.fillStyle='#08202c';g.fillRect(0,0,400,218)
+ for(let i=0;i<400;i++){
+ const t=y[i]/top
+ g.fillStyle='rgb('+(7+242*t)+','+(29+219*t)+','+(41+160*t)+')';g.fillRect(i,0,1,94)}
+ g.strokeStyle='#ffcc79';g.setLineDash([4,4]);g.beginPath();g.moveTo(200,0);g.lineTo(200,193);g.stroke()
+ g.setLineDash([]);g.strokeStyle='#72eadb';g.lineWidth=2;g.beginPath()
+ y.forEach((v,i)=>g.lineTo(i,190-80*v/top));g.stroke()
+ g.fillStyle='white';g.textAlign='center';g.font='16px sans-serif';g.fillText('中点亮度 '+pc(y[200]/top),200,211)
+ return 1-y[200]/top
+}
+E('gap65').oninput=refresh
+for(let [id,n] of [['near65',22],['far65',46]])E(id).onclick=()=>{E('gap65').value=n;refresh()}
+for(let id of ['local65','edge65'])E(id).oninput=()=>{E('amp63').value=E(id).value;refresh()}
+document.querySelectorAll('[data-edge65]').forEach(b=>b.onclick=()=>{E('amp63').value=b.dataset.edge65;refresh()})
+
 let state,frame
 function draw(){
  let a=+E('amp63').value/100,p=profile(a)
@@ -1338,12 +1391,22 @@ function draw(){
  for(let i=-800;i<=800;i++)g.lineTo(330+i*.3,24-54*Math.log10(Math.max(.0001,q[Math.abs(i)])))
  g.stroke()}
  E('stats63').textContent='半高全宽 '+width(ref)+' → '+width(p)+' nm　｜　第一旁瓣 / 主峰 '+pc(ring(ref))+' → '+pc(ring(p))+'　｜　通光量 '+pc((1+a+a*a)/3)+'　｜　理想点像峰值保留 '+pc(((1+a)/2)**2)
+ dots('dotA65',ref);dots('dotB65',p)
+ E('dotRead65').textContent=a===1?'两张点像完全相同。点“边缘最暗”，观察亮环和亮斑一起怎样变。':'把中心亮度都当成 100，第一圈光环最亮处从 1.75 变成 '+(100*ring(p)).toFixed(2)+'。代价是中央亮斑的宽度从 '+width(ref)+' 变为 '+width(p)+' 纳米。'
+ for(let id of ['local65','edge65'])E(id).value=E('amp63').value
+ E('lv65').textContent=E('ev65').textContent=E('val63').textContent
+ let gap=+E('gap65').value
+ E('gapRead65').textContent=gap+' nm'
+ let l=lines('linesA65',ref,gap),r=lines('linesB65',p,gap)
+ E('lineRead65').textContent='黄色虚线标出两条线的正中间。暗缝深度从 '+pc(l)+' 变为 '+pc(r)+'。'+(a===1?'两边设置一样。点“强切趾”再比较。':r<.001?'右图中间已没有明显低谷。试着拉开两条线。':r>.6?'中间仍然很暗，两条线容易区分。试着把它们靠近。':'中间越亮，越难分辨两条线。试着改变间距。')
+
  if(!state)return
  let [P,z,W]=state,B=new Float64Array(P.length)
  for(let s of sets16){if(!s.w)continue;let q=psf16(s,z,a);for(let i=0;i<B.length;i++)B[i]+=s.w/W*q[i]}
  let u=image17(P,thickK21),v=image17(B,thickK21),m=Math.max(...u),n=Math.max(...v),sep=E('view63').selectedIndex
  heat16(E('base63'),u,sep?m:Math.max(m,n),32);heat16(E('new63'),v,sep?n:Math.max(m,n),32)
- E('result63').textContent=sets16.length+' 个视场 · 离焦 '+z+' nm · 同曝光峰值比 '+(m?pc(n/m):'无有效信号')+'。图宽约 245 nm，亮度按强度平方根显示。'+(sep?'两图分别放大到各自峰值。':'两图使用同一标尺。')
+ E('result63').textContent=(m?'如果左图最亮处收到 100 份光，右图最亮处就收到 '+(100*n/m).toFixed(1)+' 份。':'当前图案没有有效信号，请检查第 08 节的遮挡。')+(sep?'此时两图已分别调亮，只能比较轮廓。':'两图使用同一亮度标尺，暗部略有提亮。')+' 这是最亮位置的读数，不代表整幅图的总光量。当前累加 '+sets16.length+' 个扫描位置，离焦 '+z+' nm，图宽约 245 nm。'
+
 }
 function refresh(){cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}
 E('amp63').oninput=E('view63').onchange=refresh
@@ -1352,7 +1415,6 @@ refresh()
 return (P,z,W)=>{state=[P,z,W];refresh()}
 }
 const updateApo63=initApo63()
-
 function psf16(s,z,edge=1){
 let a=new Float64Array(16384),b=a.slice()
 pupil16.forEach(([x,y,k,r],i)=>{let t=s.phase[i]-z*def16*r;let amp=1-(1-edge)*r/576;a[k]=amp*Math.cos(t);b[k]=amp*Math.sin(t)})
