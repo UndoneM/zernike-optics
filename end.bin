@@ -21,7 +21,7 @@ parts.push(bytes)
 if(i%8===0){status.textContent='正在读取本页内嵌的 4K 视频… '+Math.floor(i/nodes.length*100)+'%';await new Promise(resolve=>setTimeout(resolve,0))}
 }
 let blob=new Blob(parts,{type:'video/mp4'})
-if(blob.size!==241733036)throw Error('视频数据不完整，请检查文件是否传输完整。')
+if(blob.size!==241732758)throw Error('视频数据不完整，请检查文件是否传输完整。')
 film.src=URL.createObjectURL(blob)
 status.textContent='已读取内嵌视频。点击“进入交互仿真”可暂停并跳到网页。'
 ready=true
