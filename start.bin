@@ -2290,6 +2290,26 @@ Zₙᵐ 由径向多项式和角向正弦或余弦相乘，再乘归一化系数
 镜组位姿 q → 各视场波前系数 a(P,q) → 像点指标。可逐轴微扰标定灵敏度矩阵 H = ∂a/∂q，再用多视场数据做最小二乘，检查矩阵秩和条件数。单个视场的像点漂移一般不能唯一确定哪个零件动了多少。
 <p>导入软件结果前先确认参考像点是否随主光线移动、是否已扣除倾斜或重新调焦，以及系数单位是否为波长数。若是波长数，先乘波长转成长度。已经扣掉的整体位置要从参考坐标或光线追迹结果补回。</p>
 <a href="https://ophthalmic-ao.org/zernike_polynomials">Zernike 定义及归一化</a>　<a href="https://labs.phys.utk.edu/mbreinig/phys421/modules/m5/Stops.html">田纳西大学 · 光阑与光瞳图解</a></details><details><summary>几何基函数与固有振型的区别</summary><h3>为什么它和振型长得这么像？</h3>两者都用空间函数乘以广义坐标。结构固有振型取决于质量、刚度和支承条件。Zernike 只用圆域几何就能定义。比如固支圆板边缘要求挠度和法向斜率为零，单独的碗形项两条都不满足。把系数写成 a(t) 可以跟踪变形，但无法据此直接判定固有频率或保证动力学解耦。<p>本节选取 9 项，正 m 用余弦，负 m 用正弦。光学名称仅描述形状，本节数值均为表面高度误差。</p></details></section><footer>圆盘实验显示机械高度 h，六镜实验显示光程差 W。<a href="#lab68">进入综合曝光仿真 ↓</a>　<a href="#euv">回到六镜实验</a>　<a href="#opt">返回开头 ↑</a></footer></div><style>#lab68{scroll-margin-top:76px!important}#block68{max-width:1260px;margin:40px auto 30px}#block68>h2{border-left:5px solid #008471;padding-left:12px}#block68>section{border:1px solid #c8ded9;border-radius:16px;padding:clamp(14px,2vw,28px);background:white}#block68 *{box-sizing:border-box}#block68 h3{font-size:19px}#block68 #sim68 .sg input{min-height:36px}#block68 #sim68 textarea{font-family:inherit}</style><div id="block68"><h2 id="lab68">12　扫描曝光仿真 · 从版图到显影轮廓</h2>
+<style>
+#tools72{border:1px solid #beddd6;background:#f1f9f7;padding:13px;border-radius:13px;margin-bottom:12px}
+#tools72 small{display:block;line-height:1.65;color:#225652}
+#sim68 .buttons72,#source72 .foot72 div{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#sim68 .buttons72 button,#source72 .head72 button,#source72 .foot72 button{cursor:pointer;background:#146962;color:white;border:none;border-radius:8px;font:600 13px/1.5 system-ui;padding:7px 11px;width:auto}
+#sim68 .buttons72 button[hidden]{display:none}
+#sim68 #cfg68 .buttons72 button{background:#e1f2ee;color:#125e56}
+#opt #source72{position:fixed;inset:0;width:min(1240px,96vw);height:90dvh;max-height:96dvh;max-width:96vw;padding:0;border:0;border-radius:17px;margin:auto;background:#f4f8f7;color:#153d42;overflow:hidden}
+#source72[open]{display:flex;flex-direction:column}
+#source72::backdrop{background:#041c2cbf}
+html:has(#source72[open]){overflow:hidden}
+#source72 .body72{flex:1;overflow:auto;min-height:0;padding:0 clamp(8px,2vw,24px);overscroll-behavior:contain}
+#source72 .head72,#source72 .foot72{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;background:white;box-shadow:0 0 12px #153d4212;z-index:2}
+#source72 .foot72{font-size:13px;flex-wrap:wrap;gap:2px}
+#source72 .foot72 span{flex:1 1 260px}
+#source72 .jump34{display:none}
+#source72 .body72 section{max-width:100%}
+@media(max-width:600px){#source72 .foot72{padding:6px 10px}#source72 .foot72 button{font-size:12px;padding:6px}#source72 .head72 strong{font-size:15px}}
+</style>
+<style>#opt #source72 #title72{color:#135854}</style>
 <section id="sim68">
 <style>
 #sim68{--accent:#006c62;--line:#ccdfdc;scroll-margin-top:80px}
@@ -2489,6 +2509,46 @@ Zₙᵐ 由径向多项式和角向正弦或余弦相乘，再乘归一化系数
 </details>
 <p class="mut">初次计算可使用标准采样。结果对公差边界很敏感时，可选“加密空间与光源”，再将焦面步距减半、每侧采样数加倍。前后差异过大时请勿直接采用单次焦深。强像差会使光斑越过计算视野，周期折返会使读数失真。</p><p class="tip"><b>精度边界</b>　这是供工程分析的可复算模型，未用机台实测标定。光瞳标量近似、有限光源采样、几何掩模、等效散射和阈值胶都可能影响结果，尤其在高 NA 或严重失调时。另行估算带内光子统计。可选理想偏振旋转，未包含反射膜的偏振选择性、反射膜相位和胶化学动力学。请用加密采样检查收敛，实际工艺仍需用机台与胶的实测数据标定。</p>
 <a href="#hero13">返回章节目录 ↑</a></section>
+<section id="custom73">
+<style>
+#custom73{scroll-margin-top:80px;color:#163e46;background:#fff;border:1px solid #c9dedc;border-radius:18px;padding:clamp(10px,2vw,24px);margin:24px auto;max-width:1220px;line-height:1.75}
+#custom73 h3{font-size:23px;margin:8px 0;color:#114f51}
+#custom73 .boards73,#maps73{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#custom73 .boards73>div{min-width:0;background:#f4f9f8;border-radius:14px;padding:10px}
+#custom73 .tools73{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+#custom73 button{cursor:pointer;font:600 14px system-ui;padding:9px 13px;border:none;border-radius:8px;background:#daf0ec;color:#145950}
+#custom73 .primary73{background:#09685f;color:white}
+#custom73 input[type=number]{width:68px;padding:6px;border:1px solid #adcac4;border-radius:7px}
+#custom73 button:disabled{opacity:.45;cursor:default}
+#custom73 summary{cursor:pointer;color:#116458;font-weight:bold}
+#maps73 figure{margin:0;text-align:center}
+#maps73 canvas{width:100%;display:block;border-radius:9px;aspect-ratio:1}
+#maps73{grid-template-columns:repeat(4,minmax(0,1fr))}
+#status73{background:#e7f5f3;padding:12px;border-radius:10px;font-variant-numeric:tabular-nums}
+@media(max-width:820px){#custom73 .boards73{grid-template-columns:1fr}#maps73{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<h3>12 B　自己画版图，怎样让晶圆更接近目标？</h3>
+<p>先用默认的 L 形试一次「联合 SMO」。看拐角有没有变圆、线端有没有缩短。左边画想洗开的区域，右边点亮能用的照明方向。SMO 同时寻找照明和掩模的组合，OPC 则通过预先挪动掩模边缘补偿成像误差。</p>
+<div class="boards73"><div><b>① 目标版图 · 晶圆尺度</b><div id="cad73"></div></div><div><b>② 复眼照明 · 光瞳坐标</b><div id="fly73"></div></div></div>
+<p>③ 单元半径控制每个亮点占据的角度范围。先用 0 快速试算，再用 0.08 检查有限光斑。读取上方曝光配置的中心焦面、基准剂量、五场像差、偏振、NA、波长、掩模阴影、切趾、运动误差、背景光及胶参数。这里使用画板图形、复眼照明和完整二维频带，独立于上方 H/V 阵列、照明预设和选级开关。</p>
+<div class="tools73" id="opts73">
+<label>联合轮数 <input type="number" value="2" min="1" max="8"></label>
+<label>每轮 OPC 步数 <input type="number" value="3" min="1" max="20"></label>
+<label>初始步长 nm <input type="number" value="3" min=".1" max="20" step="any"></label>
+<label>每轮评价上限 <input type="number" value="48" min="2" max="500"></label>
+<label>最小矩形边 nm <input type="number" value="2" min=".1" max="64" step="any"></label>
+<label><input type="checkbox"> 允许分段修边</label>
+<label>单元半径 σ <input type="number" value="0" min="0" max="0.1" step="0.01"></label></div>
+<div class="tools73"><button data-run="preview">原图曝光</button><button data-run="source">仅优化照明</button><button data-run="opc">仅 OPC</button><button data-run="both" class="primary73">联合 SMO</button><button id="stop73">停止</button><button id="use73" disabled>采用优化光源</button><button id="save73" disabled>下载校正结果</button><button id="back73">返回曝光配置 ↑</button></div>
+<div role="status" id="status73">每次从画板原图和当前照明开始。优化时保留原始目标，便于公平比较。</div>
+<div id="maps73"></div><div id="report73"></div>
+<details><summary>从复眼到胶面，程序怎样判断哪次调整更好？</summary>
+<p>想象用几支角度不同的手电筒照同一个模板。每个亮点代表一个入射方向。对一个方向，程序先将重叠矩形合并成不重复的条带，用矩形的 sinc 频谱与位置相位计算透射场。光瞳截取能通过的频率，叠加波前、焦差和偏振，再做二维傅里叶变换。先叠加复振幅再取模平方，各方向和五场之间按权重加光强。</p>
+<p>设第 j 个方向给出的胶内有效强度为 Iⱼ，合成强度 I = Σ wⱼIⱼ。权重非负且总和为 1，不能靠增加总剂量取巧。照明优化让亮区超过归一化阈值 T，暗区低于 T，预留 0.01 强度裕量。用投影梯度法调整已点亮单元的权重，再试几个更新幅度，保留评分更好的组合。</p>
+<p>实际显影采用硬阈值 I ≥ T。为了让小幅修边也能被评分察觉，优化采用平滑开口率 1 / (1 + exp(−7(I/T−1))) 与目标二值图的均方差。每轮先调光，再试着向内、向外移边。最后独立报告错印面积，即多洗和少洗的面积之和。两种指标可能不同步。</p>
+<p>视野 256 nm，周期计算域 384 nm。可在上方选择加密采样复核。这里按单焦面、离散方向、几何阴影和阈值胶计算。单元半径设为零时按点光源近似，非零时用半径的 1/√2 处四个等权方向近似均匀圆斑，越过瞳边的方向剔除后在单元内重新归一化。保持总剂量不变，计算成本约增加到四倍，未追迹每片镜子的反射效率、遮挡及通道串扰。没有做全矢量掩模电磁求解、随机胶验证或制造规则签核。图形太细时需注意采样误差，H/V 的焦深不适用于自绘版图。</p>
+<div id="opcInfo73"></div></details>
+</section>
 <section id="guide69" lang="zh-CN" aria-labelledby="guide69-title">
 <style>
 #guide69{margin:20px auto 0;color:#173941;background:#fff;line-height:1.8;font-size:16px;overflow-wrap:anywhere;scroll-margin-top:80px}
@@ -2664,7 +2724,7 @@ function params(){
  if(c.pitch<=c.width||c.length<c.width)throw Error('中心间距必须大于开口宽度，长度应不小于宽度。')
  if(c.source==='ring'&&c.inner>=c.outer)throw Error('环形照明的内半径必须小于外半径。')
  if(['x','y','quad'].includes(c.source)&&c.pole+c.radius>1.00000001)throw Error('极点中心加半径不能大于 1。')
- const data=window.fields68(c.col-1)
+ const data=data72(c.col-1)
  c.modes=data.modes
  if((c.wave==='scan'||c.profile==='scan')&&data.scan.length!==5)throw Error('请先将 05 B 设置为五场，再读取。')
  let weights={trap:[.5,1,1,1,.5],uniform:[1,1,1,1,1],gauss:[.135335,.606531,1,.606531,.135335],manual:c.weights.split(/[\s,，]+/).map(Number),scan:data.scan.map(s=>s.w)}[c.profile]
@@ -3183,7 +3243,7 @@ function testFine69(){
  worker.postMessage(finer)
 }
 
-function run(view70){limits70();
+function run(view70){invalidate73();limits70();
  geometry69()
  let c
  try{c=params()}catch(e){status(e.message);return}
@@ -3204,11 +3264,136 @@ function run(view70){limits70();
  worker.postMessage(c)
 }
 function stop(){if(worker){worker.terminate();worker=null}stamp++}
-function change(){stop();q69('check69').replaceChildren();status('设置已变，当前仍为上次结果。请点击扫描曝光。')}
+function change(){invalidate73();stop();q69('check69').replaceChildren();status('设置已变，当前仍为上次结果。请点击扫描曝光。')}
 form.addEventListener('input',e=>{if(e.target===el('weights'))el('profile').value='manual';change()})
 form.onsubmit=e=>{e.preventDefault();run()}
 $('cancel').onclick=()=>{stop();q69('check69').textContent='';status('计算已停止。')}
 $('runTop').onclick=$('run').onclick=run
+const by72=id=>document.getElementById(id)
+let frozen72=null
+const groups72={
+ '03':['sim','orders','单场波前',[]],
+ '05':['scan16','euv','五场扫描',[]],
+ '07':['arc18','mask21','弧缝与调镜',['col']],
+ '08':['mask21','apo63','掩模',['height','alpha','beta','axis']],
+ '09':['apo63','flare68','切趾',['edge','apo']],
+ '10':['dose68','review59','杂散光与带外光',['flare','oob','sens','ghost']]
+}
+function btn72(text,fn){
+ const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;return b
+}
+const tools72=document.createElement('div')
+tools72.id='tools72'
+tools72.innerHTML='<strong>实验配置</strong><div class="buttons72"></div><small role="status"></small><details><summary>配置文件保存哪些内容？</summary>保存本节参数、自绘矩形、复眼及优化设置、粗糙度输入和所选列的五场基础波前与权重。导入后使用文件快照，可复算同一输入。要换列或调用新波前，请切回实时联动。文件不覆盖前节镜面位姿或编辑记录。</details>'
+form.before(tools72)
+const msg72=tools72.querySelector('small'),bar72=tools72.querySelector('div')
+const dlg72=document.createElement('dialog')
+dlg72.id='source72';dlg72.setAttribute('aria-labelledby','title72')
+dlg72.innerHTML='<div class="head72"><strong id="title72"></strong><button type="button">收起并返回 ×</button></div><div class="body72"></div><div class="foot72"><span role="status"></span><div></div></div>'
+by72('opt').append(dlg72)
+const body72=dlg72.querySelector('.body72'),hint72=dlg72.querySelector('span'),actions72=dlg72.querySelector('.foot72 div')
+let moved72=[],origin72,scroll72
+function finish72(){
+ if(!moved72.length)return
+ for(const [node,mark] of moved72)mark.replaceWith(node)
+ moved72=[];dlg72.close();origin72.focus({preventScroll:true});window.scrollTo({top:scroll72,behavior:'instant'})
+ change()
+}
+dlg72.querySelector('button').onclick=finish72
+dlg72.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]')
+ if(!a)return
+ const target=by72(a.hash.slice(1));if(!target)return
+ e.preventDefault()
+ if(!body72.contains(target)){finish72();target.scrollIntoView();return}
+ body72.scrollTo({top:body72.scrollTop+target.getBoundingClientRect().top-body72.getBoundingClientRect().top-64,behavior:'smooth'})
+})
+dlg72.oncancel=e=>{e.preventDefault();finish72()}
+dlg72.onclick=e=>{if(e.target===dlg72)finish72()}
+function mode72(text=''){
+ msg72.textContent=(frozen72?'文件快照 · 第 '+frozen72.col+' 列，波前与扫描权重已锁定。':'实时联动 · 扫描时读取所选波前与权重。')+text
+ live72.hidden=!frozen72
+ for(const k of ['wave','profile','col'])el(k).disabled=!!frozen72
+ el('weights').readOnly=!!frozen72
+}
+function open72(key,b){
+ const [from,to,label,keys]=groups72[key]
+ scroll72=scrollY;origin72=b
+ by72('title72').textContent=key+'　'+label
+ let n=by72(from)
+ while(n&&n!==by72(to)){
+ const next=n.nextElementSibling
+ if(!['STYLE','SCRIPT'].includes(n.tagName)){
+ const mark=document.createComment('source72');n.before(mark);moved72.push([n,mark]);body72.append(n)
+ }
+ n=next
+ }
+ actions72.replaceChildren()
+ hint72.textContent={'03':'将同一组波前用于五场，μm 自动换算为 nm。','05':'请选择五场。波前和权重可单独读取。','07':'应用所选视场所在列，沿 Y 读取五场。','08':'读取高度、入射角、收集角与方向。缩小倍率保留本节设置。','09':'读取边缘振幅与切趾方向。','10':'读取散射比例、带外能量比、胶响应与轮廓保留率。格数不换算为 nm，光晕宽度留在本节设置。'}[key]+' 前节修改即时保留。'
+ const apply=(name,wave,weight=false)=>actions72.append(btn72(name,()=>{
+ const f=window.fields68(0)
+ if((wave==='scan'||weight)&&f.scan.length!==5){hint72.textContent='当前为 '+f.scan.length+' 场，请先将视场数量改为 5。';return}
+ for(const k of keys)el(k).value=f.prev[k]
+ if(wave||weight){frozen72=null;if(wave)el('wave').value=wave;if(weight)el('profile').value='scan'}
+ if(key==='10')el('stage').value='both'
+ mode72('已读取 '+key+'。请点击扫描曝光。');finish72()
+ }))
+ if(key==='05'){apply('波前和权重','scan',true);apply('仅波前','scan');apply('仅权重',null,true)}
+ else if(key==='07'){apply('使用当前位姿','now');apply('使用初始位姿','raw')}
+ else apply('应用并返回',key==='03'?'single':null)
+ dlg72.showModal();body72.scrollTop=0
+}
+for(const [i,list] of [[2,['03','05','07']],[3,['08']],[4,['10']],[1,['09']]]){
+ const box=document.createElement('div');box.className='buttons72'
+ for(const key of list){const b=btn72(key+' '+groups72[key][2]+' ↗',()=>open72(key,b));box.append(b)}
+ form.querySelectorAll('details')[i].querySelector('summary').after(box)
+}
+const live72=btn72('切回实时联动',()=>{frozen72=null;mode72();change()})
+const file72=document.createElement('input')
+file72.type='file';file72.accept='.json,application/json'
+const inputs72=()=>Array.from(form.querySelectorAll('input,select'))
+const rough72=()=>Array.from(document.querySelectorAll('#rough69 input'))
+function data72(col){
+ if(!frozen72)return window.fields68(col)
+ const f=frozen72.fields
+ return {modes:window.fields68(0).modes,scan:f,single:f[0].a,arc:f.map(v=>({now:v.a,raw:v.a}))}
+}
+function save72(){
+ try{
+ const c=params(),a=document.createElement('a')
+ const inputs=Object.fromEntries(inputs72().map(e=>[e.name,e.value]))
+ const base=data72(c.col-1)
+ const fields=c.fields.map(({w},i)=>({w,a:Array.from(c.wave==='ideal'?Array(64).fill(0):c.wave==='scan'?base.scan[i].a:c.wave==='single'?base.single:base.arc[i][c.wave])}))
+ const payload={format:'Zernike-Exposure-1',inputs,fields,custom:config73(),rough:rough72().map(e=>e.value)}
+ validate72(payload)
+ a.download='Zernike-曝光配置-'+Date.now()+'.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);mode72('配置已生成。')
+ }catch(e){mode72(e.message)}
+}
+function validate72(d){validate73(d?.custom);
+ if(d?.format!=='Zernike-Exposure-1'||!Array.isArray(d.fields)||d.fields.length!==5||!d.fields.every(v=>Number.isFinite(v.w)&&v.w>=0&&v.w<1e6&&Array.isArray(v.a)&&v.a.length===64&&v.a.every(x=>Number.isFinite(x)&&Math.abs(x)<1e7))||!Array.isArray(d.rough)||d.rough.length!==rough72().length)throw Error('请选择本节下载的完整 JSON 配置。')
+ for(const [i,e] of [...inputs72(),...rough72()].entries()){
+ const val=e.name?d.inputs?.[e.name]:d.rough[i-inputs72().length],test=e.cloneNode(true)
+ test.disabled=false;test.readOnly=false;test.value=val
+ if(typeof val!=='string'||test.value!==val||!test.validity.valid||((e.type==='number'||e.tagName==='SELECT')&&!val))throw Error('配置项无效 '+(e.name||'粗糙度'))
+ }
+}
+file72.onchange=async()=>{
+ const file=file72.files[0];file72.value='';if(!file)return
+ try{
+ if(file.size>1000000)throw Error('文件超过 1 MB。')
+ const d=JSON.parse(await file.text());validate72(d)
+ const prev=frozen72,old=[...inputs72(),...rough72()].map(e=>[e,e.value])
+ try{
+ inputs72().forEach(e=>e.value=d.inputs[e.name]);rough72().forEach((e,i)=>e.value=d.rough[i])
+ frozen72={fields:d.fields,col:+d.inputs.col};mode72();geometry69();params();restore73(d.custom)
+ }catch(e){for(const [a,v] of old)a.value=v;frozen72=prev;mode72();geometry69();throw e}
+ mode72('已导入，正在复算。');run()
+ }catch(e){mode72('导入失败，原参数已保留。'+e.message)}
+}
+bar72.append(btn72('下载配置',save72),btn72('导入配置',()=>file72.click()),live72)
+mode72()
+
 const restore70=$('restore'),limit70=$('limit')
 let saved70
 function limits70(){
@@ -3217,8 +3402,8 @@ function limits70(){
 }
 function ideal70(test){
  const fields=Array.from(form.elements).filter(e=>e.name)
- if(!saved70)saved70={fields:fields.map(e=>[e,e.value]),view:[focusIndex,doseIndex]}
- restore70.disabled=false
+ if(!saved70)saved70={snapshot:frozen72,fields:fields.map(e=>[e,e.value]),view:[focusIndex,doseIndex]}
+ frozen72=null;mode72();restore70.disabled=false
  const settings={wave:'ideal',coeff:'',scale:1,height:0,edge:100,orders:'all',stage:'clean',flare:0,oob:0,jx:0,jy:0,tilt:0,driftX:0,driftY:0,focus:0,profile:'uniform',pol:'scalar',diff:0,source:'quad',pole:.94,radius:.04,power:100,speed:100,dose:46,threshold:14}
  if(test){
  const w=Math.max(4,Math.min(100,Math.ceil(1.12*+el('lambda').value/+el('na').value*25)/100))
@@ -3233,15 +3418,15 @@ $('near').onclick=()=>ideal70(true)
 restore70.onclick=()=>{
  const {fields,view}=saved70
  for(const [e,v] of fields)e.value=v
- saved70=null;restore70.disabled=true;$('state').textContent='已恢复切换前的参数。'
+ frozen72=saved70.snapshot;mode72();saved70=null;restore70.disabled=true;$('state').textContent='已恢复切换前的参数。'
  run(view)
 }
 form.addEventListener('input',limits70)
 limits70()
-$('demo').onclick=()=>{form.reset();$('state').textContent='已载入默认示例。';run()}
+$('demo').onclick=()=>{frozen72=null;mode72();form.reset();$('state').textContent='已载入默认示例。';run()}
 for(let k of ['clean','scatter','both'])$(k).onclick=()=>{el('stage').value=k;run()}
 $('copy').onclick=()=>{
- let f=window.fields68(0)
+ frozen72=null;mode72();let f=window.fields68(0)
  let v=f.prev
  for(let [k,x] of Object.entries(v))el(k).value=x
  if(f.scan.length===5){el('weights').value=f.scan.map(s=>s.w).join(' ');el('profile').value='manual'}
@@ -3461,6 +3646,780 @@ $('save').onclick=()=>{
  grid.forEach((row,j)=>row.forEach((p,i)=>data.push([result.all[i].z,doseAt(j),+p[0].pass,+p[1].pass,+p.every(x=>x.pass),...p.map(x=>isFinite(x.epe)?x.epe:''),...p.flatMap(x=>x.cds.map(v=>Number.isFinite(v)?v:''))].join(','))))
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data.join('\r\n')],{type:'text/csv'}));a.download='HV-focus-dose.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
+// Wafer coordinates in nm. get() preserves the editable source rectangles.
+function cad73(root, api) {
+  'use strict';
+  const host = document.createElement('div');
+  const ui = host.attachShadow({mode:'open'});
+  root.replaceChildren(host);
+  ui.innerHTML = `
+    <style>
+      :host{display:block;min-width:0}
+      section{font:14px/1.5 system-ui,sans-serif;color:#203750;background:#f5f8fc;padding:10px;border:1px solid #d6e0eb;border-radius:12px;text-align:left}
+      *{box-sizing:border-box}
+      header,footer,nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+      header,footer{justify-content:space-between;font-size:12px;color:#506580}
+      nav{margin:8px 0}
+      button,select,input{font:inherit;color:inherit;background:white;border:1px solid #c8d5e4;border-radius:6px;min-height:36px;padding:4px 8px;min-width:0}
+      button,select{cursor:pointer}
+      button[aria-pressed=true]{background:#12645f;color:white;border-color:#12645f}
+      button:disabled,input:disabled{opacity:.5;cursor:default}
+      svg{display:block;width:100%;aspect-ratio:1;background:#102239;border-radius:7px;touch-action:none;user-select:none;cursor:crosshair;outline-offset:2px}
+      form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(68px,100%),1fr));gap:6px;align-items:end;margin:8px 0}
+      label{font-size:12px}
+      input{width:100%;font-size:16px;padding:4px}
+      output{font-variant-numeric:tabular-nums}
+    </style>
+    <section>
+      <header><b>晶圆版图 · 256 × 256 nm</b><span></span></header>
+      <nav>
+        <button id="draw">绘制</button><button id="edit">编辑</button>
+        <button id="grid" aria-pressed="true">网格</button>
+        <button id="snap" aria-pressed="true">吸附</button>
+        <select id="step" aria-label="网格间距">${[1,2,4,8,16,32].map(n=>'<option value="'+n+'" '+(n===4?'selected':'')+'>'+n+' nm</option>').join('')}</select>
+      </nav>
+      <svg viewBox="-128 -128 256 256" tabindex="0" aria-label="版图编辑区，横纵坐标均为正负128纳米">
+        <defs><pattern id="mesh" patternUnits="userSpaceOnUse"><path stroke="#30465e" stroke-width=".35" fill="none"/></pattern></defs>
+        <rect x="-128" y="-128" width="256" height="256" fill="url(#mesh)"/>
+        <path d="M-128 0H128 M0 -128V128" stroke="#6b8ba8" stroke-width=".6"/>
+        <g transform="scale(1 -1)"><path id="union" fill="#54dfc3"/><g id="selection"></g></g>
+      </svg>
+      <footer><span>−128 … +128 nm · +Y ↑</span><output></output></footer>
+      <nav><select id="pick" aria-label="选择矩形"></select><button id="del">删除</button><button id="undo">撤消</button><button id="clear">清除</button><button id="demo">示例</button></nav>
+      <form>${['中心 X','中心 Y','宽 W','高 H'].map((s,i)=>'<label>'+s+'<input type="number" step="any" required min="'+(i<2?-128:0)+'" max="'+(i<2?128:256)+'"></label>').join('')}<button>应用</button></form>
+      <footer id="hint" role="status"></footer>
+    </section>`;
+  const $ = s => ui.querySelector(s);
+  const svg = $('svg'), fields = [...ui.querySelectorAll('input')];
+  const sample = [[-56,12,24,120],[-24,-36,88,24],[60,24,24,72]];
+  const history = [];
+  let data = sample, selected = -1, drawing = true, drag = null;
+  const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+  const enabled = id => $(id).getAttribute('aria-pressed') === 'true';
+  const press = (id,on) => $(id).setAttribute('aria-pressed',String(on));
+  const snap = v => enabled('#snap') ? Math.round(v / +$('#step').value) * +$('#step').value : v;
+  const corners = ([x,y,w,h]) => [x-w/2,y-h/2,x+w/2,y+h/2];
+  function rectangle(a,b,c,d) {
+    return [(a+c)/2,(b+d)/2,Math.abs(c-a),Math.abs(d-b)];
+  }
+  function valid(r) {
+    return Array.isArray(r) && r.length===4 && [...r].every(Number.isFinite) &&
+      r[2]>0 && r[3]>0 && corners(r).every(v=>Math.abs(v)<=128);
+  }
+  function render(rows=data, index=selected) {
+    // Same winding for every subpath gives a nonzero union.
+    $('#union').setAttribute('d',rows.map(r=>{
+      const [a,b,c,d]=corners(r);
+      return `M${a} ${b}H${c}V${d}H${a}Z`;
+    }).join(''));
+    let marks='';
+    if(rows[index]){
+      const [a,b,c,d]=corners(rows[index]);
+      marks=`<path d="M${a} ${b}H${c}V${d}H${a}Z" fill="none" stroke="#ffba43" stroke-width="1.3"/>`;
+      for(const x of [a,c]) for(const y of [b,d])
+        marks+=`<circle cx="${x}" cy="${y}" r="2.6" fill="#ffdc85" stroke="#523b19" stroke-width=".6"/>`;
+    }
+    $('#selection').innerHTML=marks;
+    $('header span').textContent=rows.length+' / 64';
+    fields.forEach((f,i)=>{f.disabled=!rows[index]; f.value=rows[index]?.[i]??'';});
+  }
+  function refresh(){
+    drag=null;
+    press('#draw',drawing); press('#edit',!drawing);
+    $('#pick').innerHTML='<option value="-1">选矩形</option>'+data.map((_,i)=>`<option value="${i}">矩形 ${i+1}</option>`).join('');
+    $('#pick').value=selected;
+    $('#del').disabled=$('form button').disabled=selected<0;
+    $('#undo').disabled=!history.length;
+    $('#clear').disabled=!data.length;
+    $('#hint').textContent=drawing?'拖动绘制矩形，重叠区域取并集。':'拖动矩形移动，拖动角点缩放。可用列表选择重叠矩形。';
+    render();
+  }
+  function commit(rows,index,save=true){
+    const changed=JSON.stringify(rows)!==JSON.stringify(data);
+    if(changed && save){
+      history.push([data,selected]);
+      if(history.length>100) history.shift();
+    }
+    data=rows; selected=index; refresh();
+    if(changed) api.change();
+  }
+  function grid(){
+    const n=+$('#step').value;
+    $('#mesh').setAttribute('width',n); $('#mesh').setAttribute('height',n);
+    $('#mesh path').setAttribute('d',enabled('#grid')?`M0 ${n}V0H${n}`:'');
+  }
+  $('#step').onchange=grid;
+  for(const id of ['#grid','#snap']) $(id).onclick=()=>{press(id,!enabled(id));grid();};
+  $('#draw').onclick=()=>{drawing=true;selected=-1;refresh();};
+  $('#edit').onclick=()=>{drawing=false;refresh();};
+  $('#pick').onchange=e=>{selected=+e.target.value;drawing=false;refresh();};
+  $('#clear').onclick=()=>commit([],-1);
+  $('#demo').onclick=()=>commit(sample,-1);
+  $('#del').onclick=()=>commit(data.filter((_,i)=>i!==selected),-1);
+  $('#undo').onclick=()=>{if(history.length) commit(...history.pop(),false);};
+  $('form').onsubmit=e=>{
+    e.preventDefault();
+    const r=fields.map(f=>f.valueAsNumber);
+    if(!valid(r)){ $('#hint').textContent='宽高须大于 0，所有边须在 ±128 nm 内。';return; }
+    const rows=data.slice(); rows[selected]=r; commit(rows,selected);
+  };
+  function point(e){
+    const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    return [clamp(p.x,-128,128),clamp(-p.y,-128,128)];
+  }
+  svg.onpointerdown=e=>{
+    if(drag || e.button!==0 || !e.isPrimary) return;
+    svg.focus({preventScroll:true});
+    const [x,y]=point(e);
+    let kind='draw', a=snap(x), b=snap(y);
+    if(drawing){
+      if(data.length>=64){$('#hint').textContent='已达 64 个矩形上限。';return;}
+    }else{
+      kind='move';
+      if(data[selected]){
+        const [l,m,r,t]=corners(data[selected]);
+        const radius=(e.pointerType==='touch'?15:8)*256/svg.getBoundingClientRect().width;
+        const u=x<data[selected][0]?l:r, v=y<data[selected][1]?m:t;
+        if(Math.hypot(x-u,y-v)<=Math.min(radius,Math.hypot(r-l,t-m)*.42)){
+          kind='resize'; a=u===l?r:l; b=v===m?t:m;
+        }
+      }
+      if(kind==='move'){
+        const hit=([cx,cy,w,h])=>Math.abs(x-cx)<=w/2 && Math.abs(y-cy)<=h/2;
+        if(selected<0 || !hit(data[selected])){
+          selected=data.length-1;
+          while(selected>=0 && !hit(data[selected])) selected--;
+        }
+        refresh();
+        if(selected<0)return;
+      }
+    }
+    svg.setPointerCapture(e.pointerId);
+    drag={id:e.pointerId,kind,x,y,a,b,index:drawing?data.length:selected};
+  };
+  svg.onpointermove=e=>{
+    const [x,y]=point(e);
+    $('output').textContent=`X ${+snap(x).toFixed(2)}  Y ${+snap(y).toFixed(2)}`;
+    if(!drag || e.pointerId!==drag.id)return;
+    const {kind,index,a,b}=drag;
+    let rect;
+    if(kind==='move'){
+      const [cx,cy,w,h]=data[index];
+      rect=[clamp(cx+snap(x-drag.x),w/2-128,128-w/2),clamp(cy+snap(y-drag.y),h/2-128,128-h/2),w,h];
+    }else rect=rectangle(a,b,snap(x),snap(y));
+    drag.rows=data.slice();
+    if(valid(rect))drag.rows[index]=rect;
+    render(drag.rows,index);
+  };
+  svg.onpointerup=e=>{
+    if(drag?.id!==e.pointerId)return;
+    if(!xyMoved(e)){refresh();return;}
+    svg.onpointermove(e);
+    if(drag.rows?.[drag.index])commit(drag.rows,drag.index);
+    else refresh();
+  };
+  function xyMoved(e){
+    const [x,y]=point(e);
+    return x!==drag.x || y!==drag.y;
+  }
+  svg.onlostpointercapture=svg.onpointercancel=e=>{if(drag?.id===e.pointerId)refresh();};
+  svg.onkeydown=e=>{
+    if(e.key==='Escape')refresh();
+    if(e.key==='Delete' || e.key==='Backspace'){e.preventDefault();$('#del').click();}
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('#undo').click();}
+  };
+  grid();refresh();
+  return {
+    get(){return data.map(r=>r.slice());},
+    set(rects){
+      if(!Array.isArray(rects)||rects.length>64||![...rects].every(valid))
+        throw new RangeError('需要最多 64 个 [x,y,w,h]，宽高为正且边界在 ±128 nm 内');
+      commit(rects.map(r=>r.slice()),-1);
+    }
+  };
+}
+
+// Classic script. Coordinates are pupil radii, +sy points up.
+function fly73(root, api) {
+  const host = document.createElement('div');
+  const ui = host.attachShadow({mode:'open'});
+  root.replaceChildren(host);
+  const grid = [];
+  for (let y=-5; y<=5; y++) for (let x=-5; x<=5; x++)
+    if (x*x+y*y<=25) grid.push([x/5,y/5,1]);
+  const presets = {
+    '四极': grid.filter(([x,y])=>Math.abs(x)===.6 && Math.abs(y)===.6),
+    '中心': [[0,0,1]],
+    '水平双极': [[-.8,0,1],[.8,0,1]],
+    '垂直双极': [[0,.8,1],[0,-.8,1]],
+    '环形': grid.filter(([x,y])=>Math.abs(Math.hypot(x,y)-.8)<.09),
+    '圆盘': grid.filter(([x,y])=>Math.hypot(x,y)<=.61),
+    '全开': grid
+  };
+  ui.innerHTML = `
+    <style>
+    section{font:14px/1.55 system-ui,sans-serif;color:#173349;background:#f4f8fc;
+      padding:14px;border:1px solid #cedee9;border-radius:16px;display:grid;gap:10px;min-width:0}
+    header,nav,footer,label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    header{justify-content:space-between;font-size:16px}
+    output{color:#00746f;font:600 13px system-ui}
+    button,select{font:inherit;color:inherit;background:white;border:1px solid #bdd0dd;
+      border-radius:8px;padding:5px 9px;cursor:pointer;max-width:100%}
+    button:hover{border-color:#007c79}
+    button[aria-pressed=true]{background:#006e70;color:white;border-color:transparent}
+    svg{display:block;width:100%;max-width:390px;margin:auto;touch-action:none;cursor:crosshair;
+      user-select:none;background:#0b2033;border-radius:12px}
+    select,input{min-width:0;flex:1;accent-color:#007c79}
+    small,details{font-size:13px;color:#406076}
+    summary{cursor:pointer;font-weight:600}
+    </style>
+    <section>
+    <header><strong>复眼照明</strong><output></output></header>
+    <nav aria-label="照明预设"></nav>
+    <svg viewBox="-125 -125 250 250" aria-label="光瞳阵列，拖动绘制，右键擦除">
+      <circle r="100" fill="#102d45" stroke="#709bb7"/>
+      <circle r="50" fill="none" stroke="#466782" stroke-dasharray="2 3"/>
+      <path d="M-112 0H112 M0 -112V112" stroke="#466782"/>
+      <g fill="#bed9e9" font-size="9"><text x="108" y="-5">sx</text><text x="5" y="-111">sy</text></g>
+      ${grid.map(([x,y])=>`<circle cx="${100*x}" cy="${-100*y}" r="6" fill="#254763" stroke="#436681"/>`).join('')}
+      <g id="points"></g>
+    </svg>
+    <footer><button type="button">点亮</button><button type="button">擦除</button>
+    <button type="button">选极点</button><button type="button">清空</button></footer>
+    <small>拖动画笔，右键擦除。亮度表示相对权重，金圈标出当前极点。</small>
+    <label>极点<select></select></label>
+    <label>剂量占比<input type="range" min="0.1" max="99.9" step="0.1"><b></b></label>
+    <details open><summary>照明如何影响成像？</summary>
+    圆心对应正入射，离中心越远，照明越倾斜。半径 σ = √(sx² + sy²)，外圈为 σ = 1。
+    各极点互不相干，像面强度按剂量占比相加。水平双极常用于竖直线条，垂直双极用于水平线条。
+    四极兼顾两个方向，环形覆盖更多方位。最佳半径取决于图形周期、波长和数值孔径。
+    </details></section>`;
+  const q = s=>ui.querySelector(s);
+  const svg=q('svg'), list=q('select'), slider=q('input');
+  const buttons=[...ui.querySelectorAll('footer button')];
+  let points=[], current=-1, mode=0;
+  const get=()=>points.map(p=>p.slice());
+  function render(notify=false) {
+    const peak=Math.max(0,...points.map(p=>p[2]));
+    q('output').textContent=points.length+' / 81 极点';
+    q('#points').innerHTML=points.map(([x,y,w],i)=>
+      `<circle cx="${100*x}" cy="${-100*y}" r="7" fill="#40f5da" fill-opacity="${.24+.76*w/peak}" stroke="${i===current?'#ffd16c':'#80ece4'}" stroke-width="${i===current?2:1}"/>`).join('');
+    list.replaceChildren(...points.map(([x,y],i)=>new Option(
+      `${i+1}　(${x.toFixed(3)}, ${y.toFixed(3)})`,i)));
+    list.selectedIndex=current;
+    list.disabled=!points.length;
+    slider.disabled=points.length<2;
+    const pct=100*(points[current]?.[2]||0);
+    slider.value=pct;
+    q('b').textContent=pct.toFixed(1)+'%';
+    if(notify) api?.change?.();
+  }
+  function normalize(){
+    const max=Math.max(...points.map(p=>p[2]));
+    const sum=points.reduce((s,p)=>s+p[2]/max,0);
+    for(const p of points) p[2]=Math.max(Number.MIN_VALUE,p[2]/max/sum);
+  }
+  function set(array, notify=true){
+    points=[];
+    for(const p of array||[]){
+      if(!p || ![p[0],p[1],p[2]].every(Number.isFinite) ||
+         Math.hypot(p[0],p[1])>1+1e-12 || p[2]<=0) continue;
+      points.push([p[0],p[1],p[2]]);
+      if(points.length===81) break;
+    }
+    normalize();
+    current=points.length?0:-1;
+    render(notify);
+  }
+  function choose(i){
+    mode=i;
+    buttons.slice(0,3).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  }
+  for(const [name,a] of Object.entries(presets)){
+    const b=document.createElement('button');
+    b.type='button'; b.textContent=name;
+    b.onclick=()=>{choose(0);set(a)};
+    q('nav').append(b);
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>{choose(i%3);if(i===3)set([])});
+  list.onchange=()=>{current=list.selectedIndex;render()};
+  slider.oninput=()=>{
+    const w=slider.valueAsNumber/100;
+    const rest=points.reduce((s,p,i)=>s+(i===current?0:p[2]),0);
+    points.forEach((p,i)=>p[2]=i===current?w:Math.max(Number.MIN_VALUE,p[2]/rest*(1-w)));
+    render(true);
+  };
+  let pointer=null, tool, last;
+  function paint(x,y){
+    let hit=-1, distance=.14;
+    points.forEach(([a,b],i)=>{
+      const d=Math.hypot(x-a,y-b);
+      if(d<distance){hit=i;distance=d}
+    });
+    if(tool===0){
+      const a=Math.round(x*5), b=Math.round(y*5);
+      if(a*a+b*b>25)return;
+      hit=points.findIndex(p=>p[0]===a/5 && p[1]===b/5);
+      if(hit<0){
+        if(points.length>=81)return;
+        points.push([a/5,b/5,1/(points.length||1)]);
+        current=points.length-1;
+        normalize();render(true);return;
+      }
+    }
+    if(hit<0)return;
+    if(tool===1){
+      points.splice(hit,1);current=Math.min(hit,points.length-1);
+      normalize();render(true);
+    }else if(current!==hit){current=hit;render()}
+  }
+  function move(e){
+    if(pointer!==e.pointerId)return;
+    const r=svg.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width*2.5-1.25;
+    const y=1.25-(e.clientY-r.top)/r.height*2.5;
+    const [a,b]=last||[x,y];
+    const n=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)*12));
+    for(let i=1;i<=n;i++)paint(a+(x-a)*i/n,b+(y-b)*i/n);
+    last=[x,y];
+  }
+  svg.oncontextmenu=e=>e.preventDefault();
+  svg.onpointerdown=e=>{
+    if(pointer!==null)return;
+    pointer=e.pointerId;tool=e.button===2?1:mode;last=null;
+    svg.setPointerCapture(pointer);move(e);
+  };
+  svg.onpointermove=move;
+  svg.onlostpointercapture=svg.onpointercancel=svg.onpointerup=e=>{
+    if(pointer===e.pointerId)pointer=null;
+  };
+  choose(0);set(presets['四极'],false);
+  return {get,set:array=>set(array)};
+}
+
+// Minimize squared hinge loss on the probability simplex.
+function solve73(responses,target,initial,threshold,steps=80){
+  const n=responses.length,m=target.length;
+  if(!n)return [];
+  if(!Number.isFinite(threshold)||responses.some(r=>r.length!==m))
+    throw new RangeError('Invalid threshold or response size');
+  let w=Array.from({length:n},(_,i)=>Number.isFinite(initial?.[i])?Math.max(0,initial[i]):0);
+  const peak=Math.max(...w);
+  const sum=peak?w.reduce((s,v)=>s+v/peak,0):0;
+  w=w.map(v=>sum?v/peak/sum:1/n);
+  if(!m||n===1||!Number.isFinite(steps))return w;
+  const residual=new Float64Array(m);
+  const margin=.01;
+  function loss(weights){
+    residual.fill(0);
+    for(let j=0;j<n;j++){
+      const r=responses[j],v=weights[j];
+      if(v)for(let k=0;k<m;k++)residual[k]+=v*r[k];
+    }
+    let total=0;
+    for(let k=0;k<m;k++){
+      const d=residual[k]-threshold;
+      const error=target[k]?Math.min(0,d-margin):Math.max(0,d+margin);
+      residual[k]=error;total+=error*error;
+    }
+    return total/2;
+  }
+  function project(v){
+    const sorted=v.slice().sort((a,b)=>b-a);
+    let offset=0,s=-1;
+    for(let i=0;i<n;i++){
+      s+=sorted[i];
+      if(sorted[i]>s/(i+1))offset=s/(i+1);
+      else break;
+    }
+    return v.map(x=>Math.max(0,x-offset));
+  }
+  let value=loss(w),rate=1/m;
+  for(let t=0;t<Math.floor(steps)&&value>0;t++){
+    const g=w.map((_,j)=>{
+      let dot=0;
+      const r=responses[j];
+      for(let k=0;k<m;k++)dot+=r[k]*residual[k];
+      return dot;
+    });
+    let accepted=false;
+    for(let trial=0;trial<40;trial++,rate*=.5){
+      const next=project(w.map((v,j)=>v-rate*g[j]));
+      const slope=next.reduce((s,v,j)=>s+(v-w[j])*g[j],0);
+      if(slope>=0)return w;
+      const f=loss(next);
+      if(f<=value+.1*slope){
+        w=next;value=f;rate*=1.6;accepted=true;break;
+      }
+    }
+    if(!accepted)break;
+  }
+  return w;
+}
+
+/**
+ * Deterministic black-box OPC. Coordinates and distances are in wafer nm.
+ * history contains the initial loss and the best loss after each attempted round.
+ * Keep all optimizer helpers local for worker serialization.
+ */
+function opc73(rects, evaluate, opts = {}) {
+  const { steps = 8, step = 2, budget = 256, split = false, min = 1 } = opts;
+  if (!Array.isArray(rects) || typeof evaluate !== 'function')
+    throw new TypeError('Expected an array of rectangles and a synchronous evaluator');
+  if (!Number.isSafeInteger(steps) || steps < 0 ||
+      !Number.isSafeInteger(budget) || budget < 1 ||
+      !Number.isFinite(step) || step <= 0 || typeof split !== 'boolean' ||
+      !Number.isFinite(min) || min <= 0 || min > 256)
+    throw new RangeError('Invalid OPC options: steps >= 0, budget >= 1, step > 0, 0 < min <= 256');
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  // Fit the initial layout once. Never mutate caller-owned arrays.
+  let best = Array.from(rects, r => {
+    if (!Array.isArray(r) || r.length !== 4 || !Array.from(r).every(Number.isFinite) ||
+        r[2] <= 0 || r[3] <= 0) throw new TypeError('Expected finite [x,y,w,h] with positive sizes');
+    const w = clamp(r[2], min, 256), h = clamp(r[3], min, 256);
+    return [clamp(r[0], -128+w/2, 128-w/2), clamp(r[1], -128+h/2, 128-h/2), w, h];
+  });
+  let calls = 0;
+  function score(layout) {
+    calls++;
+    const value = evaluate(layout.map(r => r.slice()));
+    if (!Number.isFinite(value)) throw new TypeError('evaluate must return a finite number synchronously');
+    return value;
+  }
+  let loss = score(best);
+  const history = [loss];
+  let delta = Math.min(step, 256);
+  // Each original rectangle may be divided once. Remember which axis
+  // holds the shared seam so later moves cannot open a gap there.
+  let seams = best.map(() => 0);
+  function move(r, axis, side, distance) {
+    const size = axis + 2;
+    const fixed = r[axis] - side * r[size] / 2;
+    const width = clamp(r[size] + distance, min, 128 - side * fixed);
+    if (width === r[size]) return null;
+    const out = r.slice();
+    out[size] = width;
+    out[axis] = clamp(fixed + side * width / 2, -128 + width / 2, 128 - width / 2);
+    return out;
+  }
+
+  for (let round = 0; round < steps && calls < budget && best.length && delta > 0; round++) {
+    const before = loss;
+    const count = best.length;
+    // Visit the same edge on every feature before moving to the next edge.
+    // Compare both directions from the same base and retain only improvements.
+    for (let pass = 0; pass < (split ? 2 : 1) && calls < budget; pass++) {
+      for (let k = 0; k < 4 && calls < budget; k++) {
+        const edge = (k + round) % 4;
+        const axis = edge >> 1, side = edge % 2 ? 1 : -1;
+        for (let j = 0; j < count && calls < budget; j++) {
+          const i = (j + round) % count;
+          const base = best, r = base[i];
+          const seam = side * (axis + 1);
+          if (seams[i] === seam || (pass && seams[i])) continue;
+          let pieces = [r];
+          const cross = 1 - axis;
+          if (pass) {
+            const half = r[cross + 2] / 2;
+            if (half < min) continue;
+            pieces = [-1, 1].map(sign => {
+              const p = r.slice();
+              p[cross] += sign * half / 2;
+              p[cross + 2] = half;
+              return p;
+            });
+          }
+          for (let p = 0; p < pieces.length && calls < budget; p++) {
+            for (const sign of [1, -1]) {
+              if (calls >= budget) break;
+              const changed = move(pieces[p], axis, side, sign * delta);
+              if (!changed) continue;
+              const trial = base.slice();
+              trial[i] = p === 0 ? changed : pieces[0];
+              if (pass) trial.push(p === 1 ? changed : pieces[1]);
+              const value = score(trial);
+              if (value < loss) {
+                best = trial;
+                loss = value;
+              }
+            }
+          }
+          if (pass && best !== base) {
+            seams[i] = cross + 1;
+            seams.push(-(cross + 1));
+          }
+        }
+      }
+    }
+    history.push(loss);
+    if (loss === before) delta /= 2;
+  }
+  return { rects: best, loss, history };
+}
+
+function opcInfo73(root) {
+  const host = root.ownerDocument.createElement('div');
+  const panel = host.attachShadow({ mode: 'open' });
+  panel.innerHTML = `
+    <style>
+      :host { display:block; color:inherit; }
+      article { font: 15px/1.7 system-ui,sans-serif; padding:1em 1.2em;
+        border:1px solid #8294aa66; border-radius:12px; overflow-wrap:anywhere }
+      h2,h3 { line-height:1.4; margin:1em 0 .35em; font-size:1.06em }
+      h2 { margin-top:0; font-size:1.24em }
+      p,ul { margin:.45em 0 } ul { padding-left:1.35em }
+      code { font: .94em monospace; background:#8294aa22; padding:.12em .28em }
+    </style>
+    <article lang="zh-CN">
+      <h2>光学邻近效应校正（OPC）</h2>
+      <p>曝光时，相邻图形会互相影响，印出的轮廓可能缩短或变宽。优化器试着移动掩模边缘，让模拟结果更接近目标。目标和成像模型由你提供的评分函数决定。</p>
+      <h3>坐标与评分</h3>
+      <p><code>opc73(rects, evaluate, opts)</code> 接收矩形数组。每项为 <code>[中心 x, 中心 y, 宽, 高]</code>，单位均为晶圆上的 nm。原点在视野中央，向右为正 X，向上为正 Y，两轴范围均为 −128 到 128。</p>
+      <p>初始宽高会限制在最小尺寸与 256 之间，再将中心移入可容纳整个矩形的位置。<code>evaluate(rects)</code> 每次同步返回一个有限数值，越小越好。例如，计算预测图形与目标图形不重合的面积。请始终使用同一目标。</p>
+      <h3>怎样移动边缘？</h3>
+      <p>例如，中心在原点、宽 20 的矩形，左右边分别在 −10 和 10。右边向外移 2 后，左边保持不变，宽变为 22，中心移到 x = 1。优化器逐边试探向外和向内两个方向，只保留损失下降的结果。整轮没有改善时，下一轮步长减半。</p>
+      <p>开启分段后，每轮先尝试整条边，再尝试只移动半条边。例如只加宽上半部，可以补偿局部收缩。只有评分改善才保留分段。每个原始矩形最多等分一次，接缝位置固定，两个子矩形都要满足最小尺寸。</p>
+      <h3>参数与计算量</h3>
+      <ul>
+        <li><code>steps = 8</code> 最多迭代轮数，设为 0 只评初始布局。</li>
+        <li><code>step = 2</code> 初始步长，单位 nm。较大的值有利于快速移动，较小的值适合微调。</li>
+        <li><code>budget = 256</code> 评价次数上限，至少为 1，包含首次评分。用完立即返回。未分段时每个矩形每轮最多评价 8 次。</li>
+        <li><code>split = false</code> 设为 true 允许局部调整，会增加试算次数。</li>
+        <li><code>min = 1</code> 每个矩形的最小宽和高，单位 nm，取值大于 0 且不超过 256。</li>
+      </ul>
+      <h3>怎样看结果？</h3>
+      <p><code>rects</code> 是找到的最佳布局，<code>loss</code> 是对应损失。<code>history</code> 首项是初始损失，之后每轮记录一次当前最佳损失，包括预算用尽的最后一轮。曲线持平说明这轮没有找到更好的移动。</p>
+      <p>搜索可能停在局部最优。最小尺寸只约束单个矩形。若还需控制图形间距或重叠，请在评分中加入相应惩罚。</p>
+    </article>`;
+  root.replaceChildren(host);
+  return host;
+}
+
+function compute73({c,rects,source,mode,opts}){
+ const PI=Math.PI,T=2*PI,abs=Math.abs,cos=Math.cos,sin=Math.sin,exp=Math.exp,arr=n=>new Float64Array(n)
+ const D=384,F=D*c.na/c.lambda,N=Math.max(c.fine?256:128,2**Math.ceil(Math.log2(4*F+2))),L=N*N,h=N/2
+ if(N>256||source.length*F*F>36000)throw Error('计算量过大，请减少复眼单元或降低 NA。')
+  function transform(N){
+ const h=N/2,C=arr(N),S=arr(N),rev=arr(N)
+ for(let i=0;i<N;i++){C[i]=cos(T*i/N);S[i]=sin(T*i/N);rev[i]=(rev[i>>1]>>1)|((i&1)*h)}
+ return function fft(a,b,dir){
+ for(let st=1;st<=N;st*=N)for(let t=0;t<N;t++){
+ let off=st===1?N*t:t
+ for(let i=0;i<N;i++)if(rev[i]>i){let j=off+i*st,k=off+rev[i]*st,x=a[j],y=b[j];a[j]=a[k];b[j]=b[k];a[k]=x;b[k]=y}
+ for(let m=1;m<N;m*=2)for(let i=0;i<N;i+=m*2)for(let j=0;j<m;j++){
+ let q=j*N/(2*m),l=off+(i+j)*st,r=l+m*st,u=C[q],v=dir*S[q],x=u*a[r]-v*b[r],y=u*b[r]+v*a[r]
+ a[r]=a[l]-x;b[r]=b[l]-y;a[l]+=x;b[l]+=y
+ }}}
+ }
+ function basis(n,m,x,y){
+ let k=abs(m),d=(n-k)/2,t=2*(x*x+y*y)-1,p=1,q=((k+2)*t-k)/2
+ for(let j=2;j<=d;j++){let h=2*j+k,w=((h-1)*(h*(h-2)*t-k*k)*q-2*(j-1)*(j+k-1)*h*p)/(2*j*(j+k)*(h-2));p=q;q=w}
+ return Math.sqrt((m?2:1)*(n+1))*(d?q:1)*Math.hypot(x,y)**k*(m<0?sin(m*-Math.atan2(y,x)):cos(m*Math.atan2(y,x)))
+ }
+ const pol=c.pol||'scalar',channels=pol==='scalar'?1:pol==='unpol'?6:3
+ function rotate(x,y){
+ if(channels===1)return [1]
+ const u=c.na*x,v=c.na*y,q=1/(1+Math.sqrt(Math.max(0,1-u*u-v*v)))
+ const X=[1-u*u*q,-u*v*q,-u],Y=[-u*v*q,1-v*v*q,-v]
+ return pol==='unpol'?X.concat(Y).map(x=>x*Math.SQRT1_2):pol==='x'?X:Y
+ }
+
+ const fft=transform(N),A=arr(L),B=arr(L),C=arr(L),S=arr(L)
+ const W=c.fields.reduce((s,f)=>s+f.w,0),theta=c.threshold/c.E
+ const beams=source.flatMap(([x,y],index)=>{
+ const r=opts.radius*Math.SQRT1_2
+ const dirs=r?[[x+r,y],[x-r,y],[x,y+r],[x,y-r]].filter(([a,b])=>a*a+b*b<=1+1e-12):[[x,y]]
+ return dirs.map(([sx,sy])=>({sx,sy,index,frac:1/dirs.length}))
+ })
+ if(beams.length*F*F>48000)throw Error('请减少复眼单元数或缩小单元半径至零。')
+ const paths=beams.map(({sx,sy})=>{
+ const list=[]
+ for(let j=Math.ceil((-1-sy)*F);j<=(-sy+1)*F;j++)for(let i=Math.ceil((-1-sx)*F);i<=(1-sx)*F;i++){
+ let x=sx+i/F,y=sy+j/F,r=x*x+y*y
+ if(r>1+1e-10)continue
+ const amp=1-(1-c.edge/100)*(c.apo==='x'?x*x:c.apo==='y'?y*y:r)
+ const Z=c.modes.map(([n,m])=>basis(n,m,x,y)),vec=rotate(x,y),def=T/c.lambda*(Math.sqrt(1-c.na*c.na*r)-1)
+ const phases=c.fields.map(f=>{
+ const phi=T/c.lambda*Z.reduce((s,t,k)=>s+t*f.a[k],0)+def*(c.focus+f.pos*c.tilt)+T*f.pos*(i*c.driftX+j*c.driftY)/D
+ return [cos(phi)*amp,sin(phi)*amp]})
+ list.push({k:(i+N)%N+N*((j+N)%N),vec,phases})
+ }
+ return list
+ })
+ const filter=arr(L),q=arr(L),target=arr(L),inside=[]
+ for(let k=0;k<L;k++){
+ const x=k%N,y=Math.floor(k/N),u=Math.min(x,N-x),v=Math.min(y,N-y),b=2*PI*PI/(D*D),s=b*(u*u+v*v)
+ filter[k]=(1+c.flare/100*((1-c.wing/100)*exp(-s*c.halo**2)+c.wing/100*exp(-s*c.halo2**2)-1)+c.oob/100*c.sens*(c.ghost/100*exp(-s*c.blur**2)+(k===0?1-c.ghost/100:0)))*exp(-s*c.diff**2-b*((u*c.jx)**2+(v*c.jy)**2))/L
+ let X=(x-h)*D/N,Y=(y-h)*D/N
+ if(abs(X)<128&&abs(Y)<128){inside.push(k);target[k]=+rects.some(([a,b,w,l])=>abs(X-a)<=w/2&&abs(Y-b)<=l/2)}
+ }
+ const axis=c.axis==='y',left=c.height*Math.tan(c.alpha*PI/180)/c.mag,right=c.height*Math.tan(c.beta*PI/180)/c.mag
+ const sinc=x=>abs(x)<1e-10?1:sin(PI*x)/(PI*x)
+ function mask(rs){
+ C.fill(0);S.fill(0)
+ const boxes=rs.map(([x,y,w,l])=>axis?[y,x,l,w]:[x,y,w,l])
+ const cuts=[...new Set(boxes.flatMap(([x,y,w,l])=>[y-l/2,y+l/2]))].sort((a,b)=>a-b)
+ for(let t=1;t<cuts.length;t++){
+ let y=(cuts[t-1]+cuts[t])/2,l=cuts[t]-cuts[t-1],runs=[]
+ for(const [a,b,w,d] of boxes.filter(e=>abs(e[1]-y)<e[3]/2).sort((a,b)=>a[0]-a[2]/2-b[0]+b[2]/2)){
+ let last=runs.at(-1)
+ if(last&&last[1]>=a-w/2-1e-9)last[1]=Math.max(last[1],a+w/2)
+ else runs.push([a-w/2,a+w/2])
+ }
+ for(let [u,v] of runs){
+ let w=v-u-left-right,x=(u+v+left-right)/2
+ if(w<=0)continue
+ for(let i=-Math.floor(2*F);i<=2*F;i++)for(let j=-Math.floor(2*F);j<=2*F;j++){
+ let k=axis?(j+N)%N+N*((i+N)%N):(i+N)%N+N*((j+N)%N)
+ let a=w*l/(D*D)*sinc(i*w/D)*sinc(j*l/D),p=T*(i*x+j*y)/D+PI*(i+j)
+ C[k]+=a*cos(p);S[k]+=a*sin(p)
+ }
+ }
+ }
+ }
+ function response(weights){
+ q.fill(0)
+ paths.forEach((list,j)=>{
+ const beam=beams[j];if(!weights[beam.index])return
+ c.fields.forEach((f,m)=>{
+ if(!f.w)return
+ for(let p=0;p<channels;p++){
+ A.fill(0);B.fill(0)
+ for(const {k,vec,phases} of list){
+ const [a,b]=phases[m]
+ A[k]=(C[k]*a-S[k]*b)*vec[p];B[k]=(C[k]*b+S[k]*a)*vec[p]
+ }
+ fft(A,B,-1)
+ let w=weights[beam.index]*beam.frac*f.w/W
+ for(let k=0;k<L;k++)q[k]+=w*(A[k]**2+B[k]**2)
+ }
+ })
+ })
+ B.fill(0);fft(q,B,-1)
+ for(let k=0;k<L;k++){q[k]*=filter[k];B[k]*=filter[k]}
+ fft(q,B,1);return q.slice()
+ }
+ function metric(a){
+ let error=0,area=0,loss=0
+ for(const k of inside){
+ const t=target[k],v=(a[k]-theta)/theta
+ error+=+(t!==(+(v>=0)));area+=t
+ loss+=(1/(1+exp(-7*v))-t)**2
+ }
+ return {loss:loss/inside.length,error:error*(D/N)**2,area:area*(D/N)**2}
+ }
+ let weights=source.map(p=>p[2]/source.reduce((s,a)=>s+a[2],0)),rs=rects
+ mask(rs)
+ const before=response(weights),history=[metric(before)]
+ for(let r=0;r<(mode==='both'?opts.rounds:1)&&mode!=='preview';r++){
+ if(mode!=='opc'){
+ mask(rs)
+ const resp=source.map((_,j)=>response(source.map((_,i)=>+(i===j))))
+ const trial=solve73(resp.map(a=>Float64Array.from(inside,k=>a[k])),Float64Array.from(inside,k=>target[k]),weights.slice(),theta,80)
+ let best=metric(response(weights)).loss,old=weights
+ for(const t of [1,.5,.25,.1]){
+ const w=old.map((x,i)=>x*(1-t)+trial[i]*t),loss=metric(response(w)).loss
+ if(loss<best){weights=w;best=loss}
+ }
+ }
+ if(mode!=='source'){
+ let n=0
+ const baseline=metric(response(weights)).loss;const opt=opc73(rs,a=>{mask(a);if(++n%5===0)postMessage({progress:'第 '+(r+1)+' 轮 · 已评估 '+n+' 组边缘位置'});return metric(response(weights)).loss},{...opts,split:opts.split&&r===0})
+ if(opt.loss<=baseline)rs=opt.rects
+ }
+ mask(rs);history.push(metric(response(weights)))
+ }
+ const after=response(weights)
+ return {rs,weights,before,after,N,D,theta,history,final:metric(after)}
+}
+
+const id73=k=>document.getElementById(k+'73'),st73=id73('status'),buttons73=[id73('use'),id73('save')]
+let worker73
+function invalidate73(){
+ worker73?.terminate();worker73=null
+ st73.textContent='参数已变，请重新曝光。';buttons73.forEach(b=>b.disabled=true)
+ id73('maps').replaceChildren();id73('report').replaceChildren()
+}
+const board73=cad73(id73('cad'),{change:invalidate73}),light73=fly73(id73('fly'),{change:invalidate73})
+opcInfo73(id73('opcInfo'))
+const opts73=[...id73('opts').querySelectorAll('input')]
+function config73(){
+ return {rects:board73.get(),source:light73.get(),options:opts73.map(e=>e.type==='checkbox'?e.checked:e.value)}
+}
+function validate73(v){
+ if(!v)return
+ const ok=(a,n,l,test)=>Array.isArray(a)&&a.length<=l&&a.every(r=>Array.isArray(r)&&r.length===n&&r.every(Number.isFinite)&&test(...r))
+ if(!ok(v.rects,4,64,(x,y,w,h)=>w>0&&h>0&&Math.abs(x)+w/2<=128&&Math.abs(y)+h/2<=128)||!ok(v.source,3,81,(x,y,w)=>Math.hypot(x,y)<=1+1e-12&&w>0)||!Array.isArray(v.options)||v.options.length!==7||!opts73.every((e,i)=>{let a=e.cloneNode();a.value=v.options[i];return i===5?typeof v.options[i]==='boolean':typeof v.options[i]==='string'&&a.value&&a.validity.valid}))throw Error('请检查自绘版图、光源或优化参数。')
+}
+function restore73(v){
+ if(!v)return
+ board73.set(v.rects);light73.set(v.source);opts73.forEach((e,i)=>i===5?e.checked=v.options[i]:e.value=v.options[i]);invalidate73()
+}
+form.addEventListener('input',invalidate73)
+id73('opts').oninput=invalidate73
+id73('stop').onclick=()=>{if(worker73){invalidate73();st73.textContent='已停止。'}}
+id73('back').onclick=()=>tools72.scrollIntoView({block:'center'})
+bar72.append(btn72('自绘版图 · SMO / OPC ↓',()=>id73('custom').scrollIntoView()))
+function render73(r,input){
+ let {N,D,before,after,theta,rs,history,weights,final}=r
+ const points=input.source.map(([x,y],i)=>[x,y,weights[i]]).filter(p=>p[2]>0)
+ const start=history[0],f=v=>v.toFixed(4)
+ st73.textContent='错印面积 '+start.error.toFixed(1)+' → '+final.error.toFixed(1)+' nm²　·　平滑损失 '+f(start.loss)+' → '+f(final.loss)+'　·　网格 '+(D/N).toFixed(2)+' nm　·　焦面 '+input.c.focus+' nm　·　剂量 '+input.c.E.toFixed(2)+' mJ/cm²'
+ const maps=id73('maps')
+ maps.replaceChildren()
+ for(const [label,data] of [['原始显影',before],['校正掩模',rs],['校正后胶内剂量',after],['校正后显影',after]]){
+ const cell=document.createElement('figure'),canvas=document.createElement('canvas'),n=768
+ canvas.width=canvas.height=n;const g=canvas.getContext('2d')
+ g.fillStyle='#081e2a';g.fillRect(0,0,n,n);g.fillStyle='#67dfcb'
+ if(data===rs){for(const [x,y,w,h] of rs)g.fillRect(384+3*(x-w/2),384-3*(y+h/2),3*w,3*h)}
+ else{
+ const im=g.createImageData(n,n),a=im.data
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+ let x=N/2+(i+.5-384)/3*N/D,y=N/2-(j+.5-384)/3*N/D,k=Math.floor(x)+N*Math.floor(y),u=x%1,v=y%1
+ const I=(1-v)*((1-u)*data[k]+u*data[k+1])+v*((1-u)*data[k+N]+u*data[k+N+1])
+ const t=label.includes('剂量')?Math.min(1,Math.sqrt(Math.max(0,I/(2*theta)))):+(I>=theta),b=(i+n*j)*4
+ a[b]=8+112*t;a[b+1]=30+199*t;a[b+2]=42+169*t;a[b+3]=255
+ }
+ g.putImageData(im,0,0)
+ }
+ g.strokeStyle='#ffba55';g.lineWidth=2;g.setLineDash([9,6])
+ for(const [x,y,w,h] of input.rects)g.strokeRect(384+3*(x-w/2),384-3*(y+h/2),3*w,3*h)
+ cell.append(label,canvas);maps.append(cell)
+ window.zoom73(canvas)
+ }
+ id73('report').textContent='橙色虚线标出原始矩形。青色为开口，剂量图亮度按平方根映射，达到两倍阈值时饱和。各轮损失 '+history.map(a=>a.loss.toFixed(6)).join(' → ')+'。照明权重（X, Y） '+points.map(([x,y,w])=>'('+x.toFixed(2)+', '+y.toFixed(2)+') '+(100*w).toFixed(2)+'%').join('　')
+ buttons73.forEach(b=>b.disabled=false)
+ id73('use').onclick=()=>light73.set(points)
+ id73('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.download='SMO-OPC-result.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({input,correctedMask:rs,source:points,history,final},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+ }
+}
+for(const b of id73('custom').querySelectorAll('[data-run]'))b.onclick=()=>{
+ try{
+ const c=params(),state=config73();validate73(state)
+ const {rects,source,options}=state
+ if(!rects.length||!source.length)throw Error('请至少画一个矩形并点亮一个复眼单元。')
+ const [rounds,steps,step,budget,min,split,radius]=options.map(Number),mode=b.dataset.run
+ if(['both','opc'].includes(mode)&&rects.some(r=>Math.min(r[2],r[3])<min))throw Error('最小矩形边不能超过原图的最窄边。')
+ invalidate73()
+ const input={c,rects,source,mode,opts:{rounds,steps,step,budget,min,radius,split:!!split}}
+ st73.textContent='正在计算 '+source.length+' 个方向 × 五场…'
+ const code=[solve73,opc73,compute73].map(fn=>fn.toString()).join('\n')+'\nonmessage=e=>{try{postMessage({result:compute73(e.data)})}catch(x){postMessage({error:x.message})}}'
+ const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'})),w=worker73=new Worker(url);URL.revokeObjectURL(url)
+ w.onmessage=({data})=>{
+ if(worker73!==w)return
+ if(data.progress){st73.textContent=data.progress;return}
+ w.terminate();worker73=null
+ if(data.error)st73.textContent=data.error
+ else render73(data.result,input)
+ }
+ w.onerror=e=>{st73.textContent=e.message;w.terminate();worker73=null}
+ w.postMessage(input)
+ }catch(e){st73.textContent=e.message}
+}
+
 initRough69()
 updateGeo69()
 q69('freq69').onchange=()=>{if(result)orderPanel69()}
@@ -3557,6 +4516,7 @@ function button(label,fn){
 for(const c of document.querySelectorAll('#spot,#invSpot,#ideal10,#real10,#geo16,#one16,#all16,#six67,#old67,#now67,#flat21,#thick21,#dotA65,#dotB65,#p0_67,#p1_67,#hA66,#hB66,#linesA65,#linesB65,#base63,#new63,#dose68 figure canvas')){
  c.after(button('放大查看',()=>show(c)))
 }
+window.zoom73=c=>c.after(button('放大查看',()=>show(c)))
 const main=document.getElementById('images68'),cards=document.createElement('div')
 cards.id='cards71';main.after(cards)
 for(let i=0;i<6;i++){
