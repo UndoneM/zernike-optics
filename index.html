@@ -282,7 +282,61 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <p><b>这些系数从哪来？</b> 切换物点时，芯片位置 z 保持不变。把物高 H（以 mm 计）除以边缘物高的数值 5，得到相对物高 h = H/5。下端、中心、上端的 h 分别为 −1、0、+1。按 Fringe 编号，示例系数取 Z2 = 0.05、Z4 = 0.03 + 0.07h²、Z5 = 0.02h²、Z8 = 0.03h，单位均为 μm。上下两端的 h² 相同，所以离焦和像散相同。Y 彗差随 h 变号，拖尾方向也反转。这个对称例子是人为构造的。实际系数需要逐个视场追迹光线或测量，无法单凭物高推断。</p></details></div></section>
 <h2 id="sim">03　像差与像点位移：正算与反算</h2><div class="mini22"><button class="jump34" data-watch34="17">▶ 波前斜率与光线偏转</button><a href="#batch22">输入系数</a><a href="#rand14">随机波前</a><a href="#bench">点列与调焦</a><a href="#math">正算 XYZ</a><a href="#inverse19">反算面形</a></div><p><b>03 A　调节波前误差与像面位置</b>　左图看光线从出瞳哪里穿过。颜色表示该处的波前误差 W，即实际光程减去理想光程（μm）。箭头指向 W 增长最快的方向，越长表示坡度越大。右图看这些光线落到芯片的什么位置。落点的平均位置叫质心。各落点到质心的距离取均方根（RMS），就得到衡量光斑大小的 RMS 半径。</p>
 <p>在左栏切换物点，观察两图怎样变化。手动改过系数后，系统会锁定这组系数，换物点时也保留它们。选“随视场加载示例”即可恢复当前视场的示例系数。</p><details style="max-width:1260px;margin:8px auto"><summary>常见像差与图例</summary><p>先把波前误差想成平板的变形。活塞像整块板平移，每条光路都增加相同的带符号光程差。倾斜像在一侧加垫片，离焦像把板弯成碗。再看光斑，像散使两个相互垂直的方向在不同深度聚焦，彗差使光斑拖出尾巴，球差使穿过内圈和外圈的光在不同深度聚焦。</p><p>观察左图的颜色和箭头，右图每个青点对应一条光线的落点。白十字是理想横向位置，橙圈是质心。图中均以向右为 +X、向上为 +Y。</p></details>
-<p><b>波前、波像差和像差怎样区分？</b> 波前是同一时刻相位相同的面。选定物点后，以理想球面波为参考，实际与理想的光程差 W 就是波像差，也叫波前误差。像差还可以用光线落点偏离理想像点的距离来描述。图谱中的每种基本形状叫一个基函数，按 Fringe 规则编号，每个基函数在单位圆上的均方根都调到 1。输入的 Z 系数表示该形状在 W 中所占的带符号幅度，不能直接当作像点偏移量或镜面高度。</p><div id="input10"><details id="batch22"><summary>批量输入波前误差系数</summary><p>示例　Z4=0.04, Z5=0.10, Z7=-0.03</p>
+<p><b>波前、波像差和像差怎样区分？</b> 波前是同一时刻相位相同的面。选定物点后，以理想球面波为参考，实际与理想的光程差 W 就是波像差，也叫波前误差。像差还可以用光线落点偏离理想像点的距离来描述。图谱中的每种基本形状叫一个基函数，按 Fringe 规则编号，每个基函数在单位圆上的均方根都调到 1。输入的 Z 系数表示该形状在 W 中所占的带符号幅度，不能直接当作像点偏移量或镜面高度。</p><style>
+#rms83{margin:12px auto;max-width:1260px;padding:12px 16px;background:#f5faf8;border:1px solid #c9dfdb;border-radius:12px;line-height:1.7}
+#rms83 summary{font-weight:700;color:#125d57;cursor:pointer}
+#rms83 .cols83{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:14px}
+#rms83 .cols83>div{background:#fff;border-radius:10px;padding:12px 16px;min-width:0}
+#rms83 .eq83{font:600 17px/1.65 system-ui;color:#095c56;background:#e6f4ef;padding:8px 12px;border-radius:7px;overflow-wrap:anywhere}
+#rms83 label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+#rms83 input[type=range]{flex:1;min-width:78px;width:100px;accent-color:#116c62}
+#rms83 output{font-variant-numeric:tabular-nums;color:#105e57;min-width:74px}
+#rms83 svg{display:block;width:100%;max-width:410px;margin:auto;background:none}
+#rms83 h3{margin:12px 0 6px;font-size:17px}
+#rms83 p{margin:8px 0}
+#read83{display:block;font-size:14px;color:inherit;line-height:1.6}
+</style>
+<details id="rms83">
+<summary>波像差 RMS 怎么算？它对成像意味着什么？</summary>
+<p>想象用百分表测一块平板。把整块板垫高，所有读数都会增加，但板的起伏没变。光学里也有类似的问题。对同一物点，比较光瞳各处的光程差 W，把共同的偏移量扣掉，再看剩下的起伏有多大。这种起伏的典型大小就是<b>去活塞波像差 RMS</b>。</p>
+<div class="cols83">
+<div>
+<h3>从测点算起</h3>
+<p>把光瞳分成 N 个等面积小区，测得 W₁ 到 W<sub>N</sub>。先求平均值 W̄，再算每个读数偏离平均值多少。为避免正负抵消，先平方、再平均，最后开平方恢复长度单位。这就是均方根（RMS）。</p>
+<div class="eq83">σ = √[ Σᵢ (Wᵢ − W̄)² / N ]</div>
+<p>例如四个等面积区域的光程差是 1、1、3、3 nm，平均值为 2 nm。减去均值后得到 −1、−1、+1、+1 nm，平方后都是 1 nm²，所以 σ = 1 nm。若每个读数都增加 5 nm，σ 仍是 1 nm。</p>
+<p>对连续光瞳，令 A 为瞳面面积，dA 为一小块面积。求和换成面积积分，就得到</p>
+<div class="eq83">W̄ = (1/A) ∫ W dA<br>σ² = (1/A) ∫ (W − W̄)² dA</div>
+<p>在单位圆上 A = π，dA = ρ dρ dθ。若沿半径等距取点，外圈代表的面积更大，求平均时要计入 ρ。按光强加权或光瞳有遮挡时，也要相应调整权重。</p>
+</div>
+<div>
+<h3>从 Zernike 系数算起</h3>
+<p>本页按 Fringe 编号，用完整单位圆上正交、单位均方根的基函数。把 W 写成 Σ aᵢZᵢ，Z1 是常数项。去掉它后，把剩下的和平方再取面积平均。不同项的乘积平均为 0，每个基函数自身的平方平均为 1，所以</p>
+<div class="eq83">σ = √(a₂² + a₃² + a₄² + …)</div>
+<p>这里不再除以项数，因为每一项已经按整个圆瞳归一化。可以把系数看作互相垂直的向量分量，RMS 就是合成向量的长度。</p>
+<svg viewBox="0 0 344 170" role="img" aria-label="像散与彗差为两条直角边，波像差均方根为斜边">
+<path d="M16 83H328M172 8V158" stroke="#a7c1be" stroke-dasharray="4 4"/>
+<path id="a83" stroke="#0c8277" stroke-width="4"/><path id="b83" stroke="#367ab5" stroke-width="4"/>
+<path id="c83" stroke="#d58212" stroke-width="3"/><circle id="point83" r="4" fill="#c67710"/>
+<g font-size="12" fill="#21494b"><text x="268" y="101">像散 Z5</text><text x="126" y="18" text-anchor="end">彗差 Z7</text></g>
+</svg>
+<label>像散 a₅<input type="range" id="v583" min="-1" max="1" step="0.01" value="0.6"><output id="o583"></output></label>
+<label>彗差 a₇<input type="range" id="v783" min="-1" max="1" step="0.01" value="0.8"><output id="o783"></output></label>
+<div id="sum83" class="eq83"></div>
+<p>把一个系数改成相反数，橙色斜边的方向会变，长度不变。这个小实验只演示两项合成，不会改动下方光学模型。</p>
+</div></div>
+<h3>1 nm 是大还是小？先看波长</h3>
+<p>光程相差一个波长，光波的相位就相差一整圈。相位误差的均方根为 <b>2πσ/λ</b>，单位是弧度。同样是 1 nm 的波像差 RMS，用 550 nm 的绿光时约为 0.011 rad，用 13.5 nm 的极紫外光时约为 0.465 rad。后者的相位起伏约为前者的 41 倍。</p>
+<p>各路光到达理想像点时，相位越一致，越容易叠出明亮的峰。RMS 只概括起伏大小，没有保留起伏的形状。比如单独加入倾斜会让光斑整体平移，单独加入离焦会让固定像面上的光斑散开。即使两者的波像差 RMS 相同，成像结果也不同。</p>
+<h3>读本页的数字，先看扣掉了什么</h3>
+<ul>
+<li><b>含活塞</b>用 √⟨W²⟩，连共同偏移也算进去。Z1 单独改变时，单束成像的各路光之间没有新增相位差。</li>
+<li><b>去活塞</b>保留倾斜和离焦。第 07 节的 Z2–64 用这个口径。<b>Z5+</b> 还扣掉了两项倾斜和离焦，只统计 Z5–64。全场数值是各视场 RMS 的平方取平均后再开方。</li>
+<li><b>光斑 RMS 半径</b>衡量像面落点相对质心的距离。<b>镜面 RMS</b>衡量表面高度起伏。它们与波像差 RMS 都有长度单位，却量的是不同对象。</li>
+</ul>
+<p>外部软件即使采用相同编号，归一化方式也可能不同。若基函数不是单位 RMS，不能直接把导出的系数平方相加。<a href="#refs76">查看编号和归一化资料</a></p>
+</details>
+<div id="input10"><details id="batch22"><summary>批量输入波前误差系数</summary><p>示例　Z4=0.04, Z5=0.10, Z7=-0.03</p>
 <p>可按 Z1–Z64 编号，也可用从零开始的 j0–j63（j0 对应 Z1）。各项之间用逗号、空格或换行分隔。若直接粘贴一列数值，就从当前图谱的第一项起依次填入。默认替换整组光程差系数。勾选“合并”后只更新填写的项。每项限 ±100 μm。</p>
 <textarea id="bulk10" rows="3" placeholder="Z4=0.04, Z5=0.10, Z7=-0.03"></textarea><select id="unit10"><option>μm</option><option>nm</option></select>
 <label><input type="checkbox" id="norm10">若原始基函数的 RMS 未归一到 1，勾选此项自动换算</label><label><input type="checkbox" id="merge10">合并</label><button id="go10">应用输入</button><button id="example10">载入示例</button><span id="msg10" role="status"></span></details></div><style id="clean80">
@@ -300,7 +354,7 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
  #opt #bench #atlas button{font-size:12px}
 }
 </style><div id="rand14"><b>随机范围</b><span id="start14">Z1 ～ Z</span><input id="end14" aria-label="随机混合截止编号" type="number" min="1" max="64" step="1" value="16"><button id="full14">全部 64 项</button><label>光程差均方根（含活塞）/ μm <input id="amp14" type="number" min="0.00001" max="100" step="any" value="0.10"></label><button id="draw14">随机生成光程差系数</button><span id="note14" role="status"></span></div><div id="bench"><section id="live"><div id="local13"><b>物点</b><button>下端 −5</button><button>中心 0</button><button>上端 +5</button><span>mm</span><select id="switch13" aria-label="视场系数模式"><option value="0">随视场加载示例</option><option value="1">锁定当前系数</option></select><a href="#compare11" id="mode11"></a></div><div id="examples"></div>
-<div class="pair"><aside>出瞳 · 光程差 W 与局部梯度<canvas id="wave" width="460" height="460"></canvas><span id="legend"></span></aside>
+<div class="pair"><aside>出瞳 · 光程差 W 与局部梯度<canvas id="wave" width="460" height="460"></canvas><span id="legend"></span><a id="read83" href="#rms83" title="展开 RMS 计算说明"></a></aside>
 <aside>探测面 · 几何点列图<canvas id="spot" width="460" height="460"></canvas><span id="scale"></span></aside></div>
 <div id="story" class="note"></div>
 <div id="values" hidden style="display:none!important"></div><div id="three"></div><label>探测面 z / μm<input id="plane" type="range" min="-200" max="200" step="any" value="0"><output id="zval"></output></label>
@@ -498,7 +552,7 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <details><summary>误差从哪里来？为什么不能全部消掉？</summary><p>调节初始全场 RMS 时，模型会改变装调偏差的大小，光束照到镜面起伏的位置也会略微移动。换一组初始误差时，偏差方向和六块镜子的面形都会重新生成。点“联合优化 65 点”，看调整后还剩多少误差。</p>
 <p>在原始教学模型中，初始误差主要由各调节轴产生的误差按比例叠加而成。每根轴的影响对应调节矩阵的一列，所以反向调这些轴就能抵消大部分误差。失调模型还在六块镜子上各叠加四组正弦起伏，方向和周期各不相同，单个起伏的峰值高度 0.19 nm。</p><p>反射时，光程差近似等于镜面沿法线方向的高度误差的 2 倍。不同视场的光束照在镜面上的区域叫作光束足迹。模型按各自的足迹取样，再把得到的光程差分布在圆形光瞳上分解为 Z1–Z64 各项。同一处起伏在一个足迹里可能靠近中心，在另一个里却靠近边缘。只靠平移和转动五块镜子，很难同时抵消这些影响。</p>
 <p>把调整后剩下的波前系数排成一列，记为 a。模型写成 a = b + αSδ + Sq。先看未调镜时的两部分误差。b 包含面形起伏和第 06 节各视场共有的误差。δ 表示初始装调偏差的方向，模型反复调整幅度 α，使初始 RMS 达到设定值。</p><p>灵敏度矩阵 S 把各轴的动作换算成波前系数的变化，因此 αSδ 是装调偏差的影响，Sq 是调镜动作 q 带来的变化。每组初始装调状态会带来微小的足迹偏心，偏移量约为 α × 1.2% × 镜面半径。</p><p>求解这一组误差时，足迹保持不变，只在初始位置附近用线性关系估算调镜的效果。失调模型把各轴的响应放大，并计入平移与倾斜的相互影响。这些响应在求解中保持固定，大小按教学需要设定。</p><p>原有 30 轴行程、正则化、迭代停止条件和求解器保持不变。残余由计算得到，没有设置 1 nm 下限。切换模型会将位姿归零。</p>
-<p>Z5+ 只统计 Fringe Z5–Z64。联合优化仍最小化 Z2–Z64 的全场均方误差与行程代价之和。设置初始值时，先将 65 个视场各自的 Z5+ RMS 平方，取平均后再开平方。因此单个视场的读数可以高于设定值。极端失调只用来检验线性模型在大偏差下的表现，不能据此判断实机可调范围。像差很大时，第 05 B 节的离散衍射计算可能因采样不够密而出现混叠，建议先校正，再做曝光积分。</p></details><div class="tools16"><span id="configTop27"></span><button id="one18">只优化选中点</button><button class="active" id="all18">联合优化 65 点</button><button id="undo18">撤销上次优化</button><button id="reset18">位姿归零</button><button id="new18">换一组初始误差</button></div>
+<p><a href="#rms83">波像差 RMS 的公式与物理意义 ↑</a>　Z5+ 只统计 Fringe Z5–Z64。联合优化仍最小化 Z2–Z64 的全场均方误差与行程代价之和。设置初始值时，先将 65 个视场各自的 Z5+ RMS 平方，取平均后再开平方。因此单个视场的读数可以高于设定值。极端失调只用来检验线性模型在大偏差下的表现，不能据此判断实机可调范围。像差很大时，第 05 B 节的离散衍射计算可能因采样不够密而出现混叠，建议先校正，再做曝光积分。</p></details><div class="tools16"><span id="configTop27"></span><button id="one18">只优化选中点</button><button class="active" id="all18">联合优化 65 点</button><button id="undo18">撤销上次优化</button><button id="reset18">位姿归零</button><button id="new18">换一组初始误差</button></div>
 <details open><summary>晶圆上的弧形狭缝 · X、Y 等比例</summary><svg id="real18" viewBox="0 0 780 168" style="background:#102931;border-radius:12px"></svg><p class="mut16">原点 O 位于弧缝中心，+X 向右，+Y 向上。中心线 y = 32 − √(32² − x²) mm，范围 −13 ≤ x ≤ 13 mm。在每个横坐标 x 处，以中心线为基准，沿扫描方向分别偏移 −1、−0.5、0、0.5、1 mm，得到五行采样点。金色一列可整体送入 05 B，模拟同一图形扫过狭缝。下方两张误差图将纵向再放大 1.75 倍。</p></details><div class="metrics18" id="metrics18"></div>
 <div class="tools16">着色指标 <select id="map18"><option>波前 RMS · Z2–64</option><option>高阶 RMS · n ≥ 4</option><option>像点横移量</option><option>焦移绝对值</option><option>Z5+ RMS · Z5–64</option></select> <span id="legend18"></span></div>
 <div class="duo18"><aside>初始 · 五镜在零位<svg id="before18" viewBox="0 0 580 226"></svg></aside><aside>当前 · 同一组位姿作用于全场<svg id="after18" viewBox="0 0 580 226"></svg></aside></div>
@@ -853,7 +907,25 @@ function setup(s,keep=false){el('count').textContent='已选 '+A.size+' 项';if(
 el('plane').value=0;el('story').textContent=s;edits11()
 Array.from(el('atlas').children).forEach((b,i)=>b.classList.toggle('active',A.has(order9[i])));update()}
 let data=[],cx,cy
-function update(){
+function readRms83(){
+ const terms=Array.from(A,([j,v])=>({n:B[j].n,v}))
+ const total=Math.hypot(...terms.map(t=>t.v)),sigma=Math.hypot(...terms.filter(t=>t.n!==0).map(t=>t.v))
+ const fmt=x=>Number(x.toPrecision(5))
+ el('read83').textContent='当前波像差 RMS · 去活塞 '+fmt(sigma)+' μm（'+fmt(1000*sigma)+' nm） · 含活塞 '+fmt(total)+' μm（'+fmt(1000*total)+' nm）'
+}
+function triangle83(){
+ const u=+el('v583').value,v=+el('v783').value,x=172+71*u,y=83-71*v
+ el('a83').setAttribute('d','M172 83H'+x)
+ el('b83').setAttribute('d','M'+x+' 83V'+y)
+ el('c83').setAttribute('d','M172 83L'+x+' '+y)
+ el('point83').setAttribute('cx',x);el('point83').setAttribute('cy',y)
+ el('o583').value=u.toFixed(2)+' nm';el('o783').value=v.toFixed(2)+' nm'
+ el('sum83').textContent='σ = √[('+u.toFixed(2)+')² + ('+v.toFixed(2)+')²] = '+Math.hypot(u,v).toFixed(3)+' nm'
+}
+el('v583').oninput=el('v783').oninput=triangle83
+triangle83()
+
+function update(){readRms83();
 let list=[],rows=[],bound=0;cx=cy=best=0
 for(let [j,a] of A){
 let {n,m,N,f}=B[j],x=m===1?10*N*a:0,y=m===-1?10*N*a:0,z=!m&&n?400*N*a:0
@@ -2561,7 +2633,7 @@ html:has(#source72[open]){overflow:hidden}
 <div id="limit68" style="font-weight:600"></div>
 <small id="state68" role="status">理想配置保留你的图形、波长和 NA。接近分辨极限的实验会另设 7 根线，线宽和相邻两线之间的净空相等，宽度取理论半节距的 1.12 倍（限 4～100 nm）。</small>
 <details style="margin-top:8px"><summary>三档波前有什么区别？哪些来自实测？</summary>
-<p><b>推荐先试 1.0 nm。</b> <a href="https://euvlsymposium.lbl.gov/pdf/2012/pres/M.%20Lowisch.pdf#page=19" target="_blank" rel="noopener">ZEISS 2012 年第 19 页</a>中两套原型投影物镜的实测波前 RMS 约 1.2 nm，首套 POB #1 约 0.35 nm。1.0 nm 是人为选取的失调工况。三个非理想档共用同一组五场波前（即狭缝内五个位置的波前），按等权均方根调整基础像差倍率，仅改变误差大小，其他参数相同。原型档仅参考波前量级。</p><p>先用同一组线条分别运行理想配置与仿现实配置。观察暗缝是否变亮、线端是否缩短，再比较合格焦深。两套配置同时改变了照明、胶和光学误差。只想看像差时，在仿现实配置中切换「波前来源」到无基础像差，其他参数保持不动。</p>
+<p><b>推荐先试 1.0 nm。</b> <a href="#rms83">怎样理解 1 nm 的波像差 RMS？</a>  <a href="https://euvlsymposium.lbl.gov/pdf/2012/pres/M.%20Lowisch.pdf#page=19" target="_blank" rel="noopener">ZEISS 2012 年第 19 页</a>中两套原型投影物镜的实测波前 RMS 约 1.2 nm，首套 POB #1 约 0.35 nm。1.0 nm 是人为选取的失调工况。三个非理想档共用同一组五场波前（即狭缝内五个位置的波前），按等权均方根调整基础像差倍率，仅改变误差大小，其他参数相同。原型档仅参考波前量级。</p><p>先用同一组线条分别运行理想配置与仿现实配置。观察暗缝是否变亮、线端是否缩短，再比较合格焦深。两套配置同时改变了照明、胶和光学误差。只想看像差时，在仿现实配置中切换「波前来源」到无基础像差，其他参数保持不动。</p>
 <p><b>公开数据。</b> ASML 在 2013 年公布的 NXE:3300B 资料列出 0.33 NA、常规照明外 σ = 0.9（按 ASML 2011 年公开图，内 σ 取 0.2） 和 15 mJ/cm² 的示例剂量。九套物镜的波前 RMS 约为 0.30～0.35 nm，flare 约 3.2%～3.7%。本例选用 13.5 nm、4 倍缩小和 3.5% 散射比例。<a href="https://euvlsymposium.lbl.gov/pdf/2013/pres/RudyPeeters.pdf#page=11" target="_blank" rel="noopener">查看 ASML 原图（第 5、11 页）</a></p>
 <p><b>波前如何生成？</b> 九根柱对应九套物镜。公开图没有给出逐场的 Zernike 系数。为了模拟同一台机器扫过狭缝时的变化，本例给五个场分配相关但不同的 Z5～Z64 系数，在 3300B 参考档分别缩放到 0.35、0.32、0.30、0.33、0.35 nm RMS。Z1～Z4 置零，按单位 RMS 基函数计算。此来源不读取 07 的列或镜面位姿。可改选 07 继续调镜。</p>
 <p><b>工程假设。</b> 掩模高 60 nm、入射和收集角各 6°、边缘振幅 96%、散射宽度 65 nm、台面抖动各 0.6 nm、扫描焦移半程 3 nm、Y 漂移半程 1 nm、胶扩散 2 nm、开口阈值 4.5 mJ/cm²。带外光缺少标定，默认置零。散射采用有限计算域中的近似卷积。上述数值用于对照实验，不能作为设备标定文件。</p>
@@ -2882,7 +2954,7 @@ html:has(#source72[open]){overflow:hidden}
 <p>对于自绘图案，程序先把弧线和斜边切成窄条，在 384 nm 的周期区域内计算成像，再对中心 256 nm 的区域评分。细化网格主要改善边缘取样，扩大计算区域则能检查周围重复图形对结果的影响。两种测试回答的问题不同。</p>
 </details>
 <details id="refs76"><summary>10　资料来源与模型取舍</summary>
-<p>以下链接需联网。初次阅读可先看光阑与入瞳，弄清哪些光能进入物镜，再看文末的曝光与显影入门资料。核对仿真时，可按主题查阅下面的英文资料，注意区分公开数据和本页自行设定的参数。</p><h3>波像差、编号与归一化</h3>
+<p>以下链接需联网。初次阅读可先看光阑与入瞳，弄清哪些光能进入物镜，再看文末的曝光与显影入门资料。核对仿真时，可按主题查阅下面的英文资料，注意区分公开数据和本页自行设定的参数。</p><h3>波像差、编号与归一化</h3><p>参阅 Ansys OpticStudio 的 <a href="https://ansyshelp.ansys.com/public/Views/Secured/Zemax/v26101/en/OpticStudio_User_Guide/OpticStudio_Help/topics/RMS_vs_Field.html" target="_blank" rel="noopener">RMS vs. Field</a> 和 <a href="https://ansyshelp.ansys.com/public/Views/Secured/Zemax/v252/en/OpticStudio_User_Guide/OpticStudio_Help/topics/Zernike_Standard_Coefficients.html" target="_blank" rel="noopener">Zernike Standard Coefficients</a>，核对参考球面、光瞳权重及系数的归一化。</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://ansyshelp.ansys.com/public/views/secured/zemax/v26103/en/opticstudio_user_guide/OpticStudio_Help/topics/Zernike_Fringe_Coefficients.html">Ansys OpticStudio · Zernike Fringe Coefficients</a>　了解怎样以理想球面为参考，用光程差描述波前误差，以及系数如何随归一化方式改变。该功能列出 37 项。本页扩展到 64 项，并把每个基函数的均方根值统一为一。导入前要逐项核对编号、坐标方向和归一化方式，否则同一系数可能代表不同的波前误差。</li>
 <li><a target="_blank" rel="noopener" href="https://ophthalmic-ao.org/zernike_polynomials">Ophthalmic AO · Zernike 多项式</a>　了解怎样把圆形光瞳缩放到单位圆，再用多项式描述波前。径向阶与沿半径的变化有关，角向阶描述绕圆心一周时的变化。</li>
@@ -7689,7 +7761,7 @@ link(id('hero13'),extras.hero13,list)
 const nodes=document.querySelectorAll('h2,h3,h4,summary,'+Object.keys(extras).map(k=>'#'+k).join(','))
 let g
 for(const node of nodes){
- if(node.closest('dialog,#toc79,#guide,#course34')||node.id==='hero13')continue
+ if(node.closest('#rms83,dialog,#toc79,#guide,#course34')||node.id==='hero13')continue
  if(node.matches('h2')){
   const ch=chapters[sections.length];if(!ch)break
   const line=document.createElement('div'),btn=document.createElement('button'),items=document.createElement('div')
@@ -7742,6 +7814,13 @@ for(const s of sections){
 }
 for(let i=entries.length-1;i>=0;i--)if(!entries[i].a.isConnected)entries.splice(i,1)
 
+const rmsEntry83=link(id('rms83'),'波像差 RMS 的含义',sections[2].items)
+const item83=entries.pop()
+item83.g=sections[2]
+entries.splice(entries.indexOf(byHash.get('#bench')),0,item83)
+sections[2].children.unshift(rmsEntry83)
+sections[2].items.prepend(rmsEntry83)
+rmsEntry83.dataset.search='均方根 活塞 正交 归一化'
 const empty=document.createElement('div');empty.className='empty79';empty.textContent='未找到匹配的小节';empty.hidden=true;list.append(empty)
 let active,locked=false,pending=false
 const dock=id('panel26')
@@ -7891,7 +7970,7 @@ matches.href='#'+key;matches.textContent=key==='review59'?'查看成像回顾 �
 Array.from(list.children).forEach((b,j)=>b.classList.toggle('on',i===j))
 let item=list.children[i];if(!item.hidden&&!panel.hidden&&!get('find34').value)list.scrollTop+=item.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight*.32
 }
-const [clips,total,step,digest,version]=[["clip-986f5b8752b1ccf17deb.bin", "clip-e19aeb9f043a67f8ab52.bin", "clip-d7375f0ebd2b346060c1.bin", "clip-4c6a1c8d44d1b1335e6c.bin", "clip-c121bd886a6e50074763.bin", "clip-f1691bdd1e0308b5bf86.bin", "clip-cea890bae6209b2a411f.bin", "clip-0fa93932c9cf59cdd02f.bin", "clip-7f2a4a8a5afdab3077c6.bin", "clip-e1e10770665538c33d1d.bin", "clip-01a6cbb62c9f7ba00b30.bin", "clip-bc32750a693a1f947f3a.bin", "clip-8122112302f5c34d2d14.bin", "clip-cf8c060c18f99c9483b3.bin", "clip-79c564e7143756a00d94.bin", "clip-9b12bde3724511311fb3.bin", "clip-863aa91a15120058e74a.bin", "clip-8f19d8f5ecf9dfb1e05d.bin", "clip-b6406f06b0a38965a728.bin", "clip-6139764217a8b5b1db48.bin", "clip-a6d6489fa54b415cf3aa.bin", "clip-c9f896554cc855d1411d.bin", "clip-f67bbb79e1cab6ae1af4.bin", "clip-ca571bd1590087b3d5a3.bin", "clip-051a5639766ee459f596.bin", "clip-38d5162b11b59f484101.bin", "clip-d2b06146889abbdd2a9e.bin", "clip-953d8cfad2b5525981ce.bin", "clip-2ca2a39bac1051144ff6.bin", "clip-dde959c29dcdfcc7bdf6.bin", "clip-72e726fd2a0374fe4b1f.bin", "clip-e4f972c4f3d1588b4448.bin", "clip-b070d9b3651df876d5fa.bin", "clip-e9d7354d19c466b210f8.bin", "clip-35913180e3d7725cc883.bin", "clip-e6c96c6e87941a942887.bin", "clip-59289070aca8f0681072.bin", "clip-b6047d1d73bd2cad8b2e.bin", "clip-9d59e09c07b4122acaaa.bin", "clip-ee97e17233a44e94cb51.bin", "clip-b2db4cbd96afbfb22070.bin", "clip-1388653a4c603ee594c9.bin", "clip-2f9de1c8962638c36c1c.bin", "clip-6aa961a4629543ef0250.bin", "clip-a34561bcbda84d5bd459.bin", "clip-f6cc2e40af1ae8aec402.bin", "clip-0327437fcd23e2b5d1ab.bin", "clip-31a136e4a4e6d8d0b562.bin", "clip-8bfee18238289357f3ec.bin", "clip-be92ee438f42975c056e.bin", "clip-5dfd54e92445871fbf1c.bin", "clip-ec30389c81d10bd237f6.bin", "clip-e47cba16aaf08da8cb9e.bin", "clip-27d2ac96b71e8a08279f.bin", "clip-9d19690bfcd9394cf31d.bin", "clip-85770ea5799fcf47a84a.bin", "clip-20ed1fe586b83a39d86c.bin", "clip-256f9b02a20918ea3160.bin", "clip-1b1f82586f00ee4fb5ef.bin", "clip-f8131aecc37c2437bd71.bin", "clip-c276ac92eae72151a4d0.bin", "clip-70fa47177af9e4d71cca.bin", "clip-7b6a4ea995401ba2a28c.bin"], 264000437, 4194304, "cfeda84b37b011eb63a7491ac9fa72803401d61e617af6e562848f250e512ddf", "6043dee0196507ad"]
+const [clips,total,step,digest,version]=[["clip-986f5b8752b1ccf17deb.bin", "clip-e19aeb9f043a67f8ab52.bin", "clip-d7375f0ebd2b346060c1.bin", "clip-4c6a1c8d44d1b1335e6c.bin", "clip-c121bd886a6e50074763.bin", "clip-f1691bdd1e0308b5bf86.bin", "clip-cea890bae6209b2a411f.bin", "clip-0fa93932c9cf59cdd02f.bin", "clip-7f2a4a8a5afdab3077c6.bin", "clip-e1e10770665538c33d1d.bin", "clip-01a6cbb62c9f7ba00b30.bin", "clip-bc32750a693a1f947f3a.bin", "clip-8122112302f5c34d2d14.bin", "clip-cf8c060c18f99c9483b3.bin", "clip-79c564e7143756a00d94.bin", "clip-9b12bde3724511311fb3.bin", "clip-863aa91a15120058e74a.bin", "clip-8f19d8f5ecf9dfb1e05d.bin", "clip-b6406f06b0a38965a728.bin", "clip-6139764217a8b5b1db48.bin", "clip-a6d6489fa54b415cf3aa.bin", "clip-c9f896554cc855d1411d.bin", "clip-f67bbb79e1cab6ae1af4.bin", "clip-ca571bd1590087b3d5a3.bin", "clip-051a5639766ee459f596.bin", "clip-38d5162b11b59f484101.bin", "clip-d2b06146889abbdd2a9e.bin", "clip-953d8cfad2b5525981ce.bin", "clip-2ca2a39bac1051144ff6.bin", "clip-dde959c29dcdfcc7bdf6.bin", "clip-72e726fd2a0374fe4b1f.bin", "clip-e4f972c4f3d1588b4448.bin", "clip-b070d9b3651df876d5fa.bin", "clip-e9d7354d19c466b210f8.bin", "clip-35913180e3d7725cc883.bin", "clip-e6c96c6e87941a942887.bin", "clip-59289070aca8f0681072.bin", "clip-b6047d1d73bd2cad8b2e.bin", "clip-9d59e09c07b4122acaaa.bin", "clip-ee97e17233a44e94cb51.bin", "clip-b2db4cbd96afbfb22070.bin", "clip-1388653a4c603ee594c9.bin", "clip-2f9de1c8962638c36c1c.bin", "clip-6aa961a4629543ef0250.bin", "clip-a34561bcbda84d5bd459.bin", "clip-f6cc2e40af1ae8aec402.bin", "clip-0327437fcd23e2b5d1ab.bin", "clip-31a136e4a4e6d8d0b562.bin", "clip-8bfee18238289357f3ec.bin", "clip-be92ee438f42975c056e.bin", "clip-5dfd54e92445871fbf1c.bin", "clip-ec30389c81d10bd237f6.bin", "clip-e47cba16aaf08da8cb9e.bin", "clip-27d2ac96b71e8a08279f.bin", "clip-9d19690bfcd9394cf31d.bin", "clip-85770ea5799fcf47a84a.bin", "clip-20ed1fe586b83a39d86c.bin", "clip-256f9b02a20918ea3160.bin", "clip-1b1f82586f00ee4fb5ef.bin", "clip-f8131aecc37c2437bd71.bin", "clip-c276ac92eae72151a4d0.bin", "clip-70fa47177af9e4d71cca.bin", "clip-7b6a4ea995401ba2a28c.bin"], 264000437, 4194304, "4d33a7981dd200353a2cf0ccc6a971ec724e145f96c015e3923e133e78457417", "6043dee0196507ad"]
 async function readPart(url){
  const r=await fetch(url)
  if(!r.ok)throw Error('下载失败，请刷新重试')
