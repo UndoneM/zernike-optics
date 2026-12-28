@@ -164,7 +164,7 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 @media(max-width:550px){#hero13 h1 span{display:block}#hero13 .repo78 small{display:none}}
 </style>
 <div class="repo78"><small>交互式仿真与可视化示教</small><a target="_blank" rel="noopener" href="https://github.com/UndoneM/zernike-optics/blob/main/index.html" title="查看网页源代码">〈/〉 GitHub 源码</a><a target="_blank" rel="noopener" href="https://github.com/UndoneM/zernike-optics" title="在仓库右上角点击 Star">☆ 去加星 ↗</a></div>
-<h1>光学与机械：<span>从成像基础到计算光刻</span></h1><div style="font-size:clamp(16px,1.55vw,23px);font-weight:600;line-height:1.5;margin:6px 0">波前像差、光学成像与多镜系统调控</div><p>一个亮点经过镜头，为什么会变成一片光斑？从追踪一束光开始，用 Zernike 多项式描述波像差，计算光斑偏移，再看怎样从位移反推像差。接着调节 EUV 六镜物镜，观察弧缝扫描、掩模高度、切趾、杂散光和带外光怎样影响成像，最后动手校正圆镜面形。<strong class="nav76">第 12 节可进行全量简易成像仿真</strong>自己画版图、选照明、扫焦和剂量，试用光源掩模联合优化（SMO）与光学邻近校正（OPC），比较校正前后的显影轮廓。</p></div><button id="watch34" type="button" aria-controls="course34" aria-expanded="false"><svg aria-hidden="true" class="beam" viewBox="0 0 190 120" preserveAspectRatio="none"><defs><linearGradient id="ray59"><stop stop-color="#44dacc" stop-opacity="0"/><stop offset=".7" stop-color="#67f6dc" stop-opacity=".65"/><stop offset="1" stop-color="#61d5bf" stop-opacity=".2"/></linearGradient><radialGradient id="flare59"><stop stop-color="#fff"/><stop offset=".16" stop-color="#ffdf80"/><stop offset="1" stop-color="#ffcb71" stop-opacity="0"/></radialGradient></defs><g fill="none"><path d="M0 4 H52 L146 60 L190 86.3" stroke="url(#ray59)"/><path d="M0 14 H52 L146 60 L190 81.6" stroke="url(#ray59)"/><path d="M0 24 H52 L146 60 L190 76.9" stroke="url(#ray59)"/><path d="M0 34 H52 L146 60 L190 72.2" stroke="url(#ray59)"/><path d="M0 44 H52 L146 60 L190 67.5" stroke="url(#ray59)"/><path d="M0 54 H52 L146 60 L190 62.8" stroke="url(#ray59)"/><path d="M0 64 H52 L146 60 L190 58.1" stroke="url(#ray59)"/><path d="M0 74 H52 L146 60 L190 53.4" stroke="url(#ray59)"/><path d="M0 84 H52 L146 60 L190 48.7" stroke="url(#ray59)"/><path d="M0 94 H52 L146 60 L190 44.0" stroke="url(#ray59)"/><path d="M0 104 H52 L146 60 L190 39.3" stroke="url(#ray59)"/><path d="M0 114 H52 L146 60 L190 34.6" stroke="url(#ray59)"/></g><path d="M52 2 Q23 60 52 118 Q81 60 52 2" fill="#68fbe3" fill-opacity=".09" stroke="#83eada" stroke-opacity=".45"/><circle cx="146" cy="60" r="14" fill="url(#flare59)"/></svg><span class="play" aria-hidden="true"></span><span class="caption"><span class="cap">播放示教视频</span><span class="meta">4K　·　34 分 03 秒　·　95 节</span></span></button><div class="jump22"><a href="#bench">调节 64 项像差</a><a href="#scan16">扫描积分与 DOF</a><a href="#arc18">五镜联合优化</a><button id="open22">展开全部讲解</button><button id="close22">收起讲解</button></div></header><style>
+<h1>光学与机械：<span>从成像基础到计算光刻</span></h1><div style="font-size:clamp(16px,1.55vw,23px);font-weight:600;line-height:1.5;margin:6px 0">波前像差、光学成像与多镜系统调控</div><p>一个亮点经过镜头，为什么会变成一片光斑？从追踪一束光开始，用 Zernike 多项式描述波像差，计算光斑偏移，再看怎样从位移反推像差。接着调节 EUV 六镜物镜，观察弧缝扫描、掩模高度、切趾、杂散光和带外光怎样影响成像，最后动手校正圆镜面形。<strong class="nav76">第 12 节可进行全量简易成像仿真</strong>自己画版图、选照明、扫焦和剂量，试用光源掩模联合优化（SMO）与光学邻近校正（OPC），比较校正前后的显影轮廓。</p></div><button id="watch34" type="button" aria-controls="course34" aria-expanded="false"><svg aria-hidden="true" class="beam" viewBox="0 0 190 120" preserveAspectRatio="none"><defs><linearGradient id="ray59"><stop stop-color="#44dacc" stop-opacity="0"/><stop offset=".7" stop-color="#67f6dc" stop-opacity=".65"/><stop offset="1" stop-color="#61d5bf" stop-opacity=".2"/></linearGradient><radialGradient id="flare59"><stop stop-color="#fff"/><stop offset=".16" stop-color="#ffdf80"/><stop offset="1" stop-color="#ffcb71" stop-opacity="0"/></radialGradient></defs><g fill="none"><path d="M0 4 H52 L146 60 L190 86.3" stroke="url(#ray59)"/><path d="M0 14 H52 L146 60 L190 81.6" stroke="url(#ray59)"/><path d="M0 24 H52 L146 60 L190 76.9" stroke="url(#ray59)"/><path d="M0 34 H52 L146 60 L190 72.2" stroke="url(#ray59)"/><path d="M0 44 H52 L146 60 L190 67.5" stroke="url(#ray59)"/><path d="M0 54 H52 L146 60 L190 62.8" stroke="url(#ray59)"/><path d="M0 64 H52 L146 60 L190 58.1" stroke="url(#ray59)"/><path d="M0 74 H52 L146 60 L190 53.4" stroke="url(#ray59)"/><path d="M0 84 H52 L146 60 L190 48.7" stroke="url(#ray59)"/><path d="M0 94 H52 L146 60 L190 44.0" stroke="url(#ray59)"/><path d="M0 104 H52 L146 60 L190 39.3" stroke="url(#ray59)"/><path d="M0 114 H52 L146 60 L190 34.6" stroke="url(#ray59)"/></g><path d="M52 2 Q23 60 52 118 Q81 60 52 2" fill="#68fbe3" fill-opacity=".09" stroke="#83eada" stroke-opacity=".45"/><circle cx="146" cy="60" r="14" fill="url(#flare59)"/></svg><span class="play" aria-hidden="true"></span><span class="caption"><span class="cap">播放示教视频</span><span class="meta">4K　·　37 分 06 秒　·　98 节</span></span></button><div class="jump22"><a href="#bench">调节 64 项像差</a><a href="#scan16">扫描积分与 DOF</a><a href="#arc18">五镜联合优化</a><button id="open22">展开全部讲解</button><button id="close22">收起讲解</button></div></header><style>
 #course34{margin:12px auto 22px;max-width:1380px;background:#102d39;color:#effaf8;border-radius:16px;padding:16px}
 #course34[hidden],#course34 [hidden]{display:none!important}
 #course34 .grid34{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(270px,1fr);gap:14px}
@@ -184,7 +184,7 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 @media(max-width:800px){#course34 .grid34{grid-template-columns:1fr}#list34{max-height:245px}#course34{padding:10px}}
 </style>
 <div id="course34" hidden>
-<div class="tools34"><b>4K 可视化示教　·　95 节　/　34 分 03 秒</b><button id="prev34">上一节</button><button id="next34">下一节</button><button id="close34">暂停并收起</button></div>
+<div class="tools34"><b>4K 可视化示教　·　98 节　/　37 分 06 秒</b><button id="prev34">上一节</button><button id="next34">下一节</button><button id="close34">暂停并收起</button></div>
 <div class="grid34"><div><video id="film34" controls playsinline preload="metadata"></video>
 <div class="tools34"><b id="title34"></b><a id="match34" href="#field">进入交互仿真 ↓</a><button id="resume34">继续播放</button></div>
 <div id="status34" role="status"></div></div>
@@ -2433,7 +2433,7 @@ prev:{col:idx18%13+1,height:+el('ht21').value,alpha:+el('in21').value,beta:+el('
 })();
 </script>
 <p>第 12 节读取散射比例、带外能量比、胶响应和轮廓保留率。光晕宽度与图形仅用于本节。</p><a href="#lab68">用同一组光做综合曝光实验 ↓</a></section>
-<section id="review59"><h3>回到最初的光点</h3><button class="jump34" data-watch34="94">▶ 回看成像的三个判断</button><p><a href="#bench">位置</a>　光点中心偏了多少？调焦时，最小光斑在哪里？</p><p><a href="#scan16">清晰度</a>　中心不偏也可能拖尾。把横线和竖线放到同一焦面，检查曝光后两者能否同时分清。</p><p><a href="#arc18">全场一致性</a>　中心清楚时，弧缝边缘呢？比较全场平均误差与最差视场，再决定是否继续调镜。</p></section></div><div id="old"><h2>11　拓展实验 · 圆镜面形测量与主动校正</h2><div class="mini22"><a href="#arc18">回顾五镜刚体调整 ↑</a><a href="#tabs">面形示例</a><a href="#act13">执行器</a><a href="#loop13">传递波前</a></div><p>第 07 节调整整面镜子的平移和转动。这里改为调节支撑，观察镜面怎样弯曲。假设你用测头扫描一块装夹好的圆镜，记录各点相对基准面的高度，单位换回 μm。这些高度要先换算成光程差，才能送到第 03 节计算成像。</p><p>先选“混合误差”，再点“去平移和倾斜”。这相当于在测量数据中扣除整体升降和两个方向的倾斜，留下镜面本身的起伏。仅凭这张图还不能确定装夹误差来自哪里。再选“耦合补偿”，试着用两个执行器一起减小误差。</p><nav id="tabs"></nav>
+<section id="review59"><h3>回到最初的光点</h3><button class="jump34" data-watch34="97">▶ 回看成像的三个判断</button><p><a href="#bench">位置</a>　光点中心偏了多少？调焦时，最小光斑在哪里？</p><p><a href="#scan16">清晰度</a>　中心不偏也可能拖尾。把横线和竖线放到同一焦面，检查曝光后两者能否同时分清。</p><p><a href="#arc18">全场一致性</a>　中心清楚时，弧缝边缘呢？比较全场平均误差与最差视场，再决定是否继续调镜。</p></section></div><div id="old"><h2>11　拓展实验 · 圆镜面形测量与主动校正</h2><div class="mini22"><a href="#arc18">回顾五镜刚体调整 ↑</a><a href="#tabs">面形示例</a><a href="#act13">执行器</a><a href="#loop13">传递波前</a></div><p>第 07 节调整整面镜子的平移和转动。这里改为调节支撑，观察镜面怎样弯曲。假设你用测头扫描一块装夹好的圆镜，记录各点相对基准面的高度，单位换回 μm。这些高度要先换算成光程差，才能送到第 03 节计算成像。</p><p>先选“混合误差”，再点“去平移和倾斜”。这相当于在测量数据中扣除整体升降和两个方向的倾斜，留下镜面本身的起伏。仅凭这张图还不能确定装夹误差来自哪里。再选“耦合补偿”，试着用两个执行器一起减小误差。</p><nav id="tabs"></nav>
 <main><aside>面形误差 RMS　<strong id="rms"></strong> μm　
 <canvas width="1100" height="700" id="plot"></canvas>
 −<span id="low"></span>　<i></i>　+<span id="high"></span> μm
@@ -2555,9 +2555,9 @@ html:has(#source72[open]){overflow:hidden}
 #sim68 #lesson86{margin:12px 0;padding:13px 15px;border:1px solid #d5b463;border-radius:12px;background:#fff9eb;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #sim68 #lesson86 button,#custom73 #watchB86{border:1px solid #d8b366;background:#fffdf6;color:#5b3d09;font-weight:600;margin:0;padding:7px 11px;border-radius:8px;cursor:pointer}
 #sim68 #lesson86 button:first-child,#custom73 #watchB86{background:#ffcd73;color:#233333}
-#sim68 #lesson86 #replay86{background:#12695f;color:white;border-color:#12695f}
+#sim68 #lesson86 #inject87{background:#135766;color:white;border-color:#135766}#sim68 #lesson86 #replay86{background:#12695f;color:white;border-color:#12695f}
 #lesson86 small{display:block;width:100%;color:#33565a;font-size:13px;letter-spacing:0}
-</style><div id="lesson86"><button data-watch34="68">▶ 本节示教 · 14 分 38 秒</button><button data-watch34="69">配置与运行</button><button data-watch34="74">计算原理</button><button data-watch34="81">读懂结果</button><button data-watch34="87">自绘与校正</button><button type="button" id="replay86">载入线条算例并运行</button><small>20 nm 线宽 · 44 nm 节距 · 33 个焦面 × 31 档剂量。保留自绘版图，更新共用曝光参数。可用「恢复之前配置」返回。</small></div><details id="audit77" style="overflow-wrap:anywhere"><summary>曝光仿真能告诉我什么？离实际生产还有多远？</summary>
+</style><div id="lesson86"><button data-watch34="68">▶ 本节示教 · 17 分 41 秒</button><button data-watch34="69">配置与运行</button><button data-watch34="74">计算原理</button><button data-watch34="81">读懂结果</button><button data-watch34="87">▶ 波像差对照</button><button data-watch34="90">自绘与校正</button><button type="button" id="replay86">载入线条算例并运行</button><button type="button" id="inject87">注入 1.2 nm 波像差并运行</button><small>20 nm 线宽 · 44 nm 节距 · 33 个焦面 × 31 档剂量。保留自绘版图，更新共用曝光参数。可用「恢复之前配置」返回。</small><small>两个按钮都会载入同一组示教参数。左边关闭基础波像差，右边仅加入合成的 Z5–Z64，五场等权 RMS 为 1.20 nm。参考 ZEISS 2012 年原型物镜的量级，未使用实机逐场系数。不要直接切换整套原型预设，它还会改变照明和剂量。</small></div><details id="audit77" style="overflow-wrap:anywhere"><summary>曝光仿真能告诉我什么？离实际生产还有多远？</summary>
 <p><strong>这里可以比较方案，实机参数还需要试印验证。</strong>例如，把曝光剂量调高一点，观察原本分开的两条线会不会连在一起。实际在哪个剂量下相连，还取决于这台设备、这块掩模和这批光刻胶。</p>
 <div class="case81">
 <h3>线宽合格，位置就一定对吗？</h3>
@@ -2731,7 +2731,7 @@ html:has(#source72[open]){overflow:hidden}
 </div>
 <div class="out" id="out68">
 <div class="primary80"><div class="results80"><h3>12.1　同样的图纸，经过镜头和光刻胶后</h3>
-<output id="result78"></output><button hidden id="back78">回到联合搜索结果</button><div class="strip"><b id="focus68"></b><input id="scrub68" type="range" min="0" max="40" aria-label="浏览已经计算的焦面"><button id="best68">当前剂量下选焦</button><button id="zero68">回设定面与最近剂量</button></div>
+<div hidden id="compare87" style="background:#eff8f6;padding:12px;border-radius:12px;margin:8px 0"><div id="stats87" style="line-height:1.7"></div><button type="button" id="fixed87">固定原焦面与剂量</button><button type="button" id="new87">看重新选优结果</button></div><output id="result78"></output><button hidden id="back78">回到联合搜索结果</button><div class="strip"><b id="focus68"></b><input id="scrub68" type="range" min="0" max="40" aria-label="浏览已经计算的焦面"><button id="best68">当前剂量下选焦</button><button id="zero68">回设定面与最近剂量</button></div>
 <div class="sk" id="kpi68"></div><p class="mut" id="progress68" aria-live="polite"></p>
 <canvas id="images68" width="1152" height="764" aria-label="H 和 V 掩模图案、曝光与显影对照"></canvas>
 <p class="mut">每组依次展示目标、有效曝光和正胶显影。中图已按光刻胶对带外光的灵敏度折算曝光量。再计入胶内扩散，按阈值判断哪些地方会被洗掉，就得到显影图。显影图中浅色为洗掉的区域，深色为留胶。两组测试图形独立计算，视野相同。金色短线标示测量方向。</p>
@@ -2822,7 +2822,7 @@ html:has(#source72[open]){overflow:hidden}
 #status73{scroll-margin-top:85px;background:#e7f5f3;padding:12px;border-radius:10px;font-variant-numeric:tabular-nums}
 @media(max-width:820px){#custom73 .boards73{grid-template-columns:1fr}#maps73{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<h3>12 B　自己画版图，怎样让晶圆更接近目标？</h3><button id="watchB86" data-watch34="87">▶ 自绘版图、OPC 与 SMO 示教</button>
+<h3>12 B　自己画版图，怎样让晶圆更接近目标？</h3><button id="watchB86" data-watch34="90">▶ 自绘版图、OPC 与 SMO 示教</button>
 <p>左边画的是希望在晶圆上洗掉的区域，右边画的是光从哪些方向照来。第一次可保留默认的 L 形，右边不用动。先点「原图曝光」，看直角有没有变圆、线端有没有缩短，再点「联合 SMO」比较校正前后。</p><p>仅优化照明和联合 SMO 默认搜索整片可用照明瞳，手绘亮点只提供初值，导入的非网格方向会映射到最近的候选点。在默认搜索范围内，清空照明画板后，这两种优化都从均匀照明开始。光学邻近效应校正（OPC）类似加工时预留补偿量，先把掩模边缘向外或向内挪，让显影后的边缘更接近图纸。光源与掩模联合优化（SMO）还会调整各照明方向分到的光能。</p>
 <div class="tools73" id="controls77"><button>教学模式</button><button>计算光刻分析</button><small></small></div><div class="boards73"><div><b>① 目标版图 · 晶圆尺度</b><div id="cad73"></div></div><div><b>② 照明瞳 · 入射方向与权重</b><div id="fly73"></div></div></div>
 <div id="facet77"></div><p>④ 一个亮点可以代表单一方向，也可以代表一小束方向相近的光。「单元半径」越大，这束光覆盖的角度越宽。先用 0 快速试算，再用 0.08 检查有限光斑。本节沿用上方曝光配置中的中心焦面、基准剂量、各场像差、偏振、NA、波长、掩模阴影、切趾、运动误差、背景光及胶参数。这里使用画板图形、复眼照明和完整二维频带，独立于上方 H/V 阵列、照明预设和选级开关。</p>
@@ -3596,7 +3596,7 @@ function testFine69(){
  worker.postMessage(finer)
 }
 
-function run(view70){invalidate73();limits70();sync80();
+function run(view70){by72('compare87').hidden=true;invalidate73();limits70();sync80();
  geometry69()
  let c
  try{c=effective78()}catch(e){status(e.message);return}
@@ -3613,12 +3613,12 @@ function run(view70){invalidate73();limits70();sync80();
  if(data.progress){status('扫描焦面中 · '+Math.round(data.progress*100)+'%');return}
  stop();q69('check69').replaceChildren();result=data.answer;cfg=c;focusIndex=Array.isArray(view70)?Math.min(view70[0]??c.steps,2*c.steps):c.steps;doseIndex=Array.isArray(view70)?view70[1]:15
  $('scrub').max=result.all.length-1
- calculate();joint78();render();status('已完成 · '+result.all.length+' 个焦面 × '+result.src.length+' 个方向 × '+cfg.fields.filter(f=>f.w>0).length+' 个有效场')
+ calculate();joint78();compare87(view70);render();status('已完成 · '+result.all.length+' 个焦面 × '+result.src.length+' 个方向 × '+cfg.fields.filter(f=>f.w>0).length+' 个有效场')
  }
  worker.postMessage(c)
 }
 function stop(){anim74.stop();if(worker){worker.terminate();worker=null}stamp++}
-function change(){by72('result78').textContent='';by72('back78').style.display='none';invalidate73();stop();q69('check69').replaceChildren();status('设置已变，当前仍为上次结果。请点击“开始扫描曝光”。')}
+function change(){by72('compare87').hidden=true;by72('result78').textContent='';by72('back78').style.display='none';invalidate73();stop();q69('check69').replaceChildren();status('设置已变，当前仍为上次结果。请点击“开始扫描曝光”。')}
 form.addEventListener('input',e=>{if(e.target===el('weights'))el('profile').value='manual';change()})
 form.onsubmit=e=>{e.preventDefault();run()}
 $('cancel').onclick=()=>{stop();q69('check69').textContent='';status('计算已停止。')}
@@ -7058,7 +7058,7 @@ function around78(){
 }
 by72('around78').onclick=()=>{around78();change()}
 by72('dose78').oninput=e=>{
- if(e.target.id==='target78'&&result&&!worker&&!$('status').textContent.includes('设置已变')){
+ if(e.target.id==='target78')by72('compare87').hidden=true; if(e.target.id==='target78'&&result&&!worker&&!$('status').textContent.includes('设置已变')){
  cfg.aim78=e.target.value
  joint78()
  if(!cfg.doses78){const i=best(grid[doseIndex]);if(i>=0)focusIndex=i}
@@ -7156,13 +7156,31 @@ id73('stop').onclick=()=>{if(worker73){invalidate73();st73.textContent='已停�
 id73('back').onclick=()=>tools72.scrollIntoView({block:'center'})
 bar72.append(btn72('自绘版图 · SMO / OPC ↓',()=>id73('custom').scrollIntoView()))
 const lesson86={"inputs": {"width": "20", "space": "24", "length": "180", "layout": "count", "count": "5", "span": "200", "tol": "10", "margin": "2", "epeMax": "0", "pad": "1", "quality": "std", "lambda": "13.5", "na": "0.33", "orders": "all", "source": "disk", "pol": "scalar", "outer": "0.6", "inner": "0.4", "pole": "0.7", "radius": "0.14", "apo": "radial", "edge": "96", "wave": "ideal", "points80": "p5", "col": "7", "profile": "trap", "scale": "1", "weights": "0.5 1 1 1 0.5", "jx": "0", "jy": "0", "tilt": "0", "driftX": "0", "driftY": "0", "coeff": "", "height": "24", "mag": "4", "alpha": "6", "beta": "6", "axis": "x", "stage": "both", "flare": "4", "halo": "65", "wing": "0", "halo2": "400", "oob": "3", "sens": "1", "ghost": "30", "blur": "22", "dose": "46", "power": "100", "speed": "100", "threshold": "14", "diff": "2", "focus": "0", "dz": "5", "steps": "16"}, "setup78": {"aim": "HV", "effects": {"aberration": true, "illumination": true, "apo": true, "mask": true, "flare": true, "oob": true, "motion": true, "scan": true, "polarization": true, "resist": true, "facets": true}, "values": [true, "30", "60", "1", true, "8", "56", false, "20", "5"]}}
-by72('replay86').onclick=()=>{
+function lessonRun87(inject){
  if(!saved70)saved70={setup78:current78(),snapshot:frozen72,fields:inputs72().map(e=>[e,e.value]),view:[focusIndex,doseIndex]}
  restore70.disabled=false;frozen72=null;mode72()
  for(const [k,v] of Object.entries(lesson86.inputs))el(k).value=v
  restore78(lesson86.setup78)
- $('state').textContent='已载入示教算例 · 仅更新 H/V 曝光设置与共用开关。可恢复之前配置。'
- run()
+ if(inject){
+  el('wave').value='ref74'
+  el('scale').value=1.2/Math.sqrt((.35**2+.32**2+.30**2+.33**2+.35**2)/5)
+ }
+ $('state').textContent=inject?'波像差对照 · 仅改变基础光程差，其他设置沿用线条示例。':'线条算例 · 基础光程差为零。可恢复之前配置。'
+ run(inject?'injected87':'baseline87')
+}
+by72('replay86').onclick=()=>lessonRun87(false)
+by72('inject87').onclick=()=>lessonRun87(true)
+function compare87(view){
+ const panel=by72('compare87')
+ if(!['injected87','baseline87'].includes(view))return
+ const count=grid.flat().filter(p=>p.every(q=>q.pass)).length
+ const row=grid[16][11],opt=optimal78
+ const chips=row[1].cds.map((x,i)=>'第 '+(i+1)+' 根 '+fmt(x,2)).join('　')
+ panel.hidden=false
+ by72('stats87').textContent=(view==='injected87'?'注入后':'零基础波像差')+' · 共同合格 '+count+' / '+grid.flat().length+' 组。固定原焦面 −25 nm、剂量 46 mJ/cm²，竖线开口宽度（nm）依次为 '+chips+'。'
+ by72('fixed87').onclick=()=>{focusIndex=11;doseIndex=16;render()}
+ by72('new87').onclick=()=>{if(opt){focusIndex=opt.i;doseIndex=opt.j;render()}}
+ by72('new87').textContent=opt?.ok?'看联合最优点':'看最接近的组合（未达标）'
 }
 
 function draw75(g,list,fill){
