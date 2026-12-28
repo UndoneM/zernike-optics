@@ -2415,9 +2415,16 @@ html:has(#source72[open]){overflow:hidden}
 
 <div style="margin:14px 0;padding:14px;border-radius:14px;background:#e9f6f3;color:#154945;line-height:1.7">
 <strong>分辨率实验 · 两条线何时连成一片？</strong>
-<div class="action"><button class="go" id="ideal68">理想配置</button><button id="near68">试试接近极限的线空</button><button id="restore68" disabled>恢复之前配置</button></div>
+<div class="action"><button class="go" id="ideal68">理想配置</button><button class="go" id="real7468">仿现实配置 · 0.33 NA</button><button id="near68">试试接近极限的线空</button><button id="restore68" disabled>恢复之前配置</button></div>
 <div id="limit68" style="font-weight:600"></div>
 <small id="state68" role="status">理想配置保留你的图形、波长和 NA。近极限实验另设 7 根等宽线空，宽度取理论半节距的 1.12 倍（限 4～100 nm）。</small>
+<details style="margin-top:8px"><summary>仿现实配置依据什么？哪些参数是假设？</summary>
+<p>先用同一组线条分别运行理想配置与仿现实配置。观察暗缝是否变亮、线端是否缩短，再比较合格焦深。两套配置同时改变了照明、胶和光学误差。只想看像差时，在仿现实配置中切换「波前来源」到无基础像差，其他参数保持不动。</p>
+<p><b>公开数据。</b> ASML 在 2013 年公布的 NXE:3300B 资料列出 0.33 NA、常规照明 σ = 0.9 和 15 mJ/cm² 的示例剂量。九套物镜的波前 RMS 约为 0.30～0.35 nm，flare 约 3.2%～3.7%。本例选用 13.5 nm、4 倍缩小和 3.5% 散射比例。<a href="https://euvlsymposium.lbl.gov/pdf/2013/pres/RudyPeeters.pdf#page=11" target="_blank" rel="noopener">查看 ASML 原图（第 5、11 页）</a></p>
+<p><b>波前如何生成？</b> 九根柱对应九套物镜。公开图没有给出逐场的 Zernike 系数。为了模拟同一台机器扫过狭缝时的变化，本例给五个场分配相关但不同的 Z5～Z64 系数，分别缩放到 0.35、0.32、0.30、0.33、0.35 nm RMS。Z1～Z4 置零，按单位 RMS 基函数计算。此来源不读取 07 的列或镜面位姿。可改选 07 继续调镜。</p>
+<p><b>工程假设。</b> 掩模高 60 nm、入射和收集角各 6°、边缘振幅 96%、散射宽度 65 nm、台面抖动各 0.6 nm、扫描焦移半程 3 nm、Y 漂移半程 1 nm、胶扩散 2 nm、开口阈值 4.5 mJ/cm²。带外光缺少标定，默认置零。散射采用有限计算域中的近似卷积。上述数值用于对照实验，不能作为设备标定文件。</p>
+<p>两套预设保留版图、数值采样和扫焦范围。12 B 继续使用手绘复眼。场分面镜分配光束，瞳分面镜将通道送往不同角度。画板上的 253 格只离散表示照明方向，无法从这些格子推断 NXE:3300B 的实际分面数量。<a href="https://euvlsymposium.lbl.gov/pdf/2012/pres/M.%20Lowisch.pdf#page=8" target="_blank" rel="noopener">查看 ZEISS 的照明图案与物镜原理图</a></p>
+</details>
 <details><summary>怎么判断还能不能分开？</summary>
 <p>先看曝光图中相邻亮条之间有没有暗谷，再看正胶图里开口是否相连，最后核对 H、V 的 CD 和焦深。能看到起伏，也可能达不到胶的开口阈值。可微调剂量，再逐步减小线宽和净空。</p>
 <p>周期 p 等于线宽加净空。把光瞳想成半径为 1 的圆，零级光和一级光相距 λ/(NA·p)。轴上入射从圆心起步，最多相距 1。斜着入射可以从一侧移到另一侧，最多相距 2，因此 p ≥ λ/(2NA)。线和空等宽时各占一半。</p>
@@ -2692,7 +2699,7 @@ const groups=[
  ['pol','偏振近似',{scalar:'标量基准',x:'线偏振 X',y:'线偏振 Y',unpol:'非偏振 · 双态平均'}],['outer','圆盘 / 环外 σ',.6,.01,1],['inner','环内 σ',.4,0,.99],['pole','极点中心半径',.7,0,1],['radius','单极半径',.14,.001,.6],
  ['apo','切趾方向',{radial:'径向',x:'左右',y:'上下'}],['edge','边缘振幅 / %',96,0,100]]],
 ['03　弧缝扫描与像差',[
- ['wave','波前来源',{now:'07 当前位姿',raw:'07 初始位姿',ideal:'无基础像差',scan:'05 B 五场',single:'03 波前 · μm 转 nm'}],
+ ['wave','波前来源',{now:'07 当前位姿',raw:'07 初始位姿',ref74:'仿现实 · 合成五场',ideal:'无基础像差',scan:'05 B 五场',single:'03 波前 · μm 转 nm'}],
  ['col','弧缝列 1～13',7,1,13],['profile','扫描强度',{trap:'梯形',uniform:'均匀',gauss:'高斯',manual:'手动五场',scan:'05 B 五场权重'}],
  ['scale','基础像差倍率',1,0,10],['weights','相对强度 × 驻留时间（按 +Y 顺序）','0.5 1 1 1 0.5'],
  ['jx','台面 X 抖动 RMS / nm',0,0,50],['jy','台面 Y 抖动 RMS / nm',0,0,50],['tilt','扫描焦移半程 / nm',0,-300,300],['driftX','X 漂移半程 / nm',0,-100,100],['driftY','Y 漂移半程 / nm',0,-100,100],
@@ -2708,7 +2715,7 @@ const groups=[
 form.innerHTML=groups.map(([name,rows],i)=>'<details '+(i===0?'open':'')+'><summary>'+name+'</summary><div class="sg">'+rows.map(([k,l,v,min,max])=>'<label class="'+(typeof v==='string'?'wide':'')+'">'+l+(typeof v==='object'?'<select name="'+k+'">'+Object.entries(v).map(([val,name])=>'<option value="'+val+'">'+name+'</option>').join('')+'</select>':typeof v==='number'?'<input required type="number" step="any" name="'+k+'" value="'+v+'" min="'+min+'" max="'+max+'">':'<input name="'+k+'" value="'+v+'">')+'</label>').join('')+'</div></details>').join('')
 
 let result,cfg,worker,focusIndex,doseIndex=15,stamp=0
-const status=t=>$('status').textContent=$('progress').textContent=t
+const status=t=>{anim74.progress(t);$('status').textContent=$('progress').textContent=t}
 function params(){
  let c={}
  for(let x of form.querySelectorAll('select,input')){
@@ -3249,6 +3256,7 @@ function run(view70){invalidate73();limits70();
  try{c=params()}catch(e){status(e.message);return}
  stop()
  const id=++stamp
+ if(view70!=='auto')anim74.start(()=>$('cancel').click())
  status('正在计算各照明方向和五个场的光强…')
  const url=URL.createObjectURL(new Blob(['const simulate='+engine68.toString()+';onmessage=e=>{try{postMessage({answer:simulate(e.data)})}catch(x){postMessage({error:x.message})}}'],{type:'text/javascript'}))
  worker=new Worker(url);URL.revokeObjectURL(url)
@@ -3263,7 +3271,7 @@ function run(view70){invalidate73();limits70();
  }
  worker.postMessage(c)
 }
-function stop(){if(worker){worker.terminate();worker=null}stamp++}
+function stop(){anim74.stop();if(worker){worker.terminate();worker=null}stamp++}
 function change(){invalidate73();stop();q69('check69').replaceChildren();status('设置已变，当前仍为上次结果。请点击扫描曝光。')}
 form.addEventListener('input',e=>{if(e.target===el('weights'))el('profile').value='manual';change()})
 form.onsubmit=e=>{e.preventDefault();run()}
@@ -3354,9 +3362,12 @@ file72.type='file';file72.accept='.json,application/json'
 const inputs72=()=>Array.from(form.querySelectorAll('input,select'))
 const rough72=()=>Array.from(document.querySelectorAll('#rough69 input'))
 function data72(col){
- if(!frozen72)return window.fields68(col)
+ if(!frozen72){
+ const live=window.fields68(col)
+ return {...live,arc:live.arc.map((v,i)=>({now:v.now,raw:v.raw,ref74:reference74(live.modes,i)}))}
+ }
  const f=frozen72.fields
- return {modes:window.fields68(0).modes,scan:f,single:f[0].a,arc:f.map(v=>({now:v.a,raw:v.a}))}
+ return {modes:window.fields68(0).modes,scan:f,single:f[0].a,arc:f.map(v=>({now:v.a,raw:v.a,ref74:v.a}))}
 }
 function save72(){
  try{
@@ -3393,6 +3404,172 @@ file72.onchange=async()=>{
 }
 bar72.append(btn72('下载配置',save72),btn72('导入配置',()=>file72.click()),live72)
 mode72()
+
+function motion74() {
+  let host, dialog, compact, status, brief, cancelRun, previous;
+
+  function progress(text) {
+    if (!host) return;
+    const value = String(text ?? '');
+    status.textContent = brief.textContent = value;
+    brief.title = value;
+  }
+
+  function stop() {
+    if (!host) return;
+    const restore = host.matches(':focus-within');
+    dialog.close();
+    host.remove();
+    const target = previous;
+    host = dialog = compact = status = brief = cancelRun = previous = null;
+    if (restore && target?.isConnected) target.focus?.({preventScroll:true});
+  }
+
+  function start(cancel) {
+    stop();
+    previous = document.activeElement;
+    cancelRun = cancel;
+    host = document.createElement('div');
+    host.style.cssText = 'all:initial!important;display:block!important;position:fixed!important;inset:0!important;pointer-events:none!important;z-index:2147483647!important';
+    const root = host.attachShadow({mode:'open'});
+    const mirrors = [[151,132],[188,67],[221,157],[254,83],[286,169],[319,104]];
+    const path = 'M44 121 L110 35 ' + mirrors.map(p => 'L'+p).join(' ') + ' L350 213';
+    root.innerHTML = `
+      <style>
+        *{box-sizing:border-box}
+        dialog,aside{pointer-events:auto;color:#e9f3ff;background:#101b2b;border:1px solid #33465e;
+          border-radius:18px;box-shadow:0 18px 65px #02091855;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif;
+          color-scheme:dark;text-align:left;direction:ltr;letter-spacing:normal}
+        dialog{padding:15px;margin:auto;width:min(450px,94vw);max-width:none;max-height:94vh;max-height:94dvh;overflow:auto}
+        dialog::backdrop{background:#05102270}
+        header,footer,aside,button,h2{display:flex;align-items:center;gap:9px}
+        header,footer{justify-content:space-between}
+        h2{font-size:16px;margin:0;font-weight:600}
+        i{display:block;width:7px;height:7px;border-radius:50%;background:#61efcd;box-shadow:0 0 0 4px #61efcd17;flex:none;margin:0 3px}
+        button{cursor:pointer;justify-content:center;min-height:38px;border:1px solid transparent;
+          padding:0 11px;border-radius:10px;color:#c2d3e8;background:#ffffff09;font:inherit;white-space:nowrap;touch-action:manipulation}
+        button:hover{background:#ffffff17}
+        button:focus-visible{outline:2px solid #77ddff;outline-offset:2px}
+        .end{color:#ffb4ae;background:#fc766411;border-color:#fc766434;flex:none}
+        .end:hover{background:#fc766425}
+        svg{display:block;width:100%;margin:12px 0 14px;border-radius:12px;background:#081321;border:1px solid #24354b}
+        text{fill:#b7cce4;font-size:13px}
+        .ray{stroke-dasharray:5 21;animation:flow 1s linear infinite}
+        @keyframes flow{to{stroke-dashoffset:-78}}
+        .mask,.wafer{animation:scan 2.8s ease-in-out infinite alternate}
+        .mask{--dx:20px}
+        .wafer{--dx:-5px}
+        @keyframes scan{from{transform:translateX(calc(-1 * var(--dx)))}to{transform:translateX(var(--dx))}}
+        @media(prefers-reduced-motion:reduce){.mask,.wafer,.ray{animation:none}}
+        small{color:#91a8c4;font-size:12px}
+        section{min-width:0}
+        output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;max-height:20vh;overflow:auto;font-variant-numeric:tabular-nums}
+        aside{position:absolute;right:3vw;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:7px;width:min(342px,94vw);border-radius:15px}
+        [hidden]{display:none}
+        .open{flex:1;min-width:0;justify-content:flex-start;text-align:left;background:transparent}
+        span{display:block;overflow:hidden;text-overflow:ellipsis}
+        @media(max-height:430px){svg{height:43vh;margin:6px 0}dialog{padding:9px}}
+      </style>
+      <dialog aria-label="扫描曝光" lang="zh-CN">
+        <header><h2><i></i>扫描曝光中</h2><button autofocus aria-label="收起，后台运行">− 收起</button></header>
+        <svg viewBox="0 0 416 254" role="img" aria-label="侧视示意，EUV 照明经反射掩模和六面反射镜到达晶圆，两个扫描台反向同步移动">
+          <defs>
+            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#18283b"/></pattern>
+            <linearGradient id="beam"><stop stop-color="#bb94ff"/><stop offset="1" stop-color="#54e7ff"/></linearGradient>
+            <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#96b1ca"/><stop offset="1" stop-color="#334864"/></linearGradient>
+            <pattern id="die" width="8" height="5" patternUnits="userSpaceOnUse"><path d="M0 0V5" stroke="#081321" stroke-width="2"/></pattern>
+          </defs>
+          <rect width="416" height="254" fill="url(#grid)"/>
+          <text x="397" y="24" text-anchor="end" style="fill:#8ea7c4">侧视示意 · 非等比例</text>
+          <path d="M30 17H190M285 231H411" stroke="#3b5069" stroke-width="3"/>
+          <g class="mask">
+            <rect x="54" y="19" width="112" height="11" rx="3" fill="url(#steel)"/>
+            <path d="M62 32H158" stroke="#d6b3ff" stroke-width="6"/>
+            <rect x="62" y="29" width="96" height="5" fill="url(#die)"/>
+          </g>
+          <text x="13" y="55">反射掩模</text>
+          <g class="wafer">
+            <rect x="297" y="218" width="106" height="11" rx="3" fill="url(#steel)"/>
+            <rect x="303" y="213" width="94" height="6" rx="3" fill="#65e5ef"/>
+            <rect x="306" y="214" width="88" height="5" fill="url(#die)"/>
+          </g>
+          <text x="257" y="224">晶圆</text>
+          <g transform="translate(44 121) rotate(-52)">
+            <rect x="-34" y="-14" width="32" height="28" rx="6" fill="url(#steel)"/>
+            <ellipse rx="5" ry="14" fill="#a980ff"/><ellipse rx="3" ry="10" fill="#efe1ff"/>
+          </g>
+          <text x="16" y="179">EUV 照明</text>
+          <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+            <path d="${path}" stroke="url(#beam)" stroke-width="11" opacity=".13"/>
+            <path d="${path}" stroke="url(#beam)" stroke-width="3"/>
+            <path class="ray" d="${path}" stroke="white" stroke-width="1.7"/>
+          </g>
+          ${mirrors.map(([x,y],i)=>`
+            <g transform="translate(${x} ${y})">
+              <g transform="rotate(${i%2?180:0})">
+                <path d="M-16 -3Q0 3 16 -3L15 4Q0 10 -15 4Z" fill="url(#steel)"/>
+                <path d="M-16 -3Q0 3 16 -3" fill="none" stroke="#bbecff" stroke-width="2"/>
+              </g>
+              <text text-anchor="middle" y="${i%2?-13:24}">M${i+1}</text>
+            </g>`).join('')}
+          <g fill="#fff"><circle cx="110" cy="35" r="3"/><circle cx="350" cy="213" r="3"/></g>
+          <path d="M17 220H48l-5 -4m5 4 -5 4M48 231H17l5 -4m-5 4 5 4" stroke="#64e5ce" fill="none"/>
+          <text x="58" y="230">同步扫描</text>
+        </svg>
+        <footer><section><small>运行进度</small><output></output></section><button class="end">停止</button></footer>
+      </dialog>
+      <aside hidden lang="zh-CN"><button class="open" aria-label="展开扫描曝光"><i></i><span></span> ↗</button><button class="end">停止</button></aside>`;
+    dialog = root.querySelector('dialog');
+    compact = root.querySelector('aside');
+    status = root.querySelector('output');
+    brief = root.querySelector('span');
+    const expand = root.querySelector('.open');
+    function minimize() {
+      dialog.close();
+      compact.hidden = false;
+      expand.focus({preventScroll:true});
+    }
+    dialog.querySelector('header button').onclick = minimize;
+    dialog.oncancel = event => {
+      event.preventDefault();
+      minimize();
+    };
+    expand.onclick = () => {
+      compact.hidden = true;
+      dialog.showModal();
+    };
+    root.querySelectorAll('.end').forEach(button => {
+      button.onclick = () => {
+        const callback = cancelRun;
+        stop();
+        if (typeof callback === 'function') callback();
+      };
+    });
+    document.body.append(host);
+    progress('扫描曝光中…');
+    dialog.showModal();
+  }
+
+  return {start, progress, stop};
+}
+
+const anim74=motion74(),customAnim74=motion74()
+function reference74(modes,i){
+ const y=(i-2)/2
+ const z=modes.map(([n,m],j)=>j<4?0:(Math.sin(2.39*j+.18*m)+.34*y*Math.cos(1.43*j)+.19*y*y*Math.sin(1.2*j))/(n+1)**1.65)
+ const factor=[.35,.32,.30,.33,.35][i]/Math.hypot(...z)
+ return z.map(a=>a*factor)
+}
+function preset74(){
+ const fields=Array.from(form.elements).filter(e=>e.name)
+ if(!saved70)saved70={snapshot:frozen72,fields:fields.map(e=>[e,e.value]),view:[focusIndex,doseIndex]}
+ frozen72=null;mode72();restore70.disabled=false
+ const settings={lambda:13.5,na:.33,mag:4,wave:'ref74',col:7,coeff:'',scale:1,orders:'all',stage:'both',height:60,alpha:6,beta:6,axis:'x',edge:96,apo:'radial',flare:3.5,halo:65,wing:0,halo2:400,oob:0,sens:1,ghost:30,blur:22,jx:.6,jy:.6,driftX:0,driftY:1,tilt:3,profile:'trap',focus:0,source:'disk',outer:.9,inner:.4,pole:.7,radius:.14,pol:'unpol',dose:15,threshold:4.5,power:100,speed:100,diff:2}
+ for(const [k,v] of Object.entries(settings))el(k).value=v
+ $('state').textContent='已载入仿现实基准 · 合成五场波前约 0.33 nm RMS，flare 3.5%。可继续调参。'
+ run()
+}
+$('real74').onclick=preset74
 
 const restore70=$('restore'),limit70=$('limit')
 let saved70
@@ -3840,21 +4017,24 @@ function cad73(root, api) {
 }
 
 // Classic script. Coordinates are pupil radii, +sy points up.
+// Classic script. Coordinates are pupil radii, +sy points up.
 function fly73(root, api) {
   const host = document.createElement('div');
   const ui = host.attachShadow({mode:'open'});
   root.replaceChildren(host);
   const grid = [];
-  for (let y=-5; y<=5; y++) for (let x=-5; x<=5; x++)
-    if (x*x+y*y<=25) grid.push([x/5,y/5,1]);
-  const presets = {
-    '四极': grid.filter(([x,y])=>Math.abs(x)===.6 && Math.abs(y)===.6),
-    '中心': [[0,0,1]],
-    '水平双极': [[-.8,0,1],[.8,0,1]],
-    '垂直双极': [[0,.8,1],[0,-.8,1]],
-    '环形': grid.filter(([x,y])=>Math.abs(Math.hypot(x,y)-.8)<.09),
-    '圆盘': grid.filter(([x,y])=>Math.hypot(x,y)<=.61),
-    '全开': grid
+  // Teaching model only. Keep imported continuous coordinates untouched.
+  for(let y=-9;y<=9;y++) for(let x=-9;x<=9;x++)
+    if(x*x+y*y<=81) grid.push([x/9,y/9,1]);
+  const region=test=>grid.filter(([x,y])=>test(Math.round(9*x),Math.round(9*y)));
+  const presets={
+    '四极':region((x,y)=>(Math.abs(x)-5)**2+(Math.abs(y)-5)**2<=1),
+    '中心':[[0,0,1]],
+    '水平双极':region((x,y)=>(Math.abs(x)-7)**2+y*y<=2),
+    '垂直双极':region((x,y)=>x*x+(Math.abs(y)-7)**2<=2),
+    '环形':region((x,y)=>36<=x*x+y*y && x*x+y*y<=64),
+    '圆盘':region((x,y)=>x*x+y*y<=25),
+    '全开':grid
   };
   ui.innerHTML = `
     <style>
@@ -3872,22 +4052,34 @@ function fly73(root, api) {
     select,input{min-width:0;flex:1;accent-color:#007c79}
     small,details{font-size:13px;color:#406076}
     summary{cursor:pointer;font-weight:600}
+    :host{display:block;min-width:0}
+    section{padding:10px;gap:8px}
+    button,select,input{min-height:44px;box-sizing:border-box;touch-action:manipulation}
+    button{flex:auto;padding:6px 8px}
+    button:disabled{opacity:.5}
+    svg{max-width:460px;aspect-ratio:1;-webkit-user-select:none}
+    select{font-size:16px}
+    b{min-width:54px;text-align:right;font-variant-numeric:tabular-nums}
+    #points{pointer-events:none}
     </style>
     <section>
     <header><strong>复眼照明</strong><output></output></header>
     <nav aria-label="照明预设"></nav>
-    <svg viewBox="-125 -125 250 250" aria-label="光瞳阵列，拖动绘制，右键擦除">
+    <small>教学模型 · 单位圆内格距 1/9 半径，格数不代表实际设备规格。</small>
+    <svg viewBox="-115 -115 230 230"  aria-label="光瞳阵列，拖动绘制，右键擦除">
       <circle r="100" fill="#102d45" stroke="#709bb7"/>
       <circle r="50" fill="none" stroke="#466782" stroke-dasharray="2 3"/>
       <path d="M-112 0H112 M0 -112V112" stroke="#466782"/>
-      <g fill="#bed9e9" font-size="9"><text x="108" y="-5">sx</text><text x="5" y="-111">sy</text></g>
-      ${grid.map(([x,y])=>`<circle cx="${100*x}" cy="${-100*y}" r="6" fill="#254763" stroke="#436681"/>`).join('')}
+      <g fill="#bed9e9" font-size="9"><text x="104" y="-5">sx</text><text x="5" y="-105">sy</text></g>
+      ${grid.map(([x,y])=>`<circle cx="${100*x}" cy="${-100*y}" r="4.4" fill="#254763" stroke="#436681"/>`).join('')}
       <g id="points"></g>
     </svg>
     <footer><button type="button">点亮</button><button type="button">擦除</button>
     <button type="button">选极点</button><button type="button">清空</button></footer>
-    <small>拖动画笔，右键擦除。亮度表示相对权重，金圈标出当前极点。</small>
-    <label>极点<select></select></label>
+    <label>笔刷<select id="brush"><option value="0">单格</option><option value="1">十字 · 5 格</option><option value="2">方形 · 9 格</option><option value="4">圆形 · 13 格</option></select>
+    <button type="button" id="undo" disabled>撤销</button></label>
+    <small>按住滑动绘制，右键也可擦除。金圈为选中极点，亮度表示相对权重。导入保留原坐标。</small>
+    <label>极点<select id="pole"></select></label>
     <label>剂量占比<input type="range" min="0.1" max="99.9" step="0.1"><b></b></label>
     <details open><summary>照明如何影响成像？</summary>
     圆心对应正入射，离中心越远，照明越倾斜。半径 σ = √(sx² + sy²)，外圈为 σ = 1。
@@ -3895,16 +4087,16 @@ function fly73(root, api) {
     四极兼顾两个方向，环形覆盖更多方位。最佳半径取决于图形周期、波长和数值孔径。
     </details></section>`;
   const q = s=>ui.querySelector(s);
-  const svg=q('svg'), list=q('select'), slider=q('input');
+  const svg=q('svg'), list=q('#pole'), slider=q('input');
   const buttons=[...ui.querySelectorAll('footer button')];
   let points=[], current=-1, mode=0;
   const get=()=>points.map(p=>p.slice());
-  function render(notify=false) {
+  function render(notify=false, rebuild=true) {
     const peak=Math.max(0,...points.map(p=>p[2]));
-    q('output').textContent=points.length+' / 81 极点';
+    q('output').textContent='网格 '+grid.length+' 格 · 点亮 '+points.length+' 点';
     q('#points').innerHTML=points.map(([x,y,w],i)=>
-      `<circle cx="${100*x}" cy="${-100*y}" r="7" fill="#40f5da" fill-opacity="${.24+.76*w/peak}" stroke="${i===current?'#ffd16c':'#80ece4'}" stroke-width="${i===current?2:1}"/>`).join('');
-    list.replaceChildren(...points.map(([x,y],i)=>new Option(
+      `<circle cx="${100*x}" cy="${-100*y}" r="4.6" fill="#40f5da" fill-opacity="${.24+.76*w/peak}" stroke="${i===current?'#ffd16c':'#80ece4'}" stroke-width="${i===current?2:1}"/>`).join('');
+    if(rebuild) list.replaceChildren(...points.map(([x,y],i)=>new Option(
       `${i+1}　(${x.toFixed(3)}, ${y.toFixed(3)})`,i)));
     list.selectedIndex=current;
     list.disabled=!points.length;
@@ -3925,12 +4117,22 @@ function fly73(root, api) {
       if(!p || ![p[0],p[1],p[2]].every(Number.isFinite) ||
          Math.hypot(p[0],p[1])>1+1e-12 || p[2]<=0) continue;
       points.push([p[0],p[1],p[2]]);
-      if(points.length===81) break;
+      if(points.length===grid.length) break;
     }
     normalize();
     current=points.length?0:-1;
     render(notify);
   }
+  const undo=q('#undo'), history=[];
+  function remember(){
+    history.push(get());
+    if(history.length>24) history.shift();
+    undo.disabled=false;
+  }
+  undo.onclick=()=>{
+    if(history.length)set(history.pop());
+    undo.disabled=!history.length;
+  };
   function choose(i){
     mode=i;
     buttons.slice(0,3).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
@@ -3938,55 +4140,81 @@ function fly73(root, api) {
   for(const [name,a] of Object.entries(presets)){
     const b=document.createElement('button');
     b.type='button'; b.textContent=name;
-    b.onclick=()=>{choose(0);set(a)};
+    b.onclick=()=>{remember();choose(0);set(a)};
     q('nav').append(b);
   }
-  buttons.forEach((b,i)=>b.onclick=()=>{choose(i%3);if(i===3)set([])});
-  list.onchange=()=>{current=list.selectedIndex;render()};
+  buttons.forEach((b,i)=>b.onclick=()=>{
+    if(i<3)choose(i);
+    else {if(points.length)remember();choose(0);set([])}
+  });
+  list.onchange=()=>{current=list.selectedIndex;render(false,false)};
+  let adjusting=false;
+  slider.onchange=()=>{adjusting=false};
   slider.oninput=()=>{
+    if(!adjusting) remember();
+    adjusting=true;
     const w=slider.valueAsNumber/100;
     const rest=points.reduce((s,p,i)=>s+(i===current?0:p[2]),0);
     points.forEach((p,i)=>p[2]=i===current?w:Math.max(Number.MIN_VALUE,p[2]/rest*(1-w)));
-    render(true);
+    render(true,false);
   };
-  let pointer=null, tool, last;
-  function paint(x,y){
-    let hit=-1, distance=.14;
-    points.forEach(([a,b],i)=>{
-      const d=Math.hypot(x-a,y-b);
-      if(d<distance){hit=i;distance=d}
-    });
-    if(tool===0){
-      const a=Math.round(x*5), b=Math.round(y*5);
-      if(a*a+b*b>25)return;
-      hit=points.findIndex(p=>p[0]===a/5 && p[1]===b/5);
-      if(hit<0){
-        if(points.length>=81)return;
-        points.push([a/5,b/5,1/(points.length||1)]);
-        current=points.length-1;
-        normalize();render(true);return;
-      }
-    }
-    if(hit<0)return;
-    if(tool===1){
-      points.splice(hit,1);current=Math.min(hit,points.length-1);
-      normalize();render(true);
-    }else if(current!==hit){current=hit;render()}
-  }
+  let pointer=null, tool, last, saved;
   function move(e){
     if(pointer!==e.pointerId)return;
     const r=svg.getBoundingClientRect();
-    const x=(e.clientX-r.left)/r.width*2.5-1.25;
-    const y=1.25-(e.clientY-r.top)/r.height*2.5;
+    const x=((e.clientX-r.left)/r.width-.5)*20.7;
+    const y=(.5-(e.clientY-r.top)/r.height)*20.7;
     const [a,b]=last||[x,y];
-    const n=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)*12));
-    for(let i=1;i<=n;i++)paint(a+(x-a)*i/n,b+(y-b)*i/n);
     last=[x,y];
+    const size=Number(q('#brush').value);
+    const before=current;
+    let changed=false;
+    function edit(){
+      if(!saved)remember();
+      saved=changed=true;
+    }
+    // Interpolate in grid units, normalize and notify once per event.
+    const n=Math.min(128,Math.max(1,Math.ceil(Math.hypot(x-a,y-b)*2)));
+    const dose=1/(points.length||1);
+    for(let i=1;i<=n;i++){
+      const u=a+(x-a)*i/n,v=b+(y-b)*i/n;
+      const cx=Math.round(u),cy=Math.round(v);
+      if(tool===2 || (tool===1 && !size)){
+        let hit=-1,best=.85**2;
+        points.forEach(([px,py],j)=>{
+          const d=(9*px-u)**2+(9*py-v)**2;
+          if(d<best){best=d;hit=j}
+        });
+        if(hit<0)continue;
+        if(tool===2){current=hit;continue}
+        edit();points.splice(hit,1);
+        current=Math.min(hit,points.length-1);
+      }else if(tool===1){
+        const keep=points.filter(([px,py])=>
+          (Math.round(px*9)-cx)**2+(Math.round(py*9)-cy)**2>size);
+        if(keep.length!==points.length){
+          edit();points=keep;current=Math.min(current,points.length-1);
+        }
+      }else{
+        const radius=Math.floor(Math.sqrt(size));
+        for(let dx=-radius;dx<=radius;dx++)for(let dy=-radius;dy<=radius;dy++){
+          const gx=cx+dx,gy=cy+dy;
+          if(dx*dx+dy*dy>size || gx*gx+gy*gy>81)continue;
+          const px=gx/9,py=gy/9;
+          const hit=points.findIndex(p=>p[0]===px && p[1]===py);
+          if(hit>=0){if(!size)current=hit;continue}
+          if(points.length===grid.length)continue;
+          edit();current=points.push([px,py,dose])-1;
+        }
+      }
+    }
+    if(changed)normalize();
+    if(changed || current!==before)render(changed,changed);
   }
   svg.oncontextmenu=e=>e.preventDefault();
   svg.onpointerdown=e=>{
     if(pointer!==null)return;
-    pointer=e.pointerId;tool=e.button===2?1:mode;last=null;
+    pointer=e.pointerId;tool=e.button===2?1:mode;last=null;saved=false;
     svg.setPointerCapture(pointer);move(e);
   };
   svg.onpointermove=move;
@@ -3994,7 +4222,7 @@ function fly73(root, api) {
     if(pointer===e.pointerId)pointer=null;
   };
   choose(0);set(presets['四极'],false);
-  return {get,set:array=>set(array)};
+  return {get,set:array=>{history.length=0;undo.disabled=true;set(array)}};
 }
 
 // Minimize squared hinge loss on the probability simplex.
@@ -4009,6 +4237,9 @@ function solve73(responses,target,initial,threshold,steps=80){
   w=w.map(v=>sum?v/peak/sum:1/n);
   if(!m||n===1||!Number.isFinite(steps))return w;
   const residual=new Float64Array(m);
+  const active=new Uint32Array(m), g=new Float64Array(n);
+  const sorted=new Float64Array(n);
+  let next=new Array(n),count=0;
   const margin=.01;
   function loss(weights){
     residual.fill(0);
@@ -4016,40 +4247,54 @@ function solve73(responses,target,initial,threshold,steps=80){
       const r=responses[j],v=weights[j];
       if(v)for(let k=0;k<m;k++)residual[k]+=v*r[k];
     }
-    let total=0;
+    let total=0;count=0;
     for(let k=0;k<m;k++){
       const d=residual[k]-threshold;
       const error=target[k]?Math.min(0,d-margin):Math.max(0,d+margin);
+      if(error) active[count++]=k;
       residual[k]=error;total+=error*error;
     }
     return total/2;
   }
-  function project(v){
-    const sorted=v.slice().sort((a,b)=>b-a);
+  function project(rate){
+    for(let j=0;j<n;j++)sorted[j]=next[j]=w[j]-rate*g[j];
+    sorted.sort();
     let offset=0,s=-1;
     for(let i=0;i<n;i++){
-      s+=sorted[i];
-      if(sorted[i]>s/(i+1))offset=s/(i+1);
+      const v=sorted[n-1-i];
+      s+=v;
+      if(v>s/(i+1))offset=s/(i+1);
       else break;
     }
-    return v.map(x=>Math.max(0,x-offset));
+    let slope=0;
+    for(let j=0;j<n;j++){
+      next[j]=Math.max(0,next[j]-offset);
+      slope+=(next[j]-w[j])*g[j];
+    }
+    return slope;
   }
   let value=loss(w),rate=1/m;
   for(let t=0;t<Math.floor(steps)&&value>0;t++){
-    const g=w.map((_,j)=>{
+    for(let j=0;j<n;j++){
       let dot=0;
       const r=responses[j];
-      for(let k=0;k<m;k++)dot+=r[k]*residual[k];
-      return dot;
-    });
+      if(count<m*.65){
+        for(let i=0;i<count;i++){
+          const k=active[i];
+          dot+=r[k]*residual[k];
+        }
+      }else{
+        for(let k=0;k<m;k++)dot+=r[k]*residual[k];
+      }
+      g[j]=dot;
+    }
     let accepted=false;
     for(let trial=0;trial<40;trial++,rate*=.5){
-      const next=project(w.map((v,j)=>v-rate*g[j]));
-      const slope=next.reduce((s,v,j)=>s+(v-w[j])*g[j],0);
+      const slope=project(rate);
       if(slope>=0)return w;
       const f=loss(next);
       if(f<=value+.1*slope){
-        w=next;value=f;rate*=1.6;accepted=true;break;
+        const previous=w;w=next;next=previous;value=f;rate*=1.6;accepted=true;break;
       }
     }
     if(!accepted)break;
@@ -4057,11 +4302,6 @@ function solve73(responses,target,initial,threshold,steps=80){
   return w;
 }
 
-/**
- * Deterministic black-box OPC. Coordinates and distances are in wafer nm.
- * history contains the initial loss and the best loss after each attempted round.
- * Keep all optimizer helpers local for worker serialization.
- */
 function opc73(rects, evaluate, opts = {}) {
   const { steps = 8, step = 2, budget = 256, split = false, min = 1 } = opts;
   if (!Array.isArray(rects) || typeof evaluate !== 'function')
@@ -4232,7 +4472,7 @@ function compute73({c,rects,source,mode,opts}){
  const dirs=r?[[x+r,y],[x-r,y],[x,y+r],[x,y-r]].filter(([a,b])=>a*a+b*b<=1+1e-12):[[x,y]]
  return dirs.map(([sx,sy])=>({sx,sy,index,frac:1/dirs.length}))
  })
- if(beams.length*F*F>48000)throw Error('请减少复眼单元数或缩小单元半径至零。')
+ if(beams.length*F*F>98000)throw Error('请减少复眼单元数或缩小单元半径至零。')
  const paths=beams.map(({sx,sy})=>{
  const list=[]
  for(let j=Math.ceil((-1-sy)*F);j<=(-sy+1)*F;j++)for(let i=Math.ceil((-1-sx)*F);i<=(1-sx)*F;i++){
@@ -4315,11 +4555,15 @@ function compute73({c,rects,source,mode,opts}){
  for(let r=0;r<(mode==='both'?opts.rounds:1)&&mode!=='preview';r++){
  if(mode!=='opc'){
  mask(rs)
- const resp=source.map((_,j)=>response(source.map((_,i)=>+(i===j))))
+ const resp=source.map((_,j)=>{
+ if(j%8===0)postMessage({progress:'第 '+(r+1)+' 轮 · 计算复眼响应 '+(j+1)+' / '+source.length})
+ return response(source.map((_,i)=>+(i===j)))})
  const trial=solve73(resp.map(a=>Float64Array.from(inside,k=>a[k])),Float64Array.from(inside,k=>target[k]),weights.slice(),theta,80)
  let best=metric(response(weights)).loss,old=weights
  for(const t of [1,.5,.25,.1]){
- const w=old.map((x,i)=>x*(1-t)+trial[i]*t),loss=metric(response(w)).loss
+ const w=old.map((x,i)=>x*(1-t)+trial[i]*t),blend=arr(L)
+ for(let j=0;j<w.length;j++)if(w[j])for(let k=0;k<L;k++)blend[k]+=w[j]*resp[j][k]
+ const loss=metric(blend).loss
  if(loss<best){weights=w;best=loss}
  }
  }
@@ -4336,7 +4580,7 @@ function compute73({c,rects,source,mode,opts}){
 
 const id73=k=>document.getElementById(k+'73'),st73=id73('status'),buttons73=[id73('use'),id73('save')]
 let worker73
-function invalidate73(){
+function invalidate73(){customAnim74.stop();
  worker73?.terminate();worker73=null
  st73.textContent='参数已变，请重新曝光。';buttons73.forEach(b=>b.disabled=true)
  id73('maps').replaceChildren();id73('report').replaceChildren()
@@ -4350,7 +4594,7 @@ function config73(){
 function validate73(v){
  if(!v)return
  const ok=(a,n,l,test)=>Array.isArray(a)&&a.length<=l&&a.every(r=>Array.isArray(r)&&r.length===n&&r.every(Number.isFinite)&&test(...r))
- if(!ok(v.rects,4,64,(x,y,w,h)=>w>0&&h>0&&Math.abs(x)+w/2<=128&&Math.abs(y)+h/2<=128)||!ok(v.source,3,81,(x,y,w)=>Math.hypot(x,y)<=1+1e-12&&w>0)||!Array.isArray(v.options)||v.options.length!==7||!opts73.every((e,i)=>{let a=e.cloneNode();a.value=v.options[i];return i===5?typeof v.options[i]==='boolean':typeof v.options[i]==='string'&&a.value&&a.validity.valid}))throw Error('请检查自绘版图、光源或优化参数。')
+ if(!ok(v.rects,4,64,(x,y,w,h)=>w>0&&h>0&&Math.abs(x)+w/2<=128&&Math.abs(y)+h/2<=128)||!ok(v.source,3,253,(x,y,w)=>Math.hypot(x,y)<=1+1e-12&&w>0)||!Array.isArray(v.options)||v.options.length!==7||!opts73.every((e,i)=>{let a=e.cloneNode();a.value=v.options[i];return i===5?typeof v.options[i]==='boolean':typeof v.options[i]==='string'&&a.value&&a.validity.valid}))throw Error('请检查自绘版图、光源或优化参数。')
 }
 function restore73(v){
  if(!v)return
@@ -4410,12 +4654,13 @@ for(const b of id73('custom').querySelectorAll('[data-run]'))b.onclick=()=>{
  const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'})),w=worker73=new Worker(url);URL.revokeObjectURL(url)
  w.onmessage=({data})=>{
  if(worker73!==w)return
- if(data.progress){st73.textContent=data.progress;return}
+ if(data.progress){customAnim74.progress(data.progress);st73.textContent=data.progress;return}customAnim74.stop()
  w.terminate();worker73=null
  if(data.error)st73.textContent=data.error
  else render73(data.result,input)
  }
- w.onerror=e=>{st73.textContent=e.message;w.terminate();worker73=null}
+ w.onerror=e=>{customAnim74.stop();st73.textContent=e.message;w.terminate();worker73=null}
+ customAnim74.start(()=>id73('stop').click());customAnim74.progress(st73.textContent)
  w.postMessage(input)
  }catch(e){st73.textContent=e.message}
 }
@@ -4426,7 +4671,7 @@ q69('freq69').onchange=()=>{if(result)orderPanel69()}
 for(let id of ['dc69','tri69'])q69(id).onclick=()=>{document.querySelectorAll('#freq69 input').forEach(x=>x.checked=id==='tri69'||x.value==='0');if(result)orderPanel69()}
 q69('export69').onclick=report69
 q69('fine69').onclick=testFine69
-new IntersectionObserver((entries,obs)=>{if(entries.some(e=>e.isIntersecting)){obs.disconnect();if(!result&&!worker)run()}},{rootMargin:'450px'}).observe($('sim'))
+new IntersectionObserver((entries,obs)=>{if(entries.some(e=>e.isIntersecting)){obs.disconnect();if(!result&&!worker&&!worker73)run('auto')}},{rootMargin:'450px'}).observe($('sim'))
 })()
 </script><style>
 body .zoom70{display:block!important;width:fit-content!important;margin:7px auto!important;padding:4px 12px!important;font:600 13px/1.6 system-ui!important;color:inherit!important;opacity:.73;background:transparent!important;border:none!important;box-shadow:none!important;border-radius:20px!important;cursor:zoom-in}
