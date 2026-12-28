@@ -4412,8 +4412,15 @@ function motion74(place) {
     const centers=[...fold.querySelectorAll('path[stroke-width="2"]')].map(p=>p.getAttribute('d').match(/-?[\d.]+/g).map(Number))
     const [mx,my]=centers[0],[,,wx,wy]=centers.at(-1)
     const path='M'+(mx-80)+' '+(my+110)+' L'+mx+' '+my+centers.map(([,,x,y])=>' L'+x+' '+y).join('')
-    const geometry=[...fold.querySelectorAll('path[opacity],path[stroke-width="7"]')].map(p=>p.outerHTML).join('')
-    const labels=[...fold.querySelectorAll(':scope > text')].map(p=>p.outerHTML.replace('x="30" y="40"','x="5" y="43"').replace('font-size="20"','font-size="24"')).join('')
+    // Share geometry with section 06, but keep its selection styling out of the animation.
+    const geometry=[...fold.querySelectorAll('path[opacity]')].map(p=>
+      '<path d="'+p.getAttribute('d')+'" fill="#59cde5" opacity=".16"/>').join('')+
+      [...fold.querySelectorAll('path[stroke-width="7"]')].map(p=>
+      '<path d="'+p.getAttribute('d')+'" fill="none" stroke="#e1f4fa" stroke-width="7" stroke-linecap="round"/>').join('')
+    const labels=[...fold.querySelectorAll(':scope > text')].map((p,i)=>{
+      const x=i?p.getAttribute('x'):5,y=i?p.getAttribute('y'):43
+      return '<text x="'+x+'" y="'+y+'" fill="#d9edf6" font-size="24">'+p.textContent+'</text>'
+    }).join('')
 
     root.innerHTML = `
       <style>
