@@ -4167,8 +4167,9 @@ function simple75(root, key) {
   return cleanup
 }
 const by72=id=>document.getElementById(id)
+const reload82=performance.getEntriesByType('navigation')[0]?.type==='reload'
 function refs76(){if(location.hash==='#refs76'){by72('refs76').open=true;requestAnimationFrame(()=>by72('refs76').scrollIntoView())}}
-window.addEventListener('hashchange',refs76);refs76()
+window.addEventListener('hashchange',refs76);if(!reload82)refs76()
 const area76=by72('atlas05'),edit76=area76.querySelector('textarea')
 const [ord76,unit76,raw76,merge76]=area76.querySelectorAll('select,input')
 area76.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
@@ -7440,7 +7441,7 @@ const notes22=[...document.querySelectorAll('details')].filter(d=>!d.querySelect
 for(let id of ['open22','close22'])$(id).onclick=()=>notes22.forEach(d=>d.open=id==='open22')
 function reveal22(hash){let n=document.getElementById(hash.slice(1));if(!n)return;let changed=false;for(let p=n;p;p=p.parentElement)if(p.tagName==='DETAILS'&&!p.open){p.open=true;changed=true}if(changed)n.scrollIntoView()}
 document.addEventListener('click',e=>{let a=e.target.closest('a[href^="#"]');if(a)reveal22(a.hash)})
-window.addEventListener('hashchange',()=>reveal22(location.hash));reveal22(location.hash)
+window.addEventListener('hashchange',()=>reveal22(location.hash));if(performance.getEntriesByType("navigation")[0]?.type!=="reload")reveal22(location.hash)
 let nav13=Array.from(document.querySelectorAll('#guide a'))
 function current13(){let current=nav13.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=$('guide').offsetHeight+16).pop()||nav13[0];if(!current.classList.contains('current')){nav13.forEach(a=>a.classList.toggle('current',a===current));let bar=$('row76');if(current.parentElement===bar)bar.scrollLeft=current.offsetLeft-(bar.clientWidth-current.offsetWidth)/2}}
 addEventListener('scroll',current13,{passive:true});current13()
@@ -7844,8 +7845,36 @@ window.addEventListener('scroll',()=>{if(!toc.hidden&&!small.matches&&!pending){
 window.addEventListener('hashchange',()=>jump(byHash.get(location.hash)))
 small.addEventListener('change',()=>setOpen(false,false))
 guide.addEventListener('click',e=>{if(e.target.closest('a')&&small.matches)setOpen(false,false)})
-setOpen(innerWidth>=1280,false)
-if(byHash.has(location.hash))window.addEventListener('load',()=>jump(byHash.get(location.hash)),{once:true})
+// On reload, rebuild the reading layout before the browser restores its scroll position.
+const refresh82=performance.getEntriesByType('navigation')[0]?.type==='reload'
+const saved82=refresh82&&history.state?.reading82
+const panels82=Array.from(document.querySelectorAll('details')).filter(d=>!d.closest('dialog'))
+if(saved82&&saved82.panels.length===panels82.length){
+ panels82.forEach((d,i)=>d.open=saved82.panels[i])
+}
+setOpen(small.matches?false:(saved82?.sidebar??innerWidth>=1280),false)
+function remember82(){
+ try{
+  history.replaceState({...history.state,reading82:{sidebar:!toc.hidden,panels:panels82.map(d=>d.open)}},'')
+ }catch{}
+}
+window.addEventListener('pagehide',remember82)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)remember82()})
+document.addEventListener('toggle',event=>{
+ if(event.target.tagName==='DETAILS'&&panels82.includes(event.target))remember82()
+},true)
+new MutationObserver(remember82).observe(toc,{attributes:true,attributeFilter:['hidden']})
+let entry82=location.href
+function syncEntry82(){
+ if(location.href!==entry82){
+  entry82=location.href
+  remember82()
+ }
+}
+window.addEventListener('hashchange',syncEntry82)
+list.addEventListener('click',syncEntry82)
+
+if(!refresh82&&byHash.has(location.hash))window.addEventListener('load',()=>jump(byHash.get(location.hash)),{once:true})
 })()
 </script>
 <script>
@@ -7862,7 +7891,7 @@ matches.href='#'+key;matches.textContent=key==='review59'?'查看成像回顾 �
 Array.from(list.children).forEach((b,j)=>b.classList.toggle('on',i===j))
 let item=list.children[i];if(!item.hidden&&!panel.hidden&&!get('find34').value)list.scrollTop+=item.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight*.32
 }
-const [clips,total,step,digest,version]=[["clip-986f5b8752b1ccf17deb.bin", "clip-e19aeb9f043a67f8ab52.bin", "clip-d7375f0ebd2b346060c1.bin", "clip-4c6a1c8d44d1b1335e6c.bin", "clip-c121bd886a6e50074763.bin", "clip-f1691bdd1e0308b5bf86.bin", "clip-cea890bae6209b2a411f.bin", "clip-0fa93932c9cf59cdd02f.bin", "clip-7f2a4a8a5afdab3077c6.bin", "clip-e1e10770665538c33d1d.bin", "clip-01a6cbb62c9f7ba00b30.bin", "clip-bc32750a693a1f947f3a.bin", "clip-8122112302f5c34d2d14.bin", "clip-cf8c060c18f99c9483b3.bin", "clip-79c564e7143756a00d94.bin", "clip-9b12bde3724511311fb3.bin", "clip-863aa91a15120058e74a.bin", "clip-8f19d8f5ecf9dfb1e05d.bin", "clip-b6406f06b0a38965a728.bin", "clip-6139764217a8b5b1db48.bin", "clip-a6d6489fa54b415cf3aa.bin", "clip-c9f896554cc855d1411d.bin", "clip-f67bbb79e1cab6ae1af4.bin", "clip-ca571bd1590087b3d5a3.bin", "clip-051a5639766ee459f596.bin", "clip-38d5162b11b59f484101.bin", "clip-d2b06146889abbdd2a9e.bin", "clip-953d8cfad2b5525981ce.bin", "clip-2ca2a39bac1051144ff6.bin", "clip-dde959c29dcdfcc7bdf6.bin", "clip-72e726fd2a0374fe4b1f.bin", "clip-e4f972c4f3d1588b4448.bin", "clip-b070d9b3651df876d5fa.bin", "clip-e9d7354d19c466b210f8.bin", "clip-35913180e3d7725cc883.bin", "clip-e6c96c6e87941a942887.bin", "clip-59289070aca8f0681072.bin", "clip-b6047d1d73bd2cad8b2e.bin", "clip-9d59e09c07b4122acaaa.bin", "clip-ee97e17233a44e94cb51.bin", "clip-b2db4cbd96afbfb22070.bin", "clip-1388653a4c603ee594c9.bin", "clip-2f9de1c8962638c36c1c.bin", "clip-6aa961a4629543ef0250.bin", "clip-a34561bcbda84d5bd459.bin", "clip-f6cc2e40af1ae8aec402.bin", "clip-0327437fcd23e2b5d1ab.bin", "clip-31a136e4a4e6d8d0b562.bin", "clip-8bfee18238289357f3ec.bin", "clip-be92ee438f42975c056e.bin", "clip-5dfd54e92445871fbf1c.bin", "clip-ec30389c81d10bd237f6.bin", "clip-e47cba16aaf08da8cb9e.bin", "clip-27d2ac96b71e8a08279f.bin", "clip-9d19690bfcd9394cf31d.bin", "clip-85770ea5799fcf47a84a.bin", "clip-20ed1fe586b83a39d86c.bin", "clip-256f9b02a20918ea3160.bin", "clip-1b1f82586f00ee4fb5ef.bin", "clip-f8131aecc37c2437bd71.bin", "clip-c276ac92eae72151a4d0.bin", "clip-70fa47177af9e4d71cca.bin", "clip-7b6a4ea995401ba2a28c.bin"], 264000437, 4194304, "22b8e493eaf3ab8db7bf1fa7c4aae2a04d425b9541ec15ff8121574c803151b0", "6043dee0196507ad"]
+const [clips,total,step,digest,version]=[["clip-986f5b8752b1ccf17deb.bin", "clip-e19aeb9f043a67f8ab52.bin", "clip-d7375f0ebd2b346060c1.bin", "clip-4c6a1c8d44d1b1335e6c.bin", "clip-c121bd886a6e50074763.bin", "clip-f1691bdd1e0308b5bf86.bin", "clip-cea890bae6209b2a411f.bin", "clip-0fa93932c9cf59cdd02f.bin", "clip-7f2a4a8a5afdab3077c6.bin", "clip-e1e10770665538c33d1d.bin", "clip-01a6cbb62c9f7ba00b30.bin", "clip-bc32750a693a1f947f3a.bin", "clip-8122112302f5c34d2d14.bin", "clip-cf8c060c18f99c9483b3.bin", "clip-79c564e7143756a00d94.bin", "clip-9b12bde3724511311fb3.bin", "clip-863aa91a15120058e74a.bin", "clip-8f19d8f5ecf9dfb1e05d.bin", "clip-b6406f06b0a38965a728.bin", "clip-6139764217a8b5b1db48.bin", "clip-a6d6489fa54b415cf3aa.bin", "clip-c9f896554cc855d1411d.bin", "clip-f67bbb79e1cab6ae1af4.bin", "clip-ca571bd1590087b3d5a3.bin", "clip-051a5639766ee459f596.bin", "clip-38d5162b11b59f484101.bin", "clip-d2b06146889abbdd2a9e.bin", "clip-953d8cfad2b5525981ce.bin", "clip-2ca2a39bac1051144ff6.bin", "clip-dde959c29dcdfcc7bdf6.bin", "clip-72e726fd2a0374fe4b1f.bin", "clip-e4f972c4f3d1588b4448.bin", "clip-b070d9b3651df876d5fa.bin", "clip-e9d7354d19c466b210f8.bin", "clip-35913180e3d7725cc883.bin", "clip-e6c96c6e87941a942887.bin", "clip-59289070aca8f0681072.bin", "clip-b6047d1d73bd2cad8b2e.bin", "clip-9d59e09c07b4122acaaa.bin", "clip-ee97e17233a44e94cb51.bin", "clip-b2db4cbd96afbfb22070.bin", "clip-1388653a4c603ee594c9.bin", "clip-2f9de1c8962638c36c1c.bin", "clip-6aa961a4629543ef0250.bin", "clip-a34561bcbda84d5bd459.bin", "clip-f6cc2e40af1ae8aec402.bin", "clip-0327437fcd23e2b5d1ab.bin", "clip-31a136e4a4e6d8d0b562.bin", "clip-8bfee18238289357f3ec.bin", "clip-be92ee438f42975c056e.bin", "clip-5dfd54e92445871fbf1c.bin", "clip-ec30389c81d10bd237f6.bin", "clip-e47cba16aaf08da8cb9e.bin", "clip-27d2ac96b71e8a08279f.bin", "clip-9d19690bfcd9394cf31d.bin", "clip-85770ea5799fcf47a84a.bin", "clip-20ed1fe586b83a39d86c.bin", "clip-256f9b02a20918ea3160.bin", "clip-1b1f82586f00ee4fb5ef.bin", "clip-f8131aecc37c2437bd71.bin", "clip-c276ac92eae72151a4d0.bin", "clip-70fa47177af9e4d71cca.bin", "clip-7b6a4ea995401ba2a28c.bin"], 264000437, 4194304, "cfeda84b37b011eb63a7491ac9fa72803401d61e617af6e562848f250e512ddf", "6043dee0196507ad"]
 async function readPart(url){
  const r=await fetch(url)
  if(!r.ok)throw Error('下载失败，请刷新重试')

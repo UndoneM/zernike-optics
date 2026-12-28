@@ -4167,8 +4167,9 @@ function simple75(root, key) {
   return cleanup
 }
 const by72=id=>document.getElementById(id)
+const reload82=performance.getEntriesByType('navigation')[0]?.type==='reload'
 function refs76(){if(location.hash==='#refs76'){by72('refs76').open=true;requestAnimationFrame(()=>by72('refs76').scrollIntoView())}}
-window.addEventListener('hashchange',refs76);refs76()
+window.addEventListener('hashchange',refs76);if(!reload82)refs76()
 const area76=by72('atlas05'),edit76=area76.querySelector('textarea')
 const [ord76,unit76,raw76,merge76]=area76.querySelectorAll('select,input')
 area76.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
@@ -7440,7 +7441,7 @@ const notes22=[...document.querySelectorAll('details')].filter(d=>!d.querySelect
 for(let id of ['open22','close22'])$(id).onclick=()=>notes22.forEach(d=>d.open=id==='open22')
 function reveal22(hash){let n=document.getElementById(hash.slice(1));if(!n)return;let changed=false;for(let p=n;p;p=p.parentElement)if(p.tagName==='DETAILS'&&!p.open){p.open=true;changed=true}if(changed)n.scrollIntoView()}
 document.addEventListener('click',e=>{let a=e.target.closest('a[href^="#"]');if(a)reveal22(a.hash)})
-window.addEventListener('hashchange',()=>reveal22(location.hash));reveal22(location.hash)
+window.addEventListener('hashchange',()=>reveal22(location.hash));if(performance.getEntriesByType("navigation")[0]?.type!=="reload")reveal22(location.hash)
 let nav13=Array.from(document.querySelectorAll('#guide a'))
 function current13(){let current=nav13.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=$('guide').offsetHeight+16).pop()||nav13[0];if(!current.classList.contains('current')){nav13.forEach(a=>a.classList.toggle('current',a===current));let bar=$('row76');if(current.parentElement===bar)bar.scrollLeft=current.offsetLeft-(bar.clientWidth-current.offsetWidth)/2}}
 addEventListener('scroll',current13,{passive:true});current13()
@@ -7844,7 +7845,35 @@ window.addEventListener('scroll',()=>{if(!toc.hidden&&!small.matches&&!pending){
 window.addEventListener('hashchange',()=>jump(byHash.get(location.hash)))
 small.addEventListener('change',()=>setOpen(false,false))
 guide.addEventListener('click',e=>{if(e.target.closest('a')&&small.matches)setOpen(false,false)})
-setOpen(innerWidth>=1280,false)
-if(byHash.has(location.hash))window.addEventListener('load',()=>jump(byHash.get(location.hash)),{once:true})
+// On reload, rebuild the reading layout before the browser restores its scroll position.
+const refresh82=performance.getEntriesByType('navigation')[0]?.type==='reload'
+const saved82=refresh82&&history.state?.reading82
+const panels82=Array.from(document.querySelectorAll('details')).filter(d=>!d.closest('dialog'))
+if(saved82&&saved82.panels.length===panels82.length){
+ panels82.forEach((d,i)=>d.open=saved82.panels[i])
+}
+setOpen(small.matches?false:(saved82?.sidebar??innerWidth>=1280),false)
+function remember82(){
+ try{
+  history.replaceState({...history.state,reading82:{sidebar:!toc.hidden,panels:panels82.map(d=>d.open)}},'')
+ }catch{}
+}
+window.addEventListener('pagehide',remember82)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)remember82()})
+document.addEventListener('toggle',event=>{
+ if(event.target.tagName==='DETAILS'&&panels82.includes(event.target))remember82()
+},true)
+new MutationObserver(remember82).observe(toc,{attributes:true,attributeFilter:['hidden']})
+let entry82=location.href
+function syncEntry82(){
+ if(location.href!==entry82){
+  entry82=location.href
+  remember82()
+ }
+}
+window.addEventListener('hashchange',syncEntry82)
+list.addEventListener('click',syncEntry82)
+
+if(!refresh82&&byHash.has(location.hash))window.addEventListener('load',()=>jump(byHash.get(location.hash)),{once:true})
 })()
 </script>
