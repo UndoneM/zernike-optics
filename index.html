@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Zernike 光学与机械 · 可视化示教</title>
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>光学与机械：从成像基础到计算光刻 · 可视化示教</title><style>#hero13 h1{font-size:clamp(26px,3vw,42px)!important;line-height:1.35;text-wrap:balance}#dose78 input[type=number]{min-width:0;width:100%;box-sizing:border-box}#dose78 [hidden]{display:none!important}#result78{display:block;font-weight:650;color:#09685f;line-height:1.7}#back78[hidden]{display:none!important}</style>
 <style>
 body{background:#edf2ef;color:#153238;font:16px/1.7 "Microsoft YaHei",sans-serif;margin:auto;padding:4%;max-width:1140px}small,b,h3{color:#00756a}small{letter-spacing:2px}h1{font-size:clamp(26px,4vw,46px);margin:6px 0}button{font:inherit;border:1px solid #c5d7d2;background:white;padding:5px 12px;margin:3px;border-radius:8px;cursor:pointer;color:inherit}button:hover,button.active{background:#00695e;color:white}main,article{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin:18px 0}section,aside{padding:20px;border-radius:18px;background:white;min-width:0}aside{background:#102931;color:white;text-align:center}canvas{width:100%;display:block;touch-action:none;cursor:grab}label{display:grid;grid-template-columns:100px 1fr 48px;align-items:center;margin:10px 0;font-size:14px}input{width:95%;accent-color:#008675}output{text-align:right;font-family:monospace}strong{color:#7ce6d1;font-size:24px}i{display:inline-block;background:linear-gradient(90deg,#2779cb,#f2f5ed,#f26435);width:36%;height:10px;border-radius:8px}article{grid-template-columns:1fr 1fr}h3{margin:0 0 8px}#tip{padding:14px;background:#eaf6ef;border-radius:10px;font-size:14px}code{color:#00695e}@media(max-width:800px){main,article{display:block}aside,section{margin-bottom:12px}}
 </style><style>
@@ -155,7 +155,16 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 #opt #hero13 .jump22{margin-top:10px;gap:5px}
 #opt #hero13 .jump22>*{padding:6px 8px;font-size:13px}
 }
-</style><header id="hero13"><div class="intro59"><small>交互式仿真与可视化示教</small><h1>Zernike 光学与机械</h1><div style="font-size:clamp(16px,1.55vw,23px);font-weight:600;line-height:1.5;margin:6px 0">波前像差、光学成像与多镜系统调控</div><p>从物点到像面，观察光线如何穿过光瞳，用 Zernike 多项式分解波前像差，在给定约束下由像点位移估计波像差。再看点像如何形成线条，探索扫描曝光、EUV 六镜物镜与弧形视场的五镜联合优化。比较掩模三维效应、切趾、杂散光与带外光对成像的影响，动手测量并校正圆镜面形。<strong class="nav76">第 12 节可进行全量简易成像仿真</strong>从自绘版图到晶圆显影，试用光源掩模联合优化（SMO），对比光学邻近校正（OPC）前后的差异。</p></div><button id="watch34" type="button" aria-controls="course34" aria-expanded="false"><svg aria-hidden="true" class="beam" viewBox="0 0 190 120" preserveAspectRatio="none"><defs><linearGradient id="ray59"><stop stop-color="#44dacc" stop-opacity="0"/><stop offset=".7" stop-color="#67f6dc" stop-opacity=".65"/><stop offset="1" stop-color="#61d5bf" stop-opacity=".2"/></linearGradient><radialGradient id="flare59"><stop stop-color="#fff"/><stop offset=".16" stop-color="#ffdf80"/><stop offset="1" stop-color="#ffcb71" stop-opacity="0"/></radialGradient></defs><g fill="none"><path d="M0 4 H52 L146 60 L190 86.3" stroke="url(#ray59)"/><path d="M0 14 H52 L146 60 L190 81.6" stroke="url(#ray59)"/><path d="M0 24 H52 L146 60 L190 76.9" stroke="url(#ray59)"/><path d="M0 34 H52 L146 60 L190 72.2" stroke="url(#ray59)"/><path d="M0 44 H52 L146 60 L190 67.5" stroke="url(#ray59)"/><path d="M0 54 H52 L146 60 L190 62.8" stroke="url(#ray59)"/><path d="M0 64 H52 L146 60 L190 58.1" stroke="url(#ray59)"/><path d="M0 74 H52 L146 60 L190 53.4" stroke="url(#ray59)"/><path d="M0 84 H52 L146 60 L190 48.7" stroke="url(#ray59)"/><path d="M0 94 H52 L146 60 L190 44.0" stroke="url(#ray59)"/><path d="M0 104 H52 L146 60 L190 39.3" stroke="url(#ray59)"/><path d="M0 114 H52 L146 60 L190 34.6" stroke="url(#ray59)"/></g><path d="M52 2 Q23 60 52 118 Q81 60 52 2" fill="#68fbe3" fill-opacity=".09" stroke="#83eada" stroke-opacity=".45"/><circle cx="146" cy="60" r="14" fill="url(#flare59)"/></svg><span class="play" aria-hidden="true"></span><span class="caption"><span class="cap">播放示教视频</span><span class="meta">可选 4K　·　19 分 48 秒　·　70 节</span></span></button><div class="jump22"><button id="saveFull" class="jump34">下载离线完整版</button><a href="#bench">调节 64 项像差</a><a href="#scan16">扫描积分与 DOF</a><a href="#arc18">五镜联合优化</a><button id="open22">展开全部讲解</button><button id="close22">收起讲解</button></div></header><style>
+</style><header id="hero13"><div class="intro59"><style>
+#hero13 .repo78{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+#hero13 .repo78 a{font:600 13px/1.6 system-ui;color:#145b58;display:inline-flex;gap:5px;align-items:center;text-decoration:none;padding:3px 7px;border-radius:8px}
+#hero13 .repo78 a:last-child{color:#704a08;background:#fff0cf;border:1px solid #eacc8c}
+#hero13 .repo78 a:hover{text-decoration:underline}
+#hero13 .repo78 small{margin-right:4px}
+@media(max-width:550px){#hero13 h1 span{display:block}#hero13 .repo78 small{display:none}}
+</style>
+<div class="repo78"><small>交互式仿真与可视化示教</small><a target="_blank" rel="noopener" href="https://github.com/UndoneM/zernike-optics/blob/main/index.html" title="查看网页源代码">〈/〉 GitHub 源码</a><a target="_blank" rel="noopener" href="https://github.com/UndoneM/zernike-optics" title="在仓库右上角点击 Star">☆ 去加星 ↗</a></div>
+<h1>光学与机械：<span>从成像基础到计算光刻</span></h1><div style="font-size:clamp(16px,1.55vw,23px);font-weight:600;line-height:1.5;margin:6px 0">波前像差、光学成像与多镜系统调控</div><p>从物点到像面，观察光线如何穿过光瞳，用 Zernike 多项式分解波前像差，在给定约束下由像点位移估计波像差。再看点像如何形成线条，探索扫描曝光、EUV 六镜物镜与弧形视场的五镜联合优化。比较掩模三维效应、切趾、杂散光与带外光对成像的影响，动手测量并校正圆镜面形。<strong class="nav76">第 12 节可进行全量简易成像仿真</strong>从自绘版图到晶圆显影，试用光源掩模联合优化（SMO），对比光学邻近校正（OPC）前后的差异。</p></div><button id="watch34" type="button" aria-controls="course34" aria-expanded="false"><svg aria-hidden="true" class="beam" viewBox="0 0 190 120" preserveAspectRatio="none"><defs><linearGradient id="ray59"><stop stop-color="#44dacc" stop-opacity="0"/><stop offset=".7" stop-color="#67f6dc" stop-opacity=".65"/><stop offset="1" stop-color="#61d5bf" stop-opacity=".2"/></linearGradient><radialGradient id="flare59"><stop stop-color="#fff"/><stop offset=".16" stop-color="#ffdf80"/><stop offset="1" stop-color="#ffcb71" stop-opacity="0"/></radialGradient></defs><g fill="none"><path d="M0 4 H52 L146 60 L190 86.3" stroke="url(#ray59)"/><path d="M0 14 H52 L146 60 L190 81.6" stroke="url(#ray59)"/><path d="M0 24 H52 L146 60 L190 76.9" stroke="url(#ray59)"/><path d="M0 34 H52 L146 60 L190 72.2" stroke="url(#ray59)"/><path d="M0 44 H52 L146 60 L190 67.5" stroke="url(#ray59)"/><path d="M0 54 H52 L146 60 L190 62.8" stroke="url(#ray59)"/><path d="M0 64 H52 L146 60 L190 58.1" stroke="url(#ray59)"/><path d="M0 74 H52 L146 60 L190 53.4" stroke="url(#ray59)"/><path d="M0 84 H52 L146 60 L190 48.7" stroke="url(#ray59)"/><path d="M0 94 H52 L146 60 L190 44.0" stroke="url(#ray59)"/><path d="M0 104 H52 L146 60 L190 39.3" stroke="url(#ray59)"/><path d="M0 114 H52 L146 60 L190 34.6" stroke="url(#ray59)"/></g><path d="M52 2 Q23 60 52 118 Q81 60 52 2" fill="#68fbe3" fill-opacity=".09" stroke="#83eada" stroke-opacity=".45"/><circle cx="146" cy="60" r="14" fill="url(#flare59)"/></svg><span class="play" aria-hidden="true"></span><span class="caption"><span class="cap">播放示教视频</span><span class="meta">可选 4K　·　19 分 48 秒　·　70 节</span></span></button><div class="jump22"><button id="saveFull" class="jump34">下载离线完整版</button><a href="#bench">调节 64 项像差</a><a href="#scan16">扫描积分与 DOF</a><a href="#arc18">五镜联合优化</a><button id="open22">展开全部讲解</button><button id="close22">收起讲解</button></div></header><style>
 #course34{margin:12px auto 22px;max-width:1380px;background:#102d39;color:#effaf8;border-radius:16px;padding:16px}
 #course34[hidden],#course34 [hidden]{display:none!important}
 #course34 .grid34{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(270px,1fr);gap:14px}
@@ -1593,7 +1602,7 @@ g.putImageData(I,0,0);g.fillStyle='#ffffff55';g.fillRect(n/2,0,1,n);g.fillRect(0
 let linked20=false,timer20
 function mini20(){
 let col=+el('col20').value
-el('mini20').innerHTML=axes19(true)+fields18.map((f,i)=>'<circle data-col="'+(i%13)+'" cx="'+(390+24*f.X)+'" cy="'+(124-24*f.Y)+'" r="'+(i%13===col?5.4:4)+'" fill="'+(i%13===col?'#ffc66d':'#6bd5c4')+'" stroke="'+(linked20&&i===col+13*selected16?'white':'none')+'" stroke-width="2"><title>第 '+(i%13+1)+' 列 · 场 '+(i+1)+'</title></circle>').join('')+'<text x="7" y="74" fill="white" font-size="14">↑ 扫描</text>'
+el('mini20').innerHTML=axes19(true)+fields18.map((f,i)=>'<circle data-col="'+(i%13)+'" cx="'+(390+24*f.X)+'" cy="'+(124-24*f.Y)+'" r="'+(i%13===col?5.4:4)+'" fill="'+(i%13===col?'#ffc66d':'#6bd5c4')+'" stroke="'+(linked20&&i===col+13*selected16?'white':'none')+'" stroke-width="2"><title>第 '+(i%13+1)+' 列 · 场 '+(i+1)+'</title><style>#hero13 h1{font-size:clamp(26px,3vw,42px)!important;line-height:1.35;text-wrap:balance}#dose78 input[type=number]{min-width:0;width:100%;box-sizing:border-box}#dose78 [hidden]{display:none!important}#result78{display:block;font-weight:650;color:#09685f;line-height:1.7}#back78[hidden]{display:none!important}</style></circle>').join('')+'<text x="7" y="74" fill="white" font-size="14">↑ 扫描</text>'
 if(!linked20)return
 let key=el('state20').value
 el('msg20').textContent='已联动第 '+(col+1)+' 列，X = '+fields18[col].X.toFixed(3)+' mm · '+(key==='now'?'当前位姿':'初始零位')
@@ -1871,7 +1880,7 @@ for(let [id,key] of [['before18','b'],['after18','c']]){
 let path=(d)=>Array.from({length:101},(_,i)=>{let x=26*(i/100-.5);return (290+20*x)+','+(165-35*(32-sq(1024-x*x)+d))})
 el(id).innerHTML='<polygon points="'+path(1.16).concat(path(-1.16).reverse()).join(' ')+'" fill="#24515a"/>'+axes19(false)+fields18.map((f,i)=>{
 let t=f[key][m]/v,j=t<.5?0:1,r=2*t-j,colors=[[57,205,179],[248,219,125],[255,103,72]],color=colors[j].map((a,k)=>Math.round(a*(1-r)+r*colors[j+1][k]))
-return '<circle data-i="'+i+'" cx="'+(290+20*f.X)+'" cy="'+(165-35*f.Y)+'" r="'+(i===idx18?10:7.6)+'" fill="rgb('+color.join(',')+')" stroke="'+(i===idx18?'white':'#102931')+'" stroke-width="'+(i===idx18?3:1)+'"><title>场 '+(i+1)+' · '+f[key][m].toFixed(4)+' nm</title></circle>'}).join('')+'<text x="290" y="219" text-anchor="middle" fill="white" font-size="14">−13 mm　　　　　　　 横向 X　　　　　　　 +13 mm</text>'}
+return '<circle data-i="'+i+'" cx="'+(290+20*f.X)+'" cy="'+(165-35*f.Y)+'" r="'+(i===idx18?10:7.6)+'" fill="rgb('+color.join(',')+')" stroke="'+(i===idx18?'white':'#102931')+'" stroke-width="'+(i===idx18?3:1)+'"><title>场 '+(i+1)+' · '+f[key][m].toFixed(4)+' nm</title><style>#hero13 h1{font-size:clamp(26px,3vw,42px)!important;line-height:1.35;text-wrap:balance}#dose78 input[type=number]{min-width:0;width:100%;box-sizing:border-box}#dose78 [hidden]{display:none!important}#result78{display:block;font-weight:650;color:#09685f;line-height:1.7}#back78[hidden]{display:none!important}</style></circle>'}).join('')+'<text x="290" y="219" text-anchor="middle" fill="white" font-size="14">−13 mm　　　　　　　 横向 X　　　　　　　 +13 mm</text>'}
 if(msg)el('msg18').dataset.action=msg
 el('msg18').textContent=(el('msg18').dataset.action||'')+'　｜　全场 RMS 降低 '+(100*(1-avg('c',0)/avg('b',0))).toFixed(1)+'%，'+fields18.filter(f=>f.c[0]>f.b[0]+1e-8).length+' 个点高于零位。'
 let f=fields18[idx18],max=0
@@ -1881,7 +1890,7 @@ for(let [x,y] of pupil16)max=Math.max(max,Math.abs(a(x,y)),Math.abs(b(x,y)))
 later67();paint(el('wa18'),a,max||1);paint(el('wb18'),b,max||1)
 el('spot18').textContent='坐标 ('+f.X.toFixed(2)+', '+f.Y.toFixed(2)+') mm · 色标 ±'+max.toFixed(2)+' nm。RMS '+f.b[0].toFixed(3)+' → '+f.c[0].toFixed(3)+' nm。当前 ΔX、ΔY、ΔZ 为 '+metrics16(f.now).map(x=>x.toFixed(2)).join('、')+' nm。'
 let top=Math.max(...f.raw.map(Math.abs),...f.now.map(Math.abs),1e-9)
-el('bars18').innerHTML='<path stroke="#8aaaad" d="M15 70H545"/>'+f.raw.map((v,i)=>'<g><title>Z'+(i+1)+' · '+v.toFixed(4)+' → '+f.now[i].toFixed(4)+' nm</title><path stroke-width="3" stroke="#ffbc65" d="M'+(19+8.2*i)+' 70v'+(-v/top*56)+'"/><path stroke-width="3" stroke="#75ecda" d="M'+(22+8.2*i)+' 70v'+(-f.now[i]/top*56)+'"/></g>').join('')+'<text fill="white" x="18" y="145" font-size="14">Z1　　　　Z16　　　　　 Z32　　　　　 Z48　　　　　 Z64</text>'
+el('bars18').innerHTML='<path stroke="#8aaaad" d="M15 70H545"/>'+f.raw.map((v,i)=>'<g><title>Z'+(i+1)+' · '+v.toFixed(4)+' → '+f.now[i].toFixed(4)+' nm</title><style>#hero13 h1{font-size:clamp(26px,3vw,42px)!important;line-height:1.35;text-wrap:balance}#dose78 input[type=number]{min-width:0;width:100%;box-sizing:border-box}#dose78 [hidden]{display:none!important}#result78{display:block;font-weight:650;color:#09685f;line-height:1.7}#back78[hidden]{display:none!important}</style><path stroke-width="3" stroke="#ffbc65" d="M'+(19+8.2*i)+' 70v'+(-v/top*56)+'"/><path stroke-width="3" stroke="#75ecda" d="M'+(22+8.2*i)+' 70v'+(-f.now[i]/top*56)+'"/></g>').join('')+'<text fill="white" x="18" y="145" font-size="14">Z1　　　　Z16　　　　　 Z32　　　　　 Z48　　　　　 Z64</text>'
 let q=q18.slice(pick18*6,pick18*6+6)
 Array.from(el('pick18').children).forEach((b,i)=>b.classList.toggle('active',i===pick18))
 Array.from(el('moves18').children).forEach((l,i)=>{l.firstChild.textContent=units18[i]+(i<3?' / nm':' / μrad');l.children[1].value=q[i]*limits18[i];if(document.activeElement!==l.lastChild)l.lastChild.value=+(q[i]*limits18[i]).toFixed(4)})
@@ -2050,7 +2059,7 @@ let limit=Math.max(1e-12,...maps.flat())
 for(let i=0;i<2;i++){
 let svg=el(i?'arcB30':'arcA30')
 svg.innerHTML=axes19(false)+fields18.map((f,j)=>{let v=maps[i][j]/limit
-return '<circle data-id="'+j+'" cx="'+(290+20*f.X)+'" cy="'+(165-35*f.Y)+'" r="8" style="cursor:pointer" fill="rgb('+[Math.round(56+199*v),Math.round(220-117*v),Math.round(189-125*v)].join(',')+')" stroke="'+(row===j?'white':'none')+'" stroke-width="3"><title>场 '+(j+1)+' · '+maps[i][j].toFixed(5)+' nm</title></circle>'}).join('')
+return '<circle data-id="'+j+'" cx="'+(290+20*f.X)+'" cy="'+(165-35*f.Y)+'" r="8" style="cursor:pointer" fill="rgb('+[Math.round(56+199*v),Math.round(220-117*v),Math.round(189-125*v)].join(',')+')" stroke="'+(row===j?'white':'none')+'" stroke-width="3"><title>场 '+(j+1)+' · '+maps[i][j].toFixed(5)+' nm</title><style>#hero13 h1{font-size:clamp(26px,3vw,42px)!important;line-height:1.35;text-wrap:balance}#dose78 input[type=number]{min-width:0;width:100%;box-sizing:border-box}#dose78 [hidden]{display:none!important}#result78{display:block;font-weight:650;color:#09685f;line-height:1.7}#back78[hidden]{display:none!important}</style></circle>'}).join('')
 svg.onclick=e=>{let node=e.target.closest('circle');if(node){el('f30').value=node.dataset.id;view30()}}}
 el('arcRead30').textContent='点选任一场可联动下方矩阵。场 '+(row+1)+' 的 RMS：'+num30(maps[0][row])+' → '+num30(maps[1][row])+' nm。两图共用本轮色标，青色 0，橙色 '+num30(limit)+' nm。'
 let a=deriv30(d,col,src),b=deriv30(d,col,dst)
@@ -2500,6 +2509,19 @@ html:has(#source72[open]){overflow:hidden}
 <div class="sgrid">
 <div>
 <form id="cfg68"></form><p class="mut">“读取前面实验”会取 07 当前列及位姿、08 的高度与角度、09 的切趾、10 的能量比例和胶响应。05 B 恰好有五场时还会取其权重。10 节光晕宽度按图格计，这里按 nm 单独设置。实时联动时读取当前波前误差系数，导入配置后使用文件快照。各场光程差系数先乘基础倍率，再加附加系数。扫描从半程值的相反数经过零到输入值。照明半径以光瞳半径为 1，模糊和扩散的 σ 表示标准差。实际曝光剂量按基准剂量乘相对功率再除以相对扫描速度计算。</p>
+<div id="dose78" style="margin:10px 0;padding:12px;border-radius:12px;background:#eaf5f2">
+<label style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:5px 0 12px">优化目标
+<select id="target78" style="width:auto;max-width:100%"><option value="HV">H 与 V 共同达标</option><option value="H">仅 H · 横线</option><option value="V">仅 V · 竖线</option></select></label>
+<small>作用于 H/V 阵列的选焦、剂量搜索、合格窗口和焦深。两组图都保留。自绘图按整张版图计算。</small>
+<label style="display:flex;align-items:center;gap:7px"><input type="checkbox" id="joint78" style="width:auto"> 扫焦同时搜索最佳剂量</label>
+<div id="range78" hidden><p>有效剂量 / mJ·cm⁻²。快捷范围按 H/V 的功率与速度换算。12 B 启用分面镜损耗时，实际基准剂量还会降低，搜索上下限仍为此处输入的有效剂量。</p>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px">
+<label>下限<input id="lo78" type="number" min=".001" max="10000" step="any" value="30"></label>
+<label>上限<input id="hi78" type="number" min=".001" max="10000" step="any" value="60"></label>
+<label>步长<input id="step78" type="number" min=".001" max="10000" step="any" value="1"></label></div>
+<button id="around78" type="button">按 H/V 基准剂量取 ±30%</button>
+<small style="display:block;line-height:1.6">最多 201 档，包含上下限。点击扫描曝光，优先找所选方向全部达标且最差线宽偏差最小的采样点，再比较边缘位置误差。若无法达标，显示最接近的可测组合。12 B 分析模式沿用此剂量范围，在其 5 个焦面中按最小错印面积选点。若并列优先接近设定焦面和基准剂量的组合。仅在设置范围内寻找，未覆盖的工况仍可能更好。</small>
+</div></div>
 <div class="action"><button id="run68" class="go">扫描曝光</button><button id="cancel68">停止</button><button id="save68">导出结果 CSV</button><button id="export69">保存参数与结果 JSON</button></div>
 <p class="status" id="status68" role="status"></p>
 <canvas id="arc68" width="640" height="306" aria-label="弧形狭缝与五个扫描位置"></canvas>
@@ -2509,7 +2531,7 @@ html:has(#source72[open]){overflow:hidden}
 </div>
 <div class="out" id="out68">
 <h3>12.1　同样的图纸，经过镜头和光刻胶后</h3>
-<div class="strip"><b id="focus68"></b><input id="scrub68" type="range" min="0" max="40" aria-label="浏览已经计算的焦面"><button id="best68">看最佳采样面</button><button id="zero68">回设定面</button></div>
+<output id="result78"></output><button hidden id="back78">回到联合搜索结果</button><div class="strip"><b id="focus68"></b><input id="scrub68" type="range" min="0" max="40" aria-label="浏览已经计算的焦面"><button id="best68">当前剂量下选焦</button><button id="zero68">回设定面与最近剂量</button></div>
 <div class="sk" id="kpi68"></div><p class="mut" id="progress68" aria-live="polite"></p>
 <canvas id="images68" width="1152" height="764" aria-label="H 和 V 掩模图案、曝光与显影对照"></canvas>
 <p class="mut">每组依次展示目标、有效曝光和正胶显影。有效曝光已折算带外灵敏度，未计胶内扩散。显影图中浅色为洗掉的区域，深色为留胶。两组测试图形独立计算，视野相同。金色短线标示测量方向。</p>
@@ -2604,6 +2626,15 @@ html:has(#source72[open]){overflow:hidden}
 <p>先用默认的 L 形试一次「联合 SMO」。看拐角有没有变圆、线端有没有缩短。左边画想洗开的区域，右边可以不画。仅优化照明和联合 SMO 默认搜索整片可用照明瞳，手绘亮点只提供初值，导入的非网格方向会映射到最近的候选点。清空后自动从均匀照明开始。SMO 同时寻找照明和掩模的组合，OPC 则通过预先挪动掩模边缘补偿成像误差。</p>
 <div class="tools73" id="controls77"><button>教学模式</button><button>计算光刻分析</button><small></small></div><div class="boards73"><div><b>① 目标版图 · 晶圆尺度</b><div id="cad73"></div></div><div><b>② 照明瞳 · 入射方向与权重</b><div id="fly73"></div></div></div>
 <div id="facet77"></div><p>④ 单元半径控制每个亮点占据的角度范围。先用 0 快速试算，再用 0.08 检查有限光斑。读取上方曝光配置的中心焦面、基准剂量、五场像差、偏振、NA、波长、掩模阴影、切趾、运动误差、背景光及胶参数。这里使用画板图形、复眼照明和完整二维频带，独立于上方 H/V 阵列、照明预设和选级开关。</p>
+<div id="opts78" style="background:#f1f7f5;border-radius:14px;padding:12px">
+<b>校正方法 · 先移边，再试角点和线端</b>
+<div class="tools73"><label><input id="serif78" type="checkbox" checked>角点方块与线端锤头</label><label>起始边长 nm <input id="size78" type="number" min="1" max="50" step=".5" value="8"></label><label>额外评价次数 <input id="budget78" type="number" min="2" max="300" value="56"></label></div>
+<div class="tools73"><label><input id="robust78" type="checkbox">跨工况优化 · 3 焦面 × 3 剂量</label><label>焦偏 ±nm <input id="df78" type="number" value="20" min="1" max="300"></label><label>剂量变化 ±% <input id="de78" type="number" value="5" min="1" max="40"></label></div>
+<details><summary>为什么方角需要额外的小方块？为什么不一定加？</summary>
+<p>把一个直角印到晶圆上，有限的光瞳会滤掉一部分刻画尖角的高频，显影后角点容易缩进、线端容易变短。可以在掩模凸角增加一个连着原图形的小方块（serif），或把线端扩成锤头（hammerhead）。尺寸过大也可能形成鼓包。</p>
+<p>本页先移动边缘，最后一轮再对矩形并集的外凸角与细长矩形的外露端部尝试不同尺寸。排除会把两个独立矩形组直接连起来的新增块，最多保留 64 个图元。只接受经完整照明复算后评分更好、名义与最坏错印面积均不增加的方案。补偿块可在校正掩模图中查看。这里没有实现内角挖空、独立辅助条或完整制造规则检查。</p>
+<p>上方自定义剂量范围用于优化完成后的扫描选优。跨工况模式取设定焦面、剂量及各自正负偏差的九种组合。照明和掩模轮流更新，每轮重新计算各候选方向的图像。照明用非负、总和为 1 的投影梯度法，按九种工况的阈值裕量误差求候选，再以加权平滑损失复核。掩模试移也使用同一复核指标。打开任一增强选项时，外凸角 8 nm 邻域权重为 4，其余边界格点为 2，内部为 1。这些权重、尺寸和工况为教学模型的选择。它们不能保证全局最优或最大的连续工艺窗口。建议用分析模式独立复核。</p>
+</details></div>
 <div class="tools73" id="opts73">
 <label>联合轮数 <input type="number" value="2" min="1" max="8"></label>
 <label>每轮 OPC 步数 <input type="number" value="3" min="1" max="20"></label>
@@ -2619,7 +2650,7 @@ html:has(#source72[open]){overflow:hidden}
 <p>想象用几支角度不同的手电筒照同一个模板。每个亮点代表一个入射方向。对一个方向，程序将曲线和斜边切成 16～128 条窄带，沿入射方向合并重叠区域，用矩形的 sinc 频谱与位置相位计算透射场。光瞳截取能通过的频率，叠加波前、焦差和偏振，再做二维傅里叶变换。先叠加复振幅再取模平方，各方向和五场之间按权重加光强。</p>
 <p>设第 j 个方向给出的胶内有效强度为 Iⱼ，合成强度 I = Σ wⱼIⱼ。权重非负且总和为 1，不能靠增加总剂量取巧。照明优化让亮区超过归一化阈值 T，暗区低于 T，预留 0.01 强度裕量。用投影梯度法同时调整全部候选权重，原本为零的方向也能点亮。勾选限制搜索时只调手绘方向，再试几个更新幅度，保留评分更好的组合。</p>
 <p>实际显影采用硬阈值 I ≥ T。为了让小幅修边也能被评分察觉，优化采用平滑开口率 1 / (1 + exp(−7(I/T−1))) 与目标二值图的均方差。每轮先调光，再试着向内、向外移边。联合求解的快速试算可用代表方向近似，接受前会用完整光源复算。搜索结果可能为局部最优。最后独立报告错印面积，即多洗和少洗的面积之和。两种指标可能不同步。</p>
-<p>视野 256 nm，周期计算域 384 nm。可在上方选择加密采样复核。这里按单焦面、离散方向、几何阴影和阈值胶计算。单元半径设为零时按点光源近似，非零时用半径的 1/√2 处四个等权方向近似均匀圆斑，越过瞳边的方向剔除后在单元内重新归一化。保持总剂量不变，计算成本约增加到四倍，未追迹每片镜子的反射效率、遮挡及通道串扰。没有做全矢量掩模电磁求解、随机胶验证或制造规则签核。图形太细时需注意采样误差，H/V 的焦深不适用于自绘版图。</p>
+<p>视野 256 nm，周期计算域 384 nm。可在上方选择加密采样复核。这里按所选工况、离散方向、几何阴影和阈值胶计算。单元半径设为零时按点光源近似，非零时用半径的 1/√2 处四个等权方向近似均匀圆斑，越过瞳边的方向剔除后在单元内重新归一化。保持总剂量不变，计算成本约增加到四倍，未追迹每片镜子的反射效率、遮挡及通道串扰。没有做全矢量掩模电磁求解、随机胶验证或制造规则签核。图形太细时需注意采样误差，H/V 的焦深不适用于自绘版图。</p>
 <div id="opcInfo73"></div></details>
 </section>
 <section id="guide69" lang="zh-CN" aria-labelledby="guide69-title">
@@ -2654,8 +2685,8 @@ html:has(#source72[open]){overflow:hidden}
 <ol>
 <li>点“恢复示例”，核对上面的尺寸和光路。选指定根数，填 5。第一次用标准采样，关闭有限阵列频带过滤，记录波前来源和弧缝列。使用第 07 节当前位姿时，前面调过的镜子会影响结果。</li>
 <li>点“① 仅带内主像”。等状态显示完成，读 12.1 的三列图。左边是设计开口，中间是胶扩散前的有效曝光分布，右边浅色是洗掉的胶。沿金色短线的方向，在下方曲线上找阈值交点。</li>
-<li>点“看最佳采样面”，记下 z、剂量、H 和 V 的中央 CD。展开“检查每根线、扫描权重和数值分辨率”，找出偏差最大的一根。若没有完整图形，先按末尾的排查步骤处理。</li>
-<li>在 12.4 下图点一个格子，白框给出当前选择。横着走只换焦面，竖着走只换剂量。等二维图刷新后，回到 12.1 看哪一根先不合格。“回设定面”恢复设定的中心 z 和基准有效剂量。</li>
+<li>点“当前剂量下选焦”，记下 z、剂量、H 和 V 的中央 CD。展开“检查每根线、扫描权重和数值分辨率”，找出偏差最大的一根。若没有完整图形，先按末尾的排查步骤处理。</li>
+<li>在 12.4 下图点一个格子，白框给出当前选择。横着走只换焦面，竖着走只换剂量。等二维图刷新后，回到 12.1 看哪一根先不合格。“回设定面与最近剂量”恢复设定的中心 z 和基准有效剂量。</li>
 <li>依次点“② 加入 flare”和“③ 再加 OOB”。每次选回同一 z 和剂量，比较 12.3 的暗缝剂量和开口。手改参数后点“扫描曝光”，等待完成再导出 CSV。表里每行对应一个焦面与剂量组合，空白 CD 不可当成零。</li>
 </ol>
 <p class="try69"><b>建议记录</b>　每轮只改一个量。记下根数、节距、照明、弧缝列、z、剂量、最差线号、共同焦段和采样步距。做对照时先固定工况，随后再分别寻找各自的最佳面。</p>
@@ -2703,7 +2734,7 @@ html:has(#source72[open]){overflow:hidden}
 <li><b>最后查连续性。</b>窗口中青色代表两组都通过，黄色仅 H，蓝色仅 V，深色两组都未通过。固定剂量沿横向找最长连续青段，末端 z 减起点 z 得共同焦深 DOF。固定 z 沿纵向找最长连续青段，得到剂量窗口。两方向各自的焦深即使很大，也可能彼此错开。</li>
 </ul>
 <p class="try69"><b>手算一次</b>　若 −10、−5、0、+10 nm 合格，+5 nm 失败，最长已验证连续段为 −10 到 0 nm，宽 10 nm。不能跨过 +5 nm。若设定面在另一段，装调时要另查包含设定面的连续余量。</p>
-<p>中心 z = 0、步距 5 nm、每侧 16 点，覆盖 −80 到 +80 nm，共 33 面。剂量从 0.70E 到 1.30E，每步 0.02E，共 31 档。只有单点时，缩小步距再扫。合格段触边时，先扩大范围。若无合格点，只能说明本次采样没有找到，不能排除网格之间还有窄窗。</p>
+<p>中心 z = 0、步距 5 nm、每侧 16 点，覆盖 −80 到 +80 nm，共 33 面。默认关闭联合搜索，剂量从 0.70E 到 1.30E，每步 0.02E，共 31 档。只有单点时，缩小步距再扫。合格段触边时，先扩大范围。若无合格点，只能说明本次采样没有找到，不能排除网格之间还有窄窗。</p>
 </details>
 <details><summary>07　沿线测量 · LER、LWR 和确定性弯曲</summary>
 <p>12.1 的 CD 像用卡尺在中间量一次。展开“参考线粗糙度”，相当于沿同一根开口走一段，反复测左右边缘。H 沿 X 走，V 沿 Y 走。图中虚线是无噪声参考，实线取该方向首个有效种子。表格汇总所有有效种子。</p>
@@ -2758,12 +2789,12 @@ html:has(#source72[open]){overflow:hidden}
 <h3>02　H/V 的窗口究竟验收什么</h3>
 <p><b>图形与测量。</b>有限长矩形阵列放在周期计算域中。无限光栅的级次覆盖率仅供参照，有限阵列按最近级次分带，过滤会改变主像。H 沿 Y、V 沿 X 线性插值找阈值交点。每个开口须覆盖目标中心、留在各自半节距范围内，总数正确且截面两端为暗。偶数根时取中间靠正坐标的一根作参考。NILS 取参考线两条设计边中较小的带内归一化斜率。</p>
 <p class="eq69">CD = 右边 − 左边。左右边各自相对设计边求偏移，逐线取最大绝对值作为该方向的 EPE。整条线平移 2 nm 可以保持 CD 不变，同时产生 2 nm 的 EPE。限值设为 0 时关闭该门槛。</p>
-<p><b>窗口与选焦。</b>calculate 对每个焦面扫 31 档剂量，从 70% 到 130%，步长为基准有效剂量的 2%。共同通过要求两方向全部线满足 CD 和已开启的 EPE 限值。longest 取最长连续段，不跨失败点。触边需扩扫，单点需细扫。extra69 另查当前剂量和上下浮动端点共三档。选焦优先在合格面内最小化最差 CD 偏差，无合格面时仅显示最接近的可测焦面。按工艺验收选焦时先筛共同通过点，再比较余量。CSV 应连同通过标志读取。</p>
+<p><b>窗口与选焦。</b>未启用自定义搜索时，calculate 对每个焦面扫 31 档剂量，从 70% 到 130%，步长为基准有效剂量的 2%。默认共同通过要求两方向全部线满足 CD 和已开启的 EPE 限值。longest 取最长连续段，不跨失败点。触边需扩扫，单点需细扫。extra69 另查当前剂量和上下浮动端点共三档。选焦优先在合格面内最小化最差 CD 偏差，无合格面时仅显示最接近的可测焦面。按工艺验收选焦时先筛共同通过点，再比较余量。CSV 应连同通过标志读取。</p>
 <p><b>收敛性。</b>testFine69 固定五场与当前剂量，焦步减半、每侧步数翻倍，光源采样参数增加 3（上限 14），开启细网格，对比设定面参考 CD 与共同焦段。原来已加密时空间步长可能不变，轴上光源仍为一点。联合改变多项无法定位误差来源。建议分别改变光源密度、输出格距、周期视野、焦步和剂量步，记录最外线 CD、最大 EPE、失效点及窗口两端的变化。频谱补零只细化插值。</p>
 <p><b>随机测量。</b>rough69 在带内吸收光子数上抽泊松噪声，中心化后扩散并叠加到确定性剂量。沿参考线减去无噪声边缘，再去趋势统计 3σ LER 和 LWR。带外项按确定性响应处理。保留断裂、分裂等失败样本的计数，单独报告失效率和有效样本统计，避免只看成功轮廓。</p>
 <h3>03　自绘版图与优化</h3>
 <p><b>几何与评分。</b>shape75 合并重叠区，椭圆和三角形以 16～128 条窄带近似。contains75 独立判断原图内外。周期域边长 384 nm，评分取 |x|、|y| 均小于 128 nm 的格点。metric 把多洗与少洗的点数乘格距平方，同时计算平滑开口率相对目标的均方差。自绘使用独立复眼方向和权重，不沿用 H/V 的选频和窗口光标。</p>
-<p><b>优化接受条件。</b>solve73 用带 0.01 裕量的分段平方损失求照明候选，投影到非负且总和为 1 的权重集合，再按平滑损失试步。OPC 在预算内试移边。联合优化中正权重方向超过 12 个时，以 12 个等权采样配合基线补偿试算，最终用完整光源复核。此近似分支另要求错印面积不增。直接全源移边及照明更新主要看平滑损失，两种分数可能反向变化。应同时检查局部桥连、断线、拐角和线端。</p>
+<p><b>优化接受条件。</b>solve73 用带 0.01 裕量的分段平方损失求照明候选，投影到非负且总和为 1 的权重集合，再按平滑损失试步。OPC 在预算内试移边。联合优化中正权重方向超过 12 个时，以 12 个等权采样配合基线补偿试算，最终用完整光源复核。此近似分支另要求错印面积不增。角点增强和跨工况模式使用加权平滑损失，完整复核要求名义和最坏错印面积均不增。应同时检查局部桥连、断线、拐角和线端。</p>
 <p class="try69"><b>实测的网格敏感性。</b>用下述理想条件预览居中 180 × 20 nm 矩形，沿 Y 平移 1.5 nm。3 nm 格距下目标计数面积由 3843 变为 3294 nm²，几何面积始终为 3600 nm²。错印面积由 324 变为 1062 nm²。改用 1.5 nm 格距，两位置错印均为 648 nm²。此时平移恰为一整格，仍需在细网格上再试半格。建议用像素覆盖率或亚像素轮廓复核，避免按一次栅格评分决定修边。</p>
 <p><b>复算条件与内部一致性。</b>从原页提取函数在 Node.js 中运行。λ = 13.5 nm，NA = 0.33，轴上单点、标量、均匀瞳，五场等权零波差，关闭阴影、漂移、焦倾、抖动、散射、带外与扩散，焦面 0 nm，剂量 46、阈值 14 mJ/cm²。H/V 单根同尺寸、节距 44 nm、视野倍率 1、全频带，256 点截面上两方向最大强度差约 4.4 × 10⁻¹⁶。+5 nm 的 H 扫描截面与单独二维重算截面最大差约 2.2 × 10⁻¹⁶。这两项只检验对称性和实现一致性。</p>
 <h3>04　主要局限与优化优先级</h3>
@@ -2793,7 +2824,15 @@ html:has(#source72[open]){overflow:hidden}
 <li>ASML 2013 · <a target="_blank" rel="noopener" href="https://euvlsymposium.lbl.gov/pdf/2013/pres/RudyPeeters.pdf#page=5">第 5 页</a>的数值孔径、照明及剂量，<a target="_blank" rel="noopener" href="https://euvlsymposium.lbl.gov/pdf/2013/pres/RudyPeeters.pdf#page=11">第 11 页</a>九套物镜的 flare 和波前 RMS。</li>
 <li><a target="_blank" rel="noopener" href="https://www.asml.com/en/products/euv-lithography-systems">ASML · EUV 系统</a>、<a target="_blank" rel="noopener" href="https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/euv-lithography.html">ZEISS · EUV 光学</a>、<a target="_blank" rel="noopener" href="https://patents.google.com/patent/DE102022211459A1/en">专利 DE102022211459A1</a>　设备背景和光路示例。第 05 节的扫描方向取决于本页采用的正横向倍率，示意图没有复原机台运动控制程序。</li>
 </ul>
-<h3>照明优化、掩模校正与验证</h3>
+<h3>照明优化、掩模校正与验证</h3><ul><li><a target="_blank" rel="noopener" href="https://research.ibm.com/publications/advanced-lithography-kits-serifs-and-hammerhead">IBM · Advanced lithography kits: Serifs and hammerhead</a>　线端缩短、转角圆化与掩模加工限制。</li>
+<li><a target="_blank" rel="noopener" href="https://cden.ucsd.edu/internal/Publications/Archive/SFR/Education/spie2000.pdf#page=7">UCSD · 角点补块的尺寸与位置</a>　方块大小、重叠区与线端补偿。</li>
+<li><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/21435976/">Gradient-based source and mask optimization in optical lithography</a>　照明权重的梯度优化与正则化。</li>
+<li><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/23842161/">Hybrid source mask optimization for robust immersion lithography</a>　离焦、剂量变化与稳健性。文献针对浸没式光刻，本页借鉴评价思路。</li>
+<li><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/38439261/">多目标 SMO 与工艺窗口</a>　直接优化焦深与曝光裕量的方法，供对照阅读。</li>
+<li><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12566352/">EUV 光刻中的图形保真度和像差补偿</a>　对照不同波像差、CD、曝光裕量与掩模误差因子。</li>
+<li><a href="https://www.research.ed.ac.uk/en/publications/electrical-test-structures-for-investigating-the-effects-of-optic/" target="_blank" rel="noopener">OPC 角点补偿实验 · Electrical test structures for investigating the effects of optical proximity correction</a>　用结构量测评估角点补偿。</li>
+<li><a href="https://research.ibm.com/publications/global-optimization-of-the-illumination-distribution-to-maximize-integrated-process-window" target="_blank" rel="noopener">Rosenbluth 与 Seong · Global optimization of the illumination distribution to maximize integrated process window</a>　多工况照明优化的目标与限制。本页采用离散焦面、剂量采样和交替局部搜索，未复现论文的全局算法。</li>
+</ul>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://research.ibm.com/publications/optimum-mask-and-source-patterns-to-print-a-given-shape--1">Rosenbluth 等，2002 · 联合优化掩模和照明</a>　区分固定光源、固定掩模及联合求解。</li>
 <li><a target="_blank" rel="noopener" href="https://research.ibm.com/publications/global-optimization-of-the-illumination-distribution-to-maximize-integrated-process-window">Rosenbluth、Seong，2006 · 照明分布与工艺窗口</a>　离散光源和实际照明限制。</li>
@@ -3336,14 +3375,14 @@ function extra69(f,p,E){
  }))
  const margin=c.margin/100
  const lo=E*(1-margin),hi=E*(1+margin)
- const robust=result.all.map(x=>x.data.every(d=>[lo,E,hi].every(e=>measure(d.line,e).pass)))
+ const robust=result.all.map(x=>aimed78(x.data).every(d=>[lo,E,hi].every(e=>measure(d.line,e).pass)))
  const span=longest(robust)
- q69('robust69').textContent='剂量在当前值的 ±'+c.margin+'% 处及当前值均合格的共同焦段：'+windowText(span,i=>result.all[i].z,result.all.length-1,'nm')+(span&&span[0]!==span[1]?'，采样宽度 '+fmt((span[1]-span[0])*c.dz)+' nm。':'。')+'只核对三档剂量，不保证其间每一点都合格。'
+ q69('robust69').textContent='剂量在当前值的 ±'+c.margin+'% 处及当前值均合格的'+name78()+'焦段：'+windowText(span,i=>result.all[i].z,result.all.length-1,'nm')+(span&&span[0]!==span[1]?'，采样宽度 '+fmt((span[1]-span[0])*c.dz)+' nm。':'。')+'只核对三档剂量，不保证其间每一点都合格。'
 }
 function report69(){
  if(!result)return
  const f=result.all[focusIndex],c=cfg,E=doseAt(doseIndex)
- const data={metrics:$('metrics').innerText,geometry:q69('more69').innerText,validation:q69('check69').innerText,margin:q69('robust69').innerText,model:'HV-69',inputs:c,focus:f.z,exposure:E,grid:{side_nm:result.D,pixel_nm:result.dx,source:result.src},nominal:result.diag,bands:result.energy.map(a=>Array.from(a)),summary:$('summary').textContent,focusDose:grid.map((row,i)=>({E:doseAt(i),planes:row.map((p,j)=>({z:result.all[j].z,H:p[0],V:p[1]}))})),roughness:roughUI69.latest??null,roughnessStatus:q69('rough69').querySelector('.status').textContent,roughSettings:[...q69('rough69').querySelectorAll('input')].map(v=>v.valueAsNumber)}
+ const data={metrics:$('metrics').innerText,geometry:q69('more69').innerText,validation:q69('check69').innerText,margin:q69('robust69').innerText,model:'HV-78',optimal:optimal78?{...optimal78,z:result.all[optimal78.i].z,E:doseAt(optimal78.j)}:null,inputs:c,focus:f.z,exposure:E,grid:{side_nm:result.D,pixel_nm:result.dx,source:result.src},nominal:result.diag,bands:result.energy.map(a=>Array.from(a)),summary:$('summary').textContent,focusDose:grid.map((row,i)=>({E:doseAt(i),planes:row.map((p,j)=>({z:result.all[j].z,H:p[0],V:p[1]}))})),roughness:roughUI69.latest??null,roughnessStatus:q69('rough69').querySelector('.status').textContent,roughSettings:[...q69('rough69').querySelectorAll('input')].map(v=>v.valueAsNumber)}
  let a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='HV69-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
@@ -3364,7 +3403,7 @@ function testFine69(){
  function metrics(r){
  result=r
  let g=r.all.map(f=>f.data.map(s=>measure(s.line,E)))
- let v=longest(g.map(p=>p.every(x=>x.pass))),m=g[(g.length-1)/2]
+ let v=longest(g.map(p=>aimed78(p).every(x=>x.pass))),m=g[(g.length-1)/2]
  return [r.src.length,fmt(r.dx,3),fmt(r.all[1].z-r.all[0].z,3),fmt(m[0].cd),fmt(m[1].cd),v?windowText(v,i=>r.all[i].z,g.length-1,'nm'):'无']
  }
  try{box.innerHTML='<p>对比设定焦面 z = '+fmt(start.focus)+' nm，剂量 '+fmt(E)+' mJ/cm²。两次使用相同的五场波前。未改变仿真结果。</p>'+table(['采样','方向','像素 nm','焦步 nm','H CD','V CD','焦段'],[['原始',...metrics(coarse)],['加密',...metrics(out)]])}finally{result=old}
@@ -3376,7 +3415,7 @@ function testFine69(){
 function run(view70){invalidate73();limits70();
  geometry69()
  let c
- try{c=params()}catch(e){status(e.message);return}
+ try{c=effective78()}catch(e){status(e.message);return}
  stop()
  const id=++stamp
  if(view70!=='auto')anim74.start(()=>$('cancel').click())
@@ -3390,12 +3429,12 @@ function run(view70){invalidate73();limits70();
  if(data.progress){status('扫描焦面中 · '+Math.round(data.progress*100)+'%');return}
  stop();q69('check69').replaceChildren();result=data.answer;cfg=c;focusIndex=Array.isArray(view70)?Math.min(view70[0]??c.steps,2*c.steps):c.steps;doseIndex=Array.isArray(view70)?view70[1]:15
  $('scrub').max=result.all.length-1
- calculate();render();status('已完成 · '+result.all.length+' 个焦面 × '+result.src.length+' 个方向 × 5 场')
+ calculate();joint78();render();status('已完成 · '+result.all.length+' 个焦面 × '+result.src.length+' 个方向 × '+cfg.fields.filter(f=>f.w>0).length+' 个有效场')
  }
  worker.postMessage(c)
 }
 function stop(){anim74.stop();if(worker){worker.terminate();worker=null}stamp++}
-function change(){invalidate73();stop();q69('check69').replaceChildren();status('设置已变，当前仍为上次结果。请点击扫描曝光。')}
+function change(){by72('result78').textContent='';by72('back78').style.display='none';invalidate73();stop();q69('check69').replaceChildren();status('设置已变，当前仍为上次结果。请点击扫描曝光。')}
 form.addEventListener('input',e=>{if(e.target===el('weights'))el('profile').value='manual';change()})
 form.onsubmit=e=>{e.preventDefault();run()}
 $('cancel').onclick=()=>{stop();q69('check69').textContent='';status('计算已停止。')}
@@ -4161,13 +4200,13 @@ function save72(){
  const inputs=Object.fromEntries(inputs72().map(e=>[e.name,e.value]))
  const base=data72(c.col-1)
  const fields=c.fields.map(({w},i)=>({w,a:Array.from(c.wave==='ideal'?Array(64).fill(0):c.wave==='scan'?base.scan[i].a:c.wave==='single'?base.single:base.arc[i][c.wave])}))
- const payload={format:'Zernike-Exposure-1',inputs,fields,custom:config73(),rough:rough72().map(e=>e.value)}
+ const spec=current78();if(!spec.values[0]&&spec.values.slice(1,4).some(x=>!x||+x<=0))spec.values.splice(1,3,...initial78.values.slice(1,4));const payload={format:'Zernike-Exposure-1',setup78:spec,inputs,fields,custom:config73(),rough:rough72().map(e=>e.value)}
  validate72(payload)
  a.download='Zernike-曝光配置-'+Date.now()+'.json'
  a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);mode72('配置已生成。')
  }catch(e){mode72(e.message)}
 }
-function validate72(d){validate73(d?.custom);
+function validate72(d){validate78(d?.setup78);validate73(d?.custom);
  if(d?.format!=='Zernike-Exposure-1'||!Array.isArray(d.fields)||d.fields.length!==5||!d.fields.every(v=>Number.isFinite(v.w)&&v.w>=0&&v.w<1e6&&Array.isArray(v.a)&&v.a.length===64&&v.a.every(x=>Number.isFinite(x)&&Math.abs(x)<1e7))||!Array.isArray(d.rough)||d.rough.length!==rough72().length)throw Error('请选择本节下载的完整 JSON 配置。')
  for(const [i,e] of [...inputs72(),...rough72()].entries()){
  const val=e.name?d.inputs?.[e.name]:d.rough[i-inputs72().length],test=e.cloneNode(true)
@@ -4183,7 +4222,7 @@ file72.onchange=async()=>{
  const prev=frozen72,old=[...inputs72(),...rough72()].map(e=>[e,e.value])
  try{
  inputs72().forEach(e=>e.value=d.inputs[e.name]);rough72().forEach((e,i)=>e.value=d.rough[i])
- frozen72={fields:d.fields,col:+d.inputs.col};mode72();geometry69();params();restore73(d.custom)
+ frozen72={fields:d.fields,col:+d.inputs.col};mode72();geometry69();params();restore73(d.custom);restore78(d.setup78)
  }catch(e){for(const [a,v] of old)a.value=v;frozen72=prev;mode72();geometry69();throw e}
  mode72('已导入，正在复算。');run()
  }catch(e){mode72('导入失败，原参数已保留。'+e.message)}
@@ -4323,8 +4362,8 @@ function reference74(modes,i){
 }
 function preset74(level){
  const fields=Array.from(form.elements).filter(e=>e.name)
- if(!saved70)saved70={snapshot:frozen72,fields:fields.map(e=>[e,e.value]),view:[focusIndex,doseIndex]}
- frozen72=null;mode72();restore70.disabled=false
+ if(!saved70)saved70={setup78:current78(),snapshot:frozen72,fields:fields.map(e=>[e,e.value]),view:[focusIndex,doseIndex]}
+ fx78.set(all78);by72('joint78').checked=false;by72('range78').hidden=true;frozen72=null;mode72();restore70.disabled=false
  const settings={lambda:13.5,na:.33,mag:4,wave:'ref74',col:7,coeff:'',scale:level===0?1:level/Math.sqrt((.35**2+.32**2+.30**2+.33**2+.35**2)/5),orders:'all',stage:'both',height:60,alpha:6,beta:6,axis:'x',edge:96,apo:'radial',flare:3.5,halo:65,wing:0,halo2:400,oob:0,sens:1,ghost:30,blur:22,jx:.6,jy:.6,driftX:0,driftY:1,tilt:3,profile:'trap',focus:0,source:'ring',outer:.9,inner:.2,pole:.7,radius:.14,pol:'unpol',dose:15,threshold:4.5,power:100,speed:100,diff:2}
  for(const [k,v] of Object.entries(settings))el(k).value=v
  $('state').textContent='已载入合成五场 · 等权汇总 RMS 约 '+(level||0.33)+' nm，flare 3.5%。可继续调参。'
@@ -4342,8 +4381,8 @@ function limits70(){
 }
 function ideal70(test){
  const fields=Array.from(form.elements).filter(e=>e.name)
- if(!saved70)saved70={snapshot:frozen72,fields:fields.map(e=>[e,e.value]),view:[focusIndex,doseIndex]}
- frozen72=null;mode72();restore70.disabled=false
+ if(!saved70)saved70={setup78:current78(),snapshot:frozen72,fields:fields.map(e=>[e,e.value]),view:[focusIndex,doseIndex]}
+ fx78.set(all78);by72('joint78').checked=false;by72('range78').hidden=true;frozen72=null;mode72();restore70.disabled=false
  const settings={wave:'ideal',coeff:'',scale:1,height:0,edge:100,orders:'all',stage:'clean',flare:0,oob:0,jx:0,jy:0,tilt:0,driftX:0,driftY:0,focus:0,profile:'uniform',pol:'scalar',diff:0,source:'quad',pole:.94,radius:.04,power:100,speed:100,dose:46,threshold:14}
  if(test){
  const w=Math.max(4,Math.min(100,Math.ceil(1.12*+el('lambda').value/+el('na').value*25)/100))
@@ -4358,12 +4397,12 @@ $('near').onclick=()=>ideal70(true)
 restore70.onclick=()=>{
  const {fields,view}=saved70
  for(const [e,v] of fields)e.value=v
- frozen72=saved70.snapshot;mode72();saved70=null;restore70.disabled=true;$('state').textContent='已恢复切换前的参数。'
+ restore78(saved70.setup78);frozen72=saved70.snapshot;mode72();saved70=null;restore70.disabled=true;$('state').textContent='已恢复切换前的参数。'
  run(view)
 }
 form.addEventListener('input',limits70)
 limits70()
-$('demo').onclick=()=>{frozen72=null;mode72();form.reset();$('state').textContent='已载入默认示例。';run()}
+$('demo').onclick=()=>{frozen72=null;mode72();form.reset();restore78();$('state').textContent='已载入默认示例。';run()}
 for(let k of ['clean','scatter','both'])$(k).onclick=()=>{el('stage').value=k;run()}
 $('copy').onclick=()=>{
  frozen72=null;mode72();let f=window.fields68(0)
@@ -4395,14 +4434,14 @@ function measure(line,E){
  let dark=cfg.count===1?null:result.centers.slice(1).reduce((a,x)=>a+sample(line,x-cfg.pitch/2),0)/(cfg.count-1)*E
  return {cds,left,right,epe,cd:cds[cfg.count>>1],worst,pass:valid&&cds.every(x=>Math.abs(x-cfg.width)<=cfg.width*cfg.tol/100+32*Number.EPSILON*Math.max(1,cfg.width))&&(!cfg.epeMax||epe<=cfg.epeMax+32*Number.EPSILON*Math.max(1,cfg.epeMax)),dark}
 }
-const doseAt=i=>cfg.E*(.7+i*.02)
+const doseAt=i=>cfg.doses78?cfg.doses78[i]:cfg.E*(.7+i*.02)
 let grid
 function calculate(){
- grid=Array.from({length:31},(_,i)=>result.all.map(f=>f.data.map(s=>measure(s.line,doseAt(i)))))
+ grid=Array.from({length:cfg.doses78?.length||31},(_,i)=>result.all.map(f=>f.data.map(s=>measure(s.line,doseAt(i)))))
 }
 function best(row){
  let score=Infinity,b=-1
- const anyPass=row.some(p=>p.every(v=>v.pass));row.forEach((p,i)=>{if(anyPass&&!p.every(v=>v.pass))return;let t=Math.max(...p.map(r=>r.worst))
+ const anyPass=row.some(p=>aimed78(p).every(v=>v.pass));row.forEach((p,i)=>{if(anyPass&&!aimed78(p).every(v=>v.pass))return;let t=Math.max(...aimed78(p).map(r=>r.worst))
  if(t<score||t===score&&Math.abs(i-cfg.steps)<Math.abs(b-cfg.steps)){score=t;b=i}})
  return isFinite(score)?b:-1
 }
@@ -4417,7 +4456,7 @@ function longest(flags){
 function windowText(span,fn,limit,unit){
  if(!span)return '无合格采样点'
  let [l,r]=span
- return (l===r?'仅单点 '+fmt(fn(l)):fmt(fn(l))+' ～ '+fmt(fn(r)))+' '+unit+((!l||r===limit)?'（触边）':'')
+ return (l===r?'仅单点 '+fmt(fn(l),unit==='mJ/cm²'?5:2):fmt(fn(l),unit==='mJ/cm²'?5:2)+' ～ '+fmt(fn(r),unit==='mJ/cm²'?5:2))+' '+unit+((!l||r===limit)?'（触边）':'')
 }
 const fmt=(x,n=2)=>Number.isFinite(x)?+x.toFixed(n)+'':'未分开'
 function ctx(id){
@@ -4513,14 +4552,14 @@ function plots(row){
  for(let i=0;i<5;i++){let x=Math.round(i*(n-1)/4);txt(g,X(x),376,fmt(result.all[x].z,2))}
  txt(g,600,410,'晶圆 z / nm　·　绿色带内为 CD 允许范围',jade)
  g=ctx('window')
- txt(g,180,30,'剂量 / mJ·cm⁻²');txt(g,550,30,'共同合格',jade);txt(g,760,30,'仅 H',gold);txt(g,910,30,'仅 V',blue)
- const w=990/n,h=9
+ txt(g,180,30,'剂量 / mJ·cm⁻²');txt(g,550,30,name78()+'合格',jade);if(cfg.aim78==='HV'){txt(g,760,30,'仅 H',gold);txt(g,910,30,'仅 V',blue)}
+ const w=990/n,h=279/grid.length,last=grid.length-1
  grid.forEach((r,j)=>r.forEach(([a,b],i)=>{
- g.fillStyle=a.pass?(b.pass?'#26bc9e':gold):b.pass?blue:'#1c3b48'
- g.fillRect(103+i*w,58+(30-j)*h,w+.3,h+.3)
+ g.fillStyle=cfg.aim78!=='HV'?(aimed78([a,b])[0].pass?'#26bc9e':'#1c3b48'):a.pass?(b.pass?'#26bc9e':gold):b.pass?blue:'#1c3b48'
+ g.fillRect(103+i*w,58+(last-j)*h,w+.3,h+.3)
  }))
- for(let j=0;j<=30;j+=5)txt(g,50,62+(30-j)*h,fmt(doseAt(j),1))
- g.strokeStyle='white';g.lineWidth=3;g.strokeRect(103+w*focusIndex,58+(30-doseIndex)*h,w,h)
+ for(let j of new Set(Array.from({length:7},(_,i)=>Math.round(last*i/6))))txt(g,50,62+(last-j+.5)*h,fmt(doseAt(j),cfg.doses78?5:2))
+ g.strokeStyle='white';g.lineWidth=3;g.strokeRect(103+w*focusIndex,58+(last-doseIndex)*h,w,h)
  for(let i=0;i<5;i++){let k=Math.round((n-1)*i/4);txt(g,103+(k+.5)*w,360,fmt(result.all[k].z,2))}
  txt(g,600,390,'晶圆 z / nm',jade)
 }
@@ -4547,13 +4586,13 @@ function imageFocus(f,E){$('images').refresh71?.(false);ctx('profile');
 function render(){
  spotToken++;if(spotWorker){spotWorker.terminate();spotWorker=null}
  const c=cfg,row=grid[doseIndex],p=row[focusIndex],f=result.all[focusIndex],E=doseAt(doseIndex),n=row.length
- const pass=t=>t.every(d=>d.pass),span=longest(row.map(pass)),b=best(row),z=i=>result.all[i].z,ex=longest(grid.map(r=>pass(r[focusIndex])))
+ const pass=t=>aimed78(t).every(d=>d.pass),span=longest(row.map(pass)),b=best(row),z=i=>result.all[i].z,ex=longest(grid.map(r=>pass(r[focusIndex])))
  $('scrub').value=focusIndex
- $('focus').textContent='z = '+fmt(f.z)+' nm　剂量 '+fmt(E)+' mJ/cm²'
+ $('focus').textContent='z = '+fmt(f.z)+' nm　剂量 '+fmt(E,5)+' mJ/cm²'
  let dof=span?span[1]===span[0]?'单点，待细扫':((span[0]===0||span[1]===n-1)?'≥ ':'')+fmt(z(span[1])-z(span[0]))+' nm':'无合格区间'
- $('kpi').innerHTML=['H 参考开口','V 参考开口','共同焦深 DOF'].map((s,i)=>'<div>'+s+'<b>'+(i===2?dof:fmt(p[i].cd)+(Number.isFinite(p[i].cd)?' nm':''))+'</b></div>').join('')
- $('tips').textContent='参考第 '+((c.count>>1)+1)+' 根，共 '+c.count+' 根，节距 '+fmt(c.pitch)+' nm。'+(c.orders==='all'?'':'已启用频带过滤，仅供诊断。')+(c.fields.some(v=>Math.hypot(...v.a.slice(1))>c.lambda/3)?'强像差，可能超出周期视野。请检查视场与采样。 ':'')+(pass(p)?'此焦面两组全部开口合格。':p.some(r=>!isFinite(r.worst))?'此焦面有开口消失、相连或偏出测量区。请检查照明、焦面与阈值。':'此焦面至少一根线超出 CD 或边缘位置公差。')+' 每根开口需在 '+fmt(c.width*(1-c.tol/100))+' ～ '+fmt(c.width*(1+c.tol/100))+' nm 内。单图宽 '+fmt(result.D)+' nm。'+(result.dx>Math.min(c.pitch-c.width,c.width)/6?' 当前采样偏粗，建议加密。':'')
- $('summary').textContent='共同焦段 '+windowText(span,z,n-1,'nm')+'。当前剂量下最佳采样面 '+(b<0?'未找到完整图形':fmt(z(b))+' nm')+'。当前焦面的最长合格剂量段 '+windowText(ex,doseAt,30,'mJ/cm²')+'。焦面步距 '+fmt(c.dz)+' nm，剂量步距为基准有效剂量的 2%。'
+ $('kpi').innerHTML=['H 参考开口','V 参考开口',name78()+'焦深 DOF'].map((s,i)=>'<div>'+s+'<b>'+(i===2?dof:fmt(p[i].cd)+(Number.isFinite(p[i].cd)?' nm':''))+'</b></div>').join('')
+ $('tips').textContent='参考第 '+((c.count>>1)+1)+' 根，共 '+c.count+' 根，节距 '+fmt(c.pitch)+' nm。'+(c.orders==='all'?'':'已启用频带过滤，仅供诊断。')+(c.fields.some(v=>Math.hypot(...v.a.slice(1))>c.lambda/3)?'强像差，可能超出周期视野。请检查视场与采样。 ':'')+(pass(p)?name78()+'全部开口合格。':aimed78(p).some(r=>!isFinite(r.worst))?'此焦面有开口消失、相连或偏出测量区。请检查照明、焦面与阈值。':'此焦面至少一根线超出 CD 或边缘位置公差。')+' 每根开口需在 '+fmt(c.width*(1-c.tol/100))+' ～ '+fmt(c.width*(1+c.tol/100))+' nm 内。单图宽 '+fmt(result.D)+' nm。'+(result.dx>Math.min(c.pitch-c.width,c.width)/6?' 当前采样偏粗，建议加密。':'')
+ $('summary').textContent=name78()+'焦段 '+windowText(span,z,n-1,'nm')+'。当前剂量下最佳采样面 '+(b<0?'未找到完整图形':fmt(z(b))+' nm')+'。当前焦面的最长合格剂量段 '+windowText(ex,doseAt,grid.length-1,'mJ/cm²')+'。焦面步距 '+fmt(c.dz)+' nm。'+(cfg.doses78?'使用自定义有效剂量范围，共 '+grid.length+' 档。':'剂量步距为基准有效剂量的 2%。')
  $('metrics').innerHTML=table(['方向','参考 CD / nm','最差 CD 误差','NILS','单向焦深 / nm'],p.map((m,j)=>{
  let a=f.data[j].air,dx=result.dx
  let slope=x=>Math.abs(sample(a,x+dx)-sample(a,x-dx))*c.width/(2*dx*Math.max(1e-10,sample(a,x)))
@@ -4570,20 +4609,20 @@ function render(){
 }
 $('scrub').oninput=()=>{if(!result)return;focusIndex=+$('scrub').value;render()}
 $('best').onclick=()=>{if(!result)return;let i=best(grid[doseIndex]);if(i>=0){focusIndex=i;render()}else status('当前剂量下没有完整图形。')}
-$('zero').onclick=()=>{if(!result)return;focusIndex=cfg.steps;doseIndex=15;render()}
+$('zero').onclick=()=>{if(!result)return;focusIndex=cfg.steps;doseIndex=center78();render()}
 for(let k of ['boss','window','arc'])$(k).onclick=e=>{
  if(!result)return
  let r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)*e.currentTarget.width/r.width,y=(e.clientY-r.top)*e.currentTarget.height/r.height
  if(k==='arc'){el('col').value=Math.min(13,Math.max(1,1+Math.round((x-50)/45)));run();return}
  let n=result.all.length
  focusIndex=Math.min(n-1,Math.max(0,k==='boss'?Math.round((x-103)/990*(n-1)):Math.floor((x-103)/990*n)))
- if(k==='window')doseIndex=Math.min(30,Math.max(0,30-Math.floor((y-58)/9)))
+ if(k==='window')doseIndex=Math.min(grid.length-1,Math.max(0,grid.length-1-Math.floor((y-58)*grid.length/279)))
  render()
 }
 $('save').onclick=()=>{
  if(!result)return
- const data=['z_nm,dose_mJ_cm2,H_pass,V_pass,all_pass,H_EPE_nm,V_EPE_nm,'+['H','V'].flatMap(o=>result.centers.map((_,j)=>o+(j+1)+'_nm')).join(',')]
- grid.forEach((row,j)=>row.forEach((p,i)=>data.push([result.all[i].z,doseAt(j),+p[0].pass,+p[1].pass,+p.every(x=>x.pass),...p.map(x=>isFinite(x.epe)?x.epe:''),...p.flatMap(x=>x.cds.map(v=>Number.isFinite(v)?v:''))].join(','))))
+ const data=['z_nm,dose_mJ_cm2,H_pass,V_pass,all_pass,objective,objective_pass,H_EPE_nm,V_EPE_nm,'+['H','V'].flatMap(o=>result.centers.map((_,j)=>o+(j+1)+'_nm')).join(',')]
+ grid.forEach((row,j)=>row.forEach((p,i)=>data.push([result.all[i].z,doseAt(j),+p[0].pass,+p[1].pass,+p.every(x=>x.pass),cfg.aim78,+aimed78(p).every(x=>x.pass),...p.map(x=>isFinite(x.epe)?x.epe:''),...p.flatMap(x=>x.cds.map(v=>Number.isFinite(v)?v:''))].join(','))))
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data.join('\r\n')],{type:'text/csv'}));a.download='HV-focus-dose.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 // Wafer coordinates in nm. get() preserves the editable source rectangles.
@@ -5142,8 +5181,120 @@ function opcInfo73(root) {
 // Wafer nm. Sweep across the beam (v), merging illuminated intervals along u.
 // Standalone worker entry. Serialize compute73.toString() without dependencies.
 function compute73({c,rects,source,mode,opts={},grid77=0,domain77=384}){
+/** Append-only post-OPC search in wafer nm. Self-contained for worker use. */
+function serif78(rs, evaluate, opts = {}) {
+  const { budget = 256, size = 4, min = 1, step = 2 } = opts;
+  if (!Array.isArray(rs) || typeof evaluate !== 'function')
+    throw new TypeError('Expected an array of shapes and a synchronous evaluator');
+  if (rs.length > 64 || !Number.isSafeInteger(budget) || budget < 1 ||
+      ![size, min, step].every(v => Number.isFinite(v) && v > 0) || min > 256)
+    throw new RangeError('Invalid serif options or more than 64 shapes');
+
+  const original = Array.from(rs, r => {
+    if (!Array.isArray(r) || !(r.length === 4 ||
+        (r.length === 5 && ['ellipse', 'triangle'].includes(r[4]))) ||
+        ![r[0], r[1], r[2], r[3]].every(Number.isFinite) || r[2] <= 0 || r[3] <= 0)
+      throw new TypeError('Expected finite [x,y,w,h] with positive sizes and optional shape tag');
+    return r.slice();
+  });
+  let calls = 0;
+  function score(layout) {
+    calls++;
+    const value = evaluate(layout.map(r => r.slice()));
+    if (!Number.isFinite(value)) throw new TypeError('Expected a finite synchronous loss');
+    return value;
+  }
+  let loss = score(original);
+  const added = [], owners = [];
+  const result = () => ({ rects: original.concat(added), loss, added, calls });
+  if (budget === 1 || original.length === 64) return result();
+
+  const eps = 1e-9;
+  const bounds = ([x,y,w,h]) => [x-w/2, y-h/2, x+w/2, y+h/2];
+  const boxes = original.map(bounds);
+  const touches = (a,b) => a[0] <= b[2]+eps && b[0] <= a[2]+eps &&
+                           a[1] <= b[3]+eps && b[1] <= a[3]+eps;
+  // Only actual rectangles can establish connectivity. Tagged bounding
+  // boxes are conservative obstacles, never links between components.
+  const ids = original.flatMap((r,i) => r.length === 4 ? [i] : []);
+  const group = original.map((_,i) => i);
+  for (const i of ids) for (const j of ids) {
+    if (j >= i) break;
+    if (group[i] !== group[j] && touches(boxes[i], boxes[j])) {
+      const old = group[i];
+      for (const k of ids) if (group[k] === old) group[k] = group[j];
+    }
+  }
+
+  // A convex union vertex has exactly one occupied open quadrant.
+  // Examine limiting intervals so narrow features need no sampling pitch.
+  const corners = [], heads = [];
+  for (const i of ids) {
+    const b = boxes[i], valid = [];
+    for (let k = 0; k < 4; k++) {
+      const x = b[2*(k&1)], y = b[1+2*(k>>1)];
+      let mask = 0;
+      for (const [l,t,r,d] of boxes) {
+        if (x < l-eps || x > r+eps || y < t-eps || y > d+eps) continue;
+        const cols = (l < x-eps ? 1 : 0) | (r > x+eps ? 2 : 0);
+        if (t < y-eps) mask |= cols;
+        if (d > y+eps) mask |= cols << 2;
+      }
+      valid[k] = mask === (1 << (3-k));
+      if (valid[k]) corners.push({ i, make: s => [x,y,s,s] });
+    }
+
+    const [x,y,w,h] = original[i];
+    const axis = w >= h ? 0 : 1, span = Math.min(w,h);
+    if (Math.max(w,h) < 2*span) continue;
+    for (const side of [0,1]) {
+      const k = side << axis, end = b[axis+2*side], cross = 1-axis;
+      if (!valid[k] || !valid[k+(1<<cross)]) continue;
+      // Reject even partially buried end faces (e.g. a T junction).
+      if (boxes.some(a => a[cross] < b[cross+2]-eps && a[cross+2] > b[cross]+eps &&
+          (side ? a[axis] <= end+eps && a[axis+2] > end+eps
+                : a[axis+2] >= end-eps && a[axis] < end-eps))) continue;
+      heads.push({ i, make: s => axis ? [x,end,w+2*s,s] : [end,y,s,h+2*s] });
+    }
+  }
+
+  const clamp = s => Math.max(min, Math.min(256,s));
+  const s = clamp(size);
+  const sizes = [...new Set([s,s-step,s+step,s/2,s*2].map(clamp))];
+  const seen = new Set();
+  // Compare sizes against the same accepted prefix. Commit at most one
+  // block per site, and check all previously added blocks for bridges.
+  for (const site of heads.concat(corners)) {
+    if (calls >= budget || original.length + added.length >= 64) break;
+    const owner = group[site.i];
+    let winner;
+    for (const width of sizes) {
+      if (calls >= budget) break;
+      const r = site.make(width), a = bounds(r), key = r.join(',');
+      if (seen.has(key) || a[0] < -128 || a[1] < -128 || a[2] > 128 || a[3] > 128) continue;
+      seen.add(key);
+      if (boxes.some((b,j) => group[j] !== owner && touches(a,b)) ||
+          added.some((p,j) => {
+            const b = bounds(p);
+            return owners[j] !== owner ? touches(a,b) :
+              b[0] <= a[0] && b[1] <= a[1] && b[2] >= a[2] && b[3] >= a[3];
+          })) continue;
+      const value = score(original.concat(added,[r]));
+      if (value < loss) {
+        loss = value;
+        winner = r;
+      }
+    }
+    if (winner) {
+      added.push(winner);
+      owners.push(owner);
+    }
+  }
+  return result();
+}
+
   function solve73(responses,target,initial,threshold,steps=80){
-    const n=responses.length,m=target.length;
+    const n=responses.length,m=responses[0]?.length||0;
     if(!n)return [];
     if(!Number.isFinite(threshold)||responses.some(r=>r.length!==m))
       throw new RangeError('Invalid threshold or response size');
@@ -5165,10 +5316,16 @@ function compute73({c,rects,source,mode,opts={},grid77=0,domain77=384}){
       }
       let total=0;count=0;
       for(let k=0;k<m;k++){
-        const d=residual[k]-threshold;
-        const error=target[k]?Math.min(0,d-margin):Math.max(0,d+margin);
+        const idx=k%target.length,w=penalty[idx]
+        let error=0
+        for(const f of dFactors){
+          const d=residual[k]*f-threshold
+          const e=target[idx]?Math.min(0,d-margin):Math.max(0,d+margin)
+          total+=e*e*w
+          error+=e*w*f
+        }
         if(error) active[count++]=k;
-        residual[k]=error;total+=error*error;
+        residual[k]=error;
       }
       return total/2;
     }
@@ -5471,9 +5628,9 @@ function compute73({c,rects,source,mode,opts={},grid77=0,domain77=384}){
   }
   const fields=c.fields.filter(f=>f.w)
   // Bound retained pupil tables for large NA and finite-radius quadrature.
-  let bytes=0
+  let bytes=0,plane78=0
   function pupil(beam){
-    if(beam.table)return beam.table
+    if(beam.tables?.has(plane78))return beam.tables.get(plane78)
     const {sx,sy}=beam
     const capacity=(Math.ceil(2*F)+2)**2
     const indices=new Uint32Array(capacity*2),vecs=arr(capacity*channels)
@@ -5492,7 +5649,7 @@ function compute73({c,rects,source,mode,opts={},grid77=0,domain77=384}){
       vecs.set(vec,t*channels)
       fields.forEach((f,m)=>{
 
-        const phi=T/c.lambda*Z.reduce((s,t,k)=>s+t*f.a[k],0)+def*(c.focus+f.pos*c.tilt)+T*f.pos*(i*c.driftX+j*c.driftY)/D
+        const phi=T/c.lambda*Z.reduce((s,t,k)=>s+t*f.a[k],0)+def*(c.focus+plane78+f.pos*c.tilt)+T*f.pos*(i*c.driftX+j*c.driftY)/D
 
         phasesByField[m][2*t]=cos(phi)*amp
         phasesByField[m][2*t+1]=sin(phi)*amp
@@ -5500,7 +5657,7 @@ function compute73({c,rects,source,mode,opts={},grid77=0,domain77=384}){
     }
     const table={indices,vecs,phasesByField,count}
     const cost=indices.byteLength+vecs.byteLength+fields.length*capacity*16
-    if(bytes+cost<=128*1024**2){beam.table=table;bytes+=cost}
+    if(bytes+cost<=128*1024**2){if(!beam.tables)beam.tables=new Map();beam.tables.set(plane78,table);bytes+=cost}
     return table
   }
   const filter=arr(L),q=arr(L),target=arr(L),inside=[]
@@ -5603,69 +5760,120 @@ function compute73({c,rects,source,mode,opts={},grid77=0,domain77=384}){
   if(!source.length)throw Error('照明方向为空')
   const total=source.reduce((s,p)=>s+p[2],0)
   let weights=source.map(p=>total?p[2]/total:1/source.length),rs=rects
+  const robust=!!opts.robust&&mode!=='preview'
+  const offsets=robust?[0,-opts.df,opts.df]:[0],dFactors=robust?[1,1-opts.de/100,1+opts.de/100]:[1]
+  const penalty=arr(roi.length),corners=[]
+  for(const [x,y,w,h,t] of rects)if(!t)for(const a of [-1,1])for(const b of [-1,1]){
+    const u=x+a*w/2,v=y+b*h/2
+    let n=0
+    for(const dx of [-.001,.001])for(const dy of [-.001,.001])n+=+contains75(rects,u+dx,v+dy)
+    if(n===1)corners.push([u,v])
+  }
+  let sumPenalty=0
+  for(let k=0;k<roi.length;k++){
+    const p=roi[k],x=(p%N-N/2)*D/N,y=(Math.floor(p/N)-N/2)*D/N
+    let q=1
+    if(opts.serif||robust){
+      if([1,-1,N,-N].some(d=>target[p+d]!==goal[k]))q=2
+      if(corners.some(([u,v])=>(x-u)**2+(y-v)**2<=64))q=4
+    }
+    sumPenalty+=penalty[k]=q
+  }
+  function stack(w,j=-1){
+    const data=arr(roi.length*offsets.length)
+    offsets.forEach((z,i)=>{plane78=z;data.set(crop(response(w,j)),i*roi.length)})
+    plane78=0
+    return data
+  }
+  function evaluate78(a){
+    const s=metric(a)
+    let error=0,worst=0,loss=0
+    for(let i=0;i<offsets.length;i++)for(const factor of dFactors){
+      let bad=0
+      for(let k=0;k<roi.length;k++){
+        const v=a[i*roi.length+k]*factor/theta-1,t=goal[k]
+        bad+=+(t!==+(v>=0));loss+=penalty[k]*(1/(1+exp(-7*v))-t)**2
+      }
+      error+=bad;worst=Math.max(worst,bad)
+    }
+    const m=offsets.length*dFactors.length
+    return {...s,loss:loss/(sumPenalty*m),meanError:error/m*(D/N)**2,worstError:worst*(D/N)**2}
+  }
+  const accepts=(a,b)=>a.loss<b.loss-1e-12&&a.error<=b.error+1e-9&&a.worstError<=b.worstError+1e-9
+  const corrections=[]
   mask(rs)
   report('计算初始曝光')
-  const before=response(weights),history=[metric(crop(before))]
-  let after=before.slice()
+  const before=response(weights)
+  let after=before.slice(),current=evaluate78(robust?stack(weights):crop(before))
+  const history=[current]
   for(let r=0;r<(mode==='both'?opts.rounds:1)&&mode!=='preview';r++){
     const prefix='第 '+(r+1)+' 轮 · '
-    let current=history.at(-1)
     if(mode!=='opc'&&source.length>1){
-      // Generate one unit response even for initially dark candidates.
       const resp=source.map((_,j)=>{
-        if(j%8===0)report(prefix+'复眼响应 '+(j+1)+' / '+source.length)
-        return crop(response(null,j))
+        if(j%4===0)report(prefix+'照明方向 '+(j+1)+' / '+source.length)
+        return stack(null,j)
       })
       report(prefix+'优化照明权重')
       const trial=solve73(resp,goal,weights,theta,80)
       let best=current,next=weights
-      const blend=arr(roi.length)
-      for(const t of [1,.5,.25,.1]){
+      const blend=arr(resp[0].length)
+      for(const t of [1,.75,.5,.25,.1,.03]){
         const w=weights.map((x,i)=>x*(1-t)+trial[i]*t)
         blend.fill(0)
         for(let j=0;j<w.length;j++)if(w[j]){
           const row=resp[j]
           for(let k=0;k<blend.length;k++)blend[k]+=w[j]*row[k]
         }
-        const score=metric(blend)
-        if(score.loss<best.loss){next=w;best=score}
+        const score=evaluate78(blend)
+        if(accepts(score,current)&&score.loss<best.loss){next=w;best=score}
       }
       if(next!==weights){
-        const image=response(next),score=metric(crop(image))
-        if(score.loss<current.loss){
-          weights=next;after=image;current=score
-        }
+        const score=evaluate78(stack(next))
+        if(accepts(score,current)){weights=next;after=response(weights);current=score}
       }
     }
     if(mode!=='source'){
       const sample=searchWeights(weights)
-      // Anchor sampled changes to the full baseline. Recheck the winning
-      // layout with all weighted directions and both original metrics.
-      const offset=sample===weights?null:crop(after)
-      if(offset){
-        const base=crop(response(sample))
+      let offset
+      function anchor(){
+        if(sample===weights)return
+        offset=stack(weights)
+        const base=stack(sample)
         for(let i=0;i<offset.length;i++)offset[i]-=base[i]
       }
+      anchor()
       let n=0
-      const opt=opc73(rs,a=>{
+      const score=a=>{
         mask(a)
-        if(++n%5===0)report(prefix+'已评估 '+n+' 组边缘位置')
-        const v=crop(response(sample))
+        if(++n%4===0)report(prefix+'已评估 '+n+' 组掩模')
+        const v=stack(sample)
         if(offset)for(let i=0;i<v.length;i++)v[i]+=offset[i]
-        return metric(v).loss
-      },{...opts,split:opts.split&&r===0})
+        const s=evaluate78(v)
+        return s.loss+Math.max(0,s.error-current.error,s.worstError-current.worstError)/(256*256)
+      }
+      function verify(layout){
+        mask(layout)
+        const s=evaluate78(stack(weights))
+        if(accepts(s,current)){rs=layout;after=response(weights);current=s;return true}
+        mask(rs);return false
+      }
+      const opt=opc73(rs,score,{...opts,split:opts.split&&r===0})
       report(prefix+'全光源复核 OPC')
-      mask(opt.rects)
-      const image=response(weights),score=metric(crop(image))
-      // Exact searches retain the original loss objective. Sampled proposals
-      // must additionally preserve the thresholded mismatch area.
-      if(score.loss<=current.loss&&(!offset||score.error<=current.error)){
-        rs=opt.rects;after=image;current=score
-      }else mask(rs)
+      verify(opt.rects)
+      if(opts.serif&&(mode==='opc'||r===opts.rounds-1)){
+        anchor()
+        const base=current
+        report(prefix+'角点与线端补偿')
+        const trial=serif78(rs,score,{...opts,budget:opts.cornerBudget})
+        const ok=trial.added.length&&verify(trial.rects)
+        corrections.push({before:base,after:current,added:ok?trial.added:[],calls:trial.calls})
+      }
     }
     history.push(current)
   }
-  return {rs,weights,before,after,N,D,theta,history,final:history.at(-1)}
+  return {rs,weights,before,after,N,D,theta,history,final:current,corrections}
+
+
 }
 
 const id73=k=>document.getElementById(k+'73'),st73=id73('status'),buttons73=[id73('use'),id73('save')]
@@ -6122,8 +6330,8 @@ async function process77(root,input,r,simulate,signal) {
   const {focus,E,threshold = r.theta*E} = input.c
   const dz = 20, de = 5
   const focuses = Array.from({length:5}, (_,i)=>focus+(i-2)*dz)
-  const doses = Array.from({length:9}, (_,j)=>E*(100+(j-4)*de)/100)
-  doses[4] = E
+  const doses = input.c.doses78||Array.from({length:9}, (_,j)=>E*(100+(j-4)*de)/100)
+  if(!input.c.doses78)doses[4] = E
   const fmt = x => String(+x.toFixed(5))
   panel.innerHTML = `
     <style>
@@ -6134,7 +6342,7 @@ async function process77(root,input,r,simulate,signal) {
       input,button{font:inherit;color:inherit;background:#143346;border:1px solid #426379;padding:5px 9px;border-radius:6px}
       input{width:100px}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}
       progress{accent-color:#54dec4;flex:1;min-width:80px}
-      .layout{display:flex;flex-wrap:wrap;gap:16px}.scroll{flex:2 1 440px;overflow:auto;min-width:0}
+      .layout{display:flex;flex-wrap:wrap;gap:16px}.scroll{max-height:480px;flex:2 1 440px;overflow:auto;min-width:0}
       table{width:100%;font-variant-numeric:tabular-nums;border-spacing:3px}
       th{font-weight:500;white-space:nowrap;color:#aec8d9}td{padding:0;text-align:center}
       td button{width:100%;white-space:nowrap;border:0;padding:7px 5px;color:white}
@@ -6152,7 +6360,7 @@ async function process77(root,input,r,simulate,signal) {
     </div>
     <div class="bar"><span role="status"></span><progress max="5" value="0"></progress></div>
     <div id="error" role="alert"></div>
-    <p id="summary"></p>
+    <p id="summary"></p><p id="joint"></p>
     <div class="layout">
       <div class="scroll">
         <small>行 · 剂量 mJ/cm²　列 · 焦面 nm　★ 基准值</small>
@@ -6163,12 +6371,12 @@ async function process77(root,input,r,simulate,signal) {
         <small>青色 · 正确显影　珊瑚色 · 多印　金色 · 漏印<br>原始目标对比，256 × 256 nm，按计算网格显示。</small>
       </figure>
     </div>
-    <small>DOF 沿基准剂量行计算，曝光裕量沿基准焦面列计算。仅计含中心的连续合格采样点，单点跨度为零。步距 20 nm / 5%。</small>`
+    <small>DOF 沿所选剂量行计算，曝光裕量沿所选焦面列计算，仅计含所选点的连续合格段。焦步 20 nm。曝光裕量为合格剂量跨度除以所选剂量。</small>`
   const $ = s => panel.querySelector(s)
   const status = $('span'), progress = $('progress'), canvas = $('canvas')
   const t = $('#threshold'), limit = $('#limit')
-  const images = [], grid = Array.from({length:9},()=>Array(5).fill(null))
-  let selected = [4,2], done = false, valid = false
+  const images = [], grid = Array.from({length:doses.length},()=>Array(5).fill(null))
+  let selected = [doses.reduce((k,v,j)=>Math.abs(v-E)<Math.abs(doses[k]-E)?j:k,0),2], done = false, valid = false
   const abort = () => {
     status.textContent = '已停止'
     panel.querySelectorAll('button,input').forEach(el=>el.disabled=true)
@@ -6199,9 +6407,9 @@ async function process77(root,input,r,simulate,signal) {
     header(head,'E ＼ z')
     focuses.forEach((z,i)=>header(head,(i===2?'★ ':'')+fmt(z)))
     const buttons = []
-    for (let j=8;j>=0;j--) {
+    for (let j=doses.length-1;j>=0;j--) {
       const row = $('tbody').insertRow()
-      header(row,(j===4?'★ ':'')+fmt(doses[j]))
+      header(row,(Math.abs(doses[j]-E)<1e-8?'★ ':'')+fmt(doses[j]))
       buttons[j] = focuses.map((z,i)=>{
         const b = document.createElement('button')
         b.type = 'button'
@@ -6225,6 +6433,7 @@ async function process77(root,input,r,simulate,signal) {
     }
     function draw() {
       const [j,i] = selected
+      $('#summary').textContent=done?(grid[j][i].pass?'所选点 DOF '+span(grid[j],focuses,' nm',1)+'　曝光裕量 '+span(grid.map(row=>row[i]),doses,'%',100/doses[j]):'所选点超限，无包含此点的合格窗口。'):'工艺窗口计算中…'
       buttons.forEach((row,y)=>row.forEach((b,x)=>b.setAttribute('aria-pressed',String(j===y && i===x))))
       const p = grid[j][i], theta = t.valueAsNumber/doses[j]
       const img = ctx.createImageData(axis.length,axis.length)
@@ -6238,7 +6447,7 @@ async function process77(root,input,r,simulate,signal) {
         '｜多印 '+fmt(p.over)+'，漏印 '+fmt(p.under)+' nm²'
     }
     function span(line,values,unit,scale) {
-      let a=line.length>>1,b=a
+      let a=values===doses?selected[0]:selected[1],b=a
       while(a>0 && line[a-1].pass) a--
       while(b+1<line.length && line[b+1].pass) b++
       const edges = [a===0?'下界':'',b===line.length-1?'上界':''].filter(Boolean)
@@ -6268,9 +6477,15 @@ async function process77(root,input,r,simulate,signal) {
           'hsl(354 53% '+Math.min(41,23+9*Math.log2(ratio))+ '%)'
         b.title = fmt(focuses[i])+' nm · '+fmt(doses[j])+' mJ/cm² · '+fmt(p.error)+' nm²'
       }))
-      summary.textContent = !grid[4][2].pass ? '中心不合格，连续 DOF 为 0 nm，曝光裕量为 0%。' :
-        (done?'DOF '+span(grid[4],focuses,' nm',1):'DOF 待计算')+
-        '　曝光裕量 '+span(grid.map(row=>row[2]),doses,'%',100/E)
+      if(done&&input.c.doses78){
+        let best
+        grid.forEach((row,j)=>row.forEach((p,i)=>{
+          if(!best||p.error<best.p.error||p.error===best.p.error&&(Math.abs(i-2)<Math.abs(best.i-2)||Math.abs(i-2)===Math.abs(best.i-2)&&Math.abs(doses[j]-E)<Math.abs(doses[best.j]-E)))best={p,j,i}
+        }))
+        const {p,j,i}=best
+        selected=[j,i]
+        $('#joint').textContent=(p.pass?'最小错印面积的合格组合':'无合格组合，最低错印面积对应')+' · '+fmt(focuses[i])+' nm，'+fmt(doses[j])+' mJ/cm²，错印 '+fmt(p.error)+' nm²'
+      }
       draw()
     }
     t.oninput = limit.oninput = refresh
@@ -6286,7 +6501,7 @@ async function process77(root,input,r,simulate,signal) {
     }
     $('#csv').onclick = ()=>{
       const lines=['focus_nm,dose_mJ_cm2,threshold,limit_nm2,over_nm2,under_nm2,error_nm2,pass,center']
-      grid.forEach((row,j)=>row.forEach((p,i)=>lines.push([focuses[i],doses[j],t.value,limit.value,p.over,p.under,p.error,+p.pass,+(i===2&&j===4)].join(','))))
+      grid.forEach((row,j)=>row.forEach((p,i)=>lines.push([focuses[i],doses[j],t.value,limit.value,p.over,p.under,p.error,+p.pass,+(i===2&&Math.abs(doses[j]-E)<1e-8)].join(','))))
       const url = URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv;charset=utf-8'}))
       save(url,'process77.csv')
       setTimeout(()=>URL.revokeObjectURL(url),10000)
@@ -6310,7 +6525,7 @@ async function process77(root,input,r,simulate,signal) {
         done = ++progress.value===5
         refresh()
       }
-      status.textContent='完成 5/5 焦面 · 45 个采样点 · 中心复用'
+      status.textContent='完成 5/5 焦面 · '+(5*doses.length)+' 个采样点 · 中心复用'
     } finally {
       signal?.removeEventListener('abort',cancel)
     }
@@ -6460,6 +6675,213 @@ function converge77(root,input,r,simulate,signal){
   }
 }
 
+/* Pass the configuration container. The panel precedes its existing children.
+   Custom source rendering and facet losses are controlled by get() externally. */
+function modules78(host, onChange = () => {}) {
+  const items = [
+    ['aberration', '波像差', '忽略基础和附加波前误差'],
+    ['illumination', '扩展光源', '只用光轴上的一个亮点'],
+    ['apo', '切趾', '光瞳中心和边缘一样亮'],
+    ['mask', '掩模阴影', '把掩模当作没有厚度'],
+    ['flare', '杂散光', '去掉带内散射光晕'],
+    ['oob', '带外光', '忽略工作波段以外的光'],
+    ['motion', '台运动误差', '去掉抖动、漂移和扫描焦移'],
+    ['scan', '五场积分', '只用中央场计算曝光'],
+    ['polarization', '偏振', '用标量模型计算'],
+    ['resist', '胶扩散', '忽略光刻胶中的扩散'],
+    ['facets', '复眼损耗', '忽略复眼造成的能量损失']
+  ]
+  const keys = items.map(([key]) => key)
+  const preset = n => Object.fromEntries(keys.map((key, i) => [key, i < n]))
+  let state = preset(keys.length), previous = null
+  const panel = host.ownerDocument.createElement('div')
+  const root = panel.attachShadow({mode:'open'})
+  root.innerHTML = `
+    <style>
+      :host{display:block;margin-bottom:12px}
+      section{font:14px/1.5 system-ui,sans-serif;color:#173e44;background:white;
+        padding:13px;border:1px solid #bdd9d4;border-radius:12px}
+      header,nav,label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+      header{justify-content:space-between;font-size:16px}
+      output{color:#006c62;font-size:13px}
+      p,small{font-size:12px;color:#50696e}
+      p{margin:5px 0 10px}
+      button{font:inherit;font-size:13px;cursor:pointer;background:#edf7f5;
+        border:1px solid #b6d5ce;color:#005c53;border-radius:7px;padding:6px 9px}
+      button:disabled{opacity:.48;cursor:default}
+      button:enabled:hover,label:hover{background:#e4f4f0}
+      main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));
+        column-gap:16px;margin-top:10px}
+      label{border-top:1px solid #e1eeeb;cursor:pointer;padding:8px 2px;flex-wrap:nowrap}
+      small{display:block}
+      input{appearance:none;flex:none;width:34px;height:20px;border-radius:14px;
+        background:#718286;cursor:pointer;margin:0 5px 0 0}
+      input:before{content:"";display:block;width:14px;height:14px;border-radius:50%;
+        background:white;margin:3px}
+      input:checked{background:#007569}
+      input:checked:before{transform:translateX(14px)}
+      :focus-visible{outline:2px solid #145ab0;outline-offset:2px}
+      @media(forced-colors:active){input{appearance:auto}input:before{display:none}}
+    </style>
+    <section aria-label="物理效应">
+      <header><strong>物理效应</strong><output aria-live="polite"></output></header>
+      <p>开启时沿用下方参数，关闭时按每项说明简化。试试从「理想」开始，每次只开一项。开关同时作用于 H/V 和自绘图，复眼损耗仅用于自绘图。上方整套参数预设会重置开关与联合搜索。</p>
+      <nav><button type="button">全部</button><button type="button">仅像差+照明</button>
+        <button type="button">理想</button><button type="button" title="回到上次一键切换前">恢复</button></nav>
+      <main>${items.map(([key,title,hint]) => `
+        <label><input type="checkbox" role="switch" name="${key}">
+        <span><b>${title}</b><small>关闭时${hint}</small></span></label>`).join('')}</main>
+    </section>`
+  const switches = root.querySelectorAll('input')
+  const [all, pair, ideal, restore] = root.querySelectorAll('button')
+  const counter = root.querySelector('output')
+  function render() {
+    for (const input of switches) input.checked = state[input.name]
+    counter.textContent = `已开 ${keys.filter(k => state[k]).length} / ${keys.length}`
+    restore.disabled = !previous
+  }
+  function get() { return {...state} }
+  function validate(v) {
+    if (!v || typeof v !== 'object' || Array.isArray(v) ||
+        Reflect.ownKeys(v).length !== keys.length)
+      throw new TypeError('物理效应配置必须恰好包含 11 个开关')
+    for (const k of keys) {
+      if (typeof Object.getOwnPropertyDescriptor(v, k)?.value !== 'boolean')
+        throw new TypeError('缺少开关或值不是布尔值：' + k)
+    }
+    return true
+  }
+  function set(v) {
+    validate(v)
+    state = Object.fromEntries(keys.map(k => [k,v[k]]))
+    previous = null
+    render()
+  }
+  function change(next, save = false) {
+    const changed = keys.some(k => state[k] !== next[k])
+    if (changed && save) previous = state
+    state = next
+    render()
+    if (changed) onChange(get())
+  }
+  for (const input of switches) {
+    input.onchange = () => change({...state, [input.name]:input.checked})
+  }
+  all.onclick = () => change(preset(keys.length), true)
+  pair.onclick = () => change(preset(2), true)
+  ideal.onclick = () => change(preset(0), true)
+  restore.onclick = () => {
+    const saved = previous
+    previous = null
+    if (saved) change(saved)
+  }
+  function apply(c) {
+    const p = structuredClone(c)
+    if (!state.aberration) {
+      p.wave = 'ideal'
+      p.scale = 0
+      p.coeff = ''
+      for (const field of p.fields) field.a.fill(0)
+    }
+    if (!state.illumination) p.source = 'axis'
+    if (!state.apo) p.edge = 100
+    if (!state.mask) p.height = 0
+    if (!state.flare) p.flare = 0
+    if (!state.oob) p.oob = 0
+    if (!state.motion) p.jx = p.jy = p.tilt = p.driftX = p.driftY = 0
+    if (!state.scan) {
+      p.profile = 'manual'
+      p.weights = '0 0 1 0 0'
+      p.fields.forEach((field,i) => { field.w = i === 2 ? 1 : 0 })
+    }
+    if (!state.polarization) p.pol = 'scalar'
+    if (!state.resist) p.diff = 0
+    return p
+  }
+  render()
+  host.prepend(panel)
+  return {get, set, validate, apply}
+}
+const panel78=document.createElement('div')
+panel78.id='modules78'
+form.before(panel78)
+const fx78=modules78(panel78,()=>change()),all78=fx78.get()
+const config78=['joint','lo','hi','step','serif','size','budget','robust','df','de'].map(k=>by72(k+'78'))
+function aimed78(p){return cfg.aim78==='H'?[p[0]]:cfg.aim78==='V'?[p[1]]:p}
+function name78(){return cfg.aim78==='HV'?'H/V 共同':cfg.aim78+' 向'}
+function current78(){return {aim:by72('target78').value,effects:fx78.get(),values:config78.map(e=>e.type==='checkbox'?e.checked:e.value)}}
+const initial78=current78()
+function validate78(data){
+ if(data===undefined)return
+ if(!['H','V','HV'].includes(data.aim))throw Error('优化目标无效。')
+ fx78.validate(data.effects)
+ if(!Array.isArray(data.values)||data.values.length!==config78.length||!config78.every((e,i)=>{
+ let v=data.values[i],a=e.cloneNode()
+ if(e.type==='checkbox')return typeof v==='boolean'
+ a.value=v;return typeof v==='string'&&a.value&&a.validity.valid
+ }))throw Error('请检查搜索范围和校正参数。')
+ if(data.values[0])range78(...data.values.slice(1,4).map(Number))
+}
+function restore78(data=initial78){
+ by72('target78').value=data.aim;fx78.set(data.effects)
+ config78.forEach((e,i)=>e.type==='checkbox'?e.checked=data.values[i]:e.value=data.values[i])
+ by72('range78').hidden=!by72('joint78').checked
+}
+function range78(a,b,d){
+ if(!(a>=.001&&b<=10000&&b>a&&d>=.001&&(b-a)/d<=200+1e-9))throw Error('请检查剂量上下限与步长，最多 201 档。')
+ const v=Array.from({length:1+Math.floor((b-a)/d+1e-9)},(_,i)=>a+i*d)
+ if(b-v.at(-1)>Math.min(d*.0001,1e-7*Math.max(1,b)))v.push(b);else v[v.length-1]=b
+ return v
+}
+function effective78(){
+ const c=fx78.apply(params())
+ c.effects=fx78.get();c.aim78=by72('target78').value
+ if(by72('joint78').checked)c.doses78=range78(...config78.slice(1,4).map(e=>e.valueAsNumber))
+ return c
+}
+function around78(){
+ const E=+el('dose').value*+el('power').value/+el('speed').value
+ ;[.7,1.3,.02].forEach((v,i)=>config78[i+1].value=+(v*E).toFixed(12))
+}
+by72('around78').onclick=()=>{around78();change()}
+by72('dose78').oninput=e=>{
+ if(e.target.id==='target78'&&result&&!worker&&!$('status').textContent.includes('设置已变')){
+ cfg.aim78=e.target.value
+ joint78()
+ if(!cfg.doses78){const i=best(grid[doseIndex]);if(i>=0)focusIndex=i}
+ render();return
+ }
+ by72('range78').hidden=!by72('joint78').checked;change()}
+by72('opts78').oninput=invalidate73
+function correction78(){
+ const state=current78()
+ if(!state.values[0])state.values.splice(1,3,...initial78.values.slice(1,4))
+ validate78(state)
+ return {serif:by72('serif78').checked,size:+by72('size78').value,cornerBudget:+by72('budget78').value,robust:by72('robust78').checked,df:+by72('df78').value,de:+by72('de78').value}
+}
+let optimal78=null
+function joint78(){
+ const button=by72('back78'),out=by72('result78')
+ optimal78=null;button.hidden=true;button.style.display='none';out.textContent=''
+ if(!cfg.doses78)return
+ let bestKey
+ const better=(a,b)=>{for(let k=0;k<a.length;k++)if(Math.abs(a[k]-b[k])>1e-10)return a[k]<b[k];return false}
+ grid.forEach((row,j)=>row.forEach((p,i)=>{
+ const cd=Math.max(...aimed78(p).map(d=>d.worst)),ep=Math.max(...aimed78(p).map(d=>d.epe))
+ if(!Number.isFinite(cd)||!Number.isFinite(ep))return
+ const ok=aimed78(p).every(d=>d.pass),violation=Math.max(0,cd*100/cfg.tol-1,cfg.epeMax?ep/cfg.epeMax-1:0)
+ const key=[ok?0:1,violation,cd,ep,Math.abs(i-cfg.steps),Math.abs(doseAt(j)-cfg.E)]
+ if(!bestKey||better(key,bestKey)){bestKey=key;optimal78={i,j,ok,cd,ep}}
+ }))
+ if(!optimal78){doseIndex=center78();out.textContent='搜索范围内所选方向没有完整分开的图形，无法确定最佳组合。';return}
+ const {i,j,ok,cd,ep}=optimal78
+ focusIndex=i;doseIndex=j
+ out.textContent=name78()+' · '+(ok?'联合搜索 · 最佳合格采样点':'未达标 · 最接近的可测组合')+'　z = '+fmt(result.all[i].z,4)+' nm，剂量 '+fmt(doseAt(j),5)+' mJ/cm²，最差 CD 偏差 '+fmt(100*cd,3)+'%，最大 EPE '+fmt(ep,3)+' nm。共 '+grid.length+' 档 × '+result.all.length+' 面。'+((!j||j===grid.length-1||!i||i===result.all.length-1)?'选点触边，建议扩扫。':'')
+ button.hidden=false;button.style.display='inline-block'
+ button.onclick=()=>{focusIndex=i;doseIndex=j;render()}
+}
+function center78(){return cfg.doses78?cfg.doses78.reduce((k,d,i)=>Math.abs(d-cfg.E)<Math.abs(cfg.doses78[k]-cfg.E)?i:k,0):15}
+
 const controls77=by72('controls77'),research77=by72('research77')
 let controller77=null,latest77=null,researchMode77=false
 function halt77(){
@@ -6492,7 +6914,7 @@ function level77(on){
  for(const [i,b] of [...controls77.querySelectorAll('button')].entries()){
  b.classList.toggle('primary73',+on===i);b.setAttribute('aria-pressed',String(+on===i))
  }
- controls77.querySelector('small').textContent=on?'分析模式 · 新运行使用 256 × 256 输出网格，切换时复用当前网格。额外计算边缘位置误差、5 × 9 焦面与剂量组合，可选 4 组数值验证。切回教学模式即可停止附加计算。':'教学模式 · 先观察单焦面的图形与优化结果。随时可切换到分析模式，复用当前结果。'
+ controls77.querySelector('small').textContent=on?'分析模式 · 新运行使用 256 × 256 输出网格，切换时复用当前网格。额外计算边缘位置误差、5 个焦面与多档剂量组合，可选 4 组数值验证。切回教学模式即可停止附加计算。':'教学模式 · 先观察单焦面的图形与优化结果。随时可切换到分析模式，复用当前结果。'
  analyze77()
 }
 controls77.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{level77(i===1);if(i&&latest77)research77.scrollIntoView({block:'start'})})
@@ -6689,7 +7111,7 @@ function result75(root,r,input){
     ${[0,.5,1].map(t=>`<path d="M92 ${37+110*t}H668" stroke="#dae7ec"/><text x="82" y="${42+110*t}" text-anchor="end" fill="#526e7d" font-size="16">${high===low&&t!==.5?'':fmt(high-(high-low)*t,6)}</text>`).join('')}
     <polygon points="92,160 ${line} 668,160" fill="url(#fade75)" opacity="${rounds?1:0}"/>
     <polyline points="${line}" fill="none" stroke="#008b80" stroke-width="4" stroke-linejoin="round"/>
-    ${points.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5" fill="#008b80" stroke="white" stroke-width="2"><title>第 ${i} 轮 · ${fmt(losses[i],7)}</title></circle>${i===rounds||((rounds-i)%Math.ceil(rounds/8)===0)||!i?`<text x="${x}" y="187" text-anchor="middle" font-size="17" fill="#526e7d">${i?'第 '+i+' 轮':'初始'}</text>`:''}`).join('')}
+    ${points.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5" fill="#008b80" stroke="white" stroke-width="2"><title>第 ${i} 轮 · ${fmt(losses[i],7)}</title><style>#hero13 h1{font-size:clamp(26px,3vw,42px)!important;line-height:1.35;text-wrap:balance}#dose78 input[type=number]{min-width:0;width:100%;box-sizing:border-box}#dose78 [hidden]{display:none!important}#result78{display:block;font-weight:650;color:#09685f;line-height:1.7}#back78[hidden]{display:none!important}</style></circle>${i===rounds||((rounds-i)%Math.ceil(rounds/8)===0)||!i?`<text x="${x}" y="187" text-anchor="middle" font-size="17" fill="#526e7d">${i?'第 '+i+' 轮':'初始'}</text>`:''}`).join('')}
   </svg>`
   $('#params').textContent=(rounds?'损失 '+fmt(first.loss,6)+' → '+fmt(last.loss,6)+(first.loss>0?'，降幅 '+pct((first.loss-last.loss)/first.loss):''):'预览仅含初始采样')+
     '。固定参数 · 焦面 '+c.focus+' nm，剂量 '+fmt(c.E)+' mJ/cm²，极点半径 '+opts.radius+'。显影阈值 '+fmt(theta,5)+'，计算网格 '+fmt(D/N)+' nm。'
@@ -6708,7 +7130,7 @@ function render73(r,input){
  const cell=document.createElement('figure'),canvas=document.createElement('canvas'),n=768
  canvas.width=canvas.height=n;const g=canvas.getContext('2d')
  g.fillStyle='#081e2a';g.fillRect(0,0,n,n);g.fillStyle='#67dfcb'
- if(data===rs)draw75(g,rs,true)
+ if(data===rs){draw75(g,rs,true);g.fillStyle='#ffd065';draw75(g,r.corrections.flatMap(v=>v.added),true)}
  else{
  const im=g.createImageData(n,n),a=im.data
  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
@@ -6725,25 +7147,28 @@ function render73(r,input){
  window.zoom73(canvas)
  }
  id73('report').textContent=(['source','both'].includes(input.mode)?'参与优化 '+weights.length+' 个方向，新增点亮 '+weights.filter((w,i)=>w>1e-9&&input.source[i][2]===0).length+' 个。':'')+'橙色虚线标出原始形状。青色为开口，剂量图亮度按平方根映射。'
+ const corr=r.corrections.at(-1)
+ if(corr)id73('report').textContent+=' 补块搜索评估 '+corr.calls+' 次，最终保留 '+corr.added.length+' 个金色补块。名义错印面积 '+corr.before.error.toFixed(2)+' → '+corr.after.error.toFixed(2)+' nm²。'
+ if(input.opts.robust&&input.mode!=='preview')id73('report').textContent+=' 九工况最坏错印面积 '+start.worstError.toFixed(2)+' → '+final.worstError.toFixed(2)+' nm²。'
  const pane=document.createElement('div');by72('results75').replaceChildren(pane);result75(pane,r,input);latest77={r,input};analyze77()
  st73.scrollIntoView({block:'start',behavior:'smooth'})
  buttons73.forEach(b=>b.disabled=false)
  id73('use').onclick=()=>light73.set(points)
  id73('save').onclick=()=>{
  const a=document.createElement('a')
- a.download='SMO-OPC-result.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({input,correctedMask:rs,source:points,history,final},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+ a.download='SMO-OPC-result.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({input,correctedMask:rs,corrections:r.corrections,source:points,history,final},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
  }
 }
 for(const b of id73('custom').querySelectorAll('[data-run]'))b.onclick=()=>{
  try{
- const c=params(),state=config73();validate73(state)
- const {rects,options}=state,source=light73.candidates(b.dataset.run)
- if(!rects.length||!source.length)throw Error('请先绘制图形。原图曝光、仅 OPC 或限制搜索需要点亮至少一个方向。')
+ const c=effective78(),state=config73(),extra=correction78();validate73(state)
+ const {rects,options}=state,source=c.effects.illumination?light73.candidates(b.dataset.run):[[0,0,1]]
+ if(!c.effects.illumination&&b.dataset.run==='source')throw Error('扩展光源已关闭，只有轴上单点。请开启扩展光源后再优化照明。');if(!rects.length||!source.length)throw Error('请先绘制图形。原图曝光、仅 OPC 或限制搜索需要点亮至少一个方向。')
  const [rounds,steps,step,budget,min,split,radius]=options.map(Number),mode=b.dataset.run
  if(['both','opc'].includes(mode)&&rects.some(r=>Math.min(r[2],r[3])<min))throw Error('最小矩形边不能超过原图的最窄边。')
  invalidate73()
- const throughput=mirror77.apply(source);c.E*=throughput
- const input={c,rects,source,mode,grid77:researchMode77?256:0,throughput,facets:state.facets,opts:{pupil:state.pupil,rounds,steps,step,budget,min,radius,split:!!split}}
+ const throughput=c.effects.illumination&&c.effects.facets?mirror77.apply(source):1;c.E*=throughput
+ const input={c,rects,source,mode,grid77:researchMode77?256:0,throughput,facets:state.facets,opts:{...extra,pupil:c.effects.illumination?state.pupil:{type:'axis'},rounds,steps,step,budget,min,radius:c.effects.illumination?radius:0,split:!!split}}
  st73.textContent='正在计算 '+source.length+' 个方向 × 五场…'
  const code=[compute73].map(fn=>fn.toString()).join('\n')+'\nonmessage=e=>{try{postMessage({result:compute73(e.data)})}catch(x){postMessage({error:x.message})}}'
  const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'})),w=worker73=new Worker(url);URL.revokeObjectURL(url)
@@ -7047,7 +7472,7 @@ matches.href='#'+key;matches.textContent=key==='review59'?'查看成像回顾 �
 Array.from(list.children).forEach((b,j)=>b.classList.toggle('on',i===j))
 let item=list.children[i];if(!item.hidden&&!panel.hidden&&!get('find34').value)list.scrollTop+=item.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight*.32
 }
-const [clips,total,step,digest,version]=[["clip-986f5b8752b1ccf17deb.bin", "clip-e19aeb9f043a67f8ab52.bin", "clip-d7375f0ebd2b346060c1.bin", "clip-4c6a1c8d44d1b1335e6c.bin", "clip-c121bd886a6e50074763.bin", "clip-f1691bdd1e0308b5bf86.bin", "clip-cea890bae6209b2a411f.bin", "clip-0fa93932c9cf59cdd02f.bin", "clip-7f2a4a8a5afdab3077c6.bin", "clip-e1e10770665538c33d1d.bin", "clip-01a6cbb62c9f7ba00b30.bin", "clip-bc32750a693a1f947f3a.bin", "clip-8122112302f5c34d2d14.bin", "clip-cf8c060c18f99c9483b3.bin", "clip-79c564e7143756a00d94.bin", "clip-9b12bde3724511311fb3.bin", "clip-863aa91a15120058e74a.bin", "clip-8f19d8f5ecf9dfb1e05d.bin", "clip-b6406f06b0a38965a728.bin", "clip-6139764217a8b5b1db48.bin", "clip-a6d6489fa54b415cf3aa.bin", "clip-c9f896554cc855d1411d.bin", "clip-f67bbb79e1cab6ae1af4.bin", "clip-ca571bd1590087b3d5a3.bin", "clip-051a5639766ee459f596.bin", "clip-38d5162b11b59f484101.bin", "clip-d2b06146889abbdd2a9e.bin", "clip-953d8cfad2b5525981ce.bin", "clip-2ca2a39bac1051144ff6.bin", "clip-dde959c29dcdfcc7bdf6.bin", "clip-72e726fd2a0374fe4b1f.bin", "clip-e4f972c4f3d1588b4448.bin", "clip-b070d9b3651df876d5fa.bin", "clip-e9d7354d19c466b210f8.bin", "clip-35913180e3d7725cc883.bin", "clip-e6c96c6e87941a942887.bin", "clip-59289070aca8f0681072.bin", "clip-b6047d1d73bd2cad8b2e.bin", "clip-9d59e09c07b4122acaaa.bin", "clip-ee97e17233a44e94cb51.bin", "clip-b2db4cbd96afbfb22070.bin", "clip-1388653a4c603ee594c9.bin", "clip-2f9de1c8962638c36c1c.bin", "clip-6aa961a4629543ef0250.bin", "clip-a34561bcbda84d5bd459.bin", "clip-f6cc2e40af1ae8aec402.bin", "clip-0327437fcd23e2b5d1ab.bin", "clip-31a136e4a4e6d8d0b562.bin", "clip-8bfee18238289357f3ec.bin", "clip-be92ee438f42975c056e.bin", "clip-5dfd54e92445871fbf1c.bin", "clip-ec30389c81d10bd237f6.bin", "clip-e47cba16aaf08da8cb9e.bin", "clip-27d2ac96b71e8a08279f.bin", "clip-9d19690bfcd9394cf31d.bin", "clip-85770ea5799fcf47a84a.bin", "clip-20ed1fe586b83a39d86c.bin", "clip-256f9b02a20918ea3160.bin", "clip-1b1f82586f00ee4fb5ef.bin", "clip-f8131aecc37c2437bd71.bin", "clip-c276ac92eae72151a4d0.bin", "clip-70fa47177af9e4d71cca.bin", "clip-7b6a4ea995401ba2a28c.bin"], 264000437, 4194304, "786cdddc584ce0d6894775762fb7f9e0e9969b65970412a0659aa4c11ec7946d", "6043dee0196507ad"]
+const [clips,total,step,digest,version]=[["clip-986f5b8752b1ccf17deb.bin", "clip-e19aeb9f043a67f8ab52.bin", "clip-d7375f0ebd2b346060c1.bin", "clip-4c6a1c8d44d1b1335e6c.bin", "clip-c121bd886a6e50074763.bin", "clip-f1691bdd1e0308b5bf86.bin", "clip-cea890bae6209b2a411f.bin", "clip-0fa93932c9cf59cdd02f.bin", "clip-7f2a4a8a5afdab3077c6.bin", "clip-e1e10770665538c33d1d.bin", "clip-01a6cbb62c9f7ba00b30.bin", "clip-bc32750a693a1f947f3a.bin", "clip-8122112302f5c34d2d14.bin", "clip-cf8c060c18f99c9483b3.bin", "clip-79c564e7143756a00d94.bin", "clip-9b12bde3724511311fb3.bin", "clip-863aa91a15120058e74a.bin", "clip-8f19d8f5ecf9dfb1e05d.bin", "clip-b6406f06b0a38965a728.bin", "clip-6139764217a8b5b1db48.bin", "clip-a6d6489fa54b415cf3aa.bin", "clip-c9f896554cc855d1411d.bin", "clip-f67bbb79e1cab6ae1af4.bin", "clip-ca571bd1590087b3d5a3.bin", "clip-051a5639766ee459f596.bin", "clip-38d5162b11b59f484101.bin", "clip-d2b06146889abbdd2a9e.bin", "clip-953d8cfad2b5525981ce.bin", "clip-2ca2a39bac1051144ff6.bin", "clip-dde959c29dcdfcc7bdf6.bin", "clip-72e726fd2a0374fe4b1f.bin", "clip-e4f972c4f3d1588b4448.bin", "clip-b070d9b3651df876d5fa.bin", "clip-e9d7354d19c466b210f8.bin", "clip-35913180e3d7725cc883.bin", "clip-e6c96c6e87941a942887.bin", "clip-59289070aca8f0681072.bin", "clip-b6047d1d73bd2cad8b2e.bin", "clip-9d59e09c07b4122acaaa.bin", "clip-ee97e17233a44e94cb51.bin", "clip-b2db4cbd96afbfb22070.bin", "clip-1388653a4c603ee594c9.bin", "clip-2f9de1c8962638c36c1c.bin", "clip-6aa961a4629543ef0250.bin", "clip-a34561bcbda84d5bd459.bin", "clip-f6cc2e40af1ae8aec402.bin", "clip-0327437fcd23e2b5d1ab.bin", "clip-31a136e4a4e6d8d0b562.bin", "clip-8bfee18238289357f3ec.bin", "clip-be92ee438f42975c056e.bin", "clip-5dfd54e92445871fbf1c.bin", "clip-ec30389c81d10bd237f6.bin", "clip-e47cba16aaf08da8cb9e.bin", "clip-27d2ac96b71e8a08279f.bin", "clip-9d19690bfcd9394cf31d.bin", "clip-85770ea5799fcf47a84a.bin", "clip-20ed1fe586b83a39d86c.bin", "clip-256f9b02a20918ea3160.bin", "clip-1b1f82586f00ee4fb5ef.bin", "clip-f8131aecc37c2437bd71.bin", "clip-c276ac92eae72151a4d0.bin", "clip-70fa47177af9e4d71cca.bin", "clip-7b6a4ea995401ba2a28c.bin"], 264000437, 4194304, "80083b23aa386f6904731aedd7e59fa6a8d991c5eced2915e002a30b871b676c", "6043dee0196507ad"]
 async function readPart(url){
  const r=await fetch(url)
  if(!r.ok)throw Error('下载失败，请刷新重试')
