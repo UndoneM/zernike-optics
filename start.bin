@@ -3170,10 +3170,10 @@ w.oninput=p.oninput=draw;draw()
 <p>比较七种组合时，都从本框运行。示例用相同的 256 × 256 网格和照明网格上的双极点，保留下方的跨工况选项。自选光源若不在网格上，优化照明时初值会吸附到最近的瞳点。细笔画转成许多小矩形后，OPC 移动单个矩形可能破坏笔画，建议先单试辅助条，再核对显影轮廓。</p>
 <a href="#refs88">查看辅助图形与联合优化论文</a></details></div><div class="config85"><div class="title85">共用参数 · OPC 与工况</div><div id="opts78" style="background:#f1f7f5;border-radius:14px;padding:12px">
 <b>校正方法 · 先移边，再试角点和线端</b>
-<div class="tools73"><label><input id="serif78" type="checkbox" checked>角点方块与线端锤头</label><label>起始边长 nm <input id="size78" type="number" min="1" max="50" step=".5" value="8"></label><label>额外试算次数 <input id="budget78" type="number" min="2" max="300" value="56"></label></div>
+<div class="tools73"><label><input id="serif78" type="checkbox" checked>角点与线端补偿</label><label>线端锤头<select id="head114"><option value="classic">常规搜索</option><option value="wide">扩展搜索 · 宽厚独立</option><option value="off">关闭 · 只试角点</option></select></label><label>起始边长 nm <input id="size78" type="number" min="1" max="50" step=".5" value="8"></label><label>额外试算次数 <input id="budget78" type="number" min="2" max="300" value="56"></label></div>
 <div class="tools73"><label><input id="robust78" type="checkbox">跨工况优化 · 3 焦面 × 3 剂量</label><label>相对设定焦面的偏移 ±nm <input id="df78" type="number" value="20" min="1" max="300"></label><label>剂量变化 ±% <input id="de78" type="number" value="5" min="1" max="40"></label></div>
 <details><summary>为什么方角需要额外的小方块？为什么不一定加？</summary>
-<p>把一个直角印到晶圆上，镜头的收光角度有限，一部分刻画尖角细节的高空间频率成分进不了光瞳，显影后角点容易缩进、线端容易变短。可以在掩模凸角增加一个连着原图形的小方块（serif），或把线端扩成锤头（hammerhead）。尺寸过大也可能形成鼓包。</p>
+<p>把一个直角印到晶圆上，镜头的收光角度有限，一部分刻画尖角细节的高空间频率成分进不了光瞳，显影后角点容易缩进、线端容易变短。可以在掩模凸角增加一个连着原图形的小方块（serif），或把线端扩成锤头（hammerhead）。尺寸过大也可能形成鼓包。先做主图形移边，最后一轮再检查长度至少为宽度两倍、端面没有被遮挡的矩形。常规搜索让两侧各加宽的距离等于锤头厚度。扩展搜索也试较薄和较厚的端部，候选多时可增加试算次数。只有全光源复算后损失下降、名义和最坏错印面积都不增加，且启用的辅助条检查通过，才接受整组补块。</p><p><b>试一次锤头对照。</b>载入 16 nm 孤立线，只选 OPC，关闭跨工况优化。把每轮 OPC 步数改为 1，分别关闭锤头、启用常规和扩展搜索，比较线端轮廓、错印面积与保留数。再把步数改为 3 重复实验。若移边已经补足线端，再加锤头可能只会让端部变宽。优化器按平滑损失选方案，错印面积单独核验，两项的最优解不一定相同。</p>
 <p>程序先移动掩模边缘。到最后一轮，先把重叠矩形看成一个整体，找出外凸角和细长矩形露在外面的端部，再试加不同尺寸的补偿块。排除会把两个独立矩形组直接连起来的新增块，最多保留 512 个图元。只接受经完整照明复算后评分更好、设定条件下的错印面积和各工况中最大的错印面积都不增加的方案。补偿块可在校正掩模图中查看。这里没有实现内角挖空或完整制造规则检查。</p>
 <p>上方自定义剂量范围用于优化完成后的扫描选优。跨工况优化时，焦面取设定值、向前偏移、向后偏移三档。剂量也取基准值、上调、下调三档。两两搭配共九种工况。照明和掩模轮流更新，每轮重新计算各候选方向的图像。</p><p>调整照明时，先看九种工况下各点的强度离要求的阈值裕量还差多少，再用投影梯度法试调权重。每次调整都把权重限制在非负、总和为 1 的范围内。然后用加权平滑损失检查新方案，损失越小越好。</p><p>掩模试移也使用同一复核指标。打开任一增强选项后，同样大小的误差出现在不同位置，对评分的影响不同。外凸角 8 nm 邻域权重为 4，其余边界格点为 2，内部为 1。这些权重、尺寸和工况为教学模型的选择。它们不能保证全局最优或最大的连续工艺窗口。建议用分析模式独立复核。</p>
 </details></div>
@@ -3187,12 +3187,17 @@ w.oninput=p.oninput=draw;draw()
 <label>单元半径 σ <input type="number" value="0" min="0" max="0.1" step="0.01"></label></div>
 </div><div class="tools73 run85"><button id="stop73">停止</button><button id="use73" disabled>采用优化光源</button><button id="save73" disabled>下载校正结果</button><button id="back73">返回曝光配置 ↑</button></div>
 <div role="status" id="status73">每次运行都从画板原图和当前照明开始。优化时只改变试算用的照明或掩模，始终用原始目标作比较。要把优化后的照明用于下一次试算，请点「采用优化光源」。</div>
-<div id="assistResult88"></div><div id="maps73"></div><div id="report73"></div><div id="results75"></div><div id="research77" style="scroll-margin-top:85px"></div>
+<div id="hand114" hidden style="border:1px solid #8cbeb3;border-radius:10px;padding:12px;margin:10px 0"><button type="button" id="edit114">编辑校正掩模 · 从本轮结果复制</button>
+ <span>保留原图和优化结果。重复制会重置下方画板，手改后可另存版图 JSON。</span>
+ <div id="handPanel114" hidden><p>例如在竖线两端各画一个横向矩形，试做锤头。关闭编辑窗后，点下方黄色按钮。使用本轮优化后的照明、焦面、剂量和同一网格，只算名义工况。橙色虚线始终是原始目标，手改不会重新优化或检查多工况与辅助条安全性。改动上游设置前请先保存。</p>
+ <div id="handBoard114"></div><button type="button" id="handRun114" style="background:#ffd168;color:#173e42;font-weight:bold">只曝光与显影</button> <button type="button" id="handStop114">停止手改计算</button>
+ <p role="status" id="handInfo114"></p><div id="handMaps114" style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))"></div></div></div>
+ <div id="assistResult88"></div><div id="maps73"></div><div id="report73"></div><div id="results75"></div><div id="research77" style="scroll-margin-top:85px"></div>
 <details><summary>从复眼到胶面，程序怎样判断哪次调整更好？</summary>
 <p>想象用几支角度不同的手电筒照同一个模板。每个亮点代表一个入射方向。对一个方向，程序将曲线和斜边切成 16～128 条窄带，沿入射方向合并重叠区域，用矩形的 sinc 频谱与位置相位计算透射场。光瞳截取能通过的频率，叠加波前、焦差和偏振，再做二维傅里叶变换。同一照明方向、同一扫描位置下，先把带有相位信息的复振幅相加，再取模平方得到光强。换方向或换扫描位置后，把各自算出的光强按权重相加。</p>
 <p>设第 j 个方向给出的胶内有效强度为 Iⱼ，合成强度 I = Σ wⱼIⱼ。wⱼ 表示第 j 个方向分到的光能份额。各份额非负且总和为 1，所以只能重新分配光能，总剂量保持不变。照明优化让亮区超过归一化阈值 T，暗区低于 T，预留 0.01 强度裕量。用投影梯度法同时调整全部候选权重，原本为零的方向也能点亮。勾选限制搜索时只调手绘方向，再试几个更新幅度，保留评分更好的组合。</p>
 <p>显影图按硬阈值 I ≥ T 判定，每格只有洗掉和留胶两种结果。如果修边后强度更接近阈值，却还没跨过去，显影图就看不出变化。为了让小幅修边也能被评分察觉，优化采用平滑开口率 1 / (1 + exp(−7(I/T−1))) 与目标二值图的均方差。</p><p>例如 I = T 时，平滑开口率为 0.5。这个数只用于评分，不表示胶被洗掉一半。联合优化每轮先调光，再试着向内、向外移边。联合求解的快速试算可用代表方向近似，接受前会用完整光源复算。</p><p>搜索结果可能为局部最优。最后独立报告错印面积，即多洗和少洗的面积之和。平滑损失下降时，跨过显影阈值的格点数未必改变，错印面积也就未必减小。</p>
-<p>显示区域是边长 256 nm 的正方形。计算时把它放在边长 384 nm 的正方形中央，四周留白，再让这个单元周期性重复。可在上方选择加密采样复核。这里按所选工况、离散方向、几何阴影和阈值胶计算。</p><p>单元半径设为零时按点光源近似，非零时，在距亮点中心为单元半径的 1/√2 处取四个方向，给它们相同的权重，以此近似均匀圆斑，越过瞳边的方向剔除后在单元内重新归一化。保持总剂量不变，计算成本约增加到四倍，未追迹每片镜子的反射效率、遮挡及通道串扰。</p><p>没有做全矢量掩模电磁求解、随机胶验证或制造规则签核。图形太细时需注意采样误差，H/V 的焦深不适用于自绘版图。</p>
+<p>版图边长可选 256、512、768 或 1024 nm。调整视野只影响显示，改变版图边长时保留已有图形的坐标和尺寸。计算时把版图放在边长为其 1.5 倍的正方形中央，四周留白，再让这个单元周期性重复。可在上方选择加密采样复核。这里按所选工况、离散方向、几何阴影和阈值胶计算。</p><p>单元半径设为零时按点光源近似，非零时，在距亮点中心为单元半径的 1/√2 处取四个方向，给它们相同的权重，以此近似均匀圆斑，越过瞳边的方向剔除后在单元内重新归一化。保持总剂量不变，计算成本约增加到四倍，未追迹每片镜子的反射效率、遮挡及通道串扰。</p><p>没有做全矢量掩模电磁求解、随机胶验证或制造规则签核。图形太细时需注意采样误差，H/V 的焦深不适用于自绘版图。</p>
 <div id="opcInfo73"></div></details><section id="scan90" style="scroll-margin-top:108px">
 <style>
 #scan90{margin:30px 0;color:#153c42;line-height:1.65}
@@ -3223,7 +3228,7 @@ w.oninput=p.oninput=draw;draw()
 <label>局部图案来源<select id="pattern90"><option value="line">标准孤立线 · 双极照明</option><option value="cad">12 B 当前画板与照明</option><option value="opt">12 B 最近的校正掩模和光源</option></select></label>
 <label>测量方向<select id="ori90"><option>V</option><option>H</option></select></label>
 <label>测试线宽 / nm<input type="number" id="widthMap90" min="6" max="60" value="24" step=".5"></label>
-<label>局部成像网格<select id="fine90"><option value="256">256² · 1.5 nm</option><option value="512">512² · 0.75 nm</option></select></label>
+<label>局部成像网格<select id="fine90"><option value="256">标准 · ≤ 1.5 nm</option><option value="512">加密 · ≤ 0.75 nm</option></select></label>
 <label>场间运动<select id="drive90"><option value="1">同步扫描与转场残振</option><option value="0">理想双台对照</option></select></label>
 <label>晶圆边缘相对中心高度 / nm<input type="number" id="bow90" min="-300" max="300" value="25" step="any"></label>
 </div>
@@ -3594,7 +3599,11 @@ w.oninput=p.oninput=draw;draw()
 <p>这是分步的受限最小二乘前馈。动态联合更新的是双台高度与物镜；其他台自由度沿用前一级拟合。没有直接优化 CD 或随机粗糙度，也没有求解柔性结构动力学、执行器力矩或闭环稳定性。镜片位姿和带宽参数均为教学假设。</p></details>
 <details><summary>第四步 · 怎么知道真的印得更好？</summary><p>把指令插值到每个曝光时刻，重新生成光瞳相位，再进行二维衍射、强度积分、胶扩散和显影。看同一场、同一线宽的 CD 和有效点数，再比较等效离焦。平均离焦能正负抵消，所以另报离焦均方根。出现断线的点不能算成零误差。动态模式可能改善离焦却损害图形，五组结果不保证依次变好。</p></details></div></section>
 <section id="lesson105" style="scroll-margin-top:120px">
-<h3>12 D　双台控制试验 · 反力去了哪里？</h3><button class="jump34" type="button" data-watch34="108">▶ 六轴指令与交叉反馈</button><div class="from106" style="margin:10px 0 14px;padding:10px 14px;background:#edf7f4;color:#184d4c;border-left:4px solid #248579;border-radius:6px;font-size:14px;line-height:1.75"><b>可以独立运行</b>　不需要先做曝光。快捷试验使用示例指令，手动试验可下发六轴轨迹。若要联动曝光，请在 12 C 选择双独立平衡台闭环后重新计算。曝光使用扫描规划轨迹，独立试验指令不会替换它。</div>
+<h3>12 D　双台控制试验 · 反力去了哪里？</h3>
+ <details><summary>为什么交叉反馈能减小同步误差？这个模型能代表真机吗？</summary>
+ <p>以 Y 轴为例，掩模与晶圆的行程比为 4。假设晶圆台比指令多走 2 nm，掩模台多走 12 nm。换到晶圆侧，掩模像多走 3 nm，相对晶圆超前 1 nm。控制器让晶圆台向前追，同时让掩模台少走一点。两侧的误差若恰好是 2 nm 和 8 nm，同步误差为零，各自的位置环仍要工作。</p>
+ <p>把两侧加速度修正写成 +u 和 −κu，代入同步误差的二阶导数，就得到 −κu/κ − u = −2u。因而本模型用一半的交叉增益乘以位置和速度误差反馈，修正方向会抵消偏差。这个推导只检查符号和尺度，不能证明带采样、延迟或限幅的系统一定稳定。</p>
+ <p>公开研究讨论过交叉耦合、跟踪误差相位补偿和多次重复扫描的迭代学习。本页只实现双向交叉反馈、加速度前馈与本侧位置和速度反馈。控制频率是增益的设计参数，不等于实测闭环带宽。没有实机辨识数据，不能据此推断设备精度或直接整定真机。可将最大控制周期依次改成 50、25、12.5 μs，复核同步误差与推力对采样的敏感性。</p></details><button class="jump34" type="button" data-watch34="108">▶ 六轴指令与交叉反馈</button><div class="from106" style="margin:10px 0 14px;padding:10px 14px;background:#edf7f4;color:#184d4c;border-left:4px solid #248579;border-radius:6px;font-size:14px;line-height:1.75"><b>可以独立运行</b>　不需要先做曝光。快捷试验使用示例指令，手动试验可下发六轴轨迹。若要联动曝光，请在 12 C 选择双独立平衡台闭环后重新计算。曝光使用扫描规划轨迹，独立试验指令不会替换它。</div>
 <p>两侧各有 15 个机械自由度。平衡台只沿 X、Y 平移并绕 Z 转动，宏台和微台各有 X、Y、Z、Rx、Ry、Rz 六个自由度。晶圆台 WS 和掩模台 RS 各有一块独立的反力平衡台。宏台电机向右推宏台，向左推本侧平衡台；微台电机则在微台与宏台之间施加一对反向力。两侧通过同步误差信号协调，模型不设跨台机械连接。</p>
 <style>
 #lesson105{color:#163e49;line-height:1.65}
@@ -3702,13 +3711,13 @@ w.oninput=p.oninput=draw;draw()
 80,1,5,0.001,10,-5,2,4,20,-0.016,-40,20,2
 160,0,0,0,0,0,0,0,0,0,0,0,0</textarea></label>
 <details><summary>转动惯量、扭矩与扭转刚度</summary><div class="line90"><label>WS 宏台 Jx / kg·m²<input id="wc310690" type="number" step="any" min=".001" max="10000" value="1.4"></label><label>WS 宏台 Jy / kg·m²<input id="wc410690" type="number" step="any" min=".001" max="10000" value="1.6"></label><label>WS 宏台 Jz / kg·m²<input id="wc510690" type="number" step="any" min=".001" max="10000" value="2"></label><label>WS 微台 Jx / kg·m²<input id="wf310690" type="number" step="any" min=".001" max="10000" value="0.13"></label><label>WS 微台 Jy / kg·m²<input id="wf410690" type="number" step="any" min=".001" max="10000" value="0.14"></label><label>WS 微台 Jz / kg·m²<input id="wf510690" type="number" step="any" min=".001" max="10000" value="0.22"></label><label>RS 宏台 Jx / kg·m²<input id="rc310690" type="number" step="any" min=".001" max="10000" value="0.75"></label><label>RS 宏台 Jy / kg·m²<input id="rc410690" type="number" step="any" min=".001" max="10000" value="0.78"></label><label>RS 宏台 Jz / kg·m²<input id="rc510690" type="number" step="any" min=".001" max="10000" value="0.93"></label><label>RS 微台 Jx / kg·m²<input id="rf310690" type="number" step="any" min=".001" max="10000" value="0.04"></label><label>RS 微台 Jy / kg·m²<input id="rf410690" type="number" step="any" min=".001" max="10000" value="0.05"></label><label>RS 微台 Jz / kg·m²<input id="rf510690" type="number" step="any" min=".001" max="10000" value="0.08"></label><label>WS 平衡台 Jz / kg·m²<input id="wb510690" type="number" step="any" min=".001" max="10000" value="420"></label><label>RS 平衡台 Jz / kg·m²<input id="rb510690" type="number" step="any" min=".001" max="10000" value="180"></label><label>宏台扭矩上限 / N·m<input id="torqueC10690" type="number" step="any" min="0" max="100000" value="400"></label><label>微台扭矩上限 / N·m<input id="torqueF10690" type="number" step="any" min="0" max="100000" value="80"></label><label>扭转刚度 / N·m/rad<input id="kRot10690" type="number" step="any" min="0" max="100000" value="15"></label><label>宏微阻尼 / N·m·s/rad<input id="dRot10690" type="number" step="any" min="0" max="100000" value="0.1"></label><label>支承阻尼 / N·m·s/rad<input id="bRot10690" type="number" step="any" min="0" max="100000" value="0.3"></label></div></details>
-<details><summary>调控制器、质量、刚度、阻尼和推力</summary><div class="line90"><label>宏台频率 / Hz<input type="number" step="any" value="65" min="1" max="300" id="longHz10490"></label><label>WS 微台频率 / Hz<input type="number" step="any" value="220" min="10" max="1200" id="fineHz10490"></label><label>RS 微台频率 / Hz<input id="rsHz10490" type="number" min="10" max="1200" step="any" value="260"></label><label>阻尼比<input type="number" step="any" value="0.8" min="0.1" max="2" id="damp10490"></label><label>加速度前馈 / %<input type="number" step="any" value="99" min="0" max="120" id="ff10490"></label><label>同步交叉增益<input type="number" step="any" value="0.6" min="0" max="3" id="cross10490"></label><label>采样周期 / μs<input type="number" step="any" value="50" min="5" max="200" id="tick10490"></label><label>WS 宏台 / kg<input type="number" step="any" value="40" min="1" max="500" id="wsM10490"></label><label>WS 微台 / kg<input type="number" step="any" value="8" min="0.5" max="100" id="wsF10490"></label><label>RS 宏台 / kg<input type="number" step="any" value="22" min="1" max="500" id="rsM10490"></label><label>RS 微台 / kg<input type="number" step="any" value="4" min="0.5" max="100" id="rsF10490"></label><label>WS 平衡台 / kg<input type="number" step="any" value="2200" min="100" max="15000" id="baseMass10490"></label><label>WS 平衡台固有频率 / Hz<input type="number" step="any" value="3" min="0.1" max="100" id="baseHz10490"></label><label>WS 平衡台阻尼比<input type="number" step="any" value="0.35" min="0.01" max="3" id="baseZ10490"></label><label>WS 平衡台与宏台阻尼 / N·s/m<input type="number" step="any" value="12" min="0" max="500" id="baseDrag10490"></label><label>RS 平衡台 / kg<input type="number" id="rsBase10590" value="1200" min="100" max="15000" step="any"></label><label>RS 平衡台固有频率 / Hz<input type="number" id="rsSpring10590" value="4" min=".1" max="100" step="any"></label><label>RS 平衡台阻尼比<input type="number" id="rsZ10590" value=".4" min=".01" max="3" step="any"></label><label>RS 平衡台与宏台阻尼 / N·s/m<input type="number" id="rsDrag10590" value="8" min="0" max="500" step="any"></label><label>宏微台刚度 / N/m<input type="number" step="any" value="800" min="0" max="100000" id="link10490"></label><label>宏微台阻尼 / N·s/m<input type="number" step="any" value="10" min="0" max="500" id="drag10490"></label><label>宏台推力上限 / N<input type="number" step="any" value="9000" min="1" max="50000" id="longForce10490"></label><label>微台推力上限 / N<input type="number" step="any" value="1800" min="1" max="20000" id="fineForce10490"></label></div></details>
+<details><summary>调控制器、质量、刚度、阻尼和推力</summary><div class="line90"><label>宏台频率 / Hz<input type="number" step="any" value="65" min="1" max="300" id="longHz10490"></label><label>WS 微台频率 / Hz<input type="number" step="any" value="220" min="10" max="1200" id="fineHz10490"></label><label>RS 微台频率 / Hz<input id="rsHz10490" type="number" min="10" max="1200" step="any" value="260"></label><label>阻尼比<input type="number" step="any" value="0.8" min="0.1" max="2" id="damp10490"></label><label>加速度前馈 / %<input type="number" step="any" value="99" min="0" max="120" id="ff10490"></label><label>同步交叉增益<input type="number" step="any" value="0.6" min="0" max="3" id="cross10490"></label><label>最大控制周期 / μs<input type="number" step="any" value="50" min="5" max="200" id="tick10490"></label><label>WS 宏台 / kg<input type="number" step="any" value="40" min="1" max="500" id="wsM10490"></label><label>WS 微台 / kg<input type="number" step="any" value="8" min="0.5" max="100" id="wsF10490"></label><label>RS 宏台 / kg<input type="number" step="any" value="22" min="1" max="500" id="rsM10490"></label><label>RS 微台 / kg<input type="number" step="any" value="4" min="0.5" max="100" id="rsF10490"></label><label>WS 平衡台 / kg<input type="number" step="any" value="2200" min="100" max="15000" id="baseMass10490"></label><label>WS 平衡台固有频率 / Hz<input type="number" step="any" value="3" min="0.1" max="100" id="baseHz10490"></label><label>WS 平衡台阻尼比<input type="number" step="any" value="0.35" min="0.01" max="3" id="baseZ10490"></label><label>WS 平衡台与宏台阻尼 / N·s/m<input type="number" step="any" value="12" min="0" max="500" id="baseDrag10490"></label><label>RS 平衡台 / kg<input type="number" id="rsBase10590" value="1200" min="100" max="15000" step="any"></label><label>RS 平衡台固有频率 / Hz<input type="number" id="rsSpring10590" value="4" min=".1" max="100" step="any"></label><label>RS 平衡台阻尼比<input type="number" id="rsZ10590" value=".4" min=".01" max="3" step="any"></label><label>RS 平衡台与宏台阻尼 / N·s/m<input type="number" id="rsDrag10590" value="8" min="0" max="500" step="any"></label><label>宏微台刚度 / N/m<input type="number" step="any" value="800" min="0" max="100000" id="link10490"></label><label>宏微台阻尼 / N·s/m<input type="number" step="any" value="10" min="0" max="500" id="drag10490"></label><label>宏台推力上限 / N<input type="number" step="any" value="9000" min="1" max="50000" id="longForce10490"></label><label>微台推力上限 / N<input type="number" step="any" value="1800" min="1" max="20000" id="fineForce10490"></label></div></details>
 <button type="button" style="background:#ffc854" id="run104">下发指令并仿真</button><output id="err104"></output>
 <div id="scope104" hidden><b>各轴同步误差 RMS · 点击切换</b><div id="results106"></div><label>查看轴<select id="view106"><option value="0">X</option><option value="1" selected>Y</option><option value="2">Z</option><option value="3">Rx</option><option value="4">Ry</option><option value="5">Rz</option></select></label><button id="allCsv106" type="button">导出六轴 CSV</button><p id="summary104"></p><canvas id="rig104" width="960" height="405" style="max-width:760px;width:100%;height:auto;display:block;margin:auto"></canvas><button type="button" id="play104">播放双台运动</button> <small>各轴用水平标尺显示有符号位移或角度。两条轨道按各台行程独立缩放，平衡台共用位移比例，微台相对偏移放大显示。滑动下方时间轴可逐点查看。</small><div id="curves104" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:8px"></div><label>联动读数 · <output id="clock104"></output><input id="time104" type="range" min="0" value="0" step="1"></label><button type="button" id="out104">下载响应 CSV</button></div>
 <details><summary>六个质量块怎样共同运动？</summary><p>WS 为晶圆台，RS 为掩模台。每套宏台负责长行程，微台承载工件并精确跟踪。微台电机对宏台施加等大反力，每套宏台电机反力传到各自的平衡台，两个平衡台各自通过等效弹簧和阻尼连接地面。</p>
 <p>设连接力 L = k(y微 − y宏) + c(v微 − v宏)，宏台净驱动力 D = F宏 − c基(v宏 − v基)。三类运动方程为 m微 a微 = F微 − L，m宏 a宏 = D − F微 + L，m基 a基 = −D − k基 y基 − c地 v基。</p>
-<p>位置跟踪误差取实际减指令，先把掩模台的误差换算到晶圆侧，再减去晶圆台的误差，得到同步误差 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><msub><mi>e</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi></mrow></msub><mi mathvariant="normal">/</mi><mi>κ</mi><mo>−</mo><msub><mi>e</mi><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">S</mi></mrow></msub></mrow></semantics></math>。设缩小倍率为 M，按本模型的坐标约定，X、Y、Z、Rx、Ry、Rz 六轴的换算系数 κ 依次为 M、M、−M²、−M、−M、1。两台微台使用加速度前馈和位置、速度反馈。交叉控制将 e 及其变化率反馈到两台，若 WS 的修正加速度为 u，则 RS 的修正加速度为 −κu。增益为 0 时关闭交叉反馈。宏台反馈同时追踪指令和微台。反馈力按对应运动质量折算。交叉项用 WS 微台频率，两台微台可设不同带宽。频率 f 对应 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi></mrow></semantics></math>，位置和速度反馈系数为 ω² 与 2ζω。</p>
-<p>首场假定已进入匀速，后续转场保留全部状态。用采样保持力和分步积分计算六轴轨迹跟踪误差，曝光时按时间插值。闭环在规划节点之间用五次多项式重建指令，成像补偿则用直线连接相邻节点。两者在节点之间可能略有差异。规划器不预知闭环残差，避免按未来误差提前抵消。六轴按主惯性轴分别积分，计入规划修正量。角度按小转角线性化，忽略陀螺项、偏心力矩和轴间柔性耦合。独立试验从首个指令位置静止启动。曲线与 CSV 最多约 12000 个显示样本，RMS 用全部控制采样。振幅扰动为加在微台上的等效外力除以质量，用对应带宽的平方乘给定振幅计算。无结构柔性模态、传感器噪声与电流环，不能用于实机稳定性认证。</p></details></details>
+<p>下图中橙色支路先将微台实测位置减去本侧指令，再传递跟踪误差。图中的支承受力包含宏台电机反力和连接阻尼力，不等于传到地面的力。位置跟踪误差取实际减指令，先把掩模台的误差换算到晶圆侧，再减去晶圆台的误差，得到同步误差 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><msub><mi>e</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi></mrow></msub><mi mathvariant="normal">/</mi><mi>κ</mi><mo>−</mo><msub><mi>e</mi><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">S</mi></mrow></msub></mrow></semantics></math>。设缩小倍率为 M，按本模型的坐标约定，X、Y、Z、Rx、Ry、Rz 六轴的换算系数 κ 依次为 M、M、−M²、−M、−M、1。两台微台使用加速度前馈和位置、速度反馈。交叉控制将 e 及其变化率反馈到两台，若 WS 的修正加速度为 u，则 RS 的修正加速度为 −κu。增益为 0 时关闭交叉反馈。宏台反馈同时追踪指令和微台。反馈力按对应运动质量折算。交叉项用 WS 微台频率，两台微台可设不同带宽。频率 f 对应 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi></mrow></semantics></math>，位置和速度反馈系数为 ω² 与 2ζω。</p>
+<p>首场假定已进入匀速，后续转场保留全部状态。用采样保持力和分步积分计算六轴轨迹跟踪误差，曝光时按时间插值。闭环曝光时，台面补偿和伺服指令均用五次多项式连接扫描节点，节点加速度取零。跟踪残差按控制采样时刻线性插值。每段等分为整数步，实际控制周期不超过设定值。转场按场端位置和速度重建，不能用名义转场约束代替对最终执行轨迹的校验。规划器不预知闭环残差，避免按未来误差提前抵消。六轴按主惯性轴分别积分，计入规划修正量。角度按小转角线性化，忽略陀螺项、偏心力矩和轴间柔性耦合。独立试验从首个指令位置静止启动。曲线与 CSV 最多约 12000 个显示样本，RMS 用全部控制采样。振幅扰动为加在微台上的等效外力除以质量，用对应带宽的平方乘给定振幅计算。无结构柔性模态、传感器噪声与电流环，不能用于实机稳定性认证。</p></details></details>
 </section>
 </section>
 <section id="guide69" lang="zh-CN" aria-labelledby="guide69-title">
@@ -3848,9 +3857,9 @@ w.oninput=p.oninput=draw;draw()
 <p>有效剂量等于基准剂量乘相对光源功率，再除以相对扫描速度。12 B 启用分面镜损耗后还要乘以通光率。程序先计算光刻胶内各点的剂量。若相邻两个采样点一个高于阈值、一个低于阈值，就在两点之间用直线估计阈值交点。一个开口的两个交点之间的距离就是线宽。偶数根线时，参考线取中间两根里坐标为正的那一根。</p>
 <h3>加密计算时，先看什么？</h3>
 <p>对于 H/V 阵列，先比较加密前后的参考线宽和连续合格焦段。加密复核会把焦面步距减半、每侧点数翻倍，并尝试增加照明采样。轴上单点照明仍然只有一个方向。若同时改变了几项设置，结果有变化时还需逐项复查。</p>
-<p>对于自绘图案，程序先把弧线和斜边切成窄条，在 384 nm 的周期区域内计算成像，再对中心 256 nm 的区域评分。细化网格主要改善边缘取样，扩大计算区域则能检查周围重复图形对结果的影响。两种测试回答的问题不同。</p>
+<p>对于自绘图案，程序先把弧线和斜边切成窄条，在带留白的周期区域内计算成像，再对中心整幅版图评分。以 1024 nm 版图为例，默认计算周期为 1536 nm。细化网格主要改善边缘取样，扩大计算区域则能检查周围重复图形对结果的影响。两种测试回答的问题不同。</p>
 </details>
-<details id="refs76"><summary>10　资料来源与模型取舍</summary><p>引言 · <a href="https://www.asml.com/en/products/euv-lithography-systems" target="_blank" rel="noopener">ASML｜EUV 光刻系统</a>。光源、真空环境及 NXE 系统介绍。另见 <a href="https://www.asml.com/en/technology/lithography-principles" target="_blank" rel="noopener">ASML｜光刻原理与图案转移</a>。洁净室装配照片与 NXE:3400 剖视模型 © ASML，图片不属于本项目的开源代码许可范围。光路与显影示意图为本站绘制。</p><p>数学排版采用 KaTeX 生成的 MathML 和 STIX Two Math 字体（SIL OFL 1.1，许可随网页内嵌）。</p><div id="patents91" style="scroll-margin-top:112px">
+<details id="refs76"><summary>10　资料来源与模型取舍</summary><p><b>双台同步控制 · 公开研究与本页实现的区别</b>　<a target="_blank" rel="noopener" href="https://doi.org/10.1049/cp:20060938">Wang 等（2006），实验双台交叉耦合</a>；<a target="_blank" rel="noopener" href="https://doi.org/10.1109/ACC.2008.4587103">Mishra 等（2008），主从同步与迭代学习</a>；<a target="_blank" rel="noopener" href="https://doi.org/10.1117/12.2585207">Li 等（2020），跟踪误差相位补偿</a>。按公开摘要比较控制思路，网页中的六轴倍率、质量、频率与控制增益为示例设置。</p><p>引言 · <a href="https://www.asml.com/en/products/euv-lithography-systems" target="_blank" rel="noopener">ASML｜EUV 光刻系统</a>。光源、真空环境及 NXE 系统介绍。另见 <a href="https://www.asml.com/en/technology/lithography-principles" target="_blank" rel="noopener">ASML｜光刻原理与图案转移</a>。洁净室装配照片与 NXE:3400 剖视模型 © ASML，图片不属于本项目的开源代码许可范围。光路与显影示意图为本站绘制。</p><p>数学排版采用 KaTeX 生成的 MathML 和 STIX Two Math 字体（SIL OFL 1.1，许可随网页内嵌）。</p><div id="patents91" style="scroll-margin-top:112px">
   <h3>ASML 公开专利文献与支撑范围</h3>
   <ol>
     <li><strong>EUV 物方非远心</strong> · <a target="_blank" rel="noopener" href="https://patents.google.com/patent/US6853440B1/en">US6853440B1</a>
@@ -5720,6 +5729,8 @@ function cad73(root, api) {
   const host = document.createElement('div');
   const ui = host.attachShadow({mode:'open'});
   root.replaceChildren(host);
+  const sizes114=[256,512,768,1024];
+  let side114=256, half114=side114/2;
   ui.innerHTML = `
     <style>
       :host{display:block;min-width:0}
@@ -5785,11 +5796,15 @@ function cad73(root, api) {
 <label>画布高度 <select id="size90"><option value="">自适应</option><option>360px</option><option>540px</option><option>720px</option><option>960px</option></select></label></nav>
 <div id="frame90"><small>nm</small><canvas id="rx90"></canvas><canvas id="ry90"></canvas></div>
 <div id="note90">滚轮以指针为中心缩放，中键拖动平移。修改即时生效，可撤消。<br>
-晶圆物理范围固定为 256 × 256 nm，X、Y 均为 ±128 nm。图形宽高须为正，边界不可越界，最多 512 个形状。画布和视野仅改变显示。</div>
+版图以晶圆侧中心为原点。增减边长保留图形的尺寸与坐标。图形宽高须为正，边界不可越界，最多 512 个形状。画布和视野仅改变显示。</div>
 </div><aside></aside></dialog>
 
     <section>
-      <header><b>晶圆版图 · 256 × 256 nm</b><span></span></header>
+      <header><b>晶圆版图</b><span></span></header>
+      <nav>
+        <label>版图边长（晶圆侧） <select id="side114">${sizes114.map(n=>'<option value="'+n+'">'+n+' nm</option>').join('')}</select></label>
+        <span id="warn114" role="alert" style="color:#a63322"></span>
+      </nav>
       <nav id="tools">
         <button id="draw">矩形</button><button id="ellipse">椭圆</button><button id="circle">圆</button><button id="triangle">三角</button><button id="brush">画笔</button><button id="erase">橡皮</button><button id="edit">编辑</button>
       </nav>
@@ -5812,7 +5827,7 @@ function cad73(root, api) {
           <label>阈值 <span id="level"></span><input type="range" id="threshold" min="0" max="255" value="128"></label>
           <label><input id="invert" type="checkbox">取亮部</label>
         </nav>
-        <div class="pair"><div>原图 / 文字<canvas id="original"></canvas></div><div>栅格结果（全晶圆）<canvas id="mask"></canvas></div></div>
+        <div class="pair"><div>原图 / 文字<canvas id="original"></canvas></div><div>栅格结果（整幅版图）<canvas id="mask"></canvas></div></div>
         <nav><button id="append">居中追加</button><button id="replace">替换全部</button><span id="estimate" role="status"></span></nav>
       </details>
       <svg viewBox="-128 -128 256 256" tabindex="0" aria-label="版图编辑区，横纵坐标均为正负128纳米">
@@ -5824,7 +5839,7 @@ function cad73(root, api) {
       <footer><span>−128 … +128 nm · +Y ↑</span><output></output></footer>
       <nav><select id="pick" aria-label="选择形状"></select><button id="copy">复制</button><button id="del">删除</button><button id="undo">撤消</button><button id="clear">清除</button></nav>
       <nav><select id="demo" aria-label="载入示例"><option value="">载入示例</option><option>折线</option><option>山与日</option><option>椭圆阵列</option><option>三角阵列</option></select>
-      <button id="import">导入 JSON</button><input hidden type="file" accept=".json,application/json"></nav>
+      <button id="save114">保存版图 JSON</button><button id="import">导入 JSON</button><input hidden type="file" accept=".json,application/json"></nav>
       <form>${['中心 X','中心 Y','宽 W','高 H'].map((s,i)=>'<label>'+s+'<input type="number" step="any" required min="'+(i<2?-128:0)+'" max="'+(i<2?128:256)+'"></label>').join('')}<button>应用</button></form>
       <footer id="hint" role="status"></footer>
     </section>`;
@@ -5847,10 +5862,10 @@ function cad73(root, api) {
   function rectangle(a,b,c,d) {
     return [(a+c)/2,(b+d)/2,Math.abs(c-a),Math.abs(d-b)];
   }
-  function valid(r) {
+  function valid(r, bound=half114) {
     return Array.isArray(r) && (r.length===4 || (r.length===5 && ['ellipse','triangle'].includes(r[4]))) &&
       [...r].slice(0,4).every(Number.isFinite) &&
-      r[2]>0 && r[3]>0 && corners(r).every(v=>Math.abs(v)<=128);
+      r[2]>0 && r[3]>0 && corners(r).every(v=>Math.abs(v)<=bound);
   }
   function shape(row){
     const [x,y,w,h,type]=row, [l,b,r,t]=corners(row);
@@ -5869,7 +5884,7 @@ function cad73(root, api) {
     }
     $('#selection').innerHTML=marks; scaleMarks90();
     $('header span').textContent=rows.length+' / 512';
-    fields.forEach((f,i)=>{f.disabled=!rows[index]; f.value=rows[index]?.[i]??'';});
+    fields.forEach((f,i)=>{f.disabled=!rows[index]; f.value=rows[index]?(Math.abs(rows[index][i])<1e-8?0:+rows[index][i].toFixed(7)):'';});
   }
   function refresh(){
     drag=null;
@@ -5886,14 +5901,18 @@ function cad73(root, api) {
     if(free()) $('#hint').textContent='按栅格绘制，忽略几何吸附。橡皮会将擦到的图形按当前栅格重采样，可撤销。';
     render();
   }
-  function commit(rows,index,save=true){
+  function commit(rows,index,save=true,nextSide=side114){
     if(rows.length>512){refresh();$("#hint").textContent=overflow;return;}
-    const changed=JSON.stringify(rows)!==JSON.stringify(data);
+    const resized=nextSide!==side114;
+    const changed=resized || JSON.stringify(rows)!==JSON.stringify(data);
     if(changed && save){
-      history.push([data,selected]);
+      history.push([data,selected,side114]);
       if(history.length>100) history.shift();
     }
-    data=rows; selected=index; refresh();
+    data=rows; selected=index;
+    $('#warn114').textContent='';
+    if(resized) applySide114(nextSide);
+    refresh();
     if(changed) api.change();
   }
   function grid(){
@@ -5912,6 +5931,13 @@ function cad73(root, api) {
     e.target.selectedIndex=0;
     if(rows)commit(rows,-1);
   };
+  $('#save114').onclick=()=>{
+    const a=document.createElement('a');
+    a.download='layout-'+side114+'nm.json';
+    a.href=URL.createObjectURL(new Blob([JSON.stringify({size114:side114,rects:data})],{type:'application/json'}));
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
   const file=$('#import + input');
   $('#import').onclick=()=>file.click();
   file.onchange=async()=>{
@@ -5920,31 +5946,31 @@ function cad73(root, api) {
     if(!src)return;
     try{
       const json=JSON.parse(await src.text());
-      set(Array.isArray(json)?json:json?.rects);
+      load114(Array.isArray(json)?json:json?.rects,json?.size114??side114);
       $('#hint').textContent='已导入 '+data.length+' 个形状，可撤销。';
     }catch(err){$('#hint').textContent=err instanceof RangeError?err.message:'无法读取版图 JSON。';}
   };
   $('#copy').onclick=()=>{
     const row=data[selected].slice(), step=+$('#step').value;
     for(let i=0;i<2;i++){
-      const limit=128-row[i+2]/2;
+      const limit=half114-row[i+2]/2;
       row[i]=clamp(row[i]+(row[i]>0?-step:step),-limit,limit);
     }
     drawing=false;
     commit([...data,row],data.length);
   };
   $('#del').onclick=()=>commit(data.filter((_,i)=>i!==selected),-1);
-  $('#undo').onclick=()=>{if(history.length) commit(...history.pop(),false);};
+  $('#undo').onclick=()=>{if(history.length){const [rows,index,n]=history.pop();commit(rows,index,false,n);}};
   $('form').onsubmit=e=>{
     e.preventDefault();
     if(selected<0)return;
     const r=[...fields.map(f=>f.valueAsNumber),...data[selected].slice(4)];
-    if(!valid(r)){ $('#hint').textContent='宽高须大于 0，所有边须在 ±128 nm 内。';return; }
+    if(!valid(r)){ $('#hint').textContent='宽高须大于 0，所有边须在 ±'+half114+' nm 内。';return; }
     const rows=data.slice(); rows[selected]=r; commit(rows,selected);
   };
   function point(e){
     const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
-    return [clamp(p.x,-128,128),clamp(-p.y,-128,128)];
+    return [clamp(p.x,-half114,half114),clamp(-p.y,-half114,half114)];
   }
   svg.onpointerdown=e=>{
     
@@ -5958,7 +5984,7 @@ function cad73(root, api) {
         return;
       }
       const p=world90(e);
-      if(Math.max(Math.abs(p.x),Math.abs(p.y))>128)return;
+      if(Math.max(Math.abs(p.x),Math.abs(p.y))>half114)return;
     }
     if(e.button!==0)return;
 
@@ -6003,6 +6029,13 @@ function cad73(root, api) {
     drag={id:e.pointerId,kind,x,y,a,b,index:drawing?data.length:selected};
   };
   svg.onpointermove=e=>{
+    if(dialog90.open && !drag){
+      const p=world90(e);
+      if(Math.max(Math.abs(p.x),Math.abs(p.y))>half114){
+        $('output').textContent='版图外 · X '+p.x.toFixed(2)+'  Y '+(-p.y).toFixed(2)+' nm';
+        return;
+      }
+    }
     const [x,y]=point(e);
     if(free()){
       $('output').textContent='X '+x.toFixed(2)+'  Y '+y.toFixed(2);
@@ -6015,14 +6048,14 @@ function cad73(root, api) {
     let rect;
     if(kind==='move'){
       const [cx,cy,w,h]=data[index];
-      rect=[clamp(cx+snap(x-drag.x),w/2-128,128-w/2),clamp(cy+snap(y-drag.y),h/2-128,128-h/2),w,h,...data[index].slice(4)];
+      rect=[clamp(cx+snap(x-drag.x),w/2-half114,half114-w/2),clamp(cy+snap(y-drag.y),h/2-half114,half114-h/2),w,h,...data[index].slice(4)];
     }else{
       const old=data[index];
       const type=old?old[4]:tool==='draw'?null:tool==='circle'?'ellipse':tool;
       let u=snap(x),v=snap(y);
       if(old ? type==='ellipse' && old[2]===old[3] : tool==='circle'){
         const sx=x<a?-1:1,sy=y<b?-1:1;
-        const size=Math.min(Math.max(Math.abs(u-a),Math.abs(v-b)),128-sx*a,128-sy*b);
+        const size=Math.min(Math.max(Math.abs(u-a),Math.abs(v-b)),half114-sx*a,half114-sy*b);
         u=a+sx*size; v=b+sy*size;
       }
       rect=rectangle(a,b,u,v);
@@ -6039,7 +6072,7 @@ function cad73(root, api) {
       finishInk(drag);
       return;
     }
-    if(!xyMoved(e)){refresh();return;}
+    if(!xyMoved(e)){refresh();if(enabled('#snap'))$('#hint').textContent='未形成尺寸。试着调小网格间距或关闭吸附。';return;}
     svg.onpointermove(e);
     if(drag.rows?.[drag.index])commit(drag.rows,drag.index);
     else refresh();
@@ -6055,19 +6088,19 @@ function cad73(root, api) {
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('#undo').click();}
   };
   const free=()=>drawing && (tool==='brush'||tool==='erase');
-  const resolution=()=>256/Number($('#pitch').value);
+  const resolution=()=>side114/Number($('#pitch').value);
   const previewPath=document.createElementNS(svg.namespaceURI,'path');
   function widthCells(){
     const d=$('#diam').valueAsNumber, p=+$('#pitch').value;
-    return d>=.25 && d<=256 ? Math.max(1,Math.round(d/p)) : 0;
+    return d>=.25 && d<=side114 ? Math.max(1,Math.round(d/p)) : 0;
   }
   function physical(){
     const k=widthCells();
-    $('#physical').textContent=k?'实际笔径 '+k*Number($('#pitch').value)+' nm · '+k+' 格':'笔径须为 0.25 至 256 nm';
+    $('#physical').textContent=k?'实际笔径 '+k*Number($('#pitch').value)+' nm · '+k+' 格':'笔径须为 0.25 至 '+side114+' nm';
   }
   // Scan top to bottom. Extend only runs with identical endpoints.
   function strips(bits,n){
-    const rows=[], p=256/n;
+    const rows=[], p=side114/n;
     let prev=new Map();
     for(let y=0;y<n;y++){
       const next=new Map();
@@ -6079,7 +6112,7 @@ function cad73(root, api) {
         let row=prev.get(key);
         if(row){row[1]-=p/2;row[3]+=p;}
         else{
-          row=[(start+x)*p/2-128,128-(y+.5)*p,(x-start)*p,p];
+          row=[(start+x)*p/2-half114,half114-(y+.5)*p,(x-start)*p,p];
           rows.push(row);
           if(rows.length>512)return rows;
         }
@@ -6090,9 +6123,9 @@ function cad73(root, api) {
     return rows;
   }
   function ink(x,y){
-    const d=drag, p=256/d.n, r=d.cells/2, offset=r%1;
+    const d=drag, p=side114/d.n, r=d.cells/2, offset=r%1;
     const align=v=>clamp(Math.round(v/p-offset)+offset,offset,d.n-offset);
-    const u=align(x+128),v=align(128-y);
+    const u=align(x+half114),v=align(half114-y);
     const a=d.u??u,b=d.v??v;
     if(d.u===undefined){
       previewPath.setAttribute('fill','none');
@@ -6100,11 +6133,11 @@ function cad73(root, api) {
       previewPath.setAttribute('stroke-width',d.cells*p);
       previewPath.setAttribute('stroke-linecap','round');
       previewPath.setAttribute('stroke-linejoin','round');
-      d.path='M'+(u*p-128)+' '+(v*p-128);
+      d.path='M'+(u*p-half114)+' '+(v*p-half114);
       svg.append(previewPath);
     }
     d.u=u;d.v=v;
-    d.path+='L'+(u*p-128)+' '+(v*p-128);
+    d.path+='L'+(u*p-half114)+' '+(v*p-half114);
     previewPath.setAttribute('d',d.path);
     // Fill the capsule between consecutive samples, including taps.
     const dx=u-a,dy=v-b,len=dx*dx+dy*dy;
@@ -6117,13 +6150,13 @@ function cad73(root, api) {
   }
   const overflow='超过 512 个形状，未提交。请增大栅格间距或简化图案。';
   function finishInk({bits,n}){
-    const erase=tool==='erase', p=256/n, keep=[];
+    const erase=tool==='erase', p=side114/n, keep=[];
     const out=erase?new Uint8Array(n*n):bits;
     let touched=false;
     for(const row of data){
       const [x,y,w,h,type]=row;
       const [l,b,r,t]=corners(row);
-      const bounds=[(128+l)/p,(128-t)/p,(128+r)/p,(128-b)/p];
+      const bounds=[(half114+l)/p,(half114-t)/p,(half114+r)/p,(half114-b)/p];
       if(!erase && (type || !bounds.every(Number.isInteger))){keep.push(row);continue;}
       const [left,top,right,bottom]=bounds.map(z=>Math.ceil(z-.5));
       if(!erase){
@@ -6133,7 +6166,7 @@ function cad73(root, api) {
       let hit=false;
       const inside=(i,j)=>{
         if(!type)return true;
-        const u=((i+.5)*p-128-x)*2/w,v=(128-(j+.5)*p-y)*2/h;
+        const u=((i+.5)*p-half114-x)*2/w,v=(half114-(j+.5)*p-y)*2/h;
         return type==='ellipse'?u*u+v*v<=1:2*Math.abs(u)<=1-v;
       };
       for(let j=top;j<bottom&&!hit;j++)
@@ -6159,13 +6192,13 @@ function cad73(root, api) {
       count+' 个矩形，追加后 '+total+' / 512。'+(total>512?'追加超限，可替换或增大栅格间距。':''));
   }
   function convert(){
-    const n=resolution(), p=256/n, size=$('#extent').valueAsNumber;
+    const n=resolution(), p=side114/n, size=$('#extent').valueAsNumber;
     const level=+$('#threshold').value;
     $('#level').textContent=level;
     mask.width=mask.height=n;
     candidate=[];
     if(!sourceReady){estimate();return;}
-    if(!(size>=p && size<=256)){reason='最大边长须在 '+p+' 至 256 nm 之间。';estimate();return;}
+    if(!(size>=p && size<=side114)){reason='最大边长须在 '+p+' 至 '+side114+' nm 之间。';estimate();return;}
     const ctx=mask.getContext('2d',{willReadFrequently:true});
     const scale=size/p/Math.max(original.width,original.height);
     const w=Math.max(1,Math.round(original.width*scale)),h=Math.max(1,Math.round(original.height*scale));
@@ -6228,16 +6261,16 @@ function cad73(root, api) {
   $('#diam').oninput=physical;
   $('#append').onclick=()=>commit(data.concat(candidate),-1);
   $('#replace').onclick=()=>commit(candidate,-1);
-  physical();lettering();
+
 
   
   const dialog90=$('#cad90'), section90=$('section'), stage90=$('#stage90'),
         side90=$('aside'), footer90=$('footer'), view90=$('#view90');
   let cx=0,cy=0,span90=288,moving90=null;
   const world90=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
-  for(const n of [512,288,256,128,64,32,16,8,4])view90.add(new Option(n+' nm',n));
+  for(const n of [1024,768,512,288,256,128,64,32,16,8,4])view90.add(new Option(n+' nm',n));
   function scaleMarks90(){
-    const scale=dialog90.open && svg.getScreenCTM()?.a;
+    const scale=svg.getScreenCTM()?.a;
     for(const c of ui.querySelectorAll('#selection circle'))c.setAttribute('r',scale?4/scale:2.6);
   }
   function ruler90(horizontal,k,start){
@@ -6263,7 +6296,7 @@ function cad73(root, api) {
     if(!dialog90.open)return;
     const {width:w,height:h}=svg.getBoundingClientRect(), k=Math.min(w,h)/span90;
     if(!k)return;
-    cx=clamp(cx,-128,128);cy=clamp(cy,-128,128);
+    cx=clamp(cx,-half114,half114);cy=clamp(cy,-half114,half114);
     const x=cx-w/(2*k),y=cy-h/(2*k);
     svg.setAttribute('viewBox',[x,y,w/k,h/k].join(' '));
     $('#mesh path').setAttribute('stroke-width',.85/k);
@@ -6284,7 +6317,7 @@ function cad73(root, api) {
   $('#plus90').onclick=()=>zoom90(1);
   $('#minus90').onclick=()=>zoom90(-1);
   view90.onchange=()=>zoom90(0);
-  $('#fit90').onclick=()=>{cx=cy=0;span90=288;paint90();};
+  $('#fit90').onclick=()=>{cx=cy=0;span90=side114===256?288:side114;paint90();};
   $('#size90').onchange=e=>{svg.style.height=e.target.value;paint90();};
   function pan90(on){
     press('#pan90',on);svg.style.cursor=on?'grab':'';
@@ -6316,21 +6349,74 @@ function cad73(root, api) {
     section90.append(...original90);
     anchor90.after(section90);
     svg.style.height='';
-    svg.setAttribute('viewBox','-128 -128 256 256');
+    compact114();
     $('#mesh path').setAttribute('stroke-width','.35');
     $('#wafer90').nextElementSibling.nextElementSibling.setAttribute('stroke-width','.6');
     if(drag)refresh();
     scaleMarks90();
   };
-  new ResizeObserver(paint90).observe(svg);
+  new ResizeObserver(()=>dialog90.open?paint90():scaleMarks90()).observe(svg);
 
-  grid();refresh();
-  function set(rows){
-    if(!Array.isArray(rows)||rows.length>512||![...rows].every(valid))
-      throw new RangeError('最多 512 个形状，格式 [x,y,w,h] 可追加 ellipse 或 triangle，宽高须为正且边界在 ±128 nm 内。');
-    commit(rows.map(row=>row.slice()),-1);
+  function compact114(){
+    svg.setAttribute('viewBox',[-half114,-half114,side114,side114].join(' '));
   }
-  return {get(){return data.map(row=>row.slice());},set};
+  function applySide114(n){
+    side114=n; half114=n/2;
+    $('#side114').value=n;
+    $('header b').textContent='晶圆版图 · '+n+' × '+n+' nm';
+    footer90.querySelector('span').textContent='−'+half114+' … +'+half114+' nm · +Y ↑';
+    $('output').textContent='';
+    svg.setAttribute('aria-label','版图编辑区，横纵坐标均为正负'+half114+'纳米');
+    const wafer=$('#wafer90');
+    for(const rect of [wafer,wafer.nextElementSibling]){
+      for(const attr of ['x','y'])rect.setAttribute(attr,-half114);
+      for(const attr of ['width','height'])rect.setAttribute(attr,n);
+    }
+    $('#axis90').setAttribute('d','M-'+half114+' 0H'+half114+' M0 -'+half114+'V'+half114);
+    fields.forEach((input,i)=>{
+      input.min=i<2?-half114:0;
+      input.max=i<2?half114:n;
+    });
+    $('#diam').max=$('#extent').max=n;
+    moving90=null;cx=cy=0;span90=n===256?288:n;view90.value=span90;
+    if(dialog90.open)paint90();else compact114();
+    physical();
+    if(sourceReady)convert();
+  }
+  function checkSide114(n){
+    if(!sizes114.includes(n))throw new RangeError('版图边长须为 256、512、768 或 1024 nm。');
+  }
+  function size114(n){
+    if(!arguments.length)return side114;
+    checkSide114(n);
+    if(n===side114)return n;
+    const bad=data.findIndex(row=>!valid(row,n/2));
+    if(bad>=0){
+      const msg='无法缩小到 '+n+' nm。形状 '+(bad+1)+' 超出 ±'+(n/2)+' nm，请先移动、缩小或删除该图形。';
+      $('#warn114').textContent=msg;
+      throw new RangeError(msg);
+    }
+    commit(data,selected,true,n);
+    return side114;
+  }
+  $('#side114').onchange=e=>{
+    try{size114(+e.target.value);}
+    catch(err){
+      e.target.value=side114;
+      if(!(err instanceof RangeError))throw err;
+      $('#warn114').textContent=err.message;
+    }
+  };
+  grid();applySide114(side114);lettering();refresh();
+  function set(rows){load114(rows,side114);}
+  function load114(rows,n){
+    checkSide114(n);
+    if(api.lock&&api.lock()!==n)throw Error('手改掩模须与本轮目标的版图尺寸一致。');
+    if(!Array.isArray(rows)||rows.length>512||![...rows].every(row=>valid(row,n/2)))
+      throw new RangeError('最多 512 个形状，格式 [x,y,w,h] 可追加 ellipse 或 triangle，宽高须为正且边界在 ±'+(n/2)+' nm 内。');
+    commit(rows.map(row=>row.slice()),-1,true,n);$('#fit90').click();
+  }
+  return {get(){return data.map(row=>row.slice());},set,size114,load114};
 }
 
 function fly73(root, api) {
@@ -6638,14 +6724,21 @@ function opcInfo73(root) {
 
 // Wafer nm. Sweep across the beam (v), merging illuminated intervals along u.
 // Standalone worker entry. Serialize compute73.toString() without dependencies.
-function compute73({c,rects,source,mode,opts={},grid77=0,domain77=384}){
+function compute73({c,rects,source,mode,opts={},grid77=0,domain77}){
+  // layout114: wafer coordinates, independent of the padded FFT period.
+  const side114=opts.size114??256, half114=side114/2
+  if(![256,512,768,1024].includes(side114))
+    throw new RangeError('版图边长应为 256、512、768 或 1024 nm')
+  if(domain77===undefined)domain77=1.5*side114
+  if(!Number.isFinite(domain77)||domain77<side114||!Number.isFinite(grid77)||grid77<0)
+    throw new RangeError('请检查计算周期和 FFT 网格，周期不能小于版图边长')
 /** Append-only post-OPC search in wafer nm. Self-contained for worker use. */
 function serif78(rs, evaluate, opts = {}) {
   const { budget = 256, size = 4, min = 1, step = 2 } = opts;
   if (!Array.isArray(rs) || typeof evaluate !== 'function')
     throw new TypeError('Expected an array of shapes and a synchronous evaluator');
   if (rs.length > 512 || !Number.isSafeInteger(budget) || budget < 1 ||
-      ![size, min, step].every(v => Number.isFinite(v) && v > 0) || min > 256)
+      ![size, min, step].every(v => Number.isFinite(v) && v > 0) || min > side114)
     throw new RangeError('Invalid serif options or more than 512 shapes');
 
   const original = Array.from(rs, r => {
@@ -6663,8 +6756,8 @@ function serif78(rs, evaluate, opts = {}) {
     return value;
   }
   let loss = score(original);
-  const added = [], owners = [];
-  const result = () => ({ rects: original.concat(added), loss, added, calls });
+  const added = [], owners = [];let tested114=0,won114=0,eligible114=0;
+  const result = () => ({ rects: original.concat(added), loss, added, calls, tested114,won114,eligible114 });
   if (budget === 1 || original.length === 512) return result();
 
   const eps = 1e-9;
@@ -6712,24 +6805,27 @@ function serif78(rs, evaluate, opts = {}) {
       if (boxes.some(a => a[cross] < b[cross+2]-eps && a[cross+2] > b[cross]+eps &&
           (side ? a[axis] <= end+eps && a[axis+2] > end+eps
                 : a[axis+2] >= end-eps && a[axis] < end-eps))) continue;
-      heads.push({ i, make: s => axis ? [x,end,w+2*s,s] : [end,y,s,h+2*s] });
+      heads.push({ i,head:true, make: (s,t=s) => axis ? [x,end,w+2*s,t] : [end,y,t,h+2*s] });
     }
   }
 
-  const clamp = s => Math.max(min, Math.min(256,s));
+  const clamp = s => Math.max(min, Math.min(side114,s));
   const s = clamp(size);
   const sizes = [...new Set([s,s-step,s+step,s/2,s*2].map(clamp))];
   const seen = new Set();
   // Compare sizes against the same accepted prefix. Commit at most one
   // block per site, and check all previously added blocks for bridges.
-  for (const site of heads.concat(corners)) {
+  eligible114=heads.length;
+  for (const site of (opts.head114==='off'?[]:heads).concat(corners)) {
     if (calls >= budget || original.length + added.length >= 512) break;
     const owner = group[site.i];
     let winner;
-    for (const width of sizes) {
+    const variants=sizes.map(w=>[w,w])
+    if(site.head&&opts.head114==='wide')for(const factor of [.5,2])for(const w of sizes)variants.push([w,clamp(w*factor)])
+    for (const [width,thick] of variants) {
       if (calls >= budget) break;
-      const r = site.make(width), a = bounds(r), key = r.join(',');
-      if (seen.has(key) || a[0] < -128 || a[1] < -128 || a[2] > 128 || a[3] > 128) continue;
+      const r = site.make(width,thick), a = bounds(r), key = r.join(',');
+      if (seen.has(key) || a[0] < -half114 || a[1] < -half114 || a[2] > half114 || a[3] > half114) continue;
       seen.add(key);
       if (boxes.some((b,j) => group[j] !== owner && touches(a,b)) ||
           added.some((p,j) => {
@@ -6737,14 +6833,14 @@ function serif78(rs, evaluate, opts = {}) {
             return owners[j] !== owner ? touches(a,b) :
               b[0] <= a[0] && b[1] <= a[1] && b[2] >= a[2] && b[3] >= a[3];
           })) continue;
-      const value = score(original.concat(added,[r]));
+      if(site.head)tested114++;const value = score(original.concat(added,[r]));
       if (value < loss) {
         loss = value;
         winner = r;
       }
     }
     if (winner) {
-      added.push(winner);
+      if(site.head)won114++;added.push(winner);
       owners.push(owner);
     }
   }
@@ -6845,8 +6941,8 @@ function serif78(rs, evaluate, opts = {}) {
     if (!Number.isSafeInteger(steps) || steps < 0 ||
         !Number.isSafeInteger(budget) || budget < 1 ||
         !Number.isFinite(step) || step <= 0 || typeof split !== 'boolean' ||
-        !Number.isFinite(min) || min <= 0 || min > 256)
-      throw new RangeError('Invalid OPC options: steps >= 0, budget >= 1, step > 0, 0 < min <= 256');
+        !Number.isFinite(min) || min <= 0 || min > side114)
+      throw new RangeError('Invalid OPC options: steps >= 0, budget >= 1, step > 0, 0 < min <= ' + side114);
 
     const maxShapes = 512;
     if (rects.length > maxShapes) throw new RangeError('Expected at most 512 shapes');
@@ -6858,8 +6954,8 @@ function serif78(rs, evaluate, opts = {}) {
           !(r.length === 4 || (r.length === 5 && (r[4] === 'ellipse' || r[4] === 'triangle'))) ||
           ![r[0], r[1], r[2], r[3]].every(Number.isFinite) ||
           r[2] <= 0 || r[3] <= 0) throw new TypeError('Expected finite [x,y,w,h] with positive sizes and optional ellipse or triangle tag');
-      const w = clamp(r[2], min, 256), h = clamp(r[3], min, 256);
-      return [clamp(r[0], -128+w/2, 128-w/2), clamp(r[1], -128+h/2, 128-h/2), w, h, ...r.slice(4)];
+      const w = clamp(r[2], min, side114), h = clamp(r[3], min, side114);
+      return [clamp(r[0], -half114+w/2, half114-w/2), clamp(r[1], -half114+h/2, half114-h/2), w, h, ...r.slice(4)];
     });
     let calls = 0;
     function score(layout) {
@@ -6870,18 +6966,18 @@ function serif78(rs, evaluate, opts = {}) {
     }
     let loss = score(best);
     const history = [loss];
-    let delta = Math.min(step, 256);
+    let delta = Math.min(step, side114);
     // Each original rectangle may be divided once. Remember which axis
     // holds the shared seam so later moves cannot open a gap there.
     let seams = best.map(() => 0);
     function move(r, axis, side, distance) {
       const size = axis + 2;
       const fixed = r[axis] - side * r[size] / 2;
-      const width = clamp(r[size] + distance, min, 128 - side * fixed);
+      const width = clamp(r[size] + distance, min, half114 - side * fixed);
       if (width === r[size]) return null;
       const out = r.slice();
       out[size] = width;
-      out[axis] = clamp(fixed + side * width / 2, -128 + width / 2, 128 - width / 2);
+      out[axis] = clamp(fixed + side * width / 2, -half114 + width / 2, half114 - width / 2);
       return out;
     }
 
@@ -6958,7 +7054,7 @@ function serif78(rs, evaluate, opts = {}) {
           }
 
           // Roughly 1 nm per slice, with an even count to split at the apex.
-          const n = 2 * Math.max(8, Math.min(64, Math.ceil(Math.max(r,s))))
+          const n = 2 * Math.max(8, Math.min(side114/4, Math.ceil(Math.max(r,s))))
           let lo = v-s
           for (let i=1; i<=n; i++) {
               let hi, a, b
@@ -7043,13 +7139,15 @@ function serif78(rs, evaluate, opts = {}) {
   if(mode==='selected'&&!(assist88||opts.plan?.edge||opts.plan?.light))throw Error('请至少选择一项优化。')
   if(mode!=='preview'&&rects.length>512)throw Error('主图形最多 512 个图元。')
   if(assist88){
-    grid77=Math.max(grid77,256)
+    grid77=Math.max(grid77,side114)
     opts={df:50,de:5,rounds:1,...opts}
     if(!(opts.df>0&&opts.de>0&&opts.de<100))throw Error('请设置正的焦距和剂量偏差，剂量偏差须小于 100%。')
     if(opts.plan.limit!=null&&!(opts.plan.limit>0&&opts.plan.limit<1))throw Error('辅助区峰值上限须在 0 和 1 之间。')
   }
-  const D=domain77,F=D*c.na/c.lambda,N=Math.max(grid77||(c.fine?256:128),2**Math.ceil(Math.log2(4*F+2))),L=N*N,h=N/2
-  if(N>(grid77?512:256)||source.length>253)throw Error('计算量过大，请减少照明采样单元或降低 NA。')
+  const D=domain77,F=D*c.na/c.lambda,min114=(grid77 ? (mode!=='preview' && grid77>=256) : c.fine) ? side114 : half114
+  const N=2**Math.ceil(Math.log2(Math.max(grid77,min114,4*F+2))),L=N*N,h=N/2
+  if(!Number.isFinite(N)||N>2048)throw Error('FFT 网格超过 2048，请检查网格、计算周期和 NA。')
+  if(source.length>253)throw Error('请减少照明采样单元，最多 253 个。')
   function transform(N){
     const h=N/2,C=arr(N),S=arr(N),rev=arr(N)
     for(let i=0;i<N;i++){C[i]=cos(T*i/N);S[i]=sin(T*i/N);rev[i]=(rev[i>>1]>>1)|((i&1)*h)}
@@ -7132,7 +7230,7 @@ function serif78(rs, evaluate, opts = {}) {
     const x=k%N,y=Math.floor(k/N),u=Math.min(x,N-x),v=Math.min(y,N-y),b=2*PI*PI/(D*D),s=b*(u*u+v*v)
     filter[k]=(1+c.flare/100*((1-c.wing/100)*exp(-s*c.halo**2)+c.wing/100*exp(-s*c.halo2**2)-1)+c.oob/100*c.sens*(c.ghost/100*exp(-s*c.blur**2)+(k===0?1-c.ghost/100:0)))*exp(-s*c.diff**2-b*((u*c.jx)**2+(v*c.jy)**2))/L
     let X=(x-h)*D/N,Y=(y-h)*D/N
-    if(abs(X)<128&&abs(Y)<128){inside.push(k);target[k]=+contains75(rects,X,Y)}
+    if(abs(X)<half114&&abs(Y)<half114){inside.push(k);target[k]=+contains75(rects,X,Y)}
   }
   const axis=c.axis==='y',left=c.height*Math.tan(c.alpha*PI/180)/c.mag,right=c.height*Math.tan(c.beta*PI/180)/c.mag
   const sinc=x=>abs(x)<1e-10?1:sin(PI*x)/(PI*x)
@@ -7226,7 +7324,7 @@ function serif78(rs, evaluate, opts = {}) {
   }
   if(!source.length)throw Error('照明方向为空')
   const total=source.reduce((s,p)=>s+p[2],0)
-  let weights=source.map(p=>total?p[2]/total:1/source.length),rs=rects
+  let weights=source.map(p=>total?p[2]/total:1/source.length),rs=opts.handMask114??rects
   const robust=(!!opts.robust||assist88)&&mode!=='preview'
   const offsets=robust?[0,-opts.df,opts.df]:[0],dFactors=robust?[1,1-opts.de/100,1+opts.de/100]:[1]
   const penalty=arr(roi.length),corners=[]
@@ -7276,8 +7374,8 @@ function geometry88(target, mask, opts = {}) {
       width<=0 || gap<0 || length<=0 || spacing<0 || limit<1 || count<1) return [];
 
   // Conservative bounding boxes also cover curved edges and triangle tips.
-  const boxes = [], keys = new Set(), cells = Array.from({length:256},()=>[]);
-  const bin = x => Math.min(15, Math.max(0, Math.floor((x+128)/16)));
+  const boxes = [], keys = new Set(), bins114=side114/16, cells = Array.from({length:bins114**2},()=>[]);
+  const bin = x => Math.min(bins114-1, Math.max(0, Math.floor((x+half114)/16)));
   for (const [x,y,w,h] of target.concat(mask)) {
     const key = [x,y,w,h].join(',');
     if (keys.has(key)) continue;
@@ -7285,12 +7383,12 @@ function geometry88(target, mask, opts = {}) {
     const box = [x,y,w,h];
     boxes.push(box);
     for (let i=bin(x-w/2); i<=bin(x+w/2); i++)
-      for (let j=bin(y-h/2); j<=bin(y+h/2); j++) cells[i*16+j].push(box);
+      for (let j=bin(y-h/2); j<=bin(y+h/2); j++) cells[i*bins114+j].push(box);
   }
 
   // Require an empty strip behind the bar too. Reject narrow interior channels.
   function clearance([x,y,w,h], vertical, side, thick) {
-    if (Math.abs(x)+w/2>128 || Math.abs(y)+h/2>128) return -1;
+    if (Math.abs(x)+w/2>half114 || Math.abs(y)+h/2>half114) return -1;
     const extra = Math.max(gap,spacing,thick*2);
     const dx = vertical ? side*extra : 0, dy = vertical ? 0 : side*extra;
     const left=x-w/2, right=x+w/2, bottom=y-h/2, top=y+h/2;
@@ -7299,7 +7397,7 @@ function geometry88(target, mask, opts = {}) {
     let free=extra;
     for (let i=bin(x0); i<=bin(x1); i++)
       for (let j=bin(y0); j<=bin(y1); j++)
-        for (const [a,b,c,d] of cells[i*16+j]) {
+        for (const [a,b,c,d] of cells[i*bins114+j]) {
           const u=Math.abs(a-x)-(c+w)/2, v=Math.abs(b-y)-(d+h)/2;
           if (Math.max(u,v)<Math.max(0,gap-1e-9)) return -1;
           const along=vertical?v:u, across=vertical?u:v;
@@ -7508,7 +7606,7 @@ function geometry88(target, mask, opts = {}) {
         if(offset)for(let i=0;i<v.length;i++)v[i]+=offset[i]
         if(doBars&&!safe88(v,bars))return 1e6
         const s=evaluate78(v)
-        return s.loss+Math.max(0,s.error-current.error,s.worstError-current.worstError)/(256*256)
+        return s.loss+Math.max(0,s.error-current.error,s.worstError-current.worstError)/(side114*side114)
       }
       function verify(layout){
         if(doBars&&!compatible(bars,layout)){mask(rs);return false}
@@ -7526,7 +7624,7 @@ function geometry88(target, mask, opts = {}) {
         report(prefix+'角点与线端补偿')
         const trial=serif78(primary,score,{...opts,budget:opts.cornerBudget})
         const ok=trial.added.length&&verify(trial.rects)
-        corrections.push({before:base,after:current,added:ok?trial.added:[],calls:trial.calls})
+        corrections.push({before:base,after:current,added:ok?trial.added:[],calls:trial.calls,eligible:trial.eligible114,tested:trial.tested114,heads:ok?trial.won114:0,proposed:trial.won114})
       }
     }
     if(doEdge)track88(prefix+"OPC")
@@ -7540,7 +7638,63 @@ function geometry88(target, mask, opts = {}) {
 
 const id73=k=>document.getElementById(k+'73'),st73=id73('status'),buttons73=[id73('use'),id73('save')]
 let worker73
-function invalidate73(){by72('scan90')?.dispatchEvent(new Event('upstream'));latest77=null;by72('msg88').textContent='';
+let handEditor114=null,handWorker114=null,handBase114=null
+function stopHand114(){
+ handWorker114?.terminate();handWorker114=null
+ by72('handRun114').disabled=false
+ by72('handMaps114').replaceChildren()
+ by72('handInfo114').textContent='画板已更新。点击「只曝光与显影」查看结果。'
+}
+function enableHand114(r,input){
+ by72('hand114').hidden=false
+ by72('edit114').onclick=()=>{
+  if(handEditor114&&!confirm('用优化结果重新覆盖手改画板？未保存的修改将丢失。'))return
+  stopHand114()
+  handBase114={r,input}
+  by72('handPanel114').hidden=false
+  if(!handEditor114)handEditor114=cad73(by72('handBoard114'),{change:stopHand114,lock:()=>handBase114.input.opts.size114})
+  handEditor114.load114(r.rs,input.opts.size114)
+  const root=by72('handBoard114').firstElementChild.shadowRoot
+  root.querySelector('#side114').disabled=true
+  root.querySelector('#open90').click()
+ }
+}
+by72('handStop114').onclick=()=>{stopHand114();by72('handInfo114').textContent='已停止，保留手改版图。'}
+by72('handRun114').onclick=()=>{
+ if(!handBase114)return
+ stopHand114()
+ const {r,input}=handBase114,mask114=handEditor114.get(),msg=by72('handInfo114')
+ if(!mask114.length||handEditor114.size114()!==input.opts.size114){msg.textContent='请使用相同版图边长，至少保留一个图形。';return}
+ const src=input.source.map(([x,y],i)=>[x,y,r.weights[i]]).filter(p=>p[2]>0)
+ const code=compute73.toString()+'\nonmessage=e=>{try{let r=compute73(e.data);postMessage({ok:r})}catch(err){postMessage({err:err.message})}}'
+ const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'})),w=handWorker114=new Worker(url);URL.revokeObjectURL(url)
+ msg.textContent='固定光源与原始目标，正在重新曝光…';by72('handRun114').disabled=true
+ w.onerror=e=>{stopHand114();msg.textContent=e.message}
+ w.onmessage=({data})=>{
+  if(w!==handWorker114||data.progress)return
+  stopHand114()
+  if(data.err){msg.textContent=data.err;return}
+  const q=data.ok,side=input.opts.size114,N=q.N,D=q.D
+  const f=x=>x.toFixed(2)
+  msg.textContent='同一名义焦面与剂量，错印面积（nm²）　优化前 '+f(r.history[0].error)+'　优化后 '+f(r.final.error)+'　手改后 '+f(q.final.error)+'　｜　相较优化后变化 '+f(q.final.error-r.final.error)+' nm²'
+  for(const [title,a] of [['优化后显影',r.after],['手改后剂量',q.after],['手改后显影',q.after]]){
+   const item=document.createElement('div'),c=document.createElement('canvas'),g=c.getContext('2d'),n=768
+   c.width=c.height=n;c.style.width='100%';item.append(title,c);by72('handMaps114').append(item)
+   const img=g.createImageData(n,n)
+   for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+    const x=N/2+(i+.5-n/2)*side/n*N/D,y=N/2-(j+.5-n/2)*side/n*N/D,k=Math.floor(x)+N*Math.floor(y),u=x%1,v=y%1
+    const z=((1-v)*((1-u)*a[k]+u*a[k+1])+v*((1-u)*a[k+N]+u*a[k+N+1]))/q.theta
+    const t=title.includes('剂量')?Math.min(1,Math.sqrt(Math.max(0,z/2))):+(z>=1)
+    img.data.set([8+112*t,30+199*t,42+169*t,255],4*(j*n+i))
+   }
+   g.putImageData(img,0,0);g.strokeStyle='#ffca65';g.lineWidth=2;g.setLineDash([6,5]);draw75(g,input.rects,false,side)
+   window.zoom73(c)
+  }
+ }
+ w.postMessage({...input,mode:'preview',grid77:r.N,domain77:r.D,source:src,opts:{...input.opts,handMask114:mask114,plan:null,robust:false,serif:false}})
+}
+
+function invalidate73(){stopHand114();handBase114=null;handEditor114=null;by72('handBoard114').replaceChildren();by72('hand114').hidden=by72('handPanel114').hidden=true;by72('scan90')?.dispatchEvent(new Event('upstream'));latest77=null;by72('msg88').textContent='';
  document.getElementById('assistResult88')?.replaceChildren()
  id73('use').onclick=id73('save').onclick=null
  halt77();customAnim74.stop();
@@ -7718,7 +7872,7 @@ function edges77(root,r,input){
   const host=root.host?root:(root.shadowRoot||root.attachShadow({mode:"open"}));
   const {N,D,theta,before,after}=r||{}, pitch=D/N, eps=1e-8;
   const {abs,min,max,hypot,PI,cos,sin}=Math;
-  const rects=input?.rects;
+  const rects=input?.rects, width114=Number(input?.opts?.size114 ?? 256), px114=768/width114;
   const valid=a=>a?.length===N*N && Array.prototype.every.call(a,Number.isFinite);
   if(!Number.isInteger(N)||N<2||!Number.isFinite(D)||D<=0||!Number.isFinite(theta)||
      !valid(before)||!valid(after)||!Array.isArray(rects)||!rects.length||
@@ -7933,7 +8087,7 @@ function edges77(root,r,input){
     // Use the same pixel centers and interpolation as render73.
     const bitmap=g.createImageData(768,768);
     for(let j=0;j<768;j++)for(let i=0;i<768;i++){
-      const u=N/2+(i+.5-384)/(3*pitch),v=N/2-(j+.5-384)/(3*pitch);
+      const u=N/2+(i+.5-384)/(px114*pitch),v=N/2-(j+.5-384)/(px114*pitch);
       const x=Math.floor(u),y=Math.floor(v),k=x+y*N;
       if(x<0||y<0||x>=N-1||y>=N-1)continue;
       const a=u-x,b=v-y;
@@ -7953,12 +8107,12 @@ function edges77(root,r,input){
     for(const p of rows){
       if(p[key]===null)continue;
       if(!worst||abs(p[key])>abs(worst[key]))worst=p;
-      g.fillStyle=color(p[key]);g.beginPath();g.arc(384+3*p.x,384-3*p.y,3,0,2*PI);g.fill();
+      g.fillStyle=color(p[key]);g.beginPath();g.arc(384+px114*p.x,384-px114*p.y,3,0,2*PI);g.fill();
     }
     g.strokeStyle="#ff69b7";g.lineWidth=2;
     let last;
     for(const p of rows)if(p[key]===null){
-      const x=384+3*p.x,y=384-3*p.y;
+      const x=384+px114*p.x,y=384-px114*p.y;
       if(last&&hypot(x-last.x,y-last.y)<8)continue;
       last={x,y};g.beginPath();g.moveTo(x-3,y-3);g.lineTo(x+3,y+3);
       g.moveTo(x-3,y+3);g.lineTo(x+3,y-3);g.stroke();
@@ -7969,7 +8123,7 @@ function edges77(root,r,input){
     }
     show(worst||rows[0]);
     canvas.onpointerdown=canvas.onpointermove=e=>{
-      const box=canvas.getBoundingClientRect(),x=((e.clientX-box.left)/box.width-.5)*256,y=(.5-(e.clientY-box.top)/box.height)*256;
+      const box=canvas.getBoundingClientRect(),x=((e.clientX-box.left)/box.width-.5)*width114,y=(.5-(e.clientY-box.top)/box.height)*width114;
       const dist=p=>(p.x-x)**2+(p.y-y)**2;
       show(rows.reduce((a,b)=>dist(a)<dist(b)?a:b));
     };
@@ -7992,6 +8146,7 @@ async function process77(root,input,r,simulate,signal) {
   host.replaceChildren(panel)
   const stopped = () => signal?.aborted || panel.parentNode !== host
   const {N,D,after,rs,weights} = r
+  const width114=Number(input?.opts?.size114 ?? 256)
   const bars88=r.sraf?.bars||[]
   const guard88=bars88.map(([x,y,w,h])=>[x,y,w+2*D/N,h+2*D/N])
   const watch88=[]
@@ -8037,7 +8192,7 @@ async function process77(root,input,r,simulate,signal) {
         <small>每格对应一组剂量和焦面，数字是多洗与少洗的面积之和 (nm²)。绿色 ✓ 表示合格，红色表示超限。点任一格查看该条件下的显影图。${bars88.length?'另检查每条辅助条及四周一个网格内的采样点。只要有一点达到显影阈值，该工况即判为不合格，标记为 ⚠。这里用实际显影阈值，搜索时还会预留安全余量。':''}</small>
       </div>
       <figure><canvas></canvas><figcaption></figcaption>
-        <small>青色 · 正确显影　珊瑚色 · 多印　金色 · 漏印<br>原始目标对比，256 × 256 nm，按计算网格显示。</small>
+        <small>青色 · 正确显影　珊瑚色 · 多印　金色 · 漏印<br>原始目标对比，${width114} × ${width114} nm，按计算网格显示。</small>
       </figure>
     </div>
     <small>DOF 沿所选剂量行计算，曝光裕量沿所选焦面列计算，仅计含所选点的连续合格段。焦步 20 nm。曝光裕量为合格剂量跨度除以所选剂量。</small>`
@@ -8054,7 +8209,7 @@ async function process77(root,input,r,simulate,signal) {
   try {
     const source = input.source.map(([x,y],i)=>[x,y,weights[i]])
     // Match compute73's open ROI and sample centers, flipping Y for display.
-    const axis = Array.from({length:N},(_,i)=>i).filter(i=>Math.abs((i-N/2)*D/N)<128)
+    const axis = Array.from({length:N},(_,i)=>i).filter(i=>Math.abs((i-N/2)*D/N)<width114/2)
     const indices = [], target = [], pixel = (D/N)**2
     for (const y of axis.slice().reverse()) {
       if (stopped()) return
@@ -8210,6 +8365,8 @@ async function process77(root,input,r,simulate,signal) {
 }
 
 function converge77(root,input,r,simulate,signal){
+  const width114=Number(input?.opts?.size114 ?? 256), half114=width114/2, d1=1.5*width114, d2=2*width114
+  const coarse114=2**Math.ceil(Math.log2(width114)), fine114=2*coarse114
   if(signal?.aborted) return
   const shadow=root.shadowRoot || (root.host && root.nodeType===11 ? root : root.attachShadow({mode:'open'}))
   shadow.innerHTML=`
@@ -8226,14 +8383,14 @@ function converge77(root,input,r,simulate,signal){
     </style>
     <section>
       <h3>数值收敛验证</h3>
-      <p>固定校正后的掩模、光源和曝光参数，按预览模式复算 4 次。FFT 每边 256 / 512 点，周期边长 384 / 512 nm。仅点击后运行。</p>
+      <p>固定校正后的掩模、光源和曝光参数，按预览模式复算 4 次。FFT 每边 ${coarse114} / ${fine114} 点，周期边长 ${d1} / ${d2} nm。仅点击后运行。</p>
       <button type="button">开始验证</button><button type="button" disabled>导出 JSON</button>
       <output aria-live="polite">等待开始</output>
       <div hidden><table>
         <thead><tr><th>对比项</th><th>间距变化 / nm</th><th>剂量 RMS / θ</th><th>最大绝对差 / θ</th><th>显影翻转</th></tr></thead>
         <tbody></tbody>
       </table></div>
-      <small>只比较中心 256 × 256 nm 正方形，X、Y 均从 −128 到 +128 nm。两种周期每侧分别留白 64、128 nm，不统计外围。以 1/3 nm 间距在同一组像素中心双线性插值，再按剂量 ≥ θ 判定显影。翻转率为两次判定不同的面积占整个比较区的比例。</small>
+      <small>只比较中心 ${width114} × ${width114} nm 正方形，X、Y 均从 −${half114} 到 +${half114} nm。两种周期每侧分别留白 ${width114/4}、${half114} nm，不统计外围。以 ${width114}/768 nm 间距在同一组像素中心双线性插值，再按剂量 ≥ θ 判定显影。翻转率为两次判定不同的面积占整个比较区的比例。</small>
       <small>读「加密」行时，计算区域的周期不变，只增加快速傅里叶变换（FFT）的采样点数。读「周期」行时，FFT 点数不变，只扩大周期。扩大周期也增大网格间距，因此周期行同时反映采样与周期复制的影响。差异仅衡量这两档设置的敏感性，不能证明已收敛或预测实际工艺误差。</small>
     </section>`
   const [start,save]=shadow.querySelectorAll('button')
@@ -8243,8 +8400,8 @@ function converge77(root,input,r,simulate,signal){
   fixed.mode='preview'
   fixed.rects=structuredClone(r.rs)
   fixed.source=fixed.source.map((p,i)=>{p[2]=r.weights[i];return p})
-  const theta=r.theta, side=768, count=side*side
-  const runs=[[256,384],[512,384],[256,512],[512,512]]
+  const theta=r.theta, side=768, count=side*side, pitch114=width114/side
+  const runs=[[coarse114,d1],[fine114,d1],[coarse114,d2],[fine114,d2]]
   let report=null
   const stopped=()=>signal?.aborted || !shadow.contains(start)
   signal?.addEventListener('abort',()=>{
@@ -8260,7 +8417,7 @@ function converge77(root,input,r,simulate,signal){
       throw Error('显影阈值无效或发生变化。')
     // FFT node i lies at (i - N/2) * D/N nm. All four neighbours lie inside the domain.
     const axis=Array.from({length:side},(_,i)=>{
-      const u=N/2+((i+.5)/3-128)*N/D
+      const u=N/2+((i+.5)*pitch114-half114)*N/D
       return [Math.floor(u),u-Math.floor(u)]
     })
     const data=result.after, values=new Float64Array(count)
@@ -8286,7 +8443,7 @@ function converge77(root,input,r,simulate,signal){
     }
     const rms=Math.sqrt(sum/count)
     return {label,from:runs[a],to:runs[b],rms,maxAbs:max,rmsOverTheta:rms/theta,
-      maxAbsOverTheta:max/theta,flips,flipFraction:flips/count,flipAreaNm2:flips/9}
+      maxAbsOverTheta:max/theta,flips,flipFraction:flips/count,flipAreaNm2:flips*pitch114**2}
   }
 
   function render(rows){
@@ -8316,15 +8473,15 @@ function converge77(root,input,r,simulate,signal){
         fields.push(sample(result,grid77,domain77))
       }
       const rows=[
-        compare('加密 · 周期 384 nm',fields,0,1),
-        compare('加密 · 周期 512 nm',fields,2,3),
-        compare('周期 384 → 512 nm · 256 点',fields,0,2),
-        compare('周期 384 → 512 nm · 512 点',fields,1,3)
+        compare(`加密 · 周期 ${d1} nm`,fields,0,1),
+        compare(`加密 · 周期 ${d2} nm`,fields,2,3),
+        compare(`周期 ${d1} → ${d2} nm · ${coarse114} 点`,fields,0,2),
+        compare(`周期 ${d1} → ${d2} nm · ${fine114} 点`,fields,1,3)
       ]
       render(rows)
       report={fixedInput:fixed,theta,runOrder:['grid77','domain77'],runs,
-        roi:{xNm:[-128,128],yNm:[-128,128],sideSamples:side,sampleCount:count,
-          positionNm:'-128 + (i + 0.5) / 3',interpolation:'bilinear',developed:'dose >= theta'},
+        roi:{xNm:[-half114,half114],yNm:[-half114,half114],sideSamples:side,sampleCount:count,
+          positionNm:`-${half114} + (i + 0.5) * ${width114} / ${side}`,pitchNm:pitch114,interpolation:'bilinear',developed:'dose >= theta'},
         limitation:'周期变化也改变采样间距，无法单独分离周期误差。',rows}
       status.textContent='4 组复算完成 · θ = '+theta+' · 剂量差以阈值百分比表示'
       save.disabled=false
@@ -8599,7 +8756,7 @@ function level77(on){
  for(const [i,b] of [...controls77.querySelectorAll('button')].entries()){
  b.classList.toggle('primary73',+on===i);b.setAttribute('aria-pressed',String(+on===i))
  }
- controls77.querySelector('small').textContent=on?'分析模式 · 新运行使用 256 × 256 输出网格，切换时复用当前网格。额外计算边缘位置误差、5 个焦面与多档剂量组合，可选 4 组数值验证。切回教学模式即可停止附加计算。':'教学模式 · 先观察单焦面的图形与优化结果。随时可切换到分析模式，复用当前结果。'
+ controls77.querySelector('small').textContent=on?'分析模式 · 新运行按版图尺寸选择网格（256 nm 版图至少 256 × 256），切换时复用当前网格。额外计算边缘位置误差、5 个焦面与多档剂量组合，可选 4 组数值验证。切回教学模式即可停止附加计算。':'教学模式 · 先观察单焦面的图形与优化结果。随时可切换到分析模式，复用当前结果。'
  analyze77()
 }
 controls77.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{level77(i===1);if(i&&latest77)research77.scrollIntoView({block:'start'})})
@@ -8648,7 +8805,7 @@ ctl88('demo').onclick=()=>{
 }
 ctl88('undoDemo').onclick=()=>{if(saved88){apply88(saved88);saved88=null;ctl88('undoDemo').disabled=true;ctl88('msg').textContent='已恢复示例前设置，请重新运行。'}}
 function config73(){
- return {plan:read88(),rects:board73.get(),source:light73.get(),facets:mirror77.get(),analysis:researchMode77,pupil:light73.settings(),options:opts73.map(e=>e.type==='checkbox'?e.checked:e.value)}
+ return {size114:board73.size114(),head114:by72('head114').value,plan:read88(),rects:board73.get(),source:light73.get(),facets:mirror77.get(),analysis:researchMode77,pupil:light73.settings(),options:opts73.map(e=>e.type==='checkbox'?e.checked:e.value)}
 }
 function validate73(v){
  if(!v)return
@@ -8656,14 +8813,16 @@ function validate73(v){
  if(v.facets&&(typeof v.facets.enabled!=='boolean'||!v.facets.settings||Object.entries(v.facets.settings).some(([k,a])=>!/^\d+$/.test(k)||+k>415||!Array.isArray(a)||a.length!==4||typeof a[3]!=='boolean'||!a.slice(0,3).every(Number.isFinite)||Math.abs(a[0])>8||Math.abs(a[1])>8||a[2]<0||a[2]>100)))throw Error('请检查分面镜设置。')
  if(v.pupil&&(!['grid','nx'].includes(v.pupil.type)||typeof v.pupil.restricted!=='boolean'||v.pupil.type==='nx'&&(!Array.isArray(v.source)||v.source.some(p=>Math.hypot(p[0],p[1])<.2||Math.hypot(p[0],p[1])>.9))))throw Error('请检查照明瞳范围。')
  validate88(v.plan)
- if(!ok(v.rects,4,512,(x,y,w,h)=>w>0&&h>0&&Math.abs(x)+w/2<=128&&Math.abs(y)+h/2<=128)||!ok(v.source,3,253,(x,y,w)=>Math.hypot(x,y)<=1+1e-12&&w>0)||!Array.isArray(v.options)||v.options.length!==7||!opts73.every((e,i)=>{let a=e.cloneNode();a.value=v.options[i];return i===5?typeof v.options[i]==='boolean':typeof v.options[i]==='string'&&a.value&&a.validity.valid}))throw Error('请检查自绘版图、光源或优化参数。')
+ const side=v.size114??256
+ if(![256,512,768,1024].includes(side)||!['classic','wide','off'].includes(v.head114??'classic'))throw Error('请检查版图尺寸或锤头搜索选项。')
+ if(!ok(v.rects,4,512,(x,y,w,h)=>w>0&&h>0&&Math.abs(x)+w/2<=side/2&&Math.abs(y)+h/2<=side/2)||!ok(v.source,3,253,(x,y,w)=>Math.hypot(x,y)<=1+1e-12&&w>0)||!Array.isArray(v.options)||v.options.length!==7||!opts73.every((e,i)=>{let a=e.cloneNode();a.value=v.options[i];return i===5?typeof v.options[i]==='boolean':typeof v.options[i]==='string'&&a.value&&a.validity.valid}))throw Error('请检查自绘版图、光源或优化参数。')
 }
 function restore73(v){
  set88(v?.plan);if(!v)return
- board73.set(v.rects);light73.restore(v.pupil);light73.set(v.source);mirror77.set(v.facets);level77(v.analysis===true);opts73.forEach((e,i)=>i===5?e.checked=v.options[i]:e.value=v.options[i]);invalidate73()
+ by72('head114').value=v.head114??'classic';board73.load114(v.rects,v.size114??256);light73.restore(v.pupil);light73.set(v.source);mirror77.set(v.facets);level77(v.analysis===true);opts73.forEach((e,i)=>i===5?e.checked=v.options[i]:e.value=v.options[i]);invalidate73()
 }
 form.addEventListener('input',invalidate73)
-id73('opts').oninput=invalidate73
+id73('opts').oninput=invalidate73;by72('head114').onchange=invalidate73
 id73('stop').onclick=()=>{if(worker73){invalidate73();st73.textContent='已停止。'}}
 id73('back').onclick=()=>tools72.scrollIntoView({block:'center'})
 bar72.append(btn72('自绘版图 · SMO / OPC / SRAF ↓',()=>id73('custom').scrollIntoView()))
@@ -8695,9 +8854,10 @@ function compare87(view){
  by72('new87').textContent=opt?.ok?'看联合最优点':'看最接近的组合（未达标）'
 }
 
-function draw75(g,list,fill){
+function draw75(g,list,fill,width114=256){
+ const mid=g.canvas.width/2, px114=g.canvas.width/width114
  for(const [x,y,w,h,t] of list){
- const X=384+x*3,Y=384-y*3,a=w*1.5,b=h*1.5
+ const X=mid+x*px114,Y=mid-y*px114,a=w*px114/2,b=h*px114/2
  g.beginPath()
  if(t==='ellipse')g.ellipse(X,Y,a,b,0,0,Math.PI*2)
  else if(t==='triangle'){g.moveTo(X,Y-b);g.lineTo(X+a,Y+b);g.lineTo(X-a,Y+b);g.closePath()}
@@ -8707,6 +8867,7 @@ function draw75(g,list,fill){
 }
 
 function result75(root,r,input){
+  const width114=Number(input?.opts?.size114 ?? 256)
   const shadow=root.shadowRoot || (root.host && root.nodeType===11 ? root : root.attachShadow({mode:'open'}))
   const {N,D,theta,before,after,rs,weights,history}=r
   const {source,rects,c={},opts={}}=input
@@ -8746,7 +8907,7 @@ function result75(root,r,input){
   <p id="change"></p><details><summary>逐极点权重变化</summary><table><thead><tr><th>(σx, σy)</th><th>优化前</th><th>优化后</th><th>Δ 百分点</th></tr></thead><tbody></tbody></table></details></section>
   <section><h3>掩模开口叠图</h3><div id="mask"></div><div class="key"></div><p id="geometry"></p></section>
   <section class="wide"><h3>晶圆显影偏差</h3><div class="pair wafer" id="maps"></div><div class="key"></div>
-  <p>白色虚线是图纸要求的边界。虚线外本应保留的胶被洗掉，叫多洗。虚线内本应洗掉的胶仍留下，叫少洗。错印面积按计算网格统计，图像经插值平滑显示。掩模与晶圆均为 ±128 nm，右为 +X，上为 +Y。点击下方按钮放大。</p></section>
+  <p>白色虚线是图纸要求的边界。虚线外本应保留的胶被洗掉，叫多洗。虚线内本应洗掉的胶仍留下，叫少洗。错印面积按计算网格统计，图像经插值平滑显示。掩模与晶圆均为 ±${width114/2} nm，右为 +X，上为 +Y。点击下方按钮放大。</p></section>
   <section class="wide"><h3>平滑损失趋势</h3><div id="trend"></div><p id="params"></p></section>
   </div></main>`
   const $=s=>shadow.querySelector(s)
@@ -8771,7 +8932,7 @@ function result75(root,r,input){
   }
   const top=order[0]
   $('#change').textContent=Math.abs(delta[top])>1e-10?'变化最大 '+xy(top)+'，'+pct(initial[top])+' → '+pct(weights[top])+'（'+signed(delta[top])+' 个百分点）。':'极点权重保持不变。'
-  const size=768,mid=size/2, bg='#0a2032'
+  const size=768,mid=size/2,px114=size/width114, bg='#0a2032'
   function panel(id,label,map=false){
     const fig=add($(id),'figure'),canvas=add(fig,'canvas')
     canvas.width=canvas.height=size
@@ -8807,7 +8968,7 @@ function result75(root,r,input){
     const canvas=document.createElement('canvas')
     canvas.width=canvas.height=size
     const g=canvas.getContext('2d')
-    g.translate(mid,mid);g.scale(3,-3)
+    g.translate(mid,mid);g.scale(px114,-px114)
     for(const [x,y,w,h,type] of shapes){
       g.beginPath()
       if(type==='ellipse')g.ellipse(x,y,w/2,h/2,0,0,2*Math.PI)
@@ -8830,7 +8991,7 @@ function result75(root,r,input){
   }
   legend('#mask + .key',[[1,'仅优化前'],[2,'仅优化后'],[3,'重合']])
   legend('#maps + .key',[[4,'多洗'],[5,'少洗'],[6,'正确显影'],[0,'正确保留']])
-  const coords=Array.from({length:size},(_,i)=>N/2+(i+.5-mid)*N/(3*D))
+  const coords=Array.from({length:size},(_,i)=>N/2+(i+.5-mid)*N/(px114*D))
   for(const [label,data] of [['掩模叠图',null],['优化前',before],['优化后',after]]){
     const g=panel(data?'#maps':'#mask',label,true)
     const im=g.createImageData(size,size), counts=[0,0,0,0,0,0,0]
@@ -8851,7 +9012,7 @@ function result75(root,r,input){
       }
     }
     g.putImageData(im,0,0)
-    const area=k=>fmt(counts[k]/9,1)
+    const area=k=>fmt(counts[k]/(px114**2),1)
     if(data){const score=data===before?first:last;g.canvas.nextElementSibling.textContent=label+' · 多洗 '+fmt(score.over,1)+' / 少洗 '+fmt(score.under,1)+' nm²'}
     else $('#geometry').textContent='图元 '+rects.length+' → '+rs.length+' 个，开口新增 '+area(2)+' nm²，移除 '+area(1)+' nm²。'
     if(typeof window.zoom73==='function')window.zoom73(g.canvas)
@@ -8911,9 +9072,9 @@ function view88(root,r,input){
       <div>初筛 ${tested} 次　·　全光源复核时超上限 ${blocked} 次${blocked?'（最高 '+pct(r.sraf.maxRejected)+'）':''}　·　保留 ${bars.length} 条</div>
     </section>`
   const section=shadow.querySelector('section')
-  // Match the 256 nm field in try87, expanding if a feature is farther out.
+  // Match the layout field, expanding if a feature is farther out.
   const half=[...input.rects,...rs].reduce((m,[x,y,w,h])=>
-    Math.max(m,Math.abs(x)+w/2+4,Math.abs(y)+h/2+4),Math.min(128,D/2))
+    Math.max(m,Math.abs(x)+w/2+4,Math.abs(y)+h/2+4),Math.min(Number(input?.opts?.size114 ?? 256)/2,D/2))
   const n=768, scale=n/(2*half)
   function shapes(g,list,color,fill){
     g.fillStyle=g.strokeStyle=color
@@ -8997,6 +9158,7 @@ function view88(root,r,input){
 }
 
 function render73(r,input){
+ const width114=Number(input?.opts?.size114 ?? 256)
  let {N,D,before,after,theta,rs,history,weights,final}=r
  const points=input.source.map(([x,y],i)=>[x,y,weights[i]]).filter(p=>p[2]>0)
  const start=history[0],f=v=>v.toFixed(4)
@@ -9013,11 +9175,11 @@ function render73(r,input){
  const cell=document.createElement('figure'),canvas=document.createElement('canvas'),n=768
  canvas.width=canvas.height=n;const g=canvas.getContext('2d')
  g.fillStyle='#081e2a';g.fillRect(0,0,n,n);g.fillStyle='#67dfcb'
- if(data===rs){draw75(g,rs,true);g.fillStyle='#ffd065';draw75(g,r.corrections.flatMap(v=>v.added),true)}
+ if(data===rs){draw75(g,rs,true,width114);g.fillStyle='#ffd065';draw75(g,r.corrections.flatMap(v=>v.added),true,width114)}
  else{
  const im=g.createImageData(n,n),a=im.data
  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
- let x=N/2+(i+.5-384)/3*N/D,y=N/2-(j+.5-384)/3*N/D,k=Math.floor(x)+N*Math.floor(y),u=x%1,v=y%1
+ let x=N/2+(i+.5-n/2)*width114/n*N/D,y=N/2-(j+.5-n/2)*width114/n*N/D,k=Math.floor(x)+N*Math.floor(y),u=x%1,v=y%1
  const I=(1-v)*((1-u)*data[k]+u*data[k+1])+v*((1-u)*data[k+N]+u*data[k+N+1])
  const t=label.includes('剂量')?Math.min(1,Math.sqrt(Math.max(0,I/(2*theta)))):+(I>=theta),b=(i+n*j)*4
  a[b]=8+112*t;a[b+1]=30+199*t;a[b+2]=42+169*t;a[b+3]=255
@@ -9025,15 +9187,15 @@ function render73(r,input){
  g.putImageData(im,0,0)
  }
  g.strokeStyle='#ffba55';g.lineWidth=2;g.setLineDash([9,6])
- draw75(g,input.rects,false)
+ draw75(g,input.rects,false,width114)
  cell.append(label,canvas);maps.append(cell)
  window.zoom73(canvas)
  }
  id73('report').textContent=((['source','both'].includes(input.mode)||input.opts.plan?.light&&input.mode==='selected')?'参与优化 '+weights.length+' 个方向，新增点亮 '+weights.filter((w,i)=>w>1e-9&&input.source[i][2]===0).length+' 个。':'')+(r.sraf?'':'橙色虚线标出原始形状。青色为开口，剂量图亮度按平方根映射。')
  const corr=r.corrections.at(-1)
- if(corr)id73('report').textContent+=' 补块搜索评估 '+corr.calls+' 次，最终保留 '+corr.added.length+(r.sraf?' 个主图形角点补块。名义错印面积 ':' 个金色补块。名义错印面积 ')+corr.before.error.toFixed(2)+' → '+corr.after.error.toFixed(2)+' nm²。'
+ if(corr)id73('report').textContent+=' 可用线端 '+corr.eligible+' 个，锤头试算 '+corr.tested+' 次，初选 '+corr.proposed+' 个，复核保留 '+corr.heads+' 个。'+' 补块搜索评估 '+corr.calls+' 次，最终保留 '+corr.added.length+(r.sraf?' 个主图形补块（含锤头）。名义错印面积 ':' 个金色补块。名义错印面积 ')+corr.before.error.toFixed(2)+' → '+corr.after.error.toFixed(2)+' nm²。'
  if((input.opts.robust||r.sraf)&&input.mode!=='preview')id73('report').textContent+=' 九工况最坏错印面积 '+start.worstError.toFixed(2)+' → '+final.worstError.toFixed(2)+' nm²。'
- const pane=document.createElement('div');by72('results75').replaceChildren(pane);result75(pane,r,input);latest77={r,input};analyze77()
+ const pane=document.createElement('div');by72('results75').replaceChildren(pane);result75(pane,r,input);latest77={r,input};enableHand114(r,input);analyze77()
  st73.scrollIntoView({block:'start',behavior:'smooth'})
  buttons73.forEach(b=>b.disabled=false)
  id73('use').onclick=()=>light73.set(points)
@@ -9056,7 +9218,9 @@ for(const b of id73('custom').querySelectorAll('[data-run]'))b.onclick=()=>{
  if((plan?.edge||['both','opc'].includes(mode))&&rects.some(r=>Math.min(r[2],r[3])<min))throw Error('最小矩形边不能超过原图的最窄边。')
  invalidate73()
  const throughput=c.effects.illumination&&c.effects.facets?mirror77.apply(source):1;c.E*=throughput
- const input={c,rects,source,mode,grid77:(plan||researchMode77)?256:0,throughput,facets:state.facets,opts:{...extra,pupil:c.effects.illumination?state.pupil:{type:'axis'},rounds,steps,step,budget,min,radius:c.effects.illumination?radius:0,split:!!split}}
+ const width114=Number(board73.size114?.() ?? state.size114 ?? extra.size114 ?? 256)
+ if(![256,512,768,1024].includes(width114))throw Error("版图边长无效")
+ const input={c,rects,source,mode,domain77:1.5*width114,grid77:(plan||researchMode77)?width114:0,throughput,facets:state.facets,opts:{...extra,head114:state.head114,size114:width114,pupil:c.effects.illumination?state.pupil:{type:'axis'},rounds,steps,step,budget,min,radius:c.effects.illumination?radius:0,split:!!split}}
  st73.textContent='正在计算 '+source.length+' 个方向 × '+c.fields.filter(f=>f.w).length+' 个有效场…'
  const code=[compute73].map(fn=>fn.toString()).join('\n')+'\nonmessage=e=>{try{postMessage({result:compute73(e.data)})}catch(x){postMessage({error:x.message})}}'
  const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'})),w=worker73=new Worker(url);URL.revokeObjectURL(url)
@@ -11096,7 +11260,15 @@ function prepare91(env,job){
  function sample(t,x,y,f){
 
  const u=Math.max(0,Math.min(N,(t-o.wait)*N/T)),i=Math.min(N-1,Math.floor(u))
- const get=k=>series[i][k]+(series[i+1][k]-series[i][k])*(u-i),v=raw(t,x,y,true)
+ const get=k=>{
+ const x=u-i,a=series[i][k],b=series[i+1][k]
+ if(!o.response104||k==='dose')return a+(b-a)*x
+ // Quintic Hermite on equal scan intervals. The optional settle point has the first command.
+ const v0=i?(b-series[i-1][k])/2:(b-a)/(1+o.wait*N/T)
+ const v1=i+1<N?(series[i+2][k]-a)/2:b-a
+ const d=b-a-v0,w=v1-v0
+ return a+x*(v0+x*x*(10*d-4*w+x*(-15*d+7*w+x*(6*d-3*w))))
+ },v=raw(t,x,y,true)
  if(f?.g94&&o.comp!=='off'&&+o.scheme>=3){
  const q=series[i].q94,b=series[i+1].q94
  for(let l=1;l<64;l++){const row=f.g94[l];let z=0;for(let k=0;k<row.length;k++)z+=row[k]*(q[k]+(b[k]-q[k])*(u-i));f.a[l]+=z}
@@ -11508,7 +11680,7 @@ function local91(env,job){
   const A=region?.[4]??o.widthMap,B=region?.[5]??160
   layout=goal=[o.ori==='V'?[0,0,A,B]:[0,0,B,A]]
  }
- const r=compute73({c,rects:layout,source:src,mode:'preview',opts:{radius},grid77:o.fine})
+ const r=compute73({c,rects:layout,source:src,mode:'preview',opts:{radius,size114:o.layout114,pupil:o.pupil114},grid77:o.fine*o.layout114/256,domain77:1.5*o.layout114})
  const m=metrics90(r,goal,o.ori)
  return {...job,...m,dose:c.E,dx,dy,focus,nceMA,nceMSD,focusMSD,blur:Math.sqrt(Math.max(0,ms-dx*dx-dy*dy)),time:start+t0}
 }
@@ -11885,13 +12057,13 @@ function rig104(rows){
  ctx.fillText(b.toFixed(3)+unit,788,y+53)
  ctx.fillText('微−宏 '+row[8+i].toFixed(4)+unit,176,y+96)
  const f=row[18+i],dx=120*f/F
- ctx.fillStyle='#ffb189';ctx.fillText('平衡台受力 '+f.toFixed(2)+(rot?' N·m':' N'),575,y+96)
+ ctx.fillStyle='#ffb189';ctx.fillText((fixed?'固定支承受力 ':'平衡台受力 ')+f.toFixed(2)+(rot?' N·m':' N'),575,y+96)
  if(Math.abs(dx)>1)for(let j=0;j<2;j++){
  const Y=y+45-j*36,d=j?-dx:dx,A=490+d
  ctx.strokeStyle='#ff835a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(490,Y);ctx.lineTo(A,Y);ctx.lineTo(A-8*Math.sign(d),Y-6);ctx.moveTo(A,Y);ctx.lineTo(A-8*Math.sign(d),Y+6);ctx.stroke()
  }
  }
- ctx.fillStyle='#bdd9ec';ctx.fillText('白线 指令　青色 宏台　黄色 微台　蓝色 反力平衡台　橙色 作用力与反作用力　　+'+axes106[iAxis]+' →',30,390)
+ ctx.fillStyle='#bdd9ec';ctx.fillText('白线 指令　青色 宏台　黄色 微台　蓝色 '+(fixed?'固定支承':'平衡台')+'　橙色 作用力与反作用力　　+'+axes106[iAxis]+' →',30,390)
  }
 }
 let trial105=''
@@ -11927,7 +12099,7 @@ function display104(result,title){
  q93('summary104').textContent=units(q93('summary104').textContent)
  const panels=[['WS · 晶圆台 / mm',[1,2,3],['指令','宏台','微台']],['RS · 掩模台 / mm',[4,5,6],['指令','宏台','微台']],['平衡台位移 / μm',[7,17],['WS','RS']],['微台相对宏台 / μm',[8,9],['WS','RS']],['平衡台反力 / N',[18,19],['WS','RS']],['跟踪与同步误差 / nm',[10,11,12],['WS','RS / M','RS / M − WS']],['宏台电机力 / N',[13,15],['WS','RS']],['微台电机力 / N',[14,16],['WS','RS']]]
  for(const p of panels){p[0]=units(p[0]).replace('平衡台反力',fixed?'固定支承反力':'平衡台反力');if(rot)p[0]=p[0].replace('电机力','电机扭矩')}
- panels[5][2]=['WS','RS / κ','RS / κ − WS']
+ panels[5][2]=['WS','RS / κ','RS / κ − WS'];if(fixed)panels.splice(2,1)
  const colors=['#217782','#cc6036','#493ab8']
  const area=q93('curves104')
  area.innerHTML=panels.map(([label,keys,names])=>'<div style="min-width:0;background:#f4f8fa;border-radius:10px;padding:8px"><b>'+label+'</b><br>'+names.map((name,j)=>'<span style="color:'+colors[j]+'">'+name+'</span>').join('　')+'<canvas style="display:block;width:100%;height:auto;cursor:crosshair" width="920" height="310"></canvas><output></output></div>').join('')
@@ -12239,15 +12411,15 @@ g('start').onclick=()=>{if(task98){notice98('请等待处理完成或取消后�
  if(o.extent!=='custom')o.customShots=''
  if(o.route==='exact'&&['custom','shift'].includes(o.extent))throw Error('新布局没有离线预求解，请用动态规划或最近邻。')
  const c=columns[0],dims=centers(o)
- let src,rects,target,radius=0
+ let src,rects,target,radius=0;o.layout114=256
  if(o.pattern==='line')src=[-1,1].map(i=>o.ori==='V'?[i*2/3,0,.5]:[0,i*2/3,.5])
  else if(o.pattern==='opt'){
  if(!latest77)throw Error('请先在 12 B 运行一次，再使用校正结果。')
  const {r,input}=latest77
- rects=r.rs;target=input.rects;radius=input.opts.radius;src=input.source.map(([x,y],i)=>[x,y,r.weights[i]]).filter(v=>v[2]>0)
+ o.layout114=input.opts.size114??256;o.pupil114=input.opts.pupil;rects=r.rs;target=input.rects;radius=input.opts.radius;src=input.source.map(([x,y],i)=>[x,y,r.weights[i]]).filter(v=>v[2]>0)
  for(const a of columns)a.E*=input.throughput
  }else{
- const state=config73();src=state.source;rects=target=state.rects;radius=+state.options[6]
+ const state=config73();o.layout114=state.size114;o.pupil114=state.pupil;src=state.source;rects=target=state.rects;radius=+state.options[6]
  if(fx78.get().facets&&fx78.get().illumination){const t=mirror77.apply(src);for(const a of columns)a.E*=t}
  }
  if(!fx78.get().illumination){src=[[0,0,1]];radius=0}
@@ -12312,7 +12484,7 @@ g('start').onclick=()=>{if(task98){notice98('请等待处理完成或取消后�
  if(!total)throw Error('晶圆内没有采样点。')
  const code=[compute73,metrics90,blade92,scatter100,height93,optics94,choose94,prepare91,local91,solve90].map(f=>f.toString()).join('\n')+'\nlet env;onmessage=e=>{try{if(e.data.env){env=e.data.env;env.cache=new Map()}else postMessage({r:solve90(env,e.data)})}catch(x){postMessage({error:x.message})}}'
  const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
- const count=Math.min(total,o.response104?2:4,o.model.pts?Math.max(1,Math.floor(96000000/o.model.pts.byteLength)):4,o.fine===512||src.length>20?2:4,navigator.hardwareConcurrency||2)
+ const count=Math.min(total,o.fine*o.layout114/256>=1024?1:4,o.response104?2:4,o.model.pts?Math.max(1,Math.floor(96000000/o.model.pts.byteLength)):4,o.fine===512||src.length>20?2:4,navigator.hardwareConcurrency||2)
  g('start').disabled=true;g('cancel').disabled=false;running=true
  function dispatch(){
  if(!inflight&&next<total)group=jobs[next].id
