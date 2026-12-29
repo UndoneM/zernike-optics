@@ -3167,7 +3167,7 @@ w.oninput=p.oninput=draw;draw()
 <p>① 沿主图形外沿和线端尝试单条或成对的矩形，检查间隙与边界。曲线按外接框避让。每轮最多选入一组，也会试着移除或替换旧条。若没有合适的方案，就保留原样。</p>
 <p>② 对每个入射方向，主图和辅助条的光先按相位叠加，再计算强度。不同方向的强度按照明权重相加。搜索中若有效方向很多，先用代表方向估算变化，再用全部方向复核排名靠前的候选。只有平滑损失下降、标称和最坏工况的错印面积都不增加，且辅助区峰值符合上限，才接受。错印面积包括多印和漏印。</p>
 <p>③ 只运行勾选的步骤，顺序固定。先试辅助条，再调照明权重，最后移动主图边缘。每次接受调整前复查辅助区，下一轮从更新后的掩模和照明继续。辅助区按条的外接框向外扩一个网格，离散峰值不能排除网格间的误印。可能漏掉更好的组合，也未计算真实胶层残留或刻蚀结果。</p>
-<p>比较七种组合时，都从本框运行。示例用相同的 256 × 256 网格和照明网格上的双极点，保留下方的跨工况选项。自选光源若不在网格上，优化照明时初值会吸附到最近的瞳点。细笔画转成许多小矩形后，OPC 移动单个矩形可能破坏笔画，建议先单试辅助条，再核对显影轮廓。</p>
+<p>比较七种组合时，都从本框运行。示例用相同的 256 × 256 网格和照明网格上的双极点，保留下方的跨工况选项。自选光源若不在网格上，优化照明时初值会吸附到最近的瞳点。画笔、文字和图片存入位图层，不占 512 个矢量名额。可直接曝光或只优化照明。混合图案先按较细栅格合并再计算频谱；绘图像素不等于光学分辨率。OPC 自动移边和 SRAF 搜索仍适用于纯矢量版图。</p>
 <a href="#refs88">查看辅助图形与联合优化论文</a></details></div><div class="config85"><div class="title85">共用参数 · OPC 与工况</div><div id="opts78" style="background:#f1f7f5;border-radius:14px;padding:12px">
 <b>校正方法 · 先移边，再试角点和线端</b>
 <div class="tools73"><label><input id="serif78" type="checkbox" checked>角点与线端补偿</label><label>线端锤头<select id="head114"><option value="classic">常规搜索</option><option value="wide">扩展搜索 · 宽厚独立</option><option value="off">关闭 · 只试角点</option></select></label><label>起始边长 nm <input id="size78" type="number" min="1" max="50" step=".5" value="8"></label><label>额外试算次数 <input id="budget78" type="number" min="2" max="300" value="56"></label></div>
@@ -3186,7 +3186,7 @@ w.oninput=p.oninput=draw;draw()
 <label><input type="checkbox"> 允许把矩形的边分段调整</label>
 <label>单元半径 σ <input type="number" value="0" min="0" max="0.1" step="0.01"></label></div>
 </div><div class="tools73 run85"><button id="stop73">停止</button><button id="use73" disabled>采用优化光源</button><button id="save73" disabled>下载校正结果</button><button id="back73">返回曝光配置 ↑</button></div>
-<div role="status" id="status73">每次运行都从画板原图和当前照明开始。优化时只改变试算用的照明或掩模，始终用原始目标作比较。要把优化后的照明用于下一次试算，请点「采用优化光源」。</div>
+<button type="button" id="preview116" hidden>仅曝光位图与矢量</button><div role="status" id="status73">每次运行都从画板原图和当前照明开始。优化时只改变试算用的照明或掩模，始终用原始目标作比较。要把优化后的照明用于下一次试算，请点「采用优化光源」。</div>
 <div id="hand114" hidden style="border:1px solid #8cbeb3;border-radius:10px;padding:12px;margin:10px 0"><button type="button" id="edit114">编辑校正掩模 · 从本轮结果复制</button>
  <span>保留原图和优化结果。重复制会重置下方画板，手改后可另存版图 JSON。</span>
  <div id="handPanel114" hidden><p>例如在竖线两端各画一个横向矩形，试做锤头。关闭编辑窗后，点下方黄色按钮。使用本轮优化后的照明、焦面、剂量和同一网格，只算名义工况。橙色虚线始终是原始目标，手改不会重新优化或检查多工况与辅助条安全性。改动上游设置前请先保存。</p>
@@ -5541,7 +5541,7 @@ function validate72(d){if(d?.inputs&&d.inputs.points80===undefined&&Array.isArra
 file72.onchange=async()=>{
  const file=file72.files[0];file72.value='';if(!file)return
  try{
- if(file.size>1000000)throw Error('文件超过 1 MB。')
+ if(file.size>8000000)throw Error('文件超过 8 MB。')
  const d=JSON.parse(await file.text());validate72(d)
  const prev=frozen72,old=[...inputs72(),...rough72()].map(e=>[e,e.value])
  try{
@@ -6035,7 +6035,7 @@ function cad73(root, api) {
 <label>画布高度 <select id="size90"><option value="">自适应</option><option>360px</option><option>540px</option><option>720px</option><option>960px</option></select></label></nav>
 <div id="frame90"><small>nm</small><canvas id="rx90"></canvas><canvas id="ry90"></canvas></div>
 <div id="note90">滚轮以指针为中心缩放，中键拖动平移。修改即时生效，可撤消。<br>
-版图以晶圆侧中心为原点。增减边长保留图形的尺寸与坐标。图形宽高须为正，边界不可越界，最多 512 个形状。画布和视野仅改变显示。</div>
+版图以晶圆侧中心为原点。增减边长保留图形的尺寸与坐标。图形宽高须为正，边界不可越界，最多 512 个矢量形状，超出后继续画的图形写入独立二值位图层，最大 4096 × 4096 像素。画布和视野仅改变显示。</div>
 </div><aside></aside></dialog>
 
     <section>
@@ -6056,6 +6056,7 @@ function cad73(root, api) {
         <label>栅格 <select id="pitch">${[.25,.5,1,2,4,8].map(n=>'<option '+(n===2?'selected':'')+' value="'+n+'">'+n+' nm</option>').join('')}</select></label>
         <label>笔径 nm <input id="diam" type="number" min=".25" max="256" step="any" value="10"></label>
         <span id="physical"></span>
+        <span id="status116"></span><button type="button" id="clear116">清空位图层</button>
       </nav>
       <details>
         <summary>文字 / 图片转图形</summary>
@@ -6073,7 +6074,10 @@ function cad73(root, api) {
         <defs><pattern id="mesh" patternUnits="userSpaceOnUse"><path stroke="#30465e" stroke-width=".35" fill="none"/></pattern></defs>
         <rect id="wafer90" x="-128" y="-128" width="256" height="256" fill="#102239" stroke="#66a1c3" vector-effect="non-scaling-stroke"/><rect x="-128" y="-128" width="256" height="256" fill="url(#mesh)"/>
         <path id="axis90" d="M-128 0H128 M0 -128V128" stroke="#6b8ba8" stroke-width=".6"/>
-        <g transform="scale(1 -1)"><g id="union" fill="#54dfc3"></g><g id="selection"></g></g>
+        <foreignObject id="plane116" pointer-events="none" x="-128" y="-128" width="256" height="256">
+        <canvas xmlns="http://www.w3.org/1999/xhtml" id="ink116" width="1" height="1" style="display:block;width:100%;height:100%;background:transparent;image-rendering:pixelated"></canvas>
+      </foreignObject>
+      <g transform="scale(1 -1)"><g id="union" fill="#54dfc3"></g><g id="selection"></g></g>
       </svg>
       <footer><span>−128 … +128 nm · +Y ↑</span><output></output></footer>
       <nav><select id="pick" aria-label="选择形状"></select><button id="copy">复制</button><button id="del">删除</button><button id="undo">撤消</button><button id="clear">清除</button></nav>
@@ -6092,6 +6096,7 @@ function cad73(root, api) {
   let tool='draw';
   const name = r => r[4]==='triangle'?'三角形':r[4]==='ellipse'?(r[2]===r[3]?'圆':'椭圆'):'矩形';
   const history = [];
+  let raster=null;
   let data = sample, selected = -1, drawing = true, drag = null;
   const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
   const enabled = id => $(id).getAttribute('aria-pressed') === 'true';
@@ -6122,7 +6127,7 @@ function cad73(root, api) {
         marks+=`<circle cx="${x}" cy="${y}" r="2.6" fill="#ffdc85" stroke="#523b19" stroke-width=".6"/>`;
     }
     $('#selection').innerHTML=marks; scaleMarks90();
-    $('header span').textContent=rows.length+' / 512';
+    $('header span').textContent=rows.length+' / 512 矢量';
     fields.forEach((f,i)=>{f.disabled=!rows[index]; f.value=rows[index]?(Math.abs(rows[index][i])<1e-8?0:+rows[index][i].toFixed(7)):'';});
   }
   function refresh(){
@@ -6132,25 +6137,53 @@ function cad73(root, api) {
     for(const id of ['brush','erase','draw','ellipse','circle','triangle'])press('#'+id,drawing && tool===id); press('#edit',!drawing);
     $('#pick').innerHTML='<option value="-1">选形状</option>'+data.map((row,i)=>`<option value="${i}">${name(row)} ${i+1}</option>`).join('');
     $('#pick').value=selected;
-    $('#copy').disabled=selected<0 || data.length>=512;
+    $('#copy').disabled=selected<0;
     $('#del').disabled=$('form button').disabled=selected<0;
     $('#undo').disabled=!history.length;
-    $('#clear').disabled=!data.length;
+    $('#clear').disabled=!data.length&&!raster;
+    $('#clear116').disabled=!raster;
+    $('#status116').textContent=raster?'位图 '+raster.n+'² · '+raster.pitch+' nm/像素':'位图层为空';
     $('#hint').textContent=drawing?'拖动绘制'+$('#'+tool).textContent+'，切换到编辑可移动、缩放。':'拖动图形可移动它，拖动角点可调整大小。图形重叠时，可从列表中选中要改的图形。';
-    if(free()) $('#hint').textContent='按栅格绘制，忽略几何吸附。橡皮会将擦到的图形按当前栅格重采样，可撤销。';
+    if(free()) $('#hint').textContent='画笔写入透明位图层。橡皮同时擦除两层，触及的矢量转为位图。合并时保留较细栅格，可撤销。';
     render();
   }
-  function commit(rows,index,save=true,nextSide=side114){
+  function commit(rows,index,save=true,nextSide=side114,nextRaster=raster){
+    if(rows.length>512&&nextSide===side114&&save){
+      const n=Math.max(resolution(),raster?.n||0),pitch=side114/n,bits=new Uint8Array(n*n)
+      const clamp116=x=>Math.max(0,Math.min(n,Math.ceil((x+half114)/pitch-.5)))
+      for(const [x,y,w,h,type] of rows.slice(512)){
+        const top=clamp116(-y-h/2),bottom=clamp116(-y+h/2)
+        for(let j=top;j<bottom;j++){
+          const v=(half114-(j+.5)*pitch-y)*2/h
+          const rad=w/2*(type==='ellipse'?Math.sqrt(Math.max(0,1-v*v)):type==='triangle'?(1-v)/2:1)
+          bits.fill(1,j*n+clamp116(x-rad),j*n+clamp116(x+rad))
+        }
+      }
+      const layer=pack116(bits,n)
+      if(layer){merge116(layer,false);$('#hint').textContent='新增图形已写入位图层，支持撤销和橡皮修改。'}
+      else{refresh();$('#hint').textContent='图形小于栅格，请减小栅格间距。'}
+      return
+    }
     if(rows.length>512){refresh();$("#hint").textContent=overflow;return;}
     const resized=nextSide!==side114;
-    const changed=resized || JSON.stringify(rows)!==JSON.stringify(data);
+    const paintChanged=nextRaster!==raster;
+    const changed=resized || paintChanged || JSON.stringify(rows)!==JSON.stringify(data);
     if(changed && save){
-      history.push([data,selected,side114]);
-      if(history.length>100) history.shift();
+      history.push([data,selected,side114,raster]);
+      // Snapshots share immutable packed planes across vector-only edits.
+      const seen=new Set();
+      let bytes=0;
+      for(let i=history.length-1;i>=0;i--){
+        const layer=history[i][3];
+        if(layer&&!seen.has(layer)){seen.add(layer);bytes+=layer.bytes.length;}
+        if(bytes>48*1024*1024||history.length-i>100){history.splice(0,i+1);break;}
+      }
     }
     data=rows; selected=index;
     $('#warn114').textContent='';
+    raster=nextRaster;
     if(resized) applySide114(nextSide);
+    if(paintChanged) draw116();
     refresh();
     if(changed) api.change();
   }
@@ -6164,16 +6197,17 @@ function cad73(root, api) {
   for(const button of ui.querySelectorAll('#tools button'))button.onclick=()=>{drawing=button.id!=='edit';if(drawing){tool=button.id;selected=-1;}refresh();};
 
   $('#pick').onchange=e=>{selected=+e.target.value;drawing=false;refresh();};
-  $('#clear').onclick=()=>commit([],-1);
+  $('#clear').onclick=()=>commit([],-1,true,side114,null);
+  $('#clear116').onclick=()=>commit(data,selected,true,side114,null);
   $('#demo').onchange=e=>{
     const rows=demos[e.target.selectedIndex-1];
     e.target.selectedIndex=0;
-    if(rows)commit(rows,-1);
+    if(rows)commit(rows,-1,true,side114,null);
   };
   $('#save114').onclick=()=>{
     const a=document.createElement('a');
     a.download='layout-'+side114+'nm.json';
-    a.href=URL.createObjectURL(new Blob([JSON.stringify({size114:side114,rects:data})],{type:'application/json'}));
+    a.href=URL.createObjectURL(new Blob([JSON.stringify({size114:side114,rects:data,raster116:getRaster116()})],{type:'application/json'}));
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   };
@@ -6185,8 +6219,8 @@ function cad73(root, api) {
     if(!src)return;
     try{
       const json=JSON.parse(await src.text());
-      load114(Array.isArray(json)?json:json?.rects,json?.size114??side114);
-      $('#hint').textContent='已导入 '+data.length+' 个形状，可撤销。';
+      load114(Array.isArray(json)?json:json?.rects,json?.size114??side114,json?.raster116);
+      $('#hint').textContent='已导入 '+data.length+' 个矢量图形'+(raster?'及位图层':'')+'，可撤销。';
     }catch(err){$('#hint').textContent=err instanceof RangeError?err.message:'无法读取版图 JSON。';}
   };
   $('#copy').onclick=()=>{
@@ -6199,7 +6233,7 @@ function cad73(root, api) {
     commit([...data,row],data.length);
   };
   $('#del').onclick=()=>commit(data.filter((_,i)=>i!==selected),-1);
-  $('#undo').onclick=()=>{if(history.length){const [rows,index,n]=history.pop();commit(rows,index,false,n);}};
+  $('#undo').onclick=()=>{if(history.length){const [rows,index,n,layer]=history.pop();commit(rows,index,false,n,layer);}};
   $('form').onsubmit=e=>{
     e.preventDefault();
     if(selected<0)return;
@@ -6238,7 +6272,7 @@ function cad73(root, api) {
     }
     let kind='draw', a=snap(x), b=snap(y);
     if(drawing){
-      if(data.length>=512){$('#hint').textContent='已达 512 个形状上限。';return;}
+      if(data.length>=512)$('#hint').textContent='新增图形将写入位图层。';
     }else{
       kind='move';
       if(data[selected]){
@@ -6337,29 +6371,88 @@ function cad73(root, api) {
     const k=widthCells();
     $('#physical').textContent=k?'实际笔径 '+k*Number($('#pitch').value)+' nm · '+k+' 格':'笔径须为 0.25 至 '+side114+' nm';
   }
-  // Scan top to bottom. Extend only runs with identical endpoints.
-  function strips(bits,n){
-    const rows=[], p=side114/n;
-    let prev=new Map();
-    for(let y=0;y<n;y++){
-      const next=new Map();
-      for(let x=0;x<n;){
-        if(!bits[y*n+x]){x++;continue;}
-        const start=x;
-        while(x<n && bits[y*n+x])x++;
-        const key=start*(n+1)+x;
-        let row=prev.get(key);
-        if(row){row[1]-=p/2;row[3]+=p;}
-        else{
-          row=[(start+x)*p/2-half114,half114-(y+.5)*p,(x-start)*p,p];
-          rows.push(row);
-          if(rows.length>512)return rows;
-        }
-        next.set(key,row);
-      }
-      prev=next;
+
+  // Row-major, top left first, bit zero first. 1 = aperture, 0 = transparent.
+  function getRaster116(){
+    if(!raster)return null;
+    const {n,pitch,bytes}=raster;
+    const parts=[];
+    for(let k=0;k<bytes.length;k+=24576)
+      parts.push(btoa(String.fromCharCode(...bytes.subarray(k,k+24576))));
+    return {n,pitch,data:parts.join('')};
+  }
+  function decode116(layer,side){
+    if(layer==null)return null;
+    const {n,pitch,data}=layer;
+    const len=n*n/8;
+    if(!Number.isInteger(n)||n<1||n>4096||![.25,.5,1,2,4,8].includes(pitch)||
+       n*pitch!==side||typeof data!=='string'||data.length!==4*Math.ceil(len/3))
+      throw new RangeError('位图层的分辨率、像素间距或数据长度与版图不符。');
+    let raw;
+    try{raw=atob(data);}catch{throw new RangeError('位图层 Base64 无效。');}
+    if(raw.length!==len)throw new RangeError('位图层数据长度不符。');
+    const bytes=new Uint8Array(len);
+    for(let k=0;k<len;k++)bytes[k]=raw.charCodeAt(k);
+    return bytes.some(Boolean)?{n,pitch,bytes}:null;
+  }
+  function setRaster116(layer){
+    commit(data,selected,true,side114,decode116(layer,side114));
+  }
+  function pack116(bits,n){
+    const bytes=new Uint8Array(n*n/8);
+    let any=0;
+    for(let i=0;i<bits.length;i++)if(bits[i]){
+      bytes[i>>3]|=1<<(i&7);any=1;
     }
-    return rows;
+    return any?{n,pitch:side114/n,bytes}:null;
+  }
+  function draw116(){
+    const canvas=$('#ink116'), n=raster?.n||1;
+    canvas.width=canvas.height=n;
+    if(!raster)return;
+    const ctx=canvas.getContext('2d'), stripe=Math.min(n,128);
+    const img=ctx.createImageData(n,stripe), rgba=img.data;
+    for(let y=0;y<n;y+=stripe){
+      const stop=n*Math.min(stripe,n-y);
+      for(let k=0;k<stop;k++){
+        const i=y*n+k,j=k*4;
+        rgba[j]=84;rgba[j+1]=223;rgba[j+2]=195;
+        rgba[j+3]=raster.bytes[i>>3]&(1<<(i&7))?255:0;
+      }
+      ctx.putImageData(img,0,y);
+    }
+  }
+  function resize116(side){
+    if(!raster)return null;
+    const {pitch,n:old,bytes:src}=raster,n=side/pitch,delta=(n-old)/2;
+    const bytes=new Uint8Array(n*n/8);
+    // Allowed sizes and pitches give an integral byte offset in each row.
+    for(let y=0;y<old;y++){
+      for(let x=0;x<old;x+=8){
+        const value=src[(y*old+x)>>3];
+        if(!value)continue;
+        const u=x+delta,v=y+delta;
+        if(u<0||u>=n||v<0||v>=n)
+          throw new RangeError('无法缩小到 '+side+' nm，位图超出 ±'+side/2+' nm，请先擦除越界部分。');
+        bytes[(v*n+u)>>3]=value;
+      }
+    }
+    return {n,pitch,bytes};
+  }
+  function expand116(layer,n){
+    if(!layer)return new Uint8Array(n*n/8);
+    if(layer.n===n)return layer.bytes.slice();
+    const scale=n/layer.n, out=new Uint8Array(n*n/8);
+    for(let y=0;y<layer.n;y++){
+      const base=y*scale*n;
+      for(let x=0;x<layer.n;x++){
+        const i=y*layer.n+x;
+        if(!(layer.bytes[i>>3]&(1<<(i&7))))continue;
+        for(let k=base+x*scale;k<base+(x+1)*scale;k++)out[k>>3]|=1<<(k&7);
+      }
+      for(let j=1;j<scale;j++)out.copyWithin((base+j*n)>>3,base>>3,(base+n)>>3);
+    }
+    return out;
   }
   function ink(x,y){
     const d=drag, p=side114/d.n, r=d.cells/2, offset=r%1;
@@ -6387,75 +6480,92 @@ function cad73(root, api) {
       }
     }
   }
-  const overflow='超过 512 个形状，未提交。请增大栅格间距或简化图案。';
-  function finishInk({bits,n}){
-    const erase=tool==='erase', p=side114/n, keep=[];
-    const out=erase?new Uint8Array(n*n):bits;
-    let touched=false;
-    for(const row of data){
-      const [x,y,w,h,type]=row;
-      const [l,b,r,t]=corners(row);
-      const bounds=[(half114+l)/p,(half114-t)/p,(half114+r)/p,(half114-b)/p];
-      if(!erase && (type || !bounds.every(Number.isInteger))){keep.push(row);continue;}
-      const [left,top,right,bottom]=bounds.map(z=>Math.ceil(z-.5));
-      if(!erase){
-        for(let j=top;j<bottom;j++)out.fill(1,j*n+left,j*n+right);
-        continue;
-      }
-      let hit=false;
-      const inside=(i,j)=>{
-        if(!type)return true;
-        const u=((i+.5)*p-half114-x)*2/w,v=(half114-(j+.5)*p-y)*2/h;
-        return type==='ellipse'?u*u+v*v<=1:2*Math.abs(u)<=1-v;
-      };
-      for(let j=top;j<bottom&&!hit;j++)
-        for(let i=left;i<right;i++)if(bits[j*n+i]&&inside(i,j)){hit=true;break;}
-      if(!hit){keep.push(row);continue;}
-      touched=true;
-      for(let j=top;j<bottom;j++)
-        for(let i=left;i<right;i++)if(!bits[j*n+i]&&inside(i,j))out[j*n+i]=1;
-    }
-    if(erase&&!touched){refresh();$('#hint').textContent='未擦到栅格中心，细小图形请减小栅格间距。';return;}
-    const rows=keep.concat(strips(out,n));
-    if(rows.length>512){refresh();$('#hint').textContent=overflow;return;}
-    commit(rows,-1);
-  }
 
+  const overflow='超过 512 个矢量形状，未提交。画笔、文字和图片可使用独立位图层。';
+  function finishInk({bits,n}){
+    const stroke=pack116(bits,n);
+    if(stroke)merge116(stroke,tool==='erase');else refresh();
+  }
+  function merge116(layer,erase){
+    const n=Math.max(layer.n,raster?.n||0),pitch=side114/n;
+    const out=expand116(raster,n), stamp=layer.n===n?layer.bytes:expand116(layer,n);
+    const keep=erase?[]:data;
+    if(erase){
+      // Compute one horizontal interval per row, preserving untouched vectors.
+      let first=n,last=-1;
+      for(let i=0;i<stamp.length;i++)if(stamp[i]){
+        const y=Math.floor(i*8/n);first=Math.min(first,y);last=y;
+      }
+      const col=x=>clamp(Math.ceil((x+half114)/pitch-.5),0,n);
+      for(const row of data){
+        const [cx,cy,w,h,type]=row;
+        const top=col(-cy-h/2),bottom=col(-cy+h/2);
+        function interval(y){
+          const v=(half114-(y+.5)*pitch-cy)*2/h;
+          const r=w/2*(type==='ellipse'?Math.sqrt(Math.max(0,1-v*v)):type==='triangle'?(1-v)/2:1);
+          return [y*n+col(cx-r),y*n+col(cx+r)];
+        }
+        let hit=false;
+        for(let y=Math.max(top,first);y<bottom&&y<=last&&!hit;y++){
+          const [l,r]=interval(y);
+          for(let i=l;i<r;i++)if(stamp[i>>3]&(1<<(i&7))){hit=true;break;}
+        }
+        if(!hit){keep.push(row);continue;}
+        for(let y=top;y<bottom;y++){
+          let [l,r]=interval(y);
+          while(l<r&&(l&7)){out[l>>3]|=1<<(l&7);l++;}
+          if(r-l>=8){out.fill(255,l>>3,r>>3);l=r&~7;}
+          while(l<r){out[l>>3]|=1<<(l&7);l++;}
+        }
+      }
+    }
+    let changed=keep.length!==data.length,any=0;
+    for(let i=0;i<out.length;i++){
+      const prev=out[i];
+      out[i]=erase?prev&~stamp[i]:prev|stamp[i];
+      any|=out[i];if(out[i]!==prev)changed=true;
+    }
+    if(!changed){
+      refresh();
+      $('#hint').textContent=erase?'未擦到开口，请检查栅格间距。':'位图已覆盖该区域。';
+      return;
+    }
+    commit(keep,-1,true,side114,any?{n,pitch,bytes:out}:null);
+  }
   const original=$('#original'), mask=$('#mask');
-  let candidate=[], reason='', request=0, sourceReady=false;
+  let candidate=null, reason='', request=0, sourceReady=false;
   function estimate(){
-    const count=candidate.length,total=count+data.length;
-    $('#replace').disabled=!count||count>512;
-    $('#append').disabled=!count||total>512;
-    $('#estimate').textContent=reason || (count>512?overflow:
-      count+' 个矩形，追加后 '+total+' / 512。'+(total>512?'追加超限，可替换或增大栅格间距。':''));
+    $('#replace').disabled=$('#append').disabled=!candidate;
+    $('#estimate').textContent=reason || (candidate?
+      candidate.n+' × '+candidate.n+' 像素，追加合并到位图层，替换会清空矢量。':'');
   }
   function convert(){
     const n=resolution(), p=side114/n, size=$('#extent').valueAsNumber;
     const level=+$('#threshold').value;
     $('#level').textContent=level;
     mask.width=mask.height=n;
-    candidate=[];
+    candidate=null;
     if(!sourceReady){estimate();return;}
     if(!(size>=p && size<=side114)){reason='最大边长须在 '+p+' 至 '+side114+' nm 之间。';estimate();return;}
     const ctx=mask.getContext('2d',{willReadFrequently:true});
     const scale=size/p/Math.max(original.width,original.height);
     const w=Math.max(1,Math.round(original.width*scale)),h=Math.max(1,Math.round(original.height*scale));
     const x=Math.floor((n-w)/2),y=Math.floor((n-h)/2);
-    ctx.fillStyle='white';ctx.fillRect(x,y,w,h);
+    
     ctx.imageSmoothingQuality='high';
     ctx.drawImage(original,x,y,w,h);
-    const img=ctx.getImageData(0,0,n,n), pixels=img.data,bits=new Uint8Array(n*n);
+    const img=ctx.getImageData(x,y,w,h), pixels=img.data,bits=new Uint8Array(n*n);
     const invert=$('#invert').checked;
     for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++){
-      const k=j*n+i,m=k*4;
-      const light=(299*pixels[m]+587*pixels[m+1]+114*pixels[m+2])/1000;
-      bits[k]=invert?light>=level:light<level;
+      const k=j*n+i,m=((j-y)*w+i-x)*4;
+      const alpha=pixels[m+3]/255;
+      const light=alpha*(299*pixels[m]+587*pixels[m+1]+114*pixels[m+2])/1000+255*(1-alpha);
+      bits[k]=alpha>0&&(invert?light>=level:light<level);pixels[m+3]=255;
       pixels[m]=pixels[m+1]=pixels[m+2]=bits[k]?0:255;
     }
-    ctx.putImageData(img,0,0);
-    candidate=strips(bits,n);
-    reason=candidate.length?'':'没有选中像素，请调整阈值、极性或栅格间距。';
+    ctx.putImageData(img,x,y);
+    candidate=pack116(bits,n);
+    reason=candidate?'':'没有选中像素，请调整阈值、极性或栅格间距。';
     estimate();
   }
   function resetSource(msg){
@@ -6498,8 +6608,8 @@ function cad73(root, api) {
   for(const id of ['#threshold','#invert','#extent'])$(id).oninput=convert;
   $('#pitch').onchange=()=>{physical();convert();refresh();};
   $('#diam').oninput=physical;
-  $('#append').onclick=()=>commit(data.concat(candidate),-1);
-  $('#replace').onclick=()=>commit(candidate,-1);
+  $('#append').onclick=()=>{if(candidate)merge116(candidate,false);};
+  $('#replace').onclick=()=>{if(candidate)commit([],-1,true,side114,candidate);};
 
 
   
@@ -6607,7 +6717,7 @@ function cad73(root, api) {
     $('output').textContent='';
     svg.setAttribute('aria-label','版图编辑区，横纵坐标均为正负'+half114+'纳米');
     const wafer=$('#wafer90');
-    for(const rect of [wafer,wafer.nextElementSibling]){
+    for(const rect of [wafer,wafer.nextElementSibling,$('#plane116')]){
       for(const attr of ['x','y'])rect.setAttribute(attr,-half114);
       for(const attr of ['width','height'])rect.setAttribute(attr,n);
     }
@@ -6629,13 +6739,14 @@ function cad73(root, api) {
     if(!arguments.length)return side114;
     checkSide114(n);
     if(n===side114)return n;
+    if(api.lock&&api.lock()!==n)throw new RangeError('手改掩模须与本轮目标的版图尺寸一致。');
     const bad=data.findIndex(row=>!valid(row,n/2));
     if(bad>=0){
       const msg='无法缩小到 '+n+' nm。形状 '+(bad+1)+' 超出 ±'+(n/2)+' nm，请先移动、缩小或删除该图形。';
       $('#warn114').textContent=msg;
       throw new RangeError(msg);
     }
-    commit(data,selected,true,n);
+    commit(data,selected,true,n,resize116(n));
     return side114;
   }
   $('#side114').onchange=e=>{
@@ -6648,14 +6759,14 @@ function cad73(root, api) {
   };
   grid();applySide114(side114);lettering();refresh();
   function set(rows){load114(rows,side114);}
-  function load114(rows,n){
+  function load114(rows,n,layer=null){
     checkSide114(n);
     if(api.lock&&api.lock()!==n)throw Error('手改掩模须与本轮目标的版图尺寸一致。');
     if(!Array.isArray(rows)||rows.length>512||![...rows].every(row=>valid(row,n/2)))
       throw new RangeError('最多 512 个形状，格式 [x,y,w,h] 可追加 ellipse 或 triangle，宽高须为正且边界在 ±'+(n/2)+' nm 内。');
-    commit(rows.map(row=>row.slice()),-1,true,n);$('#fit90').click();
+    commit(rows.map(row=>row.slice()),-1,true,n,decode116(layer,n));$('#fit90').click();
   }
-  return {get(){return data.map(row=>row.slice());},set,size114,load114};
+  return {get(){return data.map(row=>row.slice());},set,size114,load114,getRaster116,setRaster116};
 }
 
 function fly73(root, api) {
@@ -7464,17 +7575,77 @@ function serif78(rs, evaluate, opts = {}) {
     if(bytes+cost<=128*1024**2){if(!beam.tables)beam.tables=new Map();beam.tables.set(plane78,table);bytes+=cost}
     return table
   }
+    function layer116(layer){
+    if(!layer)return null
+    const {n,pitch,data}=layer,raw=atob(data)
+    if(n*pitch!==side114||raw.length!==n*n/8||n>4096)throw Error('位图尺寸与版图不匹配')
+    return {n,pitch,bytes:Uint8Array.from(raw,c=>c.charCodeAt(0))}
+  }
+  const target116=layer116(opts.raster116),photo116=opts.handMask114?layer116(opts.handRaster116):target116
+  function pixel116(layer,x,y){
+    if(!layer)return false
+    const i=Math.floor((half114+x)/layer.pitch),j=Math.floor((half114-y)/layer.pitch),k=j*layer.n+i
+    return i>=0&&j>=0&&i<layer.n&&j<layer.n&&!!(layer.bytes[k>>3]&(1<<(k&7)))
+  }
+  // Rasterize the union once. Accumulate exact run coverage into a padded power-of-two grid.
+  function spectrum116(rs,layer){
+    const n=Math.max(layer.n,side114),p=side114/n,scale=n/layer.n,bits=new Uint8Array(n*n)
+    for(let y=0;y<n;y++){
+      const src=Math.floor((n-y-1)/scale)*layer.n
+      for(let x=0;x<n;x++){
+        const i=src+Math.floor(x/scale)
+        if(layer.bytes[i>>3]&(1<<(i&7)))bits[y*n+x]=1
+      }
+    }
+    const col=x=>Math.max(0,Math.min(n,Math.ceil((x+half114)/p-.5)))
+    for(const [cx,cy,w,h,tag] of rs){
+      for(let j=col(cy-h/2),stop=col(cy+h/2);j<stop;j++){
+        const dy=((j+.5)*p-half114-cy)*2/h
+        const r=w*.5*(tag==='ellipse'?Math.sqrt(Math.max(0,1-dy*dy)):tag==='triangle'?(1-dy)/2:1)
+        bits.fill(1,j*n+col(cx-r),j*n+col(cx+r))
+      }
+    }
+    const K=Math.max(N,Math.min(2048,2**Math.ceil(Math.log2(D/p)))),pitch=D/K
+    const re=arr(K*K),im=arr(K*K),gain=p/pitch
+    function span(row,l,r,w){
+      const a=Math.floor(l),b=Math.floor(r),k=row*K
+      if(a===b){re[k+a]+=w*(r-l);return}
+      re[k+a]+=w*(1-l+a);re[k+b]+=w*(r-b)
+      for(let j=a+1;j<b;j++)re[k+j]+=w
+    }
+    for(let i=0;i<n;i++){
+      let v=K/2+(i-n/2)*gain,j=0
+      const at=k=>axis?bits[k*n+i]:bits[i*n+k]
+      while(j<n){
+        while(j<n&&!at(j))j++
+        const first=j
+        while(j<n&&at(j))j++
+        if(j===first)break
+        const l=K/2+(first-n/2)*gain+left/pitch,r=K/2+(j-n/2)*gain-right/pitch
+        if(r<=l)continue
+        for(let k=Math.floor(v);k<v+gain;k++)span(k,l,r,Math.min(k+1,v+gain)-Math.max(k,v))
+      }
+    }
+    transform(K)(re,im,1)
+    for(let i=-H;i<=H;i++)for(let j=-H;j<=H;j++){
+      const u=axis?j:i,v=axis?i:j,k=(v+K)%K*K+(u+K)%K,out=(j+N)%N*N+(i+N)%N
+      const phase=PI*(i+j)/K,g=sinc(i/K)*sinc(j/K)/(K*K)
+      C[out]=g*(re[k]*cos(phase)-im[k]*sin(phase))
+      S[out]=g*(re[k]*sin(phase)+im[k]*cos(phase))
+    }
+  }
+
   const filter=arr(L),q=arr(L),target=arr(L),inside=[]
   for(let k=0;k<L;k++){
     const x=k%N,y=Math.floor(k/N),u=Math.min(x,N-x),v=Math.min(y,N-y),b=2*PI*PI/(D*D),s=b*(u*u+v*v)
     filter[k]=(1+c.flare/100*((1-c.wing/100)*exp(-s*c.halo**2)+c.wing/100*exp(-s*c.halo2**2)-1)+c.oob/100*c.sens*(c.ghost/100*exp(-s*c.blur**2)+(k===0?1-c.ghost/100:0)))*exp(-s*c.diff**2-b*((u*c.jx)**2+(v*c.jy)**2))/L
     let X=(x-h)*D/N,Y=(y-h)*D/N
-    if(abs(X)<half114&&abs(Y)<half114){inside.push(k);target[k]=+contains75(rects,X,Y)}
+    if(abs(X)<half114&&abs(Y)<half114){inside.push(k);target[k]=+(pixel116(target116,X,Y)||contains75(rects,X,Y))}
   }
   const axis=c.axis==='y',left=c.height*Math.tan(c.alpha*PI/180)/c.mag,right=c.height*Math.tan(c.beta*PI/180)/c.mag
   const sinc=x=>abs(x)<1e-10?1:sin(PI*x)/(PI*x)
   function mask(rs){
-    C.fill(0);S.fill(0)
+    C.fill(0);S.fill(0);if(photo116){spectrum116(rs,photo116);return}
     const L=2*H+1
     const X=arr(L),Y=arr(L),P=arr(L),Q=arr(L)
     for(const [a,b,w,h] of shape75(rs,axis)){
@@ -7892,7 +8063,7 @@ function enableHand114(r,input){
   handBase114={r,input}
   by72('handPanel114').hidden=false
   if(!handEditor114)handEditor114=cad73(by72('handBoard114'),{change:stopHand114,lock:()=>handBase114.input.opts.size114})
-  handEditor114.load114(r.rs,input.opts.size114)
+  handEditor114.load114(r.rs,input.opts.size114,input.opts.raster116)
   const root=by72('handBoard114').firstElementChild.shadowRoot
   root.querySelector('#side114').disabled=true
   root.querySelector('#open90').click()
@@ -7903,7 +8074,7 @@ by72('handRun114').onclick=()=>{
  if(!handBase114)return
  stopHand114()
  const {r,input}=handBase114,mask114=handEditor114.get(),msg=by72('handInfo114')
- if(!mask114.length||handEditor114.size114()!==input.opts.size114){msg.textContent='请使用相同版图边长，至少保留一个图形。';return}
+ if((!mask114.length&&!handEditor114.getRaster116())||handEditor114.size114()!==input.opts.size114){msg.textContent='请使用相同版图边长，至少保留一个图形。';return}
  const src=input.source.map(([x,y],i)=>[x,y,r.weights[i]]).filter(p=>p[2]>0)
  const code=compute73.toString()+'\nonmessage=e=>{try{let r=compute73(e.data);postMessage({ok:r})}catch(err){postMessage({err:err.message})}}'
  const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'})),w=handWorker114=new Worker(url);URL.revokeObjectURL(url)
@@ -7926,11 +8097,11 @@ by72('handRun114').onclick=()=>{
     const t=title.includes('剂量')?Math.min(1,Math.sqrt(Math.max(0,z/2))):+(z>=1)
     img.data.set([8+112*t,30+199*t,42+169*t,255],4*(j*n+i))
    }
-   g.putImageData(img,0,0);g.strokeStyle='#ffca65';g.lineWidth=2;g.setLineDash([6,5]);draw75(g,input.rects,false,side)
+   g.putImageData(img,0,0);g.strokeStyle='#ffca65';g.lineWidth=2;g.setLineDash([6,5]);draw75(g,input.rects,false,side);paint116(g,input.opts.raster116,true)
    window.zoom73(c)
   }
  }
- w.postMessage({...input,mode:'preview',grid77:r.N,domain77:r.D,source:src,opts:{...input.opts,handMask114:mask114,plan:null,robust:false,serif:false}})
+ w.postMessage({...input,mode:'preview',grid77:r.N,domain77:r.D,source:src,opts:{...input.opts,handMask114:mask114,handRaster116:handEditor114.getRaster116(),plan:null,robust:false,serif:false}})
 }
 
 function invalidate73(){stopHand114();handBase114=null;handEditor114=null;by72('handBoard114').replaceChildren();by72('hand114').hidden=by72('handPanel114').hidden=true;by72('scan90')?.dispatchEvent(new Event('upstream'));latest77=null;by72('msg88').textContent='';
@@ -7941,7 +8112,7 @@ function invalidate73(){stopHand114();handBase114=null;handEditor114=null;by72('
  st73.textContent='参数已变，请重新曝光。';buttons73.forEach(b=>b.disabled=true)
  id73('maps').replaceChildren();id73('report').replaceChildren();by72('results75').replaceChildren()
 }
-const board73=cad73(id73('cad'),{change:invalidate73}),light73=fly73(id73('fly'),{change:invalidate73,refresh:()=>mirror77.refresh()})
+const board73=cad73(id73('cad'),{change:()=>{invalidate73();by72('preview116').hidden=!board73.getRaster116()}}),light73=fly73(id73('fly'),{change:invalidate73,refresh:()=>mirror77.refresh()})
   function contains77(rects,x,y) {
       for (const [a,b,w,h,type] of rects) {
           if (!(w > 0 && h > 0)) continue
@@ -8973,6 +9144,7 @@ function analyze77(){
  if(!researchMode77||!latest77)return
  controller77=new AbortController()
  const {signal}=controller77,{r,input}=latest77
+ if(input.opts.raster116){research77.textContent='位图与混合图案已计算剂量、显影和错印面积。额外的矢量边缘分析仅用于纯矢量版图。';return}
  const simulate=payload=>new Promise((resolve,reject)=>{
  if(signal.aborted){reject(Error('已停止'));return}
  const url=URL.createObjectURL(new Blob([compute73.toString()+'\nonmessage=e=>{try{postMessage({answer:compute73(e.data)})}catch(x){postMessage({error:x.message})}}'],{type:'text/javascript'}))
@@ -9044,7 +9216,7 @@ ctl88('demo').onclick=()=>{
 }
 ctl88('undoDemo').onclick=()=>{if(saved88){apply88(saved88);saved88=null;ctl88('undoDemo').disabled=true;ctl88('msg').textContent='已恢复示例前设置，请重新运行。'}}
 function config73(){
- return {size114:board73.size114(),head114:by72('head114').value,plan:read88(),rects:board73.get(),source:light73.get(),facets:mirror77.get(),analysis:researchMode77,pupil:light73.settings(),options:opts73.map(e=>e.type==='checkbox'?e.checked:e.value)}
+ return {raster116:board73.getRaster116(),size114:board73.size114(),head114:by72('head114').value,plan:read88(),rects:board73.get(),source:light73.get(),facets:mirror77.get(),analysis:researchMode77,pupil:light73.settings(),options:opts73.map(e=>e.type==='checkbox'?e.checked:e.value)}
 }
 function validate73(v){
  if(!v)return
@@ -9053,12 +9225,13 @@ function validate73(v){
  if(v.pupil&&(!['grid','nx'].includes(v.pupil.type)||typeof v.pupil.restricted!=='boolean'||v.pupil.type==='nx'&&(!Array.isArray(v.source)||v.source.some(p=>Math.hypot(p[0],p[1])<.2||Math.hypot(p[0],p[1])>.9))))throw Error('请检查照明瞳范围。')
  validate88(v.plan)
  const side=v.size114??256
+ if(v.raster116!=null){const {pitch,n,data}=v.raster116;if(![.25,.5,1,2,4,8].includes(pitch)||!Number.isInteger(n)||n>4096||pitch*n!==side||typeof data!=='string'||data.length!==4*Math.ceil(n*n/24)||atob(data).length!==n*n/8)throw Error('位图层数据无效')}
  if(![256,512,768,1024].includes(side)||!['classic','wide','off'].includes(v.head114??'classic'))throw Error('请检查版图尺寸或锤头搜索选项。')
  if(!ok(v.rects,4,512,(x,y,w,h)=>w>0&&h>0&&Math.abs(x)+w/2<=side/2&&Math.abs(y)+h/2<=side/2)||!ok(v.source,3,253,(x,y,w)=>Math.hypot(x,y)<=1+1e-12&&w>0)||!Array.isArray(v.options)||v.options.length!==7||!opts73.every((e,i)=>{let a=e.cloneNode();a.value=v.options[i];return i===5?typeof v.options[i]==='boolean':typeof v.options[i]==='string'&&a.value&&a.validity.valid}))throw Error('请检查自绘版图、光源或优化参数。')
 }
 function restore73(v){
  set88(v?.plan);if(!v)return
- by72('head114').value=v.head114??'classic';board73.load114(v.rects,v.size114??256);light73.restore(v.pupil);light73.set(v.source);mirror77.set(v.facets);level77(v.analysis===true);opts73.forEach((e,i)=>i===5?e.checked=v.options[i]:e.value=v.options[i]);invalidate73()
+ by72('head114').value=v.head114??'classic';board73.load114(v.rects,v.size114??256,v.raster116);light73.restore(v.pupil);light73.set(v.source);mirror77.set(v.facets);level77(v.analysis===true);opts73.forEach((e,i)=>i===5?e.checked=v.options[i]:e.value=v.options[i]);invalidate73()
 }
 form.addEventListener('input',invalidate73)
 id73('opts').oninput=invalidate73;by72('head114').onchange=invalidate73
@@ -9093,6 +9266,13 @@ function compare87(view){
  by72('new87').textContent=opt?.ok?'看联合最优点':'看最接近的组合（未达标）'
 }
 
+function paint116(g,layer,edge=false){
+ if(!layer)return
+ const bytes=atob(layer.data),n=layer.n,w=g.canvas.width,im=g.getImageData(0,0,w,w)
+ const hit=(x,y)=>{if(x<0||y<0||x>=w||y>=w)return false;const k=Math.floor((y+.5)*n/w)*n+Math.floor((x+.5)*n/w);return bytes.charCodeAt(k>>3)&(1<<(k&7))}
+ for(let j=0;j<w;j++)for(let i=0;i<w;i++)if(hit(i,j)&&(!edge||!hit(i-1,j)||!hit(i+1,j)||!hit(i,j-1)||!hit(i,j+1)))im.data.set(edge?[255,202,101,255]:[103,223,203,255],4*(j*w+i))
+ g.putImageData(im,0,0)
+}
 function draw75(g,list,fill,width114=256){
  const mid=g.canvas.width/2, px114=g.canvas.width/width114
  for(const [x,y,w,h,t] of list){
@@ -9207,7 +9387,7 @@ function result75(root,r,input){
     const canvas=document.createElement('canvas')
     canvas.width=canvas.height=size
     const g=canvas.getContext('2d')
-    g.translate(mid,mid);g.scale(px114,-px114)
+    paint116(g,opts.raster116);g.translate(mid,mid);g.scale(px114,-px114)
     for(const [x,y,w,h,type] of shapes){
       g.beginPath()
       if(type==='ellipse')g.ellipse(x,y,w/2,h/2,0,0,2*Math.PI)
@@ -9414,7 +9594,7 @@ function render73(r,input){
  const cell=document.createElement('figure'),canvas=document.createElement('canvas'),n=768
  canvas.width=canvas.height=n;const g=canvas.getContext('2d')
  g.fillStyle='#081e2a';g.fillRect(0,0,n,n);g.fillStyle='#67dfcb'
- if(data===rs){draw75(g,rs,true,width114);g.fillStyle='#ffd065';draw75(g,r.corrections.flatMap(v=>v.added),true,width114)}
+ if(data===rs){paint116(g,input.opts.raster116);draw75(g,rs,true,width114);g.fillStyle='#ffd065';draw75(g,r.corrections.flatMap(v=>v.added),true,width114)}
  else{
  const im=g.createImageData(n,n),a=im.data
  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
@@ -9426,12 +9606,12 @@ function render73(r,input){
  g.putImageData(im,0,0)
  }
  g.strokeStyle='#ffba55';g.lineWidth=2;g.setLineDash([9,6])
- draw75(g,input.rects,false,width114)
+ draw75(g,input.rects,false,width114);paint116(g,input.opts.raster116,true)
  cell.append(label,canvas);maps.append(cell)
  window.zoom73(canvas)
  }
  id73('report').textContent=((['source','both'].includes(input.mode)||input.opts.plan?.light&&input.mode==='selected')?'参与优化 '+weights.length+' 个方向，新增点亮 '+weights.filter((w,i)=>w>1e-9&&input.source[i][2]===0).length+' 个。':'')+(r.sraf?'':'橙色虚线标出原始形状。青色为开口，剂量图亮度按平方根映射。')
- const corr=r.corrections.at(-1)
+ if(input.opts.raster116)id73('report').textContent+=' 本次包含位图层。曝光频谱采用面积加权重采样，阈值轮廓和错印面积会受网格及边界取样影响。';const corr=r.corrections.at(-1)
  if(corr)id73('report').textContent+=' 可用线端 '+corr.eligible+' 个，锤头试算 '+corr.tested+' 次，初选 '+corr.proposed+' 个，复核保留 '+corr.heads+' 个。'+' 补块搜索评估 '+corr.calls+' 次，最终保留 '+corr.added.length+(r.sraf?' 个主图形补块（含锤头）。名义错印面积 ':' 个金色补块。名义错印面积 ')+corr.before.error.toFixed(2)+' → '+corr.after.error.toFixed(2)+' nm²。'
  if((input.opts.robust||r.sraf)&&input.mode!=='preview')id73('report').textContent+=' 九工况最坏错印面积 '+start.worstError.toFixed(2)+' → '+final.worstError.toFixed(2)+' nm²。'
  const pane=document.createElement('div');by72('results75').replaceChildren(pane);result75(pane,r,input);latest77={r,input};enableHand114(r,input);analyze77()
@@ -9443,23 +9623,24 @@ function render73(r,input){
  a.download=r.sraf?'SMO-OPC-SRAF-result.json':'SMO-OPC-result.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({input,correctedMask:rs,primaryMask:rs.slice(0,rs.length-(r.sraf?.bars.length||0)),sraf:r.sraf||null,corrections:r.corrections,source:points,history,final},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
  }
 }
-for(const b of id73('custom').querySelectorAll('[data-run]'))b.onclick=()=>{
+by72('preview116').dataset.preview='1';for(const b of id73('custom').querySelectorAll('[data-run],[data-preview]'))b.onclick=()=>{
  try{
- const c=effective78(),state=config73(),extra=correction78();validate73(state)
- const plan=b.dataset.run==='selected'?state.plan:null
+ const c=effective78(),state=config73(),extra=correction78();validate73(state);const action116=b.dataset.preview?'preview':b.dataset.run
+ const plan=action116==='selected'?state.plan:null
+ if(state.raster116&&plan&&(plan.edge||plan.assist))throw Error('位图层已保存。请点「仅曝光位图与矢量」或仅勾选照明。自动移边和辅助条搜索需要独立矢量边界。')
  if(plan){
   if(!(plan.light||plan.edge||plan.assist))throw Error('请至少选择一个优化项。')
   extra.plan=plan;extra.serif=plan.edge&&extra.serif;extra.robust=plan.assist||extra.robust
  }
- const {rects,options}=state,source=c.effects.illumination?light73.candidates(plan?(plan.light?'source':'opc'):b.dataset.run):[[0,0,1]]
- if(!c.effects.illumination&&(plan?.light||b.dataset.run==='source'))throw Error('扩展光源已关闭，只有轴上单点。请开启扩展光源后再优化照明。');if(!rects.length||!source.length)throw Error('请先绘制图形。原图曝光、仅 OPC 或限制搜索需要点亮至少一个方向。')
- const [rounds,steps,step,budget,min,split,radius]=options.map(Number),mode=b.dataset.run
+ const {rects,options}=state,source=c.effects.illumination?light73.candidates(plan?(plan.light?'source':'opc'):action116):[[0,0,1]]
+ if(!c.effects.illumination&&(plan?.light||action116==='source'))throw Error('扩展光源已关闭，只有轴上单点。请开启扩展光源后再优化照明。');if((!rects.length&&!state.raster116)||!source.length)throw Error('请先绘制图形。原图曝光、仅 OPC 或限制搜索需要点亮至少一个方向。')
+ const [rounds,steps,step,budget,min,split,radius]=options.map(Number),mode=action116
  if((plan?.edge||['both','opc'].includes(mode))&&rects.some(r=>Math.min(r[2],r[3])<min))throw Error('最小矩形边不能超过原图的最窄边。')
  invalidate73()
  const throughput=c.effects.illumination&&c.effects.facets?mirror77.apply(source):1;c.E*=throughput
  const width114=Number(board73.size114?.() ?? state.size114 ?? extra.size114 ?? 256)
  if(![256,512,768,1024].includes(width114))throw Error("版图边长无效")
- const input={c,rects,source,mode,domain77:1.5*width114,grid77:(plan||researchMode77)?width114:0,throughput,facets:state.facets,opts:{...extra,head114:state.head114,size114:width114,pupil:c.effects.illumination?state.pupil:{type:'axis'},rounds,steps,step,budget,min,radius:c.effects.illumination?radius:0,split:!!split}}
+ const input={c,rects,source,mode,domain77:1.5*width114,grid77:(plan||researchMode77)?width114:0,throughput,facets:state.facets,opts:{...extra,raster116:state.raster116,head114:state.head114,size114:width114,pupil:c.effects.illumination?state.pupil:{type:'axis'},rounds,steps,step,budget,min,radius:c.effects.illumination?radius:0,split:!!split}}
  st73.textContent='正在计算 '+source.length+' 个方向 × '+c.fields.filter(f=>f.w).length+' 个有效场…'
  const code=[compute73].map(fn=>fn.toString()).join('\n')+'\nonmessage=e=>{try{postMessage({result:compute73(e.data)})}catch(x){postMessage({error:x.message})}}'
  const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'})),w=worker73=new Worker(url);URL.revokeObjectURL(url)
@@ -12655,10 +12836,10 @@ g('start').onclick=()=>{if(task98){notice98('请等待处理完成或取消后�
  else if(o.pattern==='opt'){
  if(!latest77)throw Error('请先在 12 B 运行一次，再使用校正结果。')
  const {r,input}=latest77
- o.layout114=input.opts.size114??256;o.pupil114=input.opts.pupil;rects=r.rs;target=input.rects;radius=input.opts.radius;src=input.source.map(([x,y],i)=>[x,y,r.weights[i]]).filter(v=>v[2]>0)
+ if(input.opts.raster116)throw Error('12 C 的线宽地图需要可识别的矢量测试线。位图请在 12 B 直接曝光。');o.layout114=input.opts.size114??256;o.pupil114=input.opts.pupil;rects=r.rs;target=input.rects;radius=input.opts.radius;src=input.source.map(([x,y],i)=>[x,y,r.weights[i]]).filter(v=>v[2]>0)
  for(const a of columns)a.E*=input.throughput
  }else{
- const state=config73();o.layout114=state.size114;o.pupil114=state.pupil;src=state.source;rects=target=state.rects;radius=+state.options[6]
+ const state=config73();if(state.raster116)throw Error('12 C 的线宽地图需要可识别的矢量测试线。位图请在 12 B 直接曝光。');o.layout114=state.size114;o.pupil114=state.pupil;src=state.source;rects=target=state.rects;radius=+state.options[6]
  if(fx78.get().facets&&fx78.get().illumination){const t=mirror77.apply(src);for(const a of columns)a.E*=t}
  }
  if(!fx78.get().illumination){src=[[0,0,1]];radius=0}
@@ -13399,7 +13580,7 @@ matches.href='#'+key;matches.textContent=key==='review59'?'查看成像回顾 �
 Array.from(list.children).forEach((b,j)=>b.classList.toggle('on',i===j))
 let item=list.children[i];if(!item.hidden&&!panel.hidden&&!get('find34').value)list.scrollTop+=item.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight*.32
 }
-const [clips,total,step,digest,version]=[["clip-ee6675baac89a739699b.bin", "clip-9313257440de513db65b.bin", "clip-d8cb624ed953a1808c5c.bin", "clip-0876f3d0322ad2461904.bin", "clip-df3cca704840c056ac10.bin", "clip-985837be9290798d3376.bin", "clip-cb73376e1e3327668333.bin", "clip-123cccbf1f01744899be.bin", "clip-e5e5fcaee0df08418770.bin", "clip-2e0e08b78d4031e14e3e.bin", "clip-12fd1b33678d8a39424b.bin", "clip-502ab9a57b13f8efad2e.bin", "clip-6f305a1a5996563f0d8c.bin", "clip-987651bfb27bb5f29a35.bin", "clip-3a41815f3ade6dfdfa67.bin", "clip-c65de0acb9b2be5fbaed.bin", "clip-9ed08f699a6c89f459a7.bin", "clip-c54b04a8eb9bf6fc52ef.bin", "clip-50d3967788a90f8dd3e2.bin", "clip-a22d37a670bff9c02730.bin", "clip-2ed92d47521923ddd622.bin", "clip-efe2b38ab7d7b42a51a1.bin", "clip-f4c846bcbed8af6d2e9c.bin", "clip-06e0697c420611a8967d.bin", "clip-634fa82bd590a6572cda.bin", "clip-996a25d0db5555186a4c.bin", "clip-a67f9f3cc8cd51adef0f.bin", "clip-463685c22be7b6224253.bin", "clip-369aa69a6544a9e00904.bin", "clip-ed320663473efbe07bb8.bin", "clip-f814daccdc054526b44d.bin", "clip-2bce9879aac92ca77aee.bin", "clip-290528f9ba8a32f8654e.bin", "clip-c263b20288dcd1f7ad4c.bin", "clip-d3c9ea9e0ab9ecd7b48f.bin", "clip-f47ec08df5855b28e14b.bin", "clip-dbee1e97b357cdb1db5f.bin", "clip-e6193844daf9c5b6bb36.bin", "clip-e690d265de8afa71835b.bin", "clip-ad0fe672e76cb4fe7847.bin", "clip-e5a2d0da0dffd4b692a9.bin", "clip-3223d7685c4b3a304407.bin", "clip-04671645a182939e6a4b.bin", "clip-eb5c8a0a1645720ecd3c.bin", "clip-71c974a4bf4fb72f4d9e.bin", "clip-c511e37f62c2dff90cc0.bin", "clip-a8856ea7166962ae2c73.bin", "clip-989ec339a7910981dbcf.bin", "clip-e0b120b1b3c65633aaec.bin", "clip-6d036e3db853973385e2.bin", "clip-324c34b753d98cd63c09.bin", "clip-fb9abda3e4b612a13802.bin", "clip-4d8ad7fd94629f1906dc.bin", "clip-984257cfe19b8bb4dc1c.bin", "clip-524b5487ff5cc7f618ab.bin", "clip-61bbba3ffba1ea3372f2.bin", "clip-be9d580365a8c00aff9c.bin", "clip-cf6283f01767b522334d.bin", "clip-041b5b64c8913fb103c7.bin", "clip-951d4cfcb157c6f4172c.bin", "clip-fbb3e26b50bcaeff1482.bin", "clip-ac3f4b569c4688d0debc.bin", "clip-9c4776ff69c73a789888.bin", "clip-192cb45686b70c6b3bfa.bin", "clip-94bceb2f1dc783d9dbfa.bin", "clip-643e44874df0024eb8ce.bin", "clip-a5b61df1f309cde4cd09.bin", "clip-f218eadada935215cd6b.bin", "clip-54ea5b975847d1300eb3.bin", "clip-cc85ff95a347862436b9.bin", "clip-938b2649613627e5e68f.bin", "clip-579c77ec4713538d0b6b.bin", "clip-eead21a6fd6cef4e5808.bin", "clip-7e030e7337abf15c9492.bin", "clip-93a6836d7d9ece473475.bin", "clip-d2e8e02b309aa8d4fef5.bin", "clip-68e3648575cdcf42c0cb.bin", "clip-2a897f433a3380c53f89.bin", "clip-d5a7da586127d1d9180a.bin", "clip-a5691b5940876587856a.bin", "clip-348136d29c41d27b5de2.bin", "clip-7a863771bfdb29cb5ad3.bin", "clip-682c01c57c424e5190c8.bin", "clip-a57c9e9ab693e4247dbd.bin", "clip-544b8185130f7ce14b5c.bin", "clip-c1df6a2266f896d4350c.bin", "clip-d8a84092b290d30e56b6.bin", "clip-0c1e0f878854fae44fc9.bin", "clip-1358ef79ef72859962dc.bin", "clip-b2f6740e010686e0f401.bin", "clip-d4789c424527c718125c.bin", "clip-87dd98305b12ee4c5d7b.bin", "clip-14d096861852f7eab242.bin", "clip-1768a18a45a8e1adfc4e.bin", "clip-6bf336fe67feeaed3ac5.bin", "clip-786bb60f023869f441fa.bin", "clip-93c78c9df3d623826d36.bin", "clip-9f67282083ea1fd12e55.bin", "clip-95ff4d50538fe184037f.bin", "clip-b389aab5f1aaed59887e.bin", "clip-749dca5e7ce81c3694df.bin", "clip-77ca7a90c0fd674ad1a2.bin", "clip-0bc9803c02cc41c8361c.bin", "clip-070364f571009784b79e.bin", "clip-faf3b7aa0911ba8b499a.bin", "clip-d0102e0791b5a00b0f42.bin", "clip-bfffdc0befdf36d449b5.bin", "clip-8bc35f61fa0335c8d546.bin", "clip-644ef642756fc299b9a9.bin", "clip-2cd13279efe5c58d095c.bin", "clip-3c4e45f77c94bbbe2c84.bin", "clip-c7667fe1568e85329ee6.bin", "clip-82ec57a2c66d13076641.bin", "clip-02a1855e73dd0742d848.bin", "clip-484609e445a5e4868a91.bin", "clip-9d9797090b9a05c4720e.bin", "clip-fe2b2e31d26632460ee7.bin", "clip-e7d037b07c5bd8fe9d1d.bin", "clip-6328407b6bbfc9474b52.bin", "clip-4216a22355df1cbe4045.bin", "clip-c2603b4e876b87236487.bin", "clip-9364805dc6e9b6393188.bin", "clip-73758cd6076062dbc634.bin", "clip-44566236268f9288faab.bin", "clip-ebd01ad02e9635307164.bin", "clip-6a0f2f5a6a4314500bf1.bin", "clip-fcc0081703d6b17cf6a1.bin", "clip-a88558a5226c4c62eac1.bin", "clip-af067fadfcd75a0b5eb3.bin", "clip-6ce894a63b34932a206c.bin", "clip-ec4969991c5633846375.bin"], 548821967, 4194304, "0feb87701d868b16d7e26010f5f4ca9125360db924d50a5495a1e8b3f38fa18a", "e3919ab3b83ef0fb"]
+const [clips,total,step,digest,version]=[["clip-ee6675baac89a739699b.bin", "clip-9313257440de513db65b.bin", "clip-d8cb624ed953a1808c5c.bin", "clip-0876f3d0322ad2461904.bin", "clip-df3cca704840c056ac10.bin", "clip-985837be9290798d3376.bin", "clip-cb73376e1e3327668333.bin", "clip-123cccbf1f01744899be.bin", "clip-e5e5fcaee0df08418770.bin", "clip-2e0e08b78d4031e14e3e.bin", "clip-12fd1b33678d8a39424b.bin", "clip-502ab9a57b13f8efad2e.bin", "clip-6f305a1a5996563f0d8c.bin", "clip-987651bfb27bb5f29a35.bin", "clip-3a41815f3ade6dfdfa67.bin", "clip-c65de0acb9b2be5fbaed.bin", "clip-9ed08f699a6c89f459a7.bin", "clip-c54b04a8eb9bf6fc52ef.bin", "clip-50d3967788a90f8dd3e2.bin", "clip-a22d37a670bff9c02730.bin", "clip-2ed92d47521923ddd622.bin", "clip-efe2b38ab7d7b42a51a1.bin", "clip-f4c846bcbed8af6d2e9c.bin", "clip-06e0697c420611a8967d.bin", "clip-634fa82bd590a6572cda.bin", "clip-996a25d0db5555186a4c.bin", "clip-a67f9f3cc8cd51adef0f.bin", "clip-463685c22be7b6224253.bin", "clip-369aa69a6544a9e00904.bin", "clip-ed320663473efbe07bb8.bin", "clip-f814daccdc054526b44d.bin", "clip-2bce9879aac92ca77aee.bin", "clip-290528f9ba8a32f8654e.bin", "clip-c263b20288dcd1f7ad4c.bin", "clip-d3c9ea9e0ab9ecd7b48f.bin", "clip-f47ec08df5855b28e14b.bin", "clip-dbee1e97b357cdb1db5f.bin", "clip-e6193844daf9c5b6bb36.bin", "clip-e690d265de8afa71835b.bin", "clip-ad0fe672e76cb4fe7847.bin", "clip-e5a2d0da0dffd4b692a9.bin", "clip-3223d7685c4b3a304407.bin", "clip-04671645a182939e6a4b.bin", "clip-eb5c8a0a1645720ecd3c.bin", "clip-71c974a4bf4fb72f4d9e.bin", "clip-c511e37f62c2dff90cc0.bin", "clip-a8856ea7166962ae2c73.bin", "clip-989ec339a7910981dbcf.bin", "clip-e0b120b1b3c65633aaec.bin", "clip-6d036e3db853973385e2.bin", "clip-324c34b753d98cd63c09.bin", "clip-fb9abda3e4b612a13802.bin", "clip-4d8ad7fd94629f1906dc.bin", "clip-984257cfe19b8bb4dc1c.bin", "clip-524b5487ff5cc7f618ab.bin", "clip-61bbba3ffba1ea3372f2.bin", "clip-be9d580365a8c00aff9c.bin", "clip-cf6283f01767b522334d.bin", "clip-041b5b64c8913fb103c7.bin", "clip-951d4cfcb157c6f4172c.bin", "clip-fbb3e26b50bcaeff1482.bin", "clip-ac3f4b569c4688d0debc.bin", "clip-9c4776ff69c73a789888.bin", "clip-192cb45686b70c6b3bfa.bin", "clip-94bceb2f1dc783d9dbfa.bin", "clip-643e44874df0024eb8ce.bin", "clip-a5b61df1f309cde4cd09.bin", "clip-f218eadada935215cd6b.bin", "clip-54ea5b975847d1300eb3.bin", "clip-cc85ff95a347862436b9.bin", "clip-938b2649613627e5e68f.bin", "clip-579c77ec4713538d0b6b.bin", "clip-eead21a6fd6cef4e5808.bin", "clip-7e030e7337abf15c9492.bin", "clip-93a6836d7d9ece473475.bin", "clip-d2e8e02b309aa8d4fef5.bin", "clip-68e3648575cdcf42c0cb.bin", "clip-2a897f433a3380c53f89.bin", "clip-d5a7da586127d1d9180a.bin", "clip-a5691b5940876587856a.bin", "clip-348136d29c41d27b5de2.bin", "clip-7a863771bfdb29cb5ad3.bin", "clip-682c01c57c424e5190c8.bin", "clip-a57c9e9ab693e4247dbd.bin", "clip-544b8185130f7ce14b5c.bin", "clip-c1df6a2266f896d4350c.bin", "clip-d8a84092b290d30e56b6.bin", "clip-0c1e0f878854fae44fc9.bin", "clip-1358ef79ef72859962dc.bin", "clip-b2f6740e010686e0f401.bin", "clip-d4789c424527c718125c.bin", "clip-87dd98305b12ee4c5d7b.bin", "clip-14d096861852f7eab242.bin", "clip-1768a18a45a8e1adfc4e.bin", "clip-6bf336fe67feeaed3ac5.bin", "clip-786bb60f023869f441fa.bin", "clip-93c78c9df3d623826d36.bin", "clip-9f67282083ea1fd12e55.bin", "clip-95ff4d50538fe184037f.bin", "clip-b389aab5f1aaed59887e.bin", "clip-749dca5e7ce81c3694df.bin", "clip-77ca7a90c0fd674ad1a2.bin", "clip-0bc9803c02cc41c8361c.bin", "clip-070364f571009784b79e.bin", "clip-faf3b7aa0911ba8b499a.bin", "clip-d0102e0791b5a00b0f42.bin", "clip-bfffdc0befdf36d449b5.bin", "clip-8bc35f61fa0335c8d546.bin", "clip-644ef642756fc299b9a9.bin", "clip-2cd13279efe5c58d095c.bin", "clip-3c4e45f77c94bbbe2c84.bin", "clip-c7667fe1568e85329ee6.bin", "clip-82ec57a2c66d13076641.bin", "clip-02a1855e73dd0742d848.bin", "clip-484609e445a5e4868a91.bin", "clip-9d9797090b9a05c4720e.bin", "clip-fe2b2e31d26632460ee7.bin", "clip-e7d037b07c5bd8fe9d1d.bin", "clip-6328407b6bbfc9474b52.bin", "clip-4216a22355df1cbe4045.bin", "clip-c2603b4e876b87236487.bin", "clip-9364805dc6e9b6393188.bin", "clip-73758cd6076062dbc634.bin", "clip-44566236268f9288faab.bin", "clip-ebd01ad02e9635307164.bin", "clip-6a0f2f5a6a4314500bf1.bin", "clip-fcc0081703d6b17cf6a1.bin", "clip-a88558a5226c4c62eac1.bin", "clip-af067fadfcd75a0b5eb3.bin", "clip-6ce894a63b34932a206c.bin", "clip-ec4969991c5633846375.bin"], 548821967, 4194304, "e19d96b7bfc5f50b65c6b2cbf483a71853afcf32a461b7b4321ba51e6bd76df2", "e3919ab3b83ef0fb"]
 async function readPart(url){
  const r=await fetch(url)
  if(!r.ok)throw Error('下载失败，请刷新重试')
