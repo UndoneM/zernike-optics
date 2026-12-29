@@ -2972,6 +2972,12 @@ w.oninput=p.oninput=draw;draw()
 <label>误差补偿与对照<select id="comp90"><option value="off">临时关闭补偿</option><option value="on" selected>运行选定方案</option><option value="compare">成对复算 · 补偿前后</option><option value="five">五组同条件复算</option></select></label>
 <label>初始误差方案<select id="preset90"><option value="basic">基础 · 双台运动与晶圆弯曲</option><option value="full">综合 · 加入误差并开启补偿</option><option value="custom">自定义</option></select></label></div>
 <p>①–⑤ 固定执行器组合，统一关闭剂量修正。③–⑤ 先做静态校正，④⑤ 随扫描继续调镜。选择自定义可恢复各执行器开关。多组复算会增加耗时，建议先用单场。<a href="#lesson94">看原理和焦面动画 ↓</a></p>
+<details open><summary>补偿行程 · 双台六自由度与五镜</summary>
+<button type="button" id="wide103">宽行程 · Z ±10 cm</button> <button type="button" id="old103">恢复原小行程</button>
+<div class="line90"><label>±X / mm<input type="number" step="any" min="0" max="100" value="1" id="limitXY90"></label><label>±Y / mm<input type="number" step="any" min="0" max="100" value="1" id="limitY10390"></label><label>±Z / cm<input type="number" step="any" min="0" max="10" value="10" id="limitZ90"></label><label>±Rx / mrad<input type="number" step="any" min="0" max="100" value="10" id="angleLimit90"></label><label>±Ry / mrad<input type="number" step="any" min="0" max="100" value="10" id="angleY10390"></label><label>±Rz / mrad<input type="number" step="any" min="0" max="100" value="10" id="angleZ10390"></label></div>
+<p>这里设置的是双台合计的像方等效修正量，Z 输入 10 表示 ±10 cm（±100,000,000 nm）。分配到两台的物理位移还取决于缩小倍率和分担比例。扫描和转场的速度、加速度、加加速度限制单独设置。</p>
+<div class="line90"><label>五镜各自由度行程倍率<input id="mirrorGain10390" type="number" min="0" max="1000" step="any" value="10"></label><output id="mirrorRange103"></output></div>
+<small>行程倍率只调整 12 C 中五镜静态与动态指令的边界。灵敏度和正则化仍按原始单位计算。宽行程用于数值试验，大位移可能超出线性光学模型的有效范围。未验证实机可达性。</small></details>
 <details><summary>动态物镜 · 增量行程、速度、变形通道与正则化</summary><div class="line90">
 <label>刚体动态余量 / 单侧行程 %<input type="number" id="stroke9490" value="10" min="0" max="100"></label>
 <label>刚体每秒最大行程比例<input type="number" id="rate9490" value="2" min="0" max="200" step="any"></label>
@@ -2981,14 +2987,14 @@ w.oninput=p.oninput=draw;draw()
 <button type="button" id="openXYZ98">导入晶圆面形 · CSV / MAT</button><details id="control91"><summary>选择误差源与补偿执行器 · 晶圆高度图、双台、五镜和剂量</summary>
 <p>下方“计入”决定仿真中的误差来源。关闭上方补偿后，这些误差仍会产生影响。想对照理想情况，可将双台设为理想，并忽略以下各项。波像差、胶等其他开关仍跟随 12 A。</p>
 <div class="line90"><label>晶圆面形<select id="surfaceOn90"><option value="1" selected>计入</option><option value="0" >忽略</option></select></label><label>物方非远心<select id="ntOn90"><option value="1" >计入</option><option value="0" selected>忽略</option></select></label><label>物像方栅格<select id="gridOn90"><option value="1" >计入</option><option value="0" selected>忽略</option></select></label><label>光强不均匀<select id="intOn90"><option value="1" >计入</option><option value="0" selected>忽略</option></select></label><label>双台位移和调焦指令<select id="servo90"><option value="1" selected>参与补偿</option><option value="0" >忽略</option></select></label><label>低阶波像差反馈<select id="lowOn90"><option value="1" selected>参与补偿</option><option value="0" >忽略</option></select></label><label>剂量指令<select id="doseOn90"><option value="1" selected>参与补偿</option><option value="0" >忽略</option></select></label><label>物镜五镜位姿<select id="lensOn90"><option value="1" selected>参与补偿</option><option value="0" >忽略</option></select></label>
-<label>晶圆台倾角调平<select id="tiltOn90"><option value="1">参与补偿</option><option value="0">忽略</option></select></label><label>调平斜率限幅 / μrad<input id="angleLimit90" type="number" min="0" max="50" step=".1" value="2"></label><label>物方高度起伏系数 / nm<input id="maskBow90" type="number" min="-200" max="200" value="30"></label>
+<label>晶圆台倾角调平<select id="tiltOn90"><option value="1">参与补偿</option><option value="0">忽略</option></select></label><label>物方高度起伏系数 / nm<input id="maskBow90" type="number" min="-200" max="200" value="30"></label>
 <label>物方主光线倾角 / °<input id="angle90" type="number" min="-15" max="15" step=".1" value="6"></label>
 <label>掩模栅格边缘偏差 / nm<input id="retGrid90" type="number" min="-100" max="100" value="12"></label>
 <label>晶圆栅格边缘偏差 / nm<input id="wafGrid90" type="number" min="-50" max="50" value="4"></label>
 <label>光强不均匀幅度 / %<input id="intAmp90" type="number" min="0" max="40" value="5"></label>
 <label>掩模台分担横向校正 / %<input id="share90" type="number" min="0" max="100" value="35"></label>
-<label>XY 各轴补偿限幅 / nm（像方）<input id="limitXY90" type="number" min="0" max="50" value="8"></label>
-<label>Z 精调限幅 / nm<input id="limitZ90" type="number" min="0" max="300" value="80"></label>
+
+
 <label>相邻指令平滑权重<input id="smooth90" type="number" min="0" max="20" step=".1" value="1.5"></label></div>
 <div class="line90"><label>扫描前初始对焦<select id="datum10090"><option value="center">按晶圆中心高度对焦</option><option value="zero">固定零位 · 不预对焦</option><option value="manual">指定基准高度</option></select></label><label>基准 / nm<input type="number" step="any" value="1000" id="origin10090"></label></div>
 <p>先用一次粗调消除整片高度偏置，再由双台跟踪起伏。所有补偿方案共用同一初始对焦。面形图保留绝对高度，轨迹 Z 是相对粗调零位的增量。若输入已是相对离焦量，请选固定零位。</p>
@@ -3039,7 +3045,7 @@ w.oninput=p.oninput=draw;draw()
 <div class="line90">
 <label>晶圆台速度 / mm·s⁻¹<input id="speed90" type="number" value="500" min="10" max="2000"></label>
 <label>上下弧沿 Y 的间距 / mm（像方）<input id="slit90" type="number" value="2.5" min=".2" max="8" step=".1"></label>
-<label>弧形中心至两端弓高 / mm<input id="sag90" type="number" value="1" min="0" max="6" step=".1"></label>
+<label>弧缝 ∪ 开口朝 +Y · 弓高 / mm<input id="sag90" type="number" value="1" min="0" max="6" step=".1"></label>
 <label>掩模台 Y 振幅 / nm（物方）<input id="ret90" type="number" value="8" min="0" max="80" step="any"></label>
 <label>晶圆台 Y 振幅 / nm<input id="stage90" type="number" value="2" min="0" max="20" step="any"></label>
 <label>两台相位差 / °<input id="phase90" type="number" value="45" min="-360" max="360" step="any"></label>
@@ -3069,7 +3075,7 @@ w.oninput=p.oninput=draw;draw()
 <label>晶圆台单轴加速度 / m·s⁻²<input type="number" id="aw90" min="1" max="500" value="50"></label>
 <label>掩模台加速度 / m·s⁻²<input type="number" id="am90" min="1" max="2000" value="200"></label>
 <label>像方单轴加加速度 / m·s⁻³<input type="number" id="jerk90" min="100" max="1000000" value="30000"></label></div>
-<p>边缘场按与圆片相交的最宽纵向范围裁剪，只在 Y 向有空白时缩短。两端都再留半缝宽和弓高，另加上面设定的匀速缓冲。入场前还有稳定等待对应的距离。加减速发生在转场段。预求解仅支持完整扫描且附加缓冲均为零。地图按晶圆坐标表示狭缝扫过的位置，实际工作台在固定狭缝下反向移动。默认从最下排最左场向 +Y 扫描，首行从左向右，以后逐行折返。自定义坐标以文件首行为起点。每场试算向上和向下两种方向，逐一连接上场出口与下场稳定段起点，包含缩小倍率对应的掩模台回程。等速稳定段之后才开光。</p>
+<p><b>晶圆坐标中，弧缝开口朝 +Y。</b> 中心线 Y = Y₀(t) + 弓高 × (X / 13 mm)²，X 从场中心算起。向 +Y 扫时，同一水平线上的两侧先过缝中心，向 −Y 扫时中间先过。反扫只改变运动方向。弓高为 0 时退化为直缝。</p><p>边缘场按与圆片相交的最宽纵向范围裁剪，只在 Y 向有空白时缩短。两端都再留半缝宽和弓高，另加上面设定的匀速缓冲。入场前还有稳定等待对应的距离。加减速发生在转场段。预求解仅支持完整扫描且附加缓冲均为零。地图按晶圆坐标表示狭缝扫过的位置，实际工作台在固定狭缝下反向移动。默认从最下排最左场向 +Y 扫描，首行从左向右，以后逐行折返。自定义坐标以文件首行为起点。每场试算向上和向下两种方向，逐一连接上场出口与下场稳定段起点，包含缩小倍率对应的掩模台回程。等速稳定段之后才开光。</p>
 <p>每轴用五次 Bézier 曲线衔接位置、扫描速度和零端点加速度。按导数控制点上界检验速度、加速度与加加速度，按 4.5% 递增试算转场时长。掩模台速度与加加速度限值按倍率折算。用递推 Cᵢ(d) = minₑ [Cᵢ₋₁(e) + Tᵢ(e,d)] 选择方向并回溯。动态规划固定场序。论文最近邻模式固定首场和初始向上方向，之后每步比较所有未访问场和两种方向的可行转场时间，选耗时最短者。等时取原序靠前者。首场向上是本页起扫约束。</p>
 <p><b>论文 MSOP · 预求解</b> 在指定 4×、500 mm/s、缝宽 2 mm、弓高 1 mm、等待 5 ms、速度上限 1200 mm/s、两台加速度 50 / 200 m/s²、加加速度 30000 m/s³ 下使用离线整数规划解。固定左下首场向上，假定对准已完成，终点自由。每场两种方向选一，满足出入流守恒，反复加入子回路消除约束，最小化各次转场的时间总和。87 与 96 场的转场和分别为 5046.483、5552.675 ms，不含扫描、稳定等待。两者在这组参数下恰好都得到蛇形交替路线。这里用 HiGHS 求解有向模型，没有执行原论文的对称旅行商转换与 Concorde。改变运动参数后请切回动态规划或最近邻。地图编号按实际访问先后排列。限值只校验名义转场，各场微调指令独立计算，转场中以五次平滑函数拼接相邻补偿端点，未校验叠加后的整机动态。转场残振幅度按晶圆台加速度上界占比估算。</p></details>
 <details><summary>物方可变狭缝 · 挡板跟随、开闭延时和半影</summary>
@@ -8942,8 +8948,8 @@ function trace91(root, rows) {
 }
 
 
-function lens91(columns) {
-  "use strict";
+function lens91(columns,gain) {
+  "use strict"; gain ??= 1;
   if (columns.length !== 13) throw new RangeError("Expected 13 columns");
   const limits = [100, 100, 50, 2, 2, 5]; // nm, µrad
   const n = 30;
@@ -8990,7 +8996,7 @@ function lens91(columns) {
     for (let p = 0; p < n; p++) {
       let rhs = b[p];
       for (let r = 0; r < n; r++) if (r !== p) rhs -= G[p][r] * u[r];
-      const next = Math.max(-1, Math.min(1, rhs / G[p][p]));
+      const next = Math.max(-gain, Math.min(gain, rhs / G[p][p]));
       delta = Math.max(delta, Math.abs(next - u[p]));
       u[p] = next;
     }
@@ -9011,6 +9017,7 @@ function lens91(columns) {
     q: Array.from(u, (v, p) => v * limits[p % 6])
   };
 }
+
 
 function scatter100(model,X,Y){
  const {pts,count}=model
@@ -9859,11 +9866,11 @@ function optics94(env,series,groups,dt){
    p.w/=w0
   }
   if(dynamic){
-   const rate=o.rate94*dt/1000,dmRate=o.dmRate94*dt/1000,reg=o.reg94
+   const rate=o.mirrorGain103*o.rate94*dt/1000,dmRate=o.dmRate94*dt/1000,reg=o.reg94
    const lo=[],hi=[]
    for(let k=0;k<dim;k++){
-    const rigid=k<30,bias=rigid?o.bias94[k]:0,b=rigid?o.stroke94/100:1,speed=rigid?rate:dmRate
-    lo[k]=Math.max(-b,-1-bias,prev[k]-speed);hi[k]=Math.min(b,1-bias,prev[k]+speed)
+    const rigid=k<30,bias=rigid?o.bias94[k]:0,cap=rigid?o.mirrorGain103:1,b=rigid?cap*o.stroke94/100:1,speed=rigid?rate:dmRate
+    lo[k]=Math.max(-b,-cap-bias,prev[k]-speed);hi[k]=Math.min(b,cap-bias,prev[k]+speed)
     if(j===0||j===series.length-1)lo[k]=hi[k]=0
     if(rigid){lo[k]=Math.max(lo[k],-(series.length-1-j)*rate);hi[k]=Math.min(hi[k],(series.length-1-j)*rate)}
     else{lo[k]=Math.max(lo[k],-(series.length-1-j)*dmRate);hi[k]=Math.min(hi[k],(series.length-1-j)*dmRate)}
@@ -10187,8 +10194,8 @@ function prepare91(env,job){
  s[i]=Math.max(-bound,Math.min(bound,p))}
  return s
  }
- const xx=fit('X',o.limitXY),yy=fit('raw',o.limitXY),zz=fit('Z',o.limitZ),dd=fit('d',.2,1)
- const px=fit("tx",o.angleLimit),py=fit("ty",o.angleLimit),alpha=o.share/100,rot=fit("yaw",o.angleLimit),beta=o.shareZ/100
+ const xx=fit('X',o.limitXY),yy=fit('raw',o.limitY103),zz=fit('Z',o.limitZ),dd=fit('d',.2,1)
+ const px=fit("tx",o.angleY103),py=fit("ty",o.angleLimit),alpha=o.share/100,rot=fit("yaw",o.angleZ103),beta=o.shareZ/100
  series.forEach((a,i)=>{
  a.ret=mov?-M*alpha*yy[i]:0;a.stage=mov?(1-alpha)*yy[i]:0
  a.rx=mov?-M*alpha*xx[i]:0;a.sx=mov?(1-alpha)*xx[i]:0
@@ -10714,7 +10721,15 @@ function layout97(o){
  svg.innerHTML='<circle r="150" fill="#d3ebe6"/>'+a.map(([x,y],i)=>'<g transform="translate('+x+' '+(-y)+')"><title>第 '+(i+1)+' 场 ('+x+', '+y+') mm</title><rect x="-13" y="-16.5" width="26" height="33" fill="'+(i?'#65afa7':'#ffbd39')+'" fill-opacity=".65" stroke="#fff"/><text y="4" text-anchor="middle" font-size="11" fill="#143c42">'+(i+1)+'</text></g>').join('')+'<circle r="150" fill="none" stroke="#145f58" stroke-width="2" pointer-events="none"/>'
  return a.length
 }
+for(const [id,values] of [['wide103',[1,1,10,10,10,10,10]],['old103',[8e-6,8e-6,8e-6,.002,.002,.002,1]]]){
+ q93(id).onclick=()=>{
+ ;['limitXY','limitY103','limitZ','angleLimit','angleY103','angleZ103','mirrorGain103'].forEach((k,i)=>g(k).value=values[i])
+ reset();info()
+ }
+}
 function info(){
+ const gain=+g('mirrorGain103').value
+ q93('mirrorRange103').textContent='Tx、Ty ±'+100*gain+' nm · Tz ±'+50*gain+' nm · Rx、Ry ±'+2*gain+' μrad · Rz ±'+5*gain+' μrad'
  const direct=g('form94').value==='scatter'
  q93('point100').hidden=!direct;q93('fitHelp100').hidden=direct
  q93('fit98').textContent=direct?'读取并应用散点':'拟合并替换当前系数'
@@ -10741,7 +10756,7 @@ info()
 function download(name,data,type){
  const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([data],{type}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000)
 }
-g('json').onclick=()=>download('scan-settings.json',JSON.stringify({format:'scan-3',scan:settings()},null,2),'application/json')
+g('json').onclick=()=>download('scan-settings.json',JSON.stringify({format:'scan-4',scan:settings()},null,2),'application/json')
 g('load').onclick=()=>g('file').click()
 g('file').onchange=async e=>{
  try{
@@ -10749,8 +10764,13 @@ g('file').onchange=async e=>{
  if(v.scan&&v.scan.scheme===undefined)v.scan={...defaults93,...v.scan,scheme:'custom',edge94:'full',pre94:0,post94:0}
  if(v.format==='scan-1'&&v.scan){
  v.scan={...defaults93,...v.scan,mesh:({3:3,7:5,13:9})[v.scan.mesh]||19}
- }else if(!['scan-2','scan-3'].includes(v.format))throw Error('请选择扫描设置文件。')
- if(v.format!=='scan-3'&&+v.scan.extent&&v.scan.customShots?.trim())v.scan.extent='custom'
+ }else if(!['scan-2','scan-3','scan-4'].includes(v.format))throw Error('请选择扫描设置文件。')
+ if(!['scan-3','scan-4'].includes(v.format)&&+v.scan.extent&&v.scan.customShots?.trim())v.scan.extent='custom'
+ if(v.format!=='scan-4'){
+ const a=v.scan
+ a.limitXY=Number((a.limitXY/1e6).toPrecision(14));a.limitY103=a.limitXY;a.limitZ=Number((a.limitZ/1e7).toPrecision(14))
+ a.angleLimit=Number((a.angleLimit/1000).toPrecision(14));a.angleY103=a.angleZ103=a.angleLimit;a.mirrorGain103=1
+ }
  for(const key of Object.keys(defaults93))if(/^(term98_|coef98_|unitXY|unitZ|fitDegree|matVar|fitMeta|noise99|energy99|focus99|seed99|datum100|origin100)/.test(key)&&!(key in v.scan))v.scan[key]=defaults93[key]
  for(const el of inputs){const a=el.cloneNode(true),s=v.scan[el.id.slice(0,-2)];if(typeof s!==(el.type==="number"?"number":"string"))throw Error("扫描设置缺少字段");a.disabled=false;a.value=s;if(!a.value&&a.tagName==='SELECT'||a.value!==String(s)||!a.validity.valid||a.type==='number'&&!Number.isFinite(+s))throw Error('设置无效 '+el.id)}
  stop98();cloudData100=null;q93('xyz98').value='';q93('preview98').replaceChildren();notice98('');for(const el of inputs)el.value=v.scan[el.id.slice(0,-2)]
@@ -10869,6 +10889,8 @@ g('start').onclick=()=>{if(task98){notice98('请等待处理完成或取消后�
  for(const e of inputs)if(e.type==='number'&&!e.disabled&&(!Number.isFinite(e.valueAsNumber)||!e.validity.valid)){e.closest('details')?.setAttribute('open','');e.focus();throw Error('请检查 '+e.parentElement.textContent)}
  const o=settings()
  if(['mask','slit'].includes(o.extent))o.noise99='0'
+ o.limitXY*=1e6;o.limitY103*=1e6;o.limitZ*=1e7
+ o.angleLimit*=1000;o.angleY103*=1000;o.angleZ103*=1000
  for(const k of ['sub','drive','fine','mesh'])o[k]=+o[k]
  o.zones=o.pattern==='line'?table(o.zones,6):[]
  if(o.zones.some(([a,b,c,d,w,l])=>a>=b||c>=d||w<6||w>60||l<=w||l>250))throw Error('请按升序设置范围，线宽 6–60 nm，线长大于线宽且不超过 250 nm。')
@@ -10897,7 +10919,7 @@ g('start').onclick=()=>{if(task98){notice98('请等待处理完成或取消后�
  o.refZ100=o.surfaceOn==='0'||o.datum100==='zero'?0:o.datum100==='manual'?o.origin100:height93(o.model,0,0)
  refine92(columns,o);const original=structuredClone(columns)
  if(o.comp!=='off'&&o.lensOn==='1'&&fx78.get().aberration){
- const a=lens91(columns);o.bias94=a.q.map((v,i)=>v/[100,100,50,2,2,5][i%6])
+ const a=lens91(columns,o.mirrorGain103);o.bias94=a.q.map((v,i)=>v/[100,100,50,2,2,5][i%6])
  g('mirror').innerHTML='<details><summary>五镜静态指令 · 加权 RMS '+a.before.toFixed(4)+' → '+a.after.toFixed(4)+' nm</summary><p>依次为 Tx、Ty、Tz（nm）和 Rx、Ry、Rz（μrad）</p>'+[1,2,3,4,6].map((m,i)=>'<p>M'+m+'　'+a.q.slice(i*6,i*6+6).map(v=>v.toFixed(4)).join('　')+'</p>').join('')+'</details>'
  }
  o.bias94??=Array(30).fill(0)
@@ -11586,7 +11608,7 @@ matches.href='#'+key;matches.textContent=key==='review59'?'查看成像回顾 �
 Array.from(list.children).forEach((b,j)=>b.classList.toggle('on',i===j))
 let item=list.children[i];if(!item.hidden&&!panel.hidden&&!get('find34').value)list.scrollTop+=item.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight*.32
 }
-const [clips,total,step,digest,version]=[["clip-3ad9b45d0edf1cdbbfad.bin", "clip-7fefdf535d6964790764.bin", "clip-1a29b83179af6868282b.bin", "clip-db5bfca6f9d04d8ca311.bin", "clip-f1aeb5547bd5122474e4.bin", "clip-3a1619d20c0c770e752f.bin", "clip-96020f5e380750c159c5.bin", "clip-a99b063ae61126da7f0b.bin", "clip-395bcc5b0d9e4687fe8c.bin", "clip-16df08921fa8a8e298f3.bin", "clip-2ac6577b980c6564ba32.bin", "clip-74c446f93b484f905d33.bin", "clip-284c488d78d045348aa5.bin", "clip-5ac231b5c367cfb58c36.bin", "clip-d51cfd8d3eec8d916042.bin", "clip-771a7a739d073a2f8117.bin", "clip-f367d761797c6b1769bd.bin", "clip-649e3bc27ff9df42ff37.bin", "clip-4c7785dec28859979570.bin", "clip-af707a4e33d37d94088f.bin", "clip-49952d92db7b4a963c9d.bin", "clip-3942c625036f5ba7be09.bin", "clip-a8ca85a9c62cec48c559.bin", "clip-3e5e482ce720538f7ddc.bin", "clip-c4331c54a828916e9c48.bin", "clip-cd296250e8a930f2ce87.bin", "clip-500f66cfea752f5b4228.bin", "clip-c92a572b2e725e08da03.bin", "clip-3fdfcdd75914d8183b1b.bin", "clip-209908c111e1f94c8f75.bin", "clip-693d5e08d91c3cf2ceff.bin", "clip-5667554cb66f6228faf3.bin", "clip-f44706e4703831451715.bin", "clip-65da4a04067d8b2087ef.bin", "clip-55d0754be10bd8b99a76.bin", "clip-8405cbe26fbfd85e08d9.bin", "clip-f1b68181a221e652fc13.bin", "clip-104d29190fedeb052ef2.bin", "clip-b0205fb9ceffe50e94a0.bin", "clip-082e177e7c19ee25efb1.bin", "clip-e625faf4666a72b26440.bin", "clip-e791ba0009b49f33d2a1.bin", "clip-6cad3944f6d4adbe5087.bin", "clip-75af35da700cb62b76a5.bin", "clip-143701e80ccdeccab28b.bin", "clip-aac18f74b8b899862cbd.bin", "clip-62508ea69ebd49d20bfa.bin", "clip-dd0554e69db024e85ca8.bin", "clip-662e4a0aa66c18b44a57.bin", "clip-75a4b432173e78f3248c.bin", "clip-22649532d3ac248b4e42.bin", "clip-f2f8ae49af13b69ac35d.bin", "clip-4d1c21ca264949e00c4a.bin", "clip-40a3b05a296fab6afd22.bin", "clip-9314f1b947e47de5b84a.bin", "clip-100a0c0bc3e443e5703e.bin", "clip-bab00243f89ec1c26619.bin", "clip-8c394d43801d288f0d31.bin", "clip-1ced4806d2f884f58353.bin", "clip-6c6f73e8a8e30163fd57.bin", "clip-d94cd8119ee5035e4ff3.bin", "clip-a7941a6dbff1f4b81d82.bin", "clip-79dd43eea99504eb7bee.bin", "clip-55fc5f9aef8e92bf529b.bin", "clip-a08ce461149f2f0f2d67.bin", "clip-75a0aed181143341df83.bin", "clip-e0713fe28359ed52b71c.bin", "clip-43a5519066d2af2fd3a2.bin", "clip-0cdf1e95b237ecea23bf.bin", "clip-1482e23ae2627e721bf5.bin", "clip-30404a0e281087ff5acb.bin", "clip-526923cea1c1d9f4bcc7.bin", "clip-2deca5e1c6b86b027376.bin", "clip-4efb88a6b17c68a29203.bin", "clip-710a905c488d71f35ea2.bin", "clip-8736c0ba832d9020f800.bin", "clip-0bc48e1356fe2c7a7948.bin", "clip-4ca2f0c041e70fa7bab3.bin", "clip-115d29b42d7d0941f249.bin", "clip-8be4f456bd5b825ff82b.bin", "clip-67f6f15683ceda4337e6.bin", "clip-6287a8f0c51752d92e85.bin", "clip-4bc91dc3435c8a80b097.bin", "clip-1e0828b3f58dc87b01c3.bin", "clip-007b77886d8750a62027.bin", "clip-6dd7b9d8ba50789885b1.bin", "clip-f3c28a8ef7083ab58d8e.bin", "clip-2ccca6b57e8e3579f13b.bin", "clip-d0bfc9c15053c6ecbf3d.bin", "clip-ea7926d1affe009c9c88.bin", "clip-46be50a21d41eb4def4b.bin", "clip-2b6df8942ef38b4b439f.bin", "clip-7b68cb48f49ecef99b58.bin", "clip-ed8501297934dc072081.bin", "clip-a192e504bb16723d3c3d.bin", "clip-714b4ac84bc18ffda3ce.bin", "clip-d4731f4b4e33c04924af.bin", "clip-7f3adab0679e854fb542.bin", "clip-660405fd1493a4491630.bin", "clip-f67ad5d2896375c5894b.bin", "clip-da601b14fbbceafc8571.bin", "clip-a9429e69a799b26771fc.bin", "clip-4f2c64f44402fcef6c0a.bin", "clip-95dfa7715dded6b93a59.bin", "clip-63a338b69ad3b7c0ca6a.bin", "clip-f404f77dd08009bea4f6.bin", "clip-64f26397f34a08fbcc1b.bin", "clip-4a1fc57ea6fee67f0024.bin", "clip-ce7b0131c2ba95927db3.bin", "clip-2e33cd3e421653b204b6.bin", "clip-a1921760cf531e0d4275.bin", "clip-ef7bb667fc6d26356d35.bin", "clip-67c7a98ea51cfa1b6934.bin", "clip-b94bae1821861f7be40e.bin", "clip-55c9724658f1507c47a1.bin", "clip-2c2f2c0041125256b5bc.bin", "clip-d48ae065fa6983d6d1d6.bin", "clip-1f65b3c44ab9969da56c.bin"], 492580543, 4194304, "660535898852ece41171cbe9bd7f195e6db35c5dd57ff791a61c541d7d80f21e", "12c905a86630a221"]
+const [clips,total,step,digest,version]=[["clip-3ad9b45d0edf1cdbbfad.bin", "clip-7fefdf535d6964790764.bin", "clip-1a29b83179af6868282b.bin", "clip-db5bfca6f9d04d8ca311.bin", "clip-f1aeb5547bd5122474e4.bin", "clip-3a1619d20c0c770e752f.bin", "clip-96020f5e380750c159c5.bin", "clip-a99b063ae61126da7f0b.bin", "clip-395bcc5b0d9e4687fe8c.bin", "clip-16df08921fa8a8e298f3.bin", "clip-2ac6577b980c6564ba32.bin", "clip-74c446f93b484f905d33.bin", "clip-284c488d78d045348aa5.bin", "clip-5ac231b5c367cfb58c36.bin", "clip-d51cfd8d3eec8d916042.bin", "clip-771a7a739d073a2f8117.bin", "clip-f367d761797c6b1769bd.bin", "clip-649e3bc27ff9df42ff37.bin", "clip-4c7785dec28859979570.bin", "clip-af707a4e33d37d94088f.bin", "clip-49952d92db7b4a963c9d.bin", "clip-3942c625036f5ba7be09.bin", "clip-a8ca85a9c62cec48c559.bin", "clip-3e5e482ce720538f7ddc.bin", "clip-c4331c54a828916e9c48.bin", "clip-cd296250e8a930f2ce87.bin", "clip-500f66cfea752f5b4228.bin", "clip-c92a572b2e725e08da03.bin", "clip-3fdfcdd75914d8183b1b.bin", "clip-209908c111e1f94c8f75.bin", "clip-693d5e08d91c3cf2ceff.bin", "clip-5667554cb66f6228faf3.bin", "clip-f44706e4703831451715.bin", "clip-65da4a04067d8b2087ef.bin", "clip-55d0754be10bd8b99a76.bin", "clip-8405cbe26fbfd85e08d9.bin", "clip-f1b68181a221e652fc13.bin", "clip-104d29190fedeb052ef2.bin", "clip-b0205fb9ceffe50e94a0.bin", "clip-082e177e7c19ee25efb1.bin", "clip-e625faf4666a72b26440.bin", "clip-e791ba0009b49f33d2a1.bin", "clip-6cad3944f6d4adbe5087.bin", "clip-75af35da700cb62b76a5.bin", "clip-143701e80ccdeccab28b.bin", "clip-aac18f74b8b899862cbd.bin", "clip-62508ea69ebd49d20bfa.bin", "clip-dd0554e69db024e85ca8.bin", "clip-662e4a0aa66c18b44a57.bin", "clip-75a4b432173e78f3248c.bin", "clip-22649532d3ac248b4e42.bin", "clip-f2f8ae49af13b69ac35d.bin", "clip-4d1c21ca264949e00c4a.bin", "clip-40a3b05a296fab6afd22.bin", "clip-9314f1b947e47de5b84a.bin", "clip-100a0c0bc3e443e5703e.bin", "clip-bab00243f89ec1c26619.bin", "clip-8c394d43801d288f0d31.bin", "clip-1ced4806d2f884f58353.bin", "clip-6c6f73e8a8e30163fd57.bin", "clip-d94cd8119ee5035e4ff3.bin", "clip-a7941a6dbff1f4b81d82.bin", "clip-79dd43eea99504eb7bee.bin", "clip-55fc5f9aef8e92bf529b.bin", "clip-a08ce461149f2f0f2d67.bin", "clip-75a0aed181143341df83.bin", "clip-e0713fe28359ed52b71c.bin", "clip-43a5519066d2af2fd3a2.bin", "clip-0cdf1e95b237ecea23bf.bin", "clip-1482e23ae2627e721bf5.bin", "clip-30404a0e281087ff5acb.bin", "clip-526923cea1c1d9f4bcc7.bin", "clip-2deca5e1c6b86b027376.bin", "clip-4efb88a6b17c68a29203.bin", "clip-710a905c488d71f35ea2.bin", "clip-8736c0ba832d9020f800.bin", "clip-0bc48e1356fe2c7a7948.bin", "clip-4ca2f0c041e70fa7bab3.bin", "clip-115d29b42d7d0941f249.bin", "clip-8be4f456bd5b825ff82b.bin", "clip-67f6f15683ceda4337e6.bin", "clip-6287a8f0c51752d92e85.bin", "clip-4bc91dc3435c8a80b097.bin", "clip-1e0828b3f58dc87b01c3.bin", "clip-007b77886d8750a62027.bin", "clip-6dd7b9d8ba50789885b1.bin", "clip-f3c28a8ef7083ab58d8e.bin", "clip-2ccca6b57e8e3579f13b.bin", "clip-d0bfc9c15053c6ecbf3d.bin", "clip-ea7926d1affe009c9c88.bin", "clip-46be50a21d41eb4def4b.bin", "clip-2b6df8942ef38b4b439f.bin", "clip-7b68cb48f49ecef99b58.bin", "clip-ed8501297934dc072081.bin", "clip-a192e504bb16723d3c3d.bin", "clip-714b4ac84bc18ffda3ce.bin", "clip-d4731f4b4e33c04924af.bin", "clip-7f3adab0679e854fb542.bin", "clip-660405fd1493a4491630.bin", "clip-f67ad5d2896375c5894b.bin", "clip-da601b14fbbceafc8571.bin", "clip-a9429e69a799b26771fc.bin", "clip-4f2c64f44402fcef6c0a.bin", "clip-95dfa7715dded6b93a59.bin", "clip-63a338b69ad3b7c0ca6a.bin", "clip-f404f77dd08009bea4f6.bin", "clip-64f26397f34a08fbcc1b.bin", "clip-4a1fc57ea6fee67f0024.bin", "clip-ce7b0131c2ba95927db3.bin", "clip-2e33cd3e421653b204b6.bin", "clip-a1921760cf531e0d4275.bin", "clip-ef7bb667fc6d26356d35.bin", "clip-67c7a98ea51cfa1b6934.bin", "clip-b94bae1821861f7be40e.bin", "clip-55c9724658f1507c47a1.bin", "clip-2c2f2c0041125256b5bc.bin", "clip-d48ae065fa6983d6d1d6.bin", "clip-1f65b3c44ab9969da56c.bin"], 492580543, 4194304, "40b1534f738e3440f92a9fffb31bf6506097865d8346a2ea251506437020c1e4", "12c905a86630a221"]
 async function readPart(url){
  const r=await fetch(url)
  if(!r.ok)throw Error('下载失败，请刷新重试')
