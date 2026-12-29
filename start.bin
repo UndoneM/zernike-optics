@@ -2945,7 +2945,7 @@ w.oninput=p.oninput=draw;draw()
 <p>把一条测试线放在掩模的不同位置，观察同一条线经过不同视场、不同扫描时刻后会印多宽。先试整条狭缝，再换成整版，最后点击晶圆上的场号查看局部。每个色块代表一个采样位置。<b>第一次看补偿效果</b>，选「综合」和「成对复算」，点击「计算扫描地图」。比较同一位置补偿前后的 CD，再切换到离焦。</p>
 <div class="config85" id="setup90"><div class="title85">扫描范围与测量图案</div>
 <div class="line90">
-<label>曝光范围<select id="extent90"><option value="slit">整条弧形狭缝</option><option value="mask">整版 · 26 × 33 mm 像场</option><option value="96">12 英寸晶圆 · 96 场</option><option value="87">12 英寸晶圆 · 87 场</option></select></label>
+<label>曝光范围<select id="extent90"><option value="slit">整条弧形狭缝</option><option value="mask">整版 · 26 × 33 mm 像场</option><option value="96">全片 · 96 场 A（10 行）</option><option value="shift">全片 · 96 场 B（9 行）</option><option value="custom">全片 · 自定义场中心</option><option value="87">12 英寸晶圆 · 87 场</option></select></label>
 <label>每场 13 列 × 纵向行数<input type="number" min="2" max="101" step="1" value="19" id="mesh90"></label>
 <label>局部图案来源<select id="pattern90"><option value="line">标准孤立线 · 双极照明</option><option value="cad">12 B 当前画板与照明</option><option value="opt">12 B 最近的校正掩模和光源</option></select></label>
 <label>测量方向<select id="ori90"><option>V</option><option>H</option></select></label>
@@ -2954,6 +2954,13 @@ w.oninput=p.oninput=draw;draw()
 <label>场间运动<select id="drive90"><option value="1">同步扫描与转场残振</option><option value="0">理想双台对照</option></select></label>
 <label>晶圆边缘相对中心高度 / nm<input type="number" id="bow90" min="-300" max="300" value="25" step="any"></label>
 </div>
+<div id="layout97" hidden style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:#eff7f6;padding:12px;border-radius:12px">
+<svg id="preview97" style="width:min(100%,310px);height:auto" viewBox="-185 -185 370 370" aria-label="晶圆场中心布局预览"></svg>
+<div style="flex:1 1 260px;min-width:0"><b>全片布局预览 · 直径 300 mm</b>
+<p id="status97" aria-live="polite"></p><small>晶圆中心为原点，右为 +X，上为 +Y。每场 26 × 33 mm，黄色为首场。预设为几何示例，B 将 A 的 Y 网格上移 16.5 mm 后重新选场。最近邻策略会重排后续场。</small>
+<div id="edit97"><label>每行一个场中心 X,Y（mm），按访问顺序输入，场数自动识别<textarea id="customShots90" rows="6" placeholder="-26,0&#10;0,0&#10;26,0"></textarea></label></div>
+<button type="button" id="copy97">用当前布局创建自定义副本</button> <button type="button" id="save97">下载中心坐标 CSV</button>
+</div></div>
 <div class="line90"><label>补偿方案<select id="scheme90"><option value="0">① 完全不补偿</option><option value="1">② 仅双台</option><option value="2" selected>③ 双台＋静态五镜</option><option value="3">④ 双台＋动态五镜</option><option value="4">⑤ 双台＋动态五镜＋变形镜</option><option value="custom">自定义原有开关</option></select></label>
 <label>误差补偿与对照<select id="comp90"><option value="off">临时关闭补偿</option><option value="on" selected>运行选定方案</option><option value="compare">成对复算 · 补偿前后</option><option value="five">五组同条件复算</option></select></label>
 <label>初始误差方案<select id="preset90"><option value="basic">基础 · 双台运动与晶圆弯曲</option><option value="full">综合 · 加入误差并开启补偿</option><option value="custom">自定义</option></select></label></div>
@@ -3053,8 +3060,7 @@ w.oninput=p.oninput=draw;draw()
 <details><summary>自定义整版图案与场中心坐标 · 可导入布局</summary>
 <p>默认在全场重复测试图案。也可在下方逐行指定局部图案，格式为 X下限,X上限,Y下限,Y上限,线宽,线长。前四项按像方毫米，后两项按晶圆纳米。矩形分区只替换标准线，方向沿用测量方向，最后一条匹配优先。</p>
 <textarea rows="2" id="zones90" placeholder="-13,0,-16.5,16.5,20,160"></textarea>
-<p>晶圆采用直径 300 mm、场步距 26 × 33 mm。96 场与 87 场为对称几何示例，实际设备场序可覆盖。粘贴每行两个数 X,Y（场中心毫米，以晶圆中心为原点），按初始访问顺序排列（最近邻模式会重新排序），行数须与所选场数一致。留空使用示例。</p>
-<textarea id="customShots90" rows="3" placeholder="X,Y"></textarea>
+
 </details>
 <div class="tools73"><button id="start90">▶ 计算扫描地图</button><button id="cancel90" disabled>停止</button><button id="save90" disabled>下载全部采样 CSV</button><button id="traj90" disabled>导出双台轨迹</button><button id="exportPath90" disabled>导出扫描与换场路径</button><button id="json90">保存 12 C 设置</button><button id="load90">导入 12 C 设置</button><input hidden type="file" id="file90" accept=".json"></div>
 <small id="cost90"></small><progress style="width:100%" id="progress90" max="1" value="0"></progress><div role="status" id="state90"></div></div>
@@ -10289,12 +10295,17 @@ function table(s,n){
  return a})
 }
 function centers(o){
- if(!+o.extent)return [[0,0]]
+ if(['mask','slit'].includes(o.extent))return [[0,0]]
+ if(o.extent==='custom'){
  const a=table(o.customShots,2)
- if(a.length){
- if(a.length!==+o.extent||a.some(([x,y],i)=>Math.hypot(Math.max(0,Math.abs(x)-13),Math.max(0,Math.abs(y)-16.5))>=150||a.slice(0,i).some(([u,v])=>Math.abs(x-u)<25.999999&&Math.abs(y-v)<32.999999)))throw Error('请核对场数、场间重叠及晶圆边界。')
+ if(!a.length)throw Error('请输入场中心坐标，或从预设布局创建副本。')
+ for(let i=0;i<a.length;i++){
+ const [x,y]=a[i]
+ if(Math.hypot(Math.max(0,Math.abs(x)-13),Math.max(0,Math.abs(y)-16.5))>=150)throw Error('第 '+(i+1)+' 场与晶圆没有有效交集。')
+ for(let j=0;j<i;j++)if(Math.abs(x-a[j][0])<25.999999&&Math.abs(y-a[j][1])<32.999999)throw Error('第 '+(i+1)+' 场与第 '+(j+1)+' 场重叠。')
+ }
  return a}
- const rows=o.extent==='96'?[6,8,10,12,12,12,12,10,8,6]:[7,9,11,11,11,11,11,9,7]
+ const rows=o.extent==='shift'?[8,10,12,12,12,12,12,10,8]:o.extent==='96'?[6,8,10,12,12,12,12,10,8,6]:[7,9,11,11,11,11,11,9,7]
  return rows.flatMap((n,r)=>Array.from({length:n},(_,i)=>[(i-(n-1)/2)*26*(r%2?-1:1),(r-(rows.length-1)/2)*33]))
 }
 function reset(msg='设置已变，请重新计算。'){
@@ -10311,6 +10322,26 @@ g('preset').onchange=()=>{
 }
 g('setup').addEventListener('change',e=>{if(['drive90','surfaceOn90','ntOn90','gridOn90','intOn90'].includes(e.target.id))g('preset').value='custom'})
 g('scan').addEventListener('upstream',()=>{if(snapshot)reset('上游曝光或版图配置已变，请重新计算。')})
+function layout97(o){
+ const custom=o.extent==='custom',whole=!['mask','slit'].includes(o.extent)
+ q93('layout97').hidden=!whole;g('customShots').disabled=!custom;q93('edit97').hidden=!custom;q93('copy97').hidden=custom
+ if(!whole)return 1
+ const status=q93('status97'),svg=q93('preview97')
+ let a=[]
+ try{
+ a=centers(o)
+ const counts=new Map()
+ for(const [,y] of a)counts.set(y,(counts.get(y)||0)+1)
+ status.textContent=a.length+' 场 · 首场 ('+a[0].join(', ')+') mm。'+(counts.size<=15?'由下到上各行场数为 '+[...counts.keys()].sort((x,y)=>x-y).map(y=>counts.get(y)).join('、')+'。':'')+(['shift','custom'].includes(o.extent)&&o.route==='exact'?'此布局请改用动态规划或最近邻。':'')
+ }catch(e){status.textContent=e.message}
+ const csv=a.map(p=>p.join(',')).join('\n')
+ q93('save97').disabled=!a.length;q93('save97').onclick=()=>download('centers.csv',csv,'text/csv')
+ q93('copy97').onclick=()=>{
+ if(g('customShots').value.trim()&&g('customShots').value.trim()!==csv&&!confirm('替换已有的自定义坐标？'))return
+ g('customShots').value=csv;g('extent').value='custom';reset();info()}
+ svg.innerHTML='<circle r="150" fill="#d3ebe6"/>'+a.map(([x,y],i)=>'<g transform="translate('+x+' '+(-y)+')"><title>第 '+(i+1)+' 场 ('+x+', '+y+') mm</title><rect x="-13" y="-16.5" width="26" height="33" fill="'+(i?'#65afa7':'#ffbd39')+'" fill-opacity=".65" stroke="#fff"/><text y="4" text-anchor="middle" font-size="11" fill="#143c42">'+(i+1)+'</text></g>').join('')+'<circle r="150" fill="none" stroke="#145f58" stroke-width="2" pointer-events="none"/>'
+ return a.length
+}
 function info(){
  const poly=g('form94').value==='poly'
  for(const k of ['surface','degree','bow'])g(k).closest('label').hidden=poly
@@ -10320,15 +10351,15 @@ function info(){
  const o=settings(),n=13,m=o.mesh
  g('mesh').disabled=o.extent==='slit'
  g('widthMap').disabled=o.pattern!=='line'
- g('customShots').disabled=!+o.extent;g('zones').disabled=o.pattern!=='line'
- g('cost').textContent=(o.extent==='slit'?'13 列，各列积分整个缝宽':(o.extent==='mask'?'1 场':o.extent+' 场')+' × '+n+' 列 × '+m+' 行，最多 '+((+o.extent||1)*m*n)+' 个局部曝光点')+'。'+(o.pattern==='line'?'双极中心 ±2/3，等能量，V 用 X 双极，H 用 Y 双极。':'沿用画板光源。')+' 运行时锁定本次输入快照。'
+ const count97=layout97(o);g('zones').disabled=o.pattern!=='line'
+ g('cost').textContent=(o.extent==='slit'?'13 列，各列积分整个缝宽':(o.extent==='mask'?'1 场':count97+' 场')+' × '+n+' 列 × '+m+' 行，最多 '+(count97*m*n)+' 个局部曝光点')+'。'+(o.pattern==='line'?'双极中心 ±2/3，等能量，V 用 X 双极，H 用 Y 双极。':'沿用画板光源。')+' 运行时锁定本次输入快照。'
 }
 g('setup').addEventListener('input',e=>{if(e.target===g('scheme')&&g('comp').value==='off')g('comp').value='on';if(e.target!==g('file')){reset();info()}})
 info()
 function download(name,data,type){
  const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([data],{type}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000)
 }
-g('json').onclick=()=>download('scan-settings.json',JSON.stringify({format:'scan-2',scan:settings()},null,2),'application/json')
+g('json').onclick=()=>download('scan-settings.json',JSON.stringify({format:'scan-3',scan:settings()},null,2),'application/json')
 g('load').onclick=()=>g('file').click()
 g('file').onchange=async e=>{
  try{
@@ -10336,7 +10367,8 @@ g('file').onchange=async e=>{
  if(v.scan&&v.scan.scheme===undefined)v.scan={...defaults93,...v.scan,scheme:'custom',edge94:'full',pre94:0,post94:0}
  if(v.format==='scan-1'&&v.scan){
  v.scan={...defaults93,...v.scan,mesh:({3:3,7:5,13:9})[v.scan.mesh]||19}
- }else if(v.format!=='scan-2')throw Error('请选择扫描设置文件。')
+ }else if(!['scan-2','scan-3'].includes(v.format))throw Error('请选择扫描设置文件。')
+ if(v.format!=='scan-3'&&+v.scan.extent&&v.scan.customShots?.trim())v.scan.extent='custom'
  for(const el of inputs){const a=el.cloneNode(true),s=v.scan[el.id.slice(0,-2)];if(typeof s!==(el.type==="number"?"number":"string"))throw Error("扫描设置缺少字段");a.disabled=false;a.value=s;if(!a.value&&a.tagName==='SELECT'||a.value!==String(s)||!a.validity.valid||a.type==='number'&&!Number.isFinite(+s))throw Error('设置无效 '+el.id)}
  for(const el of inputs)el.value=v.scan[el.id.slice(0,-2)]
  reset('已载入扫描设置。12 A 和画板仍使用当前配置。');info()
@@ -10366,8 +10398,8 @@ function show(id=active,jump=false){
  const s=shots[id-1];if(!s)return
  const key=g('metric').value
  const mean=(rows,k)=>{const vs=rows.map(v=>v[k]).filter(Number.isFinite);return vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:null}
- if(shots.length>1&&mode95)wafer95(q93('grid95'),shots.map(a=>selected91(a)),key,g('metric').selectedOptions[0].textContent,mode95,id,r=>{g('map').dataset.cell=r.index;show(r.id,true)})
- else if(shots.length>1)wafer90(g('waferhost'),shots.map(a=>({...a,[key]:mean(selected91(a),key)})),key,i=>show(i,true),active)
+ if((shots.length>1||snapshot?.o.extent==="custom")&&mode95)wafer95(q93('grid95'),shots.map(a=>selected91(a)),key,g('metric').selectedOptions[0].textContent,mode95,id,r=>{g('map').dataset.cell=r.index;show(r.id,true)})
+ else if((shots.length>1||snapshot?.o.extent==="custom"))wafer90(g('waferhost'),shots.map(a=>({...a,[key]:mean(selected91(a),key)})),key,i=>show(i,true),active)
  if(snapshot){
  if(!running||jump||!g('path').firstChild||g('path').dataset.key!==id+'-'+g('side').value){g('path').dataset.key=id+'-'+g('side').value;
  view92(g('path'),pathData,active,i=>show(i,true))
@@ -10392,7 +10424,7 @@ function show(id=active,jump=false){
  }
  }
  const rows=selected91(s)
- g('shot').textContent=(shots.length>1?'场 '+id+' · 中心 ('+s.x+', '+s.y+') mm · ':'')+(mode==='slit'?'弧形狭缝':'场内地图')+' · '+rows.filter(r=>Number.isFinite(r.cd)).length+' 个有效 CD 点'
+ g('shot').textContent=((shots.length>1||snapshot?.o.extent==="custom")?'场 '+id+' · 中心 ('+s.x+', '+s.y+') mm · ':'')+(mode==='slit'?'弧形狭缝':'场内地图')+' · '+rows.filter(r=>Number.isFinite(r.cd)).length+' 个有效 CD 点'
  maps90(g('map'),rows,mode,g('metric').value)
  const failures={}
  for(const r of rows)if(r.reason){const label=({open_or_merged:'越界或并线',off_center:'未覆盖目标中心',multiple_runs:'多段开口',blocked:'完全遮挡',outside:'晶圆外',pending:'待计算',broken:'断线',compound_target:'目标相连',too_short:'线段过短',no_line:'缺少对应方向的线',undersampled:'采样不足',split:'图形分裂',merged:'图形合并',clipped:'超出测量区',disconnected:'轮廓中断',no_guard:'缺少空白间隔'})[r.reason]||r.reason;failures[label]=(failures[label]||0)+1}
@@ -10416,6 +10448,8 @@ g('start').onclick=()=>{
  if(o.comp==='five')o.scheme='4'
  if(o.scheme!=='custom'){o.servo='1';o.doseOn='0';o.lensOn=+o.scheme>=2?'1':'0';if(o.scheme==='0')o.comp='off'}
  const columns=Array.from({length:13},(_,i)=>({...fx78.apply(params(i)),effects:fx78.get()}))
+ if(o.extent!=='custom')o.customShots=''
+ if(o.route==='exact'&&['custom','shift'].includes(o.extent))throw Error('新布局没有离线预求解，请用动态规划或最近邻。')
  const c=columns[0],dims=centers(o)
  let src,rects,target,radius=0
  if(o.pattern==='line')src=[-1,1].map(i=>o.ori==='V'?[i*2/3,0,.5]:[0,i*2/3,.5])
@@ -10455,7 +10489,7 @@ g('start').onclick=()=>{
  for(let j=0;j<m;j++)for(let k=0;k<n;k++){
  const x=(k-6)*2/13,y=m===1?0:2*j/(m-1)-1,X=cx+x*13,Y=cy+y*16.5
  const job={x,y,X,Y,id:i+1,index:s.rows.length,sign,step,turn,start,lo,hi}
- const out=dims.length>1&&Math.hypot(X,Y)>150
+ const out=(dims.length>1||o.extent==="custom")&&Math.hypot(X,Y)>150
  s.rows.push({...job,reason:out?'outside':'pending'})
  if(!out)jobs.push(job)
  }
@@ -10463,7 +10497,7 @@ g('start').onclick=()=>{
  active=1
  jobs.sort((a,b)=>a.id-b.id||a.sign*(16.5*(a.y-b.y)-o.sag*(a.x*a.x-b.x*b.x))||a.x-b.x)
  render93()
- g('whole').hidden=shots.length===1
+ g('whole').hidden=shots.length===1&&o.extent!=='custom'
  g('metric').value='cd';show()
  const token=epoch,total=jobs.length
  let next=0,done=0,last=0,group=0,inflight=0
