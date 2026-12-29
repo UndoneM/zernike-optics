@@ -2632,7 +2632,7 @@ html:has(#source72[open]){overflow:hidden}
 <div>
 <h3>② 部分相干照明怎么选？</h3>
 <p>把光源看成许多从不同方向照来的点。每个点产生的各级光先干涉，再把各点形成的光强按权重相加。上图只跟踪其中一个点。</p>
-<p><b>圆盘</b>从中心到外围都有光，<b>环形</b>只取一圈斜入射方向。<b>双极 X</b>取左右两团光，适合沿 X 排列的竖线；<b>双极 Y</b>取上下两团，适合横线。<b>四极</b>用四团光兼顾多个方向，效果还取决于极点位置和线距。</p>
+<p><b>圆盘</b>从中心到外围都有光，<b>环形</b>只取一圈斜入射方向。<b>双极 X</b>取左右两团光，适合沿 X 排列的竖线；<b>双极 Y</b>取上下两团，适合横线。<b>轴向四极 ＋</b>把四团光放在上、下、左、右。<b>对角四极 ×</b>把整组光绕光轴转 45°，四团光就到了四角。四极指四个主要照明区域，方位可以改变。保持光斑中心半径 σ 不变，轴向极点的坐标为 (±σ, 0)、(0, ±σ)，对角极点的坐标为 (±σ/√2, ±σ/√2)。照明方向改变会移动衍射级在物镜光瞳中的位置，影响哪些级次能通过。比较时固定线距、剂量和焦面，再看 H、V 线的显影结果。</p>
 <h3>③ 扫过一次，胶上留下什么？</h3>
 <p><b>扫描剂量</b>是晶圆上同一点随时间累积的单位面积光能。光强和狭缝宽度不变时，扫速减半，剂量加倍。</p>
 <p>用阈值近似<b>正胶</b>显影。先用扩散模拟胶内反应物向邻近位置散开，使边缘变缓。有效曝光量达到或超过阈值的地方，显影液会洗掉正胶，低于阈值处留胶。加大剂量通常使开口变宽、留胶线变窄。</p>
@@ -2822,7 +2822,7 @@ html:has(#source72[open]){overflow:hidden}
 #status73{scroll-margin-top:85px;background:#e7f5f3;padding:12px;border-radius:10px;font-variant-numeric:tabular-nums}
 @media(max-width:820px){#custom73 .boards73{grid-template-columns:1fr}#maps73{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<h3>12 B　自己画版图，怎样让晶圆更接近目标？</h3><button id="watchB86" data-watch34="90">▶ 自绘版图、OPC 与 SMO 示教</button>
+<h3>12 B　自绘版图与 SMO / OPC / SRAF 联合优化</h3><button id="watchB86" data-watch34="90">▶ 自绘版图、OPC 与 SMO 示教</button>
 <p>目标画板上画的是希望在晶圆上洗掉的区域，照明画板上画的是光从哪些方向照来。第一次可保留默认的 L 形，照明不用动。先点「原图曝光」，看直角有没有变圆、线端有没有缩短，再点「联合 SMO」比较校正前后。</p><p>仅优化照明和联合 SMO 默认搜索整片可用照明瞳，手绘亮点只提供初值，导入的非网格方向会映射到最近的候选点。在默认搜索范围内，清空照明画板后，这两种优化都从均匀照明开始。光学邻近效应校正（OPC）类似加工时预留补偿量，先把掩模边缘向外或向内挪，让显影后的边缘更接近图纸。光源与掩模联合优化（SMO）还会调整各照明方向分到的光能。</p>
 <div class="tools73" id="controls77"><button>教学模式</button><button>计算光刻分析</button><small></small></div><div class="boards73"><div><b>① 目标版图 · 晶圆尺度</b><div id="cad73"></div></div><div><b>② 照明瞳 · 入射方向与权重</b><div id="fly73"></div></div></div>
 <div id="facet77"></div><p>④ 一个亮点可以代表单一方向，也可以代表一小束方向相近的光。「单元半径」越大，这束光覆盖的角度越宽。先用 0 快速试算，再用 0.08 检查有限光斑。本节沿用上方曝光配置中的中心焦面、基准剂量、各场像差、偏振、NA、波长、掩模阴影、切趾、运动误差、背景光及胶参数。这里使用画板图形、复眼照明和完整二维频带，独立于上方 H/V 阵列、照明预设和选级开关。</p><details open style="border:1px solid #c4deda;border-radius:14px;padding:12px;margin:14px 0;background:#f7fbfa">
@@ -2874,8 +2874,8 @@ w.oninput=p.oninput=draw;draw()
 #sraf88 #run88{background:#ffc758;color:#412d04;font-weight:750}
 #sraf88 #msg88{color:#185e55;font-size:14px}
 </style>
-<div class="title85">实验配置 · SRAF 亚分辨率辅助图形与联合优化</div>
-<p>想在晶圆上印出一根孤立的线，可以试着在掩模两侧各加一根很窄的辅助条。它们会改变进入镜头的衍射光，让主线边缘更接近目标。若辅助条太宽，晶圆上也可能多出两道痕迹。</p>
+<div class="title85">实验配置 · SMO / OPC / SRAF 联合优化</div>
+<p><b>SMO</b> 联合调整光源和掩模。掩模上有两种可选操作，<b>OPC</b> 调整主图边缘和角点，<b>SRAF</b> 在旁边加独立的亚分辨率辅助图形。下图金色细条只希望出现在掩模上。</p>
 <svg viewBox="0 0 460 120" role="img" aria-label="目标一条线，掩模增加两根分开的辅助条，期望晶圆仍只有一条线">
 <g fill="#eff6f5"><rect width="125" height="86" rx="10"/><rect x="167" width="126" height="86" rx="10"/><rect x="335" width="125" height="86" rx="10"/></g>
 <path stroke="#155e57" stroke-width="16" d="M62 10v66M230 10v66M398 10v66"/><path stroke="#e59a17" stroke-width="6" d="M200 14v58M260 14v58"/>
@@ -3107,7 +3107,7 @@ const groups=[
  ['tol','线宽 CD 允许偏差 / ±%',10,1,50],['margin','剂量上下浮动 / ±%',2,0,30],['epeMax','边缘位置误差上限 / nm（0 关闭）',0,0,100],['pad','计算视野放大倍数（增加外围留白）',1,1,3],['quality','空间与光源采样',{std:'标准',fine:'加密空间与光源',quick:'快速预览'}]]],
 ['02　物镜与照明',[
  ['lambda','真空波长 λ / nm',13.5,5,248],['na','像方数值孔径 NA',.33,.03,.9],
- ['orders','保留的衍射频带',{all:'瞳内全部频率（推荐）',zero:'仅零级带',three:'零级与 ±1 带',plus:'零级与 +1 带',minus:'零级与 −1 带',noDC:'仅 ±1 带'}],['source','光源分布',{disk:'圆盘',ring:'环形',x:'双极 X',y:'双极 Y',quad:'四极',axis:'轴上单点'}],
+ ['orders','保留的衍射频带',{all:'瞳内全部频率（推荐）',zero:'仅零级带',three:'零级与 ±1 带',plus:'零级与 +1 带',minus:'零级与 −1 带',noDC:'仅 ±1 带'}],['source','光源分布',{disk:'圆盘',ring:'环形',x:'双极 X',y:'双极 Y',quad:'轴向四极 ＋',quad45:'对角四极 ×',axis:'轴上单点'}],
  ['pol','偏振计算方式',{scalar:'标量基准（忽略电场方向）',x:'线偏振 X',y:'线偏振 Y',unpol:'非偏振 · 两种正交偏振取平均'}],['outer','圆盘或圆环外半径 σ',.6,.01,1],['inner','圆环内半径 σ',.4,0,.99],['pole','光斑中心到光轴的距离（σ）',.7,0,1],['radius','单个光斑半径（σ）',.14,.001,.6],
  ['apo','光瞳振幅衰减方向',{radial:'径向',x:'左右',y:'上下'}],['edge','边缘振幅占中心的比例 / %',96,0,100]]],
 ['03　弧缝扫描与波前误差',[
@@ -3145,7 +3145,7 @@ function params(){
  if(!Number.isInteger(c.count)||c.count<1||c.count>40)throw Error('这组尺寸下无法排布 1 至 40 根。请调整可用宽度或节距。')
  if(c.pitch<=c.width||c.length<c.width)throw Error('中心间距必须大于开口宽度，长度应不小于宽度。')
  if(c.source==='ring'&&c.inner>=c.outer)throw Error('环形照明的内半径必须小于外半径。')
- if(['x','y','quad'].includes(c.source)&&c.pole+c.radius>1.00000001)throw Error('光斑不能伸出光瞳。请减小光斑半径或让光斑中心靠近光轴，使中心到光轴的距离与半径之和不超过 1。')
+ if(['x','y','quad','quad45'].includes(c.source)&&c.pole+c.radius>1.00000001)throw Error('光斑不能伸出光瞳。请减小光斑半径或让光斑中心靠近光轴，使中心到光轴的距离与半径之和不超过 1。')
  const data=data72(c.col-1)
  c.modes=data.modes
  const n=count80(),positions=Array.from({length:n},(_,i)=>pos80(i,n))
@@ -3168,10 +3168,10 @@ function params(){
  return c
 }
 function engine68(c){
- function srcCost(c){return (1+c.steps*2)*(c.source==='axis'?1:c.samples**2*(c.source==='quad'?8:4))*2*c.fields.filter(f=>f.w).length}
+ function srcCost(c){return (1+c.steps*2)*(c.source==='axis'?1:c.samples**2*(['quad','quad45'].includes(c.source)?8:4))*2*c.fields.filter(f=>f.w).length}
  const PI=Math.PI,T=2*PI,abs=Math.abs,cos=Math.cos,sin=Math.sin,exp=Math.exp,round=Math.round,arr=n=>new Float64Array(n)
  const D=Math.max((c.count+3)*c.pitch,c.length+4*c.pitch,c.span+2*c.pitch)*c.pad,N=2**Math.ceil(Math.log2(Math.max(32,4*D*c.na/c.lambda+2))),L=N*N,h=N/2,M=Math.max(N,2**Math.ceil(Math.log2(Math.max(256,D/Math.min(c.width,c.pitch-c.width)*6)))*(c.fine?2:1)),dx=D/M
- if(M>1024||N>256||N*N*srcCost(c)>3.6e9||Math.PI*(D*c.na/c.lambda)**2*(c.source==="axis"?1:c.samples**2*(c.source==="quad"?8:4))*c.fields.filter(f=>f.w).length>1200000)throw Error('已超出浏览器的网格或计算量上限。请缩小阵列、减小留白或减少焦面与光源采样。')
+ if(M>1024||N>256||N*N*srcCost(c)>3.6e9||Math.PI*(D*c.na/c.lambda)**2*(c.source==="axis"?1:c.samples**2*(['quad','quad45'].includes(c.source)?8:4))*c.fields.filter(f=>f.w).length>1200000)throw Error('已超出浏览器的网格或计算量上限。请缩小阵列、减小留白或减少焦面与光源采样。')
  function transform(N){
  const h=N/2,C=arr(N),S=arr(N),rev=arr(N)
  for(let i=0;i<N;i++){C[i]=cos(T*i/N);S[i]=sin(T*i/N);rev[i]=(rev[i>>1]>>1)|((i&1)*h)}
@@ -3195,7 +3195,7 @@ function engine68(c){
  else for(let j=0;j<nr;j++)for(let i=0;i<nt;i++){
  let ring=c.source==='ring',disk=c.source==='disk',angle=T*(i+(j%2?.5:0))/nt,r=Math.sqrt((j+.5)/nr),R=ring?Math.sqrt(c.inner**2+(c.outer**2-c.inner**2)*r*r):disk?c.outer*r:c.radius*r
  if(ring||disk)src.push([R*cos(angle),R*sin(angle)])
- else for(let phi of (c.source==='x'?[0,PI]:c.source==='y'?[PI/2,3*PI/2]:[0,PI/2,PI,3*PI/2])){
+ else for(let phi of (c.source==='x'?[0,PI]:c.source==='y'?[PI/2,3*PI/2]:c.source==='quad45'?[PI/4,3*PI/4,5*PI/4,7*PI/4]:[0,PI/2,PI,3*PI/2])){
  if(i%2!==0)continue
  const ang=T*(i+(j%2?1:0))/nt+phi
  src.push([c.pole*cos(phi)+R*cos(ang),c.pole*sin(phi)+R*sin(ang)])
@@ -5381,7 +5381,8 @@ function fly73(root, api) {
     if(x*x+y*y<=81) grid.push([x/9,y/9,1]);
   const region=test=>grid.filter(([x,y])=>test(Math.round(9*x),Math.round(9*y)));
   const presets={
-    '四极':region((x,y)=>(Math.abs(x)-5)**2+(Math.abs(y)-5)**2<=1),
+    '轴向四极 ＋':region((x,y)=>(Math.abs(x)-7)**2+y*y<=1||x*x+(Math.abs(y)-7)**2<=1),
+    '对角四极 ×':region((x,y)=>(Math.abs(x)-5)**2+(Math.abs(y)-5)**2<=1),
     '中心':[[0,0,1]],
     '水平双极':region((x,y)=>(Math.abs(x)-7)**2+y*y<=2),
     '垂直双极':region((x,y)=>x*x+(Math.abs(y)-7)**2<=2),
@@ -5419,7 +5420,7 @@ function fly73(root, api) {
     <header><strong>照明方向采样</strong><output></output></header>
     <nav aria-label="照明预设"></nav>
     <label>照明瞳模型<select id="reference76"><option value="grid">理想全瞳 · 方格</option><option value="nx">NXE:3300 参考 · 环带</option></select></label>
-<small id="region76"></small>
+<small id="region76"></small><small id="quadNote89"></small>
 <label style="font-size:13px"><input style="flex:none;min-height:auto" type="checkbox" id="restrict76">仅在手绘亮点内优化（限制搜索范围）</label>
 <small id="auto76"></small>
 <details><summary>中心为什么是暗的？复眼真的这么排吗？</summary>
@@ -5510,7 +5511,7 @@ function fly73(root, api) {
       return [r*Math.cos(angle),r*Math.sin(angle),1]
     }):original
     grid.splice(0,grid.length,...slots)
-    const items=model?{'常规':grid,'环形':grid.filter(([x,y])=>Math.hypot(x,y)>=.65),'低 σ':grid.filter(([x,y])=>Math.hypot(x,y)<=.65),'双极 X':grid.filter(([x,y])=>Math.abs(x)>=Math.abs(y)),'双极 Y':grid.filter(([x,y])=>Math.abs(y)>=Math.abs(x)),'Quasar 45°':grid.filter(([x,y])=>inSector(x,y,45)),'C-Quad 45°':grid.filter(([x,y])=>inSector(x,y))}:defaults
+    const items=model?{'常规':grid,'环形':grid.filter(([x,y])=>Math.hypot(x,y)>=.65),'低 σ':grid.filter(([x,y])=>Math.hypot(x,y)<=.65),'双极 X':grid.filter(([x,y])=>Math.abs(x)>=Math.abs(y)),'双极 Y':grid.filter(([x,y])=>Math.abs(y)>=Math.abs(x)),'对角四极 × · Quasar 45':grid.filter(([x,y])=>inSector(x,y,45)),'轴向四极 ＋ · C-Quad 45':grid.filter(([x,y])=>inSector(x,y))}:defaults
     q('nav').replaceChildren()
     for(const [name,a] of Object.entries(items)){
       const b=document.createElement('button')
@@ -5519,8 +5520,9 @@ function fly73(root, api) {
       q('nav').append(b)
     }
     q('#grid76').innerHTML=(model?'<circle r="90" stroke="#78bdcc" stroke-dasharray="3 3" fill="none"/><circle r="20" fill="#051421" stroke="#a38a53"/><text y="2.8" fill="#e2c783" text-anchor="middle" font-size="7">σ &lt; 0.2</text>':'')+grid.map(([x,y])=>'<circle cx="'+100*x+'" cy="'+(-100*y)+'" r="4.1" fill="#254763" stroke="#436681"/>').join('')
+    q('#quadNote89').textContent=model?'看扇区的中心方向。C-Quad 45 沿上下左右，Quasar 45 沿四条对角方向。这里的 45 表示每个亮扇区张开 45°。':'轴向四极 ＋ 在上下左右，对角四极 × 在四角。两组各有 20 个采样点，受网格限制，中心半径分别约为 0.778 和 0.786。这里只控制自绘版图，上方扫描曝光单独设置。'
     q('#region76').textContent=model?'NXE:3300 常规照明范围 σ = 0.20～0.90。等面积螺旋采样，中心和外缘不参与照明。':'理想全瞳 · 等距网格，格距为半径的 1/9。'
-    if(reset){history.length=0;undo.disabled=true;choose(0);set(model?grid:defaults['四极'])}
+    if(reset){history.length=0;undo.disabled=true;choose(0);set(model?grid:defaults['对角四极 ×'])}
   }
   ref.onchange=()=>update76(ref.value)
   restrict.onchange=()=>render(true,false)
@@ -5628,7 +5630,7 @@ function fly73(root, api) {
   svg.onlostpointercapture=svg.onpointercancel=svg.onpointerup=e=>{
     if(pointer===e.pointerId)pointer=null;
   };
-  choose(0);set(presets['四极'],false);
+  choose(0);set(presets['对角四极 ×'],false);
   return {get,grid77:()=>grid,candidates,settings:()=>({type:ref.value,restricted:restrict.checked}),restore:v=>{restrict.checked=!!v?.restricted;update76(v?.type==='nx'?'nx':'grid',false)},set:array=>{history.length=0;undo.disabled=true;set(array)}};
 }
 
@@ -7702,7 +7704,7 @@ form.addEventListener('input',invalidate73)
 id73('opts').oninput=invalidate73
 id73('stop').onclick=()=>{if(worker73){invalidate73();st73.textContent='已停止。'}}
 id73('back').onclick=()=>tools72.scrollIntoView({block:'center'})
-bar72.append(btn72('自绘版图 · SRAF / SMO / OPC ↓',()=>id73('custom').scrollIntoView()))
+bar72.append(btn72('自绘版图 · SMO / OPC / SRAF ↓',()=>id73('custom').scrollIntoView()))
 const lesson86={"inputs": {"width": "20", "space": "24", "length": "180", "layout": "count", "count": "5", "span": "200", "tol": "10", "margin": "2", "epeMax": "0", "pad": "1", "quality": "std", "lambda": "13.5", "na": "0.33", "orders": "all", "source": "disk", "pol": "scalar", "outer": "0.6", "inner": "0.4", "pole": "0.7", "radius": "0.14", "apo": "radial", "edge": "96", "wave": "ideal", "points80": "p5", "col": "7", "profile": "trap", "scale": "1", "weights": "0.5 1 1 1 0.5", "jx": "0", "jy": "0", "tilt": "0", "driftX": "0", "driftY": "0", "coeff": "", "height": "24", "mag": "4", "alpha": "6", "beta": "6", "axis": "x", "stage": "both", "flare": "4", "halo": "65", "wing": "0", "halo2": "400", "oob": "3", "sens": "1", "ghost": "30", "blur": "22", "dose": "46", "power": "100", "speed": "100", "threshold": "14", "diff": "2", "focus": "0", "dz": "5", "steps": "16"}, "setup78": {"aim": "HV", "effects": {"aberration": true, "illumination": true, "apo": true, "mask": true, "flare": true, "oob": true, "motion": true, "scan": true, "polarization": true, "resist": true, "facets": true}, "values": [true, "30", "60", "1", true, "8", "56", false, "20", "5"]}}
 function lessonRun87(inject){
  if(!saved70)saved70={setup78:current78(),snapshot:frozen72,fields:inputs72().map(e=>[e,e.value]),view:[focusIndex,doseIndex]}
@@ -8511,7 +8513,7 @@ toggle.id='toggle79';toggle.type='button';toggle.setAttribute('aria-controls',to
 toggle.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="1.5" y="2.5" width="17" height="15" rx="2"/><path d="M7 3v14m3-10h6m-6 4h6"/></svg><span>目录</span>'
 guide.append(toggle);guide.after(toc)
 const [close,here,all,none]=toc.querySelectorAll('button'),search=toc.querySelector('input'),list=id('list79')
-const extras={hero13:'首页 · 内容简介',rand14:'随机混合波像差',bench:'波像差与几何点列',atlas:'Z1–Z64 波像差图谱',atlas05:'所选视场的系数与图谱',panel26:'六镜模型与初始误差',tools72:'实验配置 · 导入与下载',modules78:'物理效应开关',dose78:'选焦与最佳剂量搜索',custom73:'12 B　自绘版图与 SMO / OPC',cad73:'绘制目标版图',fly73:'照明瞳与光源权重',facet77:'弧形场分面镜与照明通道',sraf88:'辅助条与联合优化',opts78:'角点补偿与跨工况优化',opts73:'求解参数与运行',controls77:'教学与计算光刻分析模式',status73:'校正结果与分析',title18:'选中视场的波像差对比'}
+const extras={hero13:'首页 · 内容简介',rand14:'随机混合波像差',bench:'波像差与几何点列',atlas:'Z1–Z64 波像差图谱',atlas05:'所选视场的系数与图谱',panel26:'六镜模型与初始误差',tools72:'实验配置 · 导入与下载',modules78:'物理效应开关',dose78:'选焦与最佳剂量搜索',custom73:'12 B　自绘版图与 SMO / OPC / SRAF',cad73:'绘制目标版图',fly73:'照明瞳与光源权重',facet77:'弧形场分面镜与照明通道',sraf88:'SMO / OPC / SRAF 联合优化',opts78:'角点补偿与跨工况优化',opts73:'求解参数与运行',controls77:'教学与计算光刻分析模式',status73:'校正结果与分析',title18:'选中视场的波像差对比'}
 const chapters=[...guide.querySelectorAll('a')],sections=[],entries=[],byHash=new Map()
 function link(node,title,box){
  const a=document.createElement('a');a.textContent=title.trim().replace(/\s+/g,' ');a.href='#'+node.id;box.append(a)
@@ -8562,7 +8564,7 @@ const focus81=[
  {1:'切趾怎样改变点像',4:'横线与竖线的对比',6:'切趾与扫描曝光'},
  {1:'杂散光 Flare',oob68:'带外光 OOB',try69:'比较暗区曝光量'},
  {1:'圆镜面形与系数',4:'从测点拟合面形',5:'用执行器校正面形',6:'面形误差如何影响成像'},
- {audit77:'模型用途与局限',modules78:'曝光参数与物理效应',dose78:'扫焦与剂量搜索',30:'焦深与工艺窗口',custom73:'自绘版图与复眼照明',sraf88:'SRAF 与联合优化','guide69-title':'操作指南与计算原理',refs76:'资料来源'}
+ {audit77:'模型用途与局限',modules78:'曝光参数与物理效应',dose78:'扫焦与剂量搜索',30:'焦深与工艺窗口',custom73:'自绘版图与复眼照明',sraf88:'SMO / OPC / SRAF 联合优化','guide69-title':'操作指南与计算原理',refs76:'资料来源'}
 ]
 const aliases81={atlas:'波像差 Z1 Z64 系数',dose78:'最佳焦面 H V',custom73:'CAD 光源 弧形小镜',sraf88:'SMO OPC SARF 辅助条 光源掩模联合优化 邻近效应 角点',modules78:'仿真配置 开关 NA 波长',audit77:'工业计算光刻 差距'}
 for(const s of sections){
@@ -8733,7 +8735,7 @@ matches.href='#'+key;matches.textContent=key==='review59'?'查看成像回顾 �
 Array.from(list.children).forEach((b,j)=>b.classList.toggle('on',i===j))
 let item=list.children[i];if(!item.hidden&&!panel.hidden&&!get('find34').value)list.scrollTop+=item.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight*.32
 }
-const [clips,total,step,digest,version]=[["clip-3ad9b45d0edf1cdbbfad.bin", "clip-7fefdf535d6964790764.bin", "clip-1a29b83179af6868282b.bin", "clip-db5bfca6f9d04d8ca311.bin", "clip-f1aeb5547bd5122474e4.bin", "clip-3a1619d20c0c770e752f.bin", "clip-96020f5e380750c159c5.bin", "clip-a99b063ae61126da7f0b.bin", "clip-395bcc5b0d9e4687fe8c.bin", "clip-16df08921fa8a8e298f3.bin", "clip-2ac6577b980c6564ba32.bin", "clip-74c446f93b484f905d33.bin", "clip-284c488d78d045348aa5.bin", "clip-5ac231b5c367cfb58c36.bin", "clip-d51cfd8d3eec8d916042.bin", "clip-771a7a739d073a2f8117.bin", "clip-f367d761797c6b1769bd.bin", "clip-649e3bc27ff9df42ff37.bin", "clip-4c7785dec28859979570.bin", "clip-af707a4e33d37d94088f.bin", "clip-49952d92db7b4a963c9d.bin", "clip-3942c625036f5ba7be09.bin", "clip-a8ca85a9c62cec48c559.bin", "clip-3e5e482ce720538f7ddc.bin", "clip-c4331c54a828916e9c48.bin", "clip-cd296250e8a930f2ce87.bin", "clip-500f66cfea752f5b4228.bin", "clip-c92a572b2e725e08da03.bin", "clip-3fdfcdd75914d8183b1b.bin", "clip-209908c111e1f94c8f75.bin", "clip-693d5e08d91c3cf2ceff.bin", "clip-5667554cb66f6228faf3.bin", "clip-f44706e4703831451715.bin", "clip-65da4a04067d8b2087ef.bin", "clip-55d0754be10bd8b99a76.bin", "clip-8405cbe26fbfd85e08d9.bin", "clip-f1b68181a221e652fc13.bin", "clip-104d29190fedeb052ef2.bin", "clip-b0205fb9ceffe50e94a0.bin", "clip-082e177e7c19ee25efb1.bin", "clip-e625faf4666a72b26440.bin", "clip-e791ba0009b49f33d2a1.bin", "clip-6cad3944f6d4adbe5087.bin", "clip-75af35da700cb62b76a5.bin", "clip-143701e80ccdeccab28b.bin", "clip-aac18f74b8b899862cbd.bin", "clip-62508ea69ebd49d20bfa.bin", "clip-dd0554e69db024e85ca8.bin", "clip-662e4a0aa66c18b44a57.bin", "clip-75a4b432173e78f3248c.bin", "clip-22649532d3ac248b4e42.bin", "clip-f2f8ae49af13b69ac35d.bin", "clip-4d1c21ca264949e00c4a.bin", "clip-40a3b05a296fab6afd22.bin", "clip-9314f1b947e47de5b84a.bin", "clip-100a0c0bc3e443e5703e.bin", "clip-bab00243f89ec1c26619.bin", "clip-8c394d43801d288f0d31.bin", "clip-1ced4806d2f884f58353.bin", "clip-6c6f73e8a8e30163fd57.bin", "clip-d94cd8119ee5035e4ff3.bin", "clip-a7941a6dbff1f4b81d82.bin", "clip-79dd43eea99504eb7bee.bin", "clip-55fc5f9aef8e92bf529b.bin", "clip-a08ce461149f2f0f2d67.bin", "clip-75a0aed181143341df83.bin", "clip-e0713fe28359ed52b71c.bin", "clip-43a5519066d2af2fd3a2.bin", "clip-0cdf1e95b237ecea23bf.bin", "clip-1482e23ae2627e721bf5.bin", "clip-30404a0e281087ff5acb.bin", "clip-526923cea1c1d9f4bcc7.bin", "clip-2deca5e1c6b86b027376.bin", "clip-4efb88a6b17c68a29203.bin", "clip-710a905c488d71f35ea2.bin", "clip-8736c0ba832d9020f800.bin", "clip-0bc48e1356fe2c7a7948.bin", "clip-4ca2f0c041e70fa7bab3.bin", "clip-115d29b42d7d0941f249.bin", "clip-8be4f456bd5b825ff82b.bin", "clip-67f6f15683ceda4337e6.bin", "clip-6287a8f0c51752d92e85.bin", "clip-4bc91dc3435c8a80b097.bin", "clip-1e0828b3f58dc87b01c3.bin", "clip-007b77886d8750a62027.bin", "clip-6dd7b9d8ba50789885b1.bin", "clip-f3c28a8ef7083ab58d8e.bin", "clip-2ccca6b57e8e3579f13b.bin", "clip-d0bfc9c15053c6ecbf3d.bin", "clip-ea7926d1affe009c9c88.bin", "clip-46be50a21d41eb4def4b.bin", "clip-2b6df8942ef38b4b439f.bin", "clip-7b68cb48f49ecef99b58.bin", "clip-ed8501297934dc072081.bin", "clip-a192e504bb16723d3c3d.bin", "clip-714b4ac84bc18ffda3ce.bin", "clip-d4731f4b4e33c04924af.bin", "clip-7f3adab0679e854fb542.bin", "clip-660405fd1493a4491630.bin", "clip-f67ad5d2896375c5894b.bin", "clip-da601b14fbbceafc8571.bin", "clip-a9429e69a799b26771fc.bin", "clip-4f2c64f44402fcef6c0a.bin", "clip-95dfa7715dded6b93a59.bin", "clip-63a338b69ad3b7c0ca6a.bin", "clip-f404f77dd08009bea4f6.bin", "clip-64f26397f34a08fbcc1b.bin", "clip-4a1fc57ea6fee67f0024.bin", "clip-ce7b0131c2ba95927db3.bin", "clip-2e33cd3e421653b204b6.bin", "clip-a1921760cf531e0d4275.bin", "clip-ef7bb667fc6d26356d35.bin", "clip-67c7a98ea51cfa1b6934.bin", "clip-b94bae1821861f7be40e.bin", "clip-55c9724658f1507c47a1.bin", "clip-2c2f2c0041125256b5bc.bin", "clip-d48ae065fa6983d6d1d6.bin", "clip-1f65b3c44ab9969da56c.bin"], 492580543, 4194304, "5f833b012dbefe26876d06d3363f5ff98996a4dd1e7f48332cc343b558a0db20", "12c905a86630a221"]
+const [clips,total,step,digest,version]=[["clip-3ad9b45d0edf1cdbbfad.bin", "clip-7fefdf535d6964790764.bin", "clip-1a29b83179af6868282b.bin", "clip-db5bfca6f9d04d8ca311.bin", "clip-f1aeb5547bd5122474e4.bin", "clip-3a1619d20c0c770e752f.bin", "clip-96020f5e380750c159c5.bin", "clip-a99b063ae61126da7f0b.bin", "clip-395bcc5b0d9e4687fe8c.bin", "clip-16df08921fa8a8e298f3.bin", "clip-2ac6577b980c6564ba32.bin", "clip-74c446f93b484f905d33.bin", "clip-284c488d78d045348aa5.bin", "clip-5ac231b5c367cfb58c36.bin", "clip-d51cfd8d3eec8d916042.bin", "clip-771a7a739d073a2f8117.bin", "clip-f367d761797c6b1769bd.bin", "clip-649e3bc27ff9df42ff37.bin", "clip-4c7785dec28859979570.bin", "clip-af707a4e33d37d94088f.bin", "clip-49952d92db7b4a963c9d.bin", "clip-3942c625036f5ba7be09.bin", "clip-a8ca85a9c62cec48c559.bin", "clip-3e5e482ce720538f7ddc.bin", "clip-c4331c54a828916e9c48.bin", "clip-cd296250e8a930f2ce87.bin", "clip-500f66cfea752f5b4228.bin", "clip-c92a572b2e725e08da03.bin", "clip-3fdfcdd75914d8183b1b.bin", "clip-209908c111e1f94c8f75.bin", "clip-693d5e08d91c3cf2ceff.bin", "clip-5667554cb66f6228faf3.bin", "clip-f44706e4703831451715.bin", "clip-65da4a04067d8b2087ef.bin", "clip-55d0754be10bd8b99a76.bin", "clip-8405cbe26fbfd85e08d9.bin", "clip-f1b68181a221e652fc13.bin", "clip-104d29190fedeb052ef2.bin", "clip-b0205fb9ceffe50e94a0.bin", "clip-082e177e7c19ee25efb1.bin", "clip-e625faf4666a72b26440.bin", "clip-e791ba0009b49f33d2a1.bin", "clip-6cad3944f6d4adbe5087.bin", "clip-75af35da700cb62b76a5.bin", "clip-143701e80ccdeccab28b.bin", "clip-aac18f74b8b899862cbd.bin", "clip-62508ea69ebd49d20bfa.bin", "clip-dd0554e69db024e85ca8.bin", "clip-662e4a0aa66c18b44a57.bin", "clip-75a4b432173e78f3248c.bin", "clip-22649532d3ac248b4e42.bin", "clip-f2f8ae49af13b69ac35d.bin", "clip-4d1c21ca264949e00c4a.bin", "clip-40a3b05a296fab6afd22.bin", "clip-9314f1b947e47de5b84a.bin", "clip-100a0c0bc3e443e5703e.bin", "clip-bab00243f89ec1c26619.bin", "clip-8c394d43801d288f0d31.bin", "clip-1ced4806d2f884f58353.bin", "clip-6c6f73e8a8e30163fd57.bin", "clip-d94cd8119ee5035e4ff3.bin", "clip-a7941a6dbff1f4b81d82.bin", "clip-79dd43eea99504eb7bee.bin", "clip-55fc5f9aef8e92bf529b.bin", "clip-a08ce461149f2f0f2d67.bin", "clip-75a0aed181143341df83.bin", "clip-e0713fe28359ed52b71c.bin", "clip-43a5519066d2af2fd3a2.bin", "clip-0cdf1e95b237ecea23bf.bin", "clip-1482e23ae2627e721bf5.bin", "clip-30404a0e281087ff5acb.bin", "clip-526923cea1c1d9f4bcc7.bin", "clip-2deca5e1c6b86b027376.bin", "clip-4efb88a6b17c68a29203.bin", "clip-710a905c488d71f35ea2.bin", "clip-8736c0ba832d9020f800.bin", "clip-0bc48e1356fe2c7a7948.bin", "clip-4ca2f0c041e70fa7bab3.bin", "clip-115d29b42d7d0941f249.bin", "clip-8be4f456bd5b825ff82b.bin", "clip-67f6f15683ceda4337e6.bin", "clip-6287a8f0c51752d92e85.bin", "clip-4bc91dc3435c8a80b097.bin", "clip-1e0828b3f58dc87b01c3.bin", "clip-007b77886d8750a62027.bin", "clip-6dd7b9d8ba50789885b1.bin", "clip-f3c28a8ef7083ab58d8e.bin", "clip-2ccca6b57e8e3579f13b.bin", "clip-d0bfc9c15053c6ecbf3d.bin", "clip-ea7926d1affe009c9c88.bin", "clip-46be50a21d41eb4def4b.bin", "clip-2b6df8942ef38b4b439f.bin", "clip-7b68cb48f49ecef99b58.bin", "clip-ed8501297934dc072081.bin", "clip-a192e504bb16723d3c3d.bin", "clip-714b4ac84bc18ffda3ce.bin", "clip-d4731f4b4e33c04924af.bin", "clip-7f3adab0679e854fb542.bin", "clip-660405fd1493a4491630.bin", "clip-f67ad5d2896375c5894b.bin", "clip-da601b14fbbceafc8571.bin", "clip-a9429e69a799b26771fc.bin", "clip-4f2c64f44402fcef6c0a.bin", "clip-95dfa7715dded6b93a59.bin", "clip-63a338b69ad3b7c0ca6a.bin", "clip-f404f77dd08009bea4f6.bin", "clip-64f26397f34a08fbcc1b.bin", "clip-4a1fc57ea6fee67f0024.bin", "clip-ce7b0131c2ba95927db3.bin", "clip-2e33cd3e421653b204b6.bin", "clip-a1921760cf531e0d4275.bin", "clip-ef7bb667fc6d26356d35.bin", "clip-67c7a98ea51cfa1b6934.bin", "clip-b94bae1821861f7be40e.bin", "clip-55c9724658f1507c47a1.bin", "clip-2c2f2c0041125256b5bc.bin", "clip-d48ae065fa6983d6d1d6.bin", "clip-1f65b3c44ab9969da56c.bin"], 492580543, 4194304, "08d8000613120ea2a0d9bf2ff4c07bd59c0b56bbf833eb1a5aec3956449533b3", "12c905a86630a221"]
 async function readPart(url){
  const r=await fetch(url)
  if(!r.ok)throw Error('下载失败，请刷新重试')
