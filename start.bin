@@ -553,11 +553,11 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <p>在原始教学模型中，初始误差主要由各调节轴产生的误差按比例叠加而成。每根轴的影响对应调节矩阵的一列，所以反向调这些轴就能抵消大部分误差。失调模型还在六块镜子上各叠加四组正弦起伏，方向和周期各不相同，单个起伏的峰值高度 0.19 nm。</p><p>反射时，光程差近似等于镜面沿法线方向的高度误差的 2 倍。不同视场的光束照在镜面上的区域叫作光束足迹。模型按各自的足迹取样，再把得到的光程差分布在圆形光瞳上分解为 Z1–Z64 各项。同一处起伏在一个足迹里可能靠近中心，在另一个里却靠近边缘。只靠平移和转动五块镜子，很难同时抵消这些影响。</p>
 <p>把调整后剩下的波前系数排成一列，记为 a。模型写成 a = b + αSδ + Sq。先看未调镜时的两部分误差。b 包含面形起伏和第 06 节各视场共有的误差。δ 表示初始装调偏差的方向，模型反复调整幅度 α，使初始 RMS 达到设定值。</p><p>灵敏度矩阵 S 把各轴的动作换算成波前系数的变化，因此 αSδ 是装调偏差的影响，Sq 是调镜动作 q 带来的变化。每组初始装调状态会带来微小的足迹偏心，偏移量约为 α × 1.2% × 镜面半径。</p><p>求解这一组误差时，足迹保持不变，只在初始位置附近用线性关系估算调镜的效果。失调模型把各轴的响应放大，并计入平移与倾斜的相互影响。这些响应在求解中保持固定，大小按教学需要设定。</p><p>原有 30 轴行程、正则化、迭代停止条件和求解器保持不变。残余由计算得到，没有设置 1 nm 下限。切换模型会将位姿归零。</p>
 <p><a href="#rms83">波像差 RMS 的公式与物理意义 ↑</a>　Z5+ 只统计 Fringe Z5–Z64。联合优化仍最小化 Z2–Z64 的全场均方误差与行程代价之和。设置初始值时，先将 65 个视场各自的 Z5+ RMS 平方，取平均后再开平方。因此单个视场的读数可以高于设定值。极端失调只用来检验线性模型在大偏差下的表现，不能据此判断实机可调范围。像差很大时，第 05 B 节的离散衍射计算可能因采样不够密而出现混叠，建议先校正，再做曝光积分。</p></details><div class="tools16"><span id="configTop27"></span><button id="one18">只优化选中点</button><button class="active" id="all18">联合优化 65 点</button><button id="undo18">撤销上次优化</button><button id="reset18">位姿归零</button><button id="new18">换一组初始误差</button></div>
-<details open><summary>晶圆上的弧形狭缝 · X、Y 等比例</summary><svg id="real18" viewBox="0 0 780 168" style="background:#102931;border-radius:12px"></svg><p class="mut16">原点 O 位于弧缝中心，+X 向右，+Y 向上。中心线 y = 32 − √(32² − x²) mm，范围 −13 ≤ x ≤ 13 mm。在每个横坐标 x 处，以中心线为基准，沿扫描方向分别偏移 −1、−0.5、0、0.5、1 mm，得到五行采样点。金色一列可整体送入 05 B，模拟同一图形扫过狭缝。下方两张误差图将纵向再放大 1.75 倍。</p></details><div class="metrics18" id="metrics18"></div>
+<details open><summary>晶圆上的弧形狭缝 · X、Y 等比例</summary><svg id="real18" viewBox="0 0 780 168" style="background:#102931;border-radius:12px"></svg><p class="mut16">原点 O 位于弧缝中心，+X 向右，+Y 向上。中心线 y = 32 − √(32² − x²) mm，范围 −13 ≤ x ≤ 13 mm。第 7 列在 X = 0，13 列从 −12 到 +12 mm，间距 2 mm。在每个横坐标 x 处，以中心线为基准，沿扫描方向分别偏移 −1.25、−0.625、0、0.625、1.25 mm，得到五行采样点。金色一列可整体送入 05 B，模拟同一图形扫过狭缝。下方两张误差图将纵向再放大 1.75 倍。</p></details><div class="metrics18" id="metrics18"></div>
 <div class="tools16">着色指标 <select id="map18"><option>波前 RMS · Z2–64</option><option>高阶 RMS · n ≥ 4</option><option>像点横移量</option><option>焦移绝对值</option><option>Z5+ RMS · Z5–64</option></select> <span id="legend18"></span></div>
 <div class="duo18"><aside>初始 · 五镜在零位<svg id="before18" viewBox="0 0 580 226"></svg></aside><aside>当前 · 同一组位姿作用于全场<svg id="after18" viewBox="0 0 580 226"></svg></aside></div>
 <div id="msg18" class="read" role="status"></div>
-<p class="mut16">晶圆侧弧缝示例，弦长 26 mm，中心线半径 32 mm，沿扫描方向宽 2 mm。按圆弧方程取点，纵向放大以便点选。白圈标出当前视场，两图共用色标。此处是瞬时曝光狭缝，扫描后覆盖的整块曝光区域更大。</p>
+<p class="mut16">晶圆侧弧缝示例，弦长 26 mm，中心线半径 32 mm，沿扫描方向宽 2.5 mm。按圆弧方程取点，纵向放大以便点选。白圈标出当前视场，两图共用色标。此处是瞬时曝光狭缝，扫描后覆盖的整块曝光区域更大。</p>
 <div class="duo18"><div><h3>镜面微调 · 选一块镜子</h3><div id="pick18"></div>
 <svg id="motion18" viewBox="0 0 520 155" style="background:#102931;border-radius:12px"></svg>
 <div id="moves18"></div><button id="clear18">仅此镜归零</button><p class="mut16">以所选镜子的局部坐标为准。Tx、Ty 表示沿局部 x、y 轴横移，Tz 表示沿镜面法线移动。Rx、Ry 表示绕局部 x、y 轴转动，使镜面倾斜，Rz 表示绕法线转动。左图是正视图，右图是侧视图。为便于看清方向，图中放大了箭头和动作幅度。M5 不参与位姿校正。</p></div>
@@ -1796,7 +1796,7 @@ const mirrors18=[1,2,3,4,6],units18=['Tx','Ty','Tz','Rx','Ry','Rz'],limits18=[10
 let pick18=0,idx18=32,prev18=null,seed18=18,ready18=false
 const rnd18=()=>2*(seed18=seed18*16807%2147483647)/2147483647-1
 const fields18=Array.from({length:65},(_,i)=>{
-let x=i%13/6-1,y=Math.floor(i/13)/2-1,X=13*x,Y=32-sq(1024-X*X)+y
+let x=(i%13-6)*2/13,y=Math.floor(i/13)/2-1,X=13*x,Y=32-sq(1024-X*X)+1.25*y
 return {x,y,X,Y,phi:[1,x,y,x*y,x*x-.4,y*y-.5,x*x*y,x*y*y],S:[],base:blank16(),raw:blank16(),now:blank16()}})
 let degraded26=false,case26=0,floor26=0,ratio26=0,oldSeed26=18
 let scaleRef26=0
@@ -1974,12 +1974,12 @@ let avg=(s,k)=>sq(fields18.reduce((t,f)=>t+f[s][k]**2,0)/65),worst=s=>Math.max(.
 el('info26').innerHTML='<b>全场 Z5+ RMS　'+avg('b',4).toFixed(3)+' → '+avg('c',4).toFixed(3)+' nm</b>'+(degraded26?'　｜　第 '+(case26+1)+' 组 · 去掉装调偏差时 '+floor26.toFixed(3)+' nm · 最大行程使用 '+(100*Math.max(...q18.map(Math.abs))).toFixed(1)+'%'+(Math.abs(avg('b',4)-Number(el('target26').value))>.01?'。公共误差过大，初始值无法匹配。':''):'　｜　原模型保留，可切换到装配失调案例。')
 let v=Math.max(.00001,...fields18.flatMap(f=>[f.b[m],f.c[m]]))
 let line18=d=>Array.from({length:121},(_,i)=>{let x=26*i/120-13;return (390+24*x)+','+(124-24*(32-sq(1024-x*x)+d))})
-el('real18').innerHTML='<polygon fill="#25525e" points="'+line18(1).concat(line18(-1).reverse()).join(' ')+'"/><path stroke="#ffcc72" stroke-width="2" d="M40 99V30l-5 8m5 -8l5 8"/><text x="19" y="114" fill="white" font-size="13">扫描</text>'+axes19(true)+fields18.map((f,i)=>'<circle data-i="'+i+'" cx="'+(390+24*f.X)+'" cy="'+(124-24*f.Y)+'" r="'+(i===idx18?5:3.5)+'" fill="'+(i%13===idx18%13?'#ffc16e':'#73d9c9')+'" stroke="'+(i===idx18?'white':'none')+'"/>').join('')
+el('real18').innerHTML='<polygon fill="#25525e" points="'+line18(1.25).concat(line18(-1.25).reverse()).join(' ')+'"/><path stroke="#ffcc72" stroke-width="2" d="M40 99V30l-5 8m5 -8l5 8"/><text x="19" y="114" fill="white" font-size="13">扫描</text>'+axes19(true)+fields18.map((f,i)=>'<circle data-i="'+i+'" cx="'+(390+24*f.X)+'" cy="'+(124-24*f.Y)+'" r="'+(i===idx18?5:3.5)+'" fill="'+(i%13===idx18%13?'#ffc16e':'#73d9c9')+'" stroke="'+(i===idx18?'white':'none')+'"/>').join('')
 el('metrics18').innerHTML=[['全场 RMS',avg('b',0),avg('c',0)],['最差点 RMS',worst('b'),worst('c')],['高阶 RMS',avg('b',1),avg('c',1)],['像点横移 RMS',avg('b',2),avg('c',2)]].map(([n,x,y])=>'<div>'+n+' / nm<b>'+x.toFixed(3)+' → '+y.toFixed(3)+'</b></div>').join('')
 el('legend18').innerHTML='0　<i style="display:inline-block;width:124px;height:10px;background:linear-gradient(90deg,#39cdb3,#f8db7d,#ff6748)"></i>　'+v.toFixed(3)+' nm'
 for(let [id,key] of [['before18','b'],['after18','c']]){
 let path=(d)=>Array.from({length:101},(_,i)=>{let x=26*(i/100-.5);return (290+20*x)+','+(165-35*(32-sq(1024-x*x)+d))})
-el(id).innerHTML='<polygon points="'+path(1.16).concat(path(-1.16).reverse()).join(' ')+'" fill="#24515a"/>'+axes19(false)+fields18.map((f,i)=>{
+el(id).innerHTML='<polygon points="'+path(1.25).concat(path(-1.25).reverse()).join(' ')+'" fill="#24515a"/>'+axes19(false)+fields18.map((f,i)=>{
 let t=f[key][m]/v,j=t<.5?0:1,r=2*t-j,colors=[[57,205,179],[248,219,125],[255,103,72]],color=colors[j].map((a,k)=>Math.round(a*(1-r)+r*colors[j+1][k]))
 return '<circle data-i="'+i+'" cx="'+(290+20*f.X)+'" cy="'+(165-35*f.Y)+'" r="'+(i===idx18?10:7.6)+'" fill="rgb('+color.join(',')+')" stroke="'+(i===idx18?'white':'#102931')+'" stroke-width="'+(i===idx18?3:1)+'"><title>场 '+(i+1)+' · '+f[key][m].toFixed(4)+' nm</title></circle>'}).join('')+'<text x="290" y="219" text-anchor="middle" fill="white" font-size="14">−13 mm　　　　　　　 横向 X　　　　　　　 +13 mm</text>'}
 if(msg)el('msg18').dataset.action=msg
@@ -3006,7 +3006,7 @@ w.oninput=p.oninput=draw;draw()
 <details><summary>物方掩模台与像方晶圆台 · 扫描速度、同步误差、转场和调焦</summary>
 <div class="line90">
 <label>晶圆台速度 / mm·s⁻¹<input id="speed90" type="number" value="500" min="10" max="2000"></label>
-<label>狭缝宽度 / mm（像方）<input id="slit90" type="number" value="2" min=".2" max="8" step=".1"></label>
+<label>上下弧沿 Y 的间距 / mm（像方）<input id="slit90" type="number" value="2.5" min=".2" max="8" step=".1"></label>
 <label>弧形中心至两端弓高 / mm<input id="sag90" type="number" value="1" min="0" max="6" step=".1"></label>
 <label>掩模台 Y 振幅 / nm（物方）<input id="ret90" type="number" value="8" min="0" max="80" step="any"></label>
 <label>晶圆台 Y 振幅 / nm<input id="stage90" type="number" value="2" min="0" max="20" step="any"></label>
@@ -3032,14 +3032,14 @@ w.oninput=p.oninput=draw;draw()
 <label>边缘场行程<select id="edge9490"><option value="clip">裁到晶圆内有效范围</option><option value="full">保留完整扫描段</option></select></label>
 <label>入场缓冲 / mm<input type="number" id="pre9490" value="1" min="0" max="10" step="any"></label>
 <label>退场缓冲 / mm<input type="number" id="post9490" value="1" min="0" max="10" step="any"></label>
-<label>场序与扫描策略<select id="route90"><option value="dp">蛇形 · 方向动态规划</option><option value="exact">论文 MSOP · 预求解 87 / 96 场</option><option value="nn">论文 §4.4 · 最近邻场序与方向</option><option value="alternate">逐场交替 ↑↓</option><option value="up">全部向上 ↑</option></select></label>
+<label>场序与扫描策略<select id="route90"><option value="dp">蛇形 · 方向动态规划</option><option value="exact">论文 MSOP · 预求解 87 / 96 场（限 2 mm 缝宽）</option><option value="nn">论文 §4.4 · 最近邻场序与方向</option><option value="alternate">逐场交替 ↑↓</option><option value="up">全部向上 ↑</option></select></label>
 <label>晶圆台单轴速度上限 / mm·s⁻¹<input id="vmax90" type="number" min="100" max="5000" value="1200"></label>
 <label>晶圆台单轴加速度 / m·s⁻²<input type="number" id="aw90" min="1" max="500" value="50"></label>
 <label>掩模台加速度 / m·s⁻²<input type="number" id="am90" min="1" max="2000" value="200"></label>
 <label>像方单轴加加速度 / m·s⁻³<input type="number" id="jerk90" min="100" max="1000000" value="30000"></label></div>
 <p>边缘场按与圆片相交的最宽纵向范围裁剪，只在 Y 向有空白时缩短。两端都再留半缝宽和弓高，另加上面设定的匀速缓冲。入场前还有稳定等待对应的距离。加减速发生在转场段。预求解仅支持完整扫描且附加缓冲均为零。地图按晶圆坐标表示狭缝扫过的位置，实际工作台在固定狭缝下反向移动。默认从最下排最左场向 +Y 扫描，首行从左向右，以后逐行折返。自定义坐标以文件首行为起点。每场试算向上和向下两种方向，逐一连接上场出口与下场稳定段起点，包含缩小倍率对应的掩模台回程。等速稳定段之后才开光。</p>
 <p>每轴用五次 Bézier 曲线衔接位置、扫描速度和零端点加速度。按导数控制点上界检验速度、加速度与加加速度，按 4.5% 递增试算转场时长。掩模台速度与加加速度限值按倍率折算。用递推 Cᵢ(d) = minₑ [Cᵢ₋₁(e) + Tᵢ(e,d)] 选择方向并回溯。动态规划固定场序。论文最近邻模式固定首场和初始向上方向，之后每步比较所有未访问场和两种方向的可行转场时间，选耗时最短者。等时取原序靠前者。首场向上是本页起扫约束。</p>
-<p><b>论文 MSOP · 预求解</b> 在默认 4×、500 mm/s、缝宽 2 mm、弓高 1 mm、等待 5 ms、速度上限 1200 mm/s、两台加速度 50 / 200 m/s²、加加速度 30000 m/s³ 下使用离线整数规划解。固定左下首场向上，假定对准已完成，终点自由。每场两种方向选一，满足出入流守恒，反复加入子回路消除约束，最小化各次转场的时间总和。87 与 96 场的转场和分别为 5046.483、5552.675 ms，不含扫描、稳定等待。两者在这组参数下恰好都得到蛇形交替路线。这里用 HiGHS 求解有向模型，没有执行原论文的对称旅行商转换与 Concorde。改变运动参数后请切回动态规划或最近邻。地图编号按实际访问先后排列。限值只校验名义转场，各场微调指令独立计算，转场中以五次平滑函数拼接相邻补偿端点，未校验叠加后的整机动态。转场残振幅度按晶圆台加速度上界占比估算。</p></details>
+<p><b>论文 MSOP · 预求解</b> 在指定 4×、500 mm/s、缝宽 2 mm、弓高 1 mm、等待 5 ms、速度上限 1200 mm/s、两台加速度 50 / 200 m/s²、加加速度 30000 m/s³ 下使用离线整数规划解。固定左下首场向上，假定对准已完成，终点自由。每场两种方向选一，满足出入流守恒，反复加入子回路消除约束，最小化各次转场的时间总和。87 与 96 场的转场和分别为 5046.483、5552.675 ms，不含扫描、稳定等待。两者在这组参数下恰好都得到蛇形交替路线。这里用 HiGHS 求解有向模型，没有执行原论文的对称旅行商转换与 Concorde。改变运动参数后请切回动态规划或最近邻。地图编号按实际访问先后排列。限值只校验名义转场，各场微调指令独立计算，转场中以五次平滑函数拼接相邻补偿端点，未校验叠加后的整机动态。转场残振幅度按晶圆台加速度上界占比估算。</p></details>
 <details><summary>物方可变狭缝 · 挡板跟随、开闭延时和半影</summary>
 <div class="line90">
 <label>掩模遮光机构<select id="blade90"><option value="0">忽略 · 固定狭缝</option><option value="1">计入 · 同步移动挡板</option></select></label>
@@ -3063,7 +3063,7 @@ w.oninput=p.oninput=draw;draw()
 <div id="graphs93" hidden><div class="tools73"><b>双台六自由度 · 名义运动与前馈指令</b><button id="csv93">下载两台 XYZ 与 Rx/Ry/Rz</button></div>
 <p>拖动旋转，滚轮缩放。切换全片与单场，查看曝光、换向和转场。掩模台主要沿 Y 扫描，X 只有微小校正。默认分别放大掩模 X 和两台 Z，倍率见图例。选「两台 XYZ · 等比例」恢复真实比例。这里显示设定轨迹，不包含随机跟踪偏差或初始装调误差。关闭补偿时 Z 和角度指令为零，建议选择综合误差并开启补偿来观察曲线。切换复算方案后，轨迹和焦面图一起更新。</p>
 <div id="pose93"></div><b>晶圆面形 · 直径 300 mm</b><div id="fit93info"></div><div id="height93plot"></div><details><summary>拟合系数、采样范围与残差</summary><div id="equation93"></div></details></div><div id="slitPlot90"></div><details><summary>场序与路径图 · 青色为扫描，金色为换场</summary><div id="path90"></div></details><div id="trajectory90"></div><details><summary>计算路径、场间运动、地图读法与局限</summary>
-<p>沿狭缝取 13 列。整版按 26 × 33 mm 像场抽样，4 倍缩小时对应掩模有效区 104 × 132 mm。横向坐标决定第 07 节的弧缝列，纵向坐标决定经过狭缝的时刻。12 A 选择实时弧场波像差时各列联动，单列快照和固定波前的初始系数沿列复用。五镜补偿后各列的灵敏度不同，波像差仍可能不同。采用 12 A 的扫描权重、光学设置、剂量和胶阈值。关闭扫描积分时只用一个瞬时位置。关闭扩展光源时，照明改为轴上单点。</p>
+<p>沿狭缝取 13 列，第 7 列位于场中心 X = 0。相邻列间距 2 mm，最外列距场边各 1 mm。默认上下弧沿 Y 相距 2.5 mm，即中心线两侧各 1.25 mm。整版按 26 × 33 mm 像场抽样，4 倍缩小时对应掩模有效区 104 × 132 mm。横向坐标决定第 07 节的弧缝列，纵向坐标决定经过狭缝的时刻。12 A 选择实时弧场波像差时各列联动，单列快照和固定波前的初始系数沿列复用。五镜补偿后各列的灵敏度不同，波像差仍可能不同。采用 12 A 的扫描权重、光学设置、剂量和胶阈值。关闭扫描积分时只用一个瞬时位置。关闭扩展光源时，照明改为轴上单点。</p>
 <p>默认逐行折返，也可选论文最近邻法。用指数衰减正弦近似转场后的横向振动，用衰减余弦模拟调焦残差，晶圆高度残差采用随半径平方变化的碗形。它们都是可改的示例参数，未拟合实机伺服数据。</p>
 <p>每个时刻把位移换算为频谱相位，把高度误差加到焦偏，再按扫描权重对各时刻的二维光强求和，最后用胶阈值求边缘。ΔX、ΔY 是平均同步偏差，虚化为偏差相对均值的二维均方根，离焦为计入 Z4 的近轴等效焦偏加权平均。ΔX、ΔY 包含栅格和非远心等横移项，未包含波像差自身引起的像移。零平均离焦也可能伴随成像退化。首场从匀速稳定段开始，未计入首场转场残振。轨迹图的修正前后是同一物镜状态下双台前馈前后的预测值。色块只表示该点，灰色可能是晶圆外、尚未计算或线条无法测量。不同场内地图独立定标，请按数值比较。</p>
 <p>这是重复局部图案或分区测试版的整场采样。未读取全芯片 GDS/OASIS，也没有模拟相距数毫米图案间的长程杂散光。部分边缘场只统计圆内点。LER 和 LWR 是确定性轮廓的 3σ 起伏，包含线端、成像和网格效应，不等于量产胶的随机粗糙度。<a href="#patents91">查看资料与假设</a></p>
@@ -4953,8 +4953,8 @@ function controls(){
  let c=cfg,g=ctx('arc'),W=c.fields.reduce((s,f)=>s+f.w,0)
  txt(g,320,34,'13 列 × '+c.fields.length+' 点   ·   选中第 '+c.col+' 列',jade)
  for(let i=0;i<13;i++)for(let j=0;j<c.fields.length;j++){
- let x=13*(i/6-1),Y=32-Math.sqrt(1024-x*x)+pos80(j,c.fields.length)
- disk(g,50+45*i,248-45*Y,i===c.col-1?Math.min(9,40/c.fields.length):Math.min(5,34/c.fields.length),i===c.col-1?gold:'#72bcb5')
+ let x=2*(i-6),Y=32-Math.sqrt(1024-x*x)+1.25*pos80(j,c.fields.length)
+ disk(g,50+45*i,235-45*Y,i===c.col-1?Math.min(9,40/c.fields.length):Math.min(5,34/c.fields.length),i===c.col-1?gold:'#72bcb5')
  }
  txt(g,315,286,'X →',jade,17);txt(g,28,40,'↑ Y',jade,17)
  $('weights').textContent='各场剂量份额 '+c.fields.map(f=>fmt(100*f.w/W,1)+'%').join(' / ')+(c.effects.scan?'。固定 X，沿 +Y 积分。':'。已关闭积分，使用中心位置 H = 0。')
@@ -8649,7 +8649,7 @@ function maps90(root, rows, mode = 'mask',startKey='cd') {
     if (!r) return;
     selected = i;root.dataset.cell=i;
     outlines.forEach(p => p.setAttribute('d',shape(r)));
-    get('.values90').innerHTML = ['x','y',...keys].map(k =>
+    get('.values90').innerHTML = '<div>列号<b>'+(i%13+1)+'</b></div><div>场内 X / mm<b>'+fmt(13*r.x)+'</b></div>'+['x','y',...keys].map(k =>
       `<div style="${k===metric?'background:#c9ede3':''}">${labels[k] || k}<b>${fmt(r[k])}</b></div>`).join('');
   }
   cells.forEach((p,i) => {
@@ -9575,7 +9575,7 @@ function route92(dims,o,M){
  const bench=dims.reduce((sum,d,i)=>sum+range(i,dirs[i%2]).scan+o.wait+(i?link(i,dirs[(i-1)%2],dirs[i%2]).dt:0),0)
  let chosen=null
  if(o.route==='exact'&&dims.length>1){
- if((o.customShots||'').trim()||M!==4||o.speed!==500||o.vmax!==1200||o.sag!==1||o.slit!==2||o.wait!==5||o.aw!==50||o.am!==200||o.jerk!==30000)throw Error('预求解方案仅适用内置布局及默认运动参数，请选动态规划或最近邻。')
+ if((o.customShots||'').trim()||M!==4||o.speed!==500||o.vmax!==1200||o.sag!==1||o.slit!==2||o.wait!==5||o.aw!==50||o.am!==200||o.jerk!==30000)throw Error('预求解需将缝宽改为 2 mm，使用内置布局及其余默认运动参数，请选动态规划或最近邻。')
  const solved={"96": {"ids": [0, 3, 4, 7, 8, 11, 12, 15, 16, 19, 20, 23, 24, 27, 28, 31, 32, 35, 36, 39, 40, 43, 44, 47, 48, 51, 52, 55, 56, 59, 60, 63, 64, 67, 68, 71, 72, 75, 76, 79, 80, 83, 84, 87, 88, 91, 92, 95, 96, 99, 100, 103, 104, 107, 108, 111, 112, 115, 116, 119, 120, 123, 124, 127, 128, 131, 132, 135, 136, 139, 140, 143, 144, 147, 148, 151, 152, 155, 156, 159, 160, 163, 164, 167, 168, 171, 172, 175, 176, 179, 180, 183, 184, 187, 188, 191], "ms": 5552.675109428679, "gap": 0.0}, "87": {"ids": [0, 3, 4, 7, 8, 11, 12, 15, 16, 19, 20, 23, 24, 27, 28, 31, 32, 35, 36, 39, 40, 43, 44, 47, 48, 51, 52, 55, 56, 59, 60, 63, 64, 67, 68, 71, 72, 75, 76, 79, 80, 83, 84, 87, 88, 91, 92, 95, 96, 99, 100, 103, 104, 107, 108, 111, 112, 115, 116, 119, 120, 123, 124, 127, 128, 131, 132, 135, 136, 139, 140, 143, 144, 147, 148, 151, 152, 155, 156, 159, 160, 163, 164, 167, 168, 171, 172], "ms": 5046.482879872354, "gap": 0.0}}[dims.length]
  if(!solved)throw Error('预求解方案仅支持内置 87 或 96 场布局。')
  const sorted=solved.ids.map(id=>dims[id>>1])
@@ -9791,7 +9791,7 @@ function sensitivity94(columns,o){
   for(const f of c.fields){
    const pos=2*(1+f.pos),k=Math.min(3,Math.floor(pos)),r=pos-k
    f.g94=Array.from({length:64},(_,l)=>l?Float64Array.from(arc[k].S[l],(v,j)=>v*(1-r)+r*arc[k+1].S[l][j]):null)
-   const x=i/6-1,y=f.pos,g=[...f.g94[3]]
+   const x=(i-6)*2/13,y=f.pos,g=[...f.g94[3]]
    for(let m=0;m<16;m++){
     const u=-1+(m%4)*2/3,v=-1+Math.floor(m/4)*2/3
     g.push(o.dm94*Math.exp(-((x-u)**2+(y-v)**2)/.36))
@@ -10034,7 +10034,7 @@ function prepare91(env,job){
  const samples=[];groups.push(samples);const t=o.wait+j*T/N
  let W=0,X=0,Y=0,Z=0,B=0,D=0,U=0,V=0,UU=0,VV=0,UV=0,UZ=0,VZ=0,spin=0
  for(let k=0;k<13;k++){
- const x=k/6-1,fields=columns[k].fields,total=fields.reduce((a,b)=>a+b.w,0)
+ const x=(k-6)*2/13,fields=columns[k].fields,total=fields.reduce((a,b)=>a+b.w,0)
  for(const f of fields){
  if(!f.w)continue
  const y=((entry+sign*(t-o.wait)*o.speed/1000)+o.sag*x*x-f.pos*o.slit/2)/16.5
@@ -10142,7 +10142,7 @@ function wafer95(root,groups,key,label,mode,active,pick){
  ctx.fillStyle=p.color;ctx.fillRect(p.x-r,p.y-r,r*2,r*2)
  }
  ctx.strokeStyle='#142d49';ctx.lineWidth=1.4;ctx.beginPath()
- for(const p of pts)if(p.r.id===active&&(Math.abs(p.r.x)===1||Math.abs(p.r.y)===1))ctx.rect(p.x-r,p.y-r,2*r,2*r)
+ for(const p of pts)if(p.r.id===active&&(p.r.index%13===0||p.r.index%13===12||Math.abs(p.r.y)===1))ctx.rect(p.x-r,p.y-r,2*r,2*r)
  ctx.stroke()
  if(focus){ctx.beginPath();ctx.arc(focus.x,focus.y,r+5,0,2*Math.PI);ctx.strokeStyle='#f60';ctx.lineWidth=2;ctx.stroke()}
  }
@@ -10219,7 +10219,7 @@ function solve90(env,job){
 function local91(env,job){
  const {o,columns,src,rects,target,radius}=env,{x,y,X,Y,sign,start,step,turn}=job
  if(job.out)return {...job,reason:'outside'}
- const col=columns[Math.round((x+1)*6)]
+ const col=columns[job.index%13]
  const c={...col,fields:col.fields.map(f=>({...f,a:f.a.slice()}))}
  const z0=c.focus,key=job.id+'-'+o.comp+'-'+o.scheme
  if(!env.cache.has(key)){
@@ -10453,7 +10453,7 @@ g('start').onclick=()=>{
  const {sign,step,turn,start,lo,hi}=pathData.fields[i]
  const s={x:cx,y:cy,id:i+1,rows:[]}
  for(let j=0;j<m;j++)for(let k=0;k<n;k++){
- const x=2*k/(n-1)-1,y=m===1?0:2*j/(m-1)-1,X=cx+x*13,Y=cy+y*16.5
+ const x=(k-6)*2/13,y=m===1?0:2*j/(m-1)-1,X=cx+x*13,Y=cy+y*16.5
  const job={x,y,X,Y,id:i+1,index:s.rows.length,sign,step,turn,start,lo,hi}
  const out=dims.length>1&&Math.hypot(X,Y)>150
  s.rows.push({...job,reason:out?'outside':'pending'})
