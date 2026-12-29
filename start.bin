@@ -2934,7 +2934,7 @@ w.oninput=p.oninput=draw;draw()
 #scan90 .pair90{display:grid;grid-template-columns: minmax(0, .85fr) minmax(0,1.25fr);gap:12px}
 #scan90 .pair90:has(#whole90[hidden]){display:block}
 @media(min-width:960px){#scan90 .pair90:has(#whole90:not([hidden]) #grid95:not([hidden])){grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
-#grid95 canvas{display:block;width:100%;aspect-ratio:1;height:auto;touch-action:none;background:#f5faf9;border-radius:12px}
+:is(#grid95,#single101) canvas{display:block;width:100%;aspect-ratio:1;height:auto;touch-action:none;background:#f5faf9;border-radius:12px}
 #grid95{font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 #grid95 output{display:block;min-height:3.4em;color:#114d49}
 #scan90 #local90{scroll-margin-top:115px}
@@ -2988,11 +2988,14 @@ w.oninput=p.oninput=draw;draw()
 <label>光强不均匀幅度 / %<input id="intAmp90" type="number" min="0" max="40" value="5"></label>
 <label>掩模台分担横向校正 / %<input id="share90" type="number" min="0" max="100" value="35"></label>
 <label>XY 各轴补偿限幅 / nm（像方）<input id="limitXY90" type="number" min="0" max="50" value="8"></label>
-<label>Z 补偿限幅 / nm<input id="limitZ90" type="number" min="0" max="300" value="80"></label>
+<label>Z 精调限幅 / nm<input id="limitZ90" type="number" min="0" max="300" value="80"></label>
 <label>相邻指令平滑权重<input id="smooth90" type="number" min="0" max="20" step=".1" value="1.5"></label></div>
+<div class="line90"><label>扫描前初始对焦<select id="datum10090"><option value="center">按晶圆中心高度对焦</option><option value="zero">固定零位 · 不预对焦</option><option value="manual">指定基准高度</option></select></label><label>基准 / nm<input type="number" step="any" value="1000" id="origin10090"></label></div>
+<p>先用一次粗调消除整片高度偏置，再由双台跟踪起伏。所有补偿方案共用同一初始对焦。面形图保留绝对高度，轨迹 Z 是相对粗调零位的增量。若输入已是相对离焦量，请选固定零位。</p>
+<p>例如表面高 1030 nm，基准为 1000 nm，双台合计修正 −28 nm，忽略其他误差时只剩 2 nm 离焦。精调到达行程上限时，仍可能失焦。这里假定粗调能到达指定基准。</p>
 <label>晶圆面形输入方式
   <select id="form9490">
-    <option value="matrix" selected>高度矩阵拟合</option>
+    <option value="scatter">原始散点 · 局部插值</option><option value="matrix" selected>高度矩阵拟合</option>
     <option value="poly">通用多项式 · 可导入 XYZ</option><option value="named">具名曲面系数 · 可导入 XYZ</option>
   </select>
 </label>
@@ -3000,7 +3003,9 @@ w.oninput=p.oninput=draw;draw()
 <div id="named98"><b>曲面拟合参数 · z = 各项系数 × 对应基函数之和</b>
 <p>u = X/150，v = Y/150，X、Y 以 mm 计。c0 为中心高度。此处暂按 Ry 乘 u、Rx 乘 v 定义两个方向的高度增量，正值表示沿对应正方向升高。若用小角度右手旋转，绕 Y 的 1 μrad 对应 Ry = −150 nm，绕 X 的 1 μrad 对应 Rx = 150 nm。Ryy、XTZ、YTZ、YRY 暂无已确认的设备定义，默认关闭。下拉框只支持单项式，不代表设备标定函数。</p>
 <div class="line90"><div><label>c0 · 基函数<select id="term98_090"><option value="off">关闭</option><option value="0,0" selected>1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_090" value="0"></label></div><div><label>Ry · 基函数<select id="term98_190"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0" selected>u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_190" value="0"></label></div><div><label>Rx · 基函数<select id="term98_290"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1" selected>v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_290" value="0"></label></div><div><label>Ryy · 基函数<select id="term98_390"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_390" value="0"></label></div><div><label>y2 · 基函数<select id="term98_490"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2" selected>v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_490" value="0"></label></div><div><label>x2 · 基函数<select id="term98_590"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0" selected>u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_590" value="0"></label></div><div><label>xy2 · 基函数<select id="term98_690"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2" selected>uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_690" value="0"></label></div><div><label>x2y · 基函数<select id="term98_790"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1" selected>u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_790" value="0"></label></div><div><label>y3 · 基函数<select id="term98_890"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3" selected>v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_890" value="0"></label></div><div><label>XTZ · 基函数<select id="term98_990"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_990" value="0"></label></div><div><label>YTZ · 基函数<select id="term98_1090"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_1090" value="0"></label></div><div><label>YRY · 基函数<select id="term98_1190"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_1190" value="0"></label></div></div></div>
-<b>从实测点拟合晶圆面形</b>
+<b>读取实测晶圆面形</b>
+<div id="point100"><p>扫描直接查询原始点。命中测点时采用实测高度，其余位置取最近 8 点，按距离平方的倒数加权。稀疏区与测区外也会沿用邻点，请先检查覆盖范围。导入大文件时，扫描线程各保留一份点坐标，百万点每份约 24 MB。配置文件不包含原始点，重新载入配置后需再次导入数据。</p>
+<button type="button" id="demo100">载入示例 · 中心 1000 nm，PV 200 nm</button> <button type="button" id="save100">下载示例 CSV</button></div>
 <p>每行 X、Y、Z，原点在晶圆中心。CSV 可带 X,Y,Z 表头。MAT 支持 -v6、-v7 实数矩阵，默认读取首个 N×3 数组。v7.3 请转 CSV 或 -v7。压缩 MAT 需先解压单个变量，超大文件建议 CSV。</p>
 <div class="line90"><label>本地测量文件<input type="file" id="xyz98" accept=".csv,.mat"></label><label>MAT 变量名（可空）<input id="matVar90" type="text"></label>
 <label>X、Y 单位<select id="unitXY90"><option value="1">mm</option><option value=".001">μm</option><option value="1000">m</option><option value=".000001">nm</option></select></label>
@@ -3008,7 +3013,7 @@ w.oninput=p.oninput=draw;draw()
 <label>拟合总阶数<select id="fitDegree90"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
 <textarea hidden id="fitMeta90"></textarea>
 <button type="button" id="fit98" style="background:#ffc854">拟合并替换当前系数</button> <button type="button" id="stop98" hidden>取消拟合</button> <button type="button" id="refresh98">预览当前系数</button>
-<p>按每个片内有效点等权做 QR 最小二乘。具名模式只拟合已启用项。成功后自动计入面形，扫描使用拟合曲面，配置只保存系数与摘要。残差 RMS 是测量高度与拟合高度之差的均方根，局部起伏可能被平滑。</p>
+<p id="fitHelp100">按每个片内有效点等权做 QR 最小二乘。具名模式只拟合已启用项。成功后自动计入面形，扫描使用拟合曲面，配置只保存系数与摘要。残差 RMS 是测量高度与拟合高度之差的均方根，局部起伏可能被平滑。</p>
 <p role="status" id="notice98" style="overflow-wrap:anywhere"></p><div id="preview98"></div></div><label>多项式系数 / nm（每行 i,j,系数）
   <textarea id="poly9490" rows="8" spellcheck="false" aria-describedby="poly94help">0,0,3
 1,0,8
@@ -3084,13 +3089,19 @@ w.oninput=p.oninput=draw;draw()
 </details>
 <div class="tools73"><button id="start90">▶ 计算扫描地图</button><button id="cancel90" disabled>停止</button><button id="save90" disabled>下载全部采样 CSV</button><button id="traj90" disabled>导出双台轨迹</button><button id="exportPath90" disabled>导出扫描与换场路径</button><button id="json90">保存 12 C 设置</button><button id="load90">导入 12 C 设置</button><input hidden type="file" id="file90" accept=".json"></div>
 <small id="cost90"></small><progress style="width:100%" id="progress90" max="1" value="0"></progress><div role="status" id="state90"></div></div>
-<div id="summary94" style="overflow:auto"></div><div id="mirror90"></div><div class="tools73" hidden id="comparison90"><b>同一输入 · 显示</b><select style="width:auto" id="side90"><option value="after">补偿后</option><option value="before">补偿前</option></select><span id="delta90"></span></div><div class="pair90"><div id="whole90" hidden><label>整片晶圆 · 显示指标<select id="metric90"><option value="cd">CD</option><option value="ler">LER</option><option value="lwr">LWR</option><option value="blur">运动虚化</option><option value="focus">离焦</option><option value="dx">ΔX</option><option value="dy">ΔY</option></select></label><label>整片数值<select id="res99"><option value="0">原始值</option><option value="1">场间残差 · 扣除共同指纹</option></select></label><div id="stats99" style="font-size:14px;margin:6px 0"></div>
+<details><summary>NCEz 的 MA 和 MSD · 同一个点在曝光期间经历了什么？</summary>
+<p>想象晶圆上的一个点穿过亮缝。即使台面始终追着晶圆起伏运动，整条狭缝也只能共用一组台面姿态。本页将给定轨迹执行后仍剩下的几何高度差记为 NCEz。它随轨迹和约束变化，不代表所有可能轨迹的误差下限。</p>
+<p><b>几何残差</b> eᵢ = 晶圆高度 − 初始对焦基准 + 晶圆台 Z 与倾斜贡献 + 折算到像方的掩模台 Z 与倾斜贡献。每个时刻按当前点在狭缝内的力臂计算倾斜。NCEz 不直接计入物镜焦移、装调偏差或未建模扰动。想看这些项叠加后的结果，请切换到离焦或总离焦 MSD。</p>
+<p><b>曝光权重</b> wᵢ ∝ Iᵢ Δtᵢ。按狭缝光强、积分区间、挡板透光率、强度变化和剂量指令计算，再除以该点总权重。匀速扫描时区间宽度正比于停留时间。无光点留空。只有一个有效时刻时不报 MSD。</p>
+<p><b>MA = Σ wᵢ eᵢ</b>，带正负号。<b>MSD = √[Σ wᵢ (eᵢ − MA)²]</b>，单位都是 nm。若一半曝光量在 +10 nm，另一半在 −10 nm，MA 为 0，MSD 为 10 nm。若全程保持 +10 nm，则 MA 为 10 nm，MSD 为 0。场均值图会平均不同位置的结果，正负偏差可能相抵，建议结合逐点图和本场空间 RMS 阅读。</p>
+<p>参考资料区的 US6924884B2 提供扫描调平背景。这里的双台折算与离散光强权重为本页的仿真约定，未按具体机型标定。</p></details>
+<div id="summary94" style="overflow:auto"></div><div id="mirror90"></div><div class="tools73" hidden id="comparison90"><b>同一输入 · 显示</b><select style="width:auto" id="side90"><option value="after">补偿后</option><option value="before">补偿前</option></select><span id="delta90"></span></div><div class="pair90"><div id="whole90" hidden><label>整片晶圆 · 显示指标<select id="metric90"><option value="cd">CD</option><option value="ler">LER</option><option value="lwr">LWR</option><option value="blur">运动虚化</option><option value="focus">离焦</option><option value="dx">ΔX</option><option value="dy">ΔY</option><option value="nceMA">NCEz MA · 平均残差</option><option value="nceMSD">NCEz MSD · 曝光内波动</option><option value="focusMSD">总离焦 MSD</option></select></label><label>整片数值<select id="res99"><option value="0">原始值</option><option value="1">场间残差 · 扣除共同指纹</option></select></label><div id="stats99" style="font-size:14px;margin:6px 0"></div>
 <details><summary>为什么各场看起来相似？</summary>同一块掩模反复扫描，同一列也经过相同的弧缝位置，所以物镜像差、照明和图案会留下重复的空间分布。切换到场间残差，可从每点减去所有场在相同场内位置的有效均值，保留不同场之间的差异。至少需要两场有读数。场均值模式先逐点相减再取平均。显示的 RMS 按所有可比较点统计。边缘场只使用片内有效点。场内小图和 CSV 始终显示原始值，场内小图按本场范围着色。</details>
 <div class="bar90" id="views95" style="display:flex;gap:5px;flex-wrap:wrap;margin:8px 0"><button type="button" aria-pressed="true">场均值</button><button type="button">逐点地图</button><button type="button">三维网格</button></div><div id="waferhost90"></div><div id="grid95" hidden></div></div>
-<div id="local90"><b id="shot90"></b><div id="map90"></div><div id="errors90"></div></div></div>
+<div id="local90"><b id="shot90"></b><div id="map90"></div><p id="nce101"></p><button id="toggle101" type="button">展开本场三维网格</button><div id="single101" hidden></div><div id="errors90"></div></div></div>
 <div id="graphs93" hidden><div class="tools73"><b>双台六自由度 · 名义运动与前馈指令</b><button id="csv93">下载两台 XYZ 与 Rx/Ry/Rz</button></div>
-<p>拖动旋转，滚轮缩放。切换全片与单场，查看曝光、换向和转场。掩模台主要沿 Y 扫描，X 只有微小校正。默认分别放大掩模 X 和两台 Z，倍率见图例。选「两台 XYZ · 等比例」恢复真实比例。这里显示设定轨迹，不包含随机跟踪偏差或初始装调误差。关闭补偿时 Z 和角度指令为零，建议选择综合误差并开启补偿来观察曲线。切换复算方案后，轨迹和焦面图一起更新。</p>
-<div id="pose93"></div><b>晶圆面形 · 直径 300 mm</b><div id="fit93info"></div><div id="height93plot"></div><details><summary>拟合系数、采样范围与残差</summary><div id="equation93"></div></details></div><div id="slitPlot90"></div><details><summary>场序与路径图 · 青色为扫描，金色为换场</summary><div id="path90"></div></details><div id="trajectory90"></div><details><summary>计算路径、场间运动、地图读法与局限</summary>
+<p>拖动旋转，滚轮缩放。切换全片与单场，查看曝光、换向和转场。掩模台主要沿 Y 扫描，X 只有微小校正。默认按各台当前范围分别缩放 X、Y、Z。图例给出原始量程与显示倍率，独立 Z 曲线以 nm 显示。选「两台 XYZ · 等比例」恢复真实比例。这里显示设定轨迹，不包含随机跟踪偏差或初始装调误差。关闭补偿时 Z 和角度指令为零，建议选择综合误差并开启补偿来观察曲线。切换复算方案后，轨迹和焦面图一起更新。</p>
+<div id="pose93"></div><b>晶圆面形 · 直径 300 mm</b><div id="focusInfo100" style="font-weight:bold;color:#12675c"></div><div id="datumInfo100"></div><div id="fit93info"></div><div id="height93plot"></div><details><summary>拟合系数、采样范围与残差</summary><div id="equation93"></div></details></div><div id="slitPlot90"></div><details><summary>场序与路径图 · 青色为扫描，金色为换场</summary><div id="path90"></div></details><div id="trajectory90"></div><details><summary>计算路径、场间运动、地图读法与局限</summary>
 <p>沿狭缝取 13 列，第 7 列位于场中心 X = 0。相邻列间距 2 mm，最外列距场边各 1 mm。默认上下弧沿 Y 相距 2.5 mm，即中心线两侧各 1.25 mm。整版按 26 × 33 mm 像场抽样，4 倍缩小时对应掩模有效区 104 × 132 mm。横向坐标决定第 07 节的弧缝列，纵向坐标决定经过狭缝的时刻。12 A 选择实时弧场波像差时各列联动，单列快照和固定波前的初始系数沿列复用。五镜补偿后各列的灵敏度不同，波像差仍可能不同。采用 12 A 的扫描权重、光学设置、剂量和胶阈值。关闭扫描积分时只用一个瞬时位置。关闭扩展光源时，照明改为轴上单点。</p>
 <p>默认逐行折返，也可选论文最近邻法。用指数衰减正弦近似转场后的横向振动，用衰减余弦模拟调焦残差，晶圆高度残差采用随半径平方变化的碗形。它们都是可改的示例参数，未拟合实机伺服数据。</p>
 <p>每个时刻把位移换算为频谱相位，把高度误差加到焦偏，再按扫描权重对各时刻的二维光强求和，最后用胶阈值求边缘。ΔX、ΔY 是平均同步偏差，虚化为偏差相对均值的二维均方根，离焦为计入 Z4 的近轴等效焦偏加权平均。ΔX、ΔY 包含栅格和非远心等横移项，未包含波像差自身引起的像移。零平均离焦也可能伴随成像退化。首场从匀速稳定段开始，未计入首场转场残振。轨迹图的修正前后是同一物镜状态下双台前馈前后的预测值。色块只表示该点，灰色可能是晶圆外、尚未计算或线条无法测量。不同场内地图独立定标，请按数值比较。</p>
@@ -8593,7 +8604,7 @@ function metrics90(r, rects, orientation) {
 // maps90(container, samples, 'mask' | 'slit') — one sample per grid site.
 function maps90(root, rows, mode = 'mask',startKey='cd') {
   const slit = mode === 'slit';
-  const labels = {cd:'CD', ler:'LER', lwr:'LWR', blur:'虚化', focus:'离焦', dx:'ΔX', dy:'ΔY'};
+  const labels = {cd:'CD', ler:'LER', lwr:'LWR', blur:'虚化', focus:'离焦', dx:'ΔX', dy:'ΔY', nceMA:'NCEz MA', nceMSD:'NCEz MSD', focusMSD:'总离焦 MSD'};
   const keys = Object.keys(labels);
   const finite = Number.isFinite;
   const fmt = n => finite(n) ? String(+n.toPrecision(5)) : '—';
@@ -8714,7 +8725,7 @@ function maps90(root, rows, mode = 'mask',startKey='cd') {
 
 /* Shot centers in mm, +Y upwards. The caller owns the selected id. */
 function wafer90(root, shots, key, select, active,residual=false) {
-  const labels = {cd:'CD', ler:'LER', lwr:'LWR', focus:'离焦', blur:'虚化', dx:'ΔX', dy:'ΔY'};
+  const labels = {cd:'CD', ler:'LER', lwr:'LWR', focus:'离焦', blur:'虚化', dx:'ΔX', dy:'ΔY', nceMA:'NCEz MA', nceMSD:'NCEz MSD', focusMSD:'总离焦 MSD'};
   const metric = (residual?'场间残差 ':'')+(labels[key] || key);
   const fmt = n => String(+n.toPrecision(7));
   const box = document.createElement('div');
@@ -9001,6 +9012,41 @@ function lens91(columns) {
   };
 }
 
+function scatter100(model,X,Y){
+ const {pts,count}=model
+ const w=scatter100.work??={d:new Float64Array(8),z:new Float64Array(8)}
+ const {d,z}=w
+ d.fill(Infinity)
+ function visit(l,h,axis){
+ if(l>=h)return
+ const m=(l+h)>>>1,i=3*m,dx=X-pts[i],dy=Y-pts[i+1],r=dx*dx+dy*dy
+ if(r<d[7]){
+ let k=7
+ while(k&&d[k-1]>r){d[k]=d[k-1];z[k]=z[k-1];k--}
+ d[k]=r;z[k]=pts[i+2]
+ }
+ const delta=axis?dy:dx
+ if(delta<0){visit(l,m,1-axis);if(delta*delta<=d[7])visit(m+1,h,1-axis)}
+ else{visit(m+1,h,1-axis);if(delta*delta<=d[7])visit(l,m,1-axis)}
+ }
+ visit(0,count,0)
+ if(d[0]<1e-20)return z[0]
+ let a=0,b=0
+ for(let i=0;i<Math.min(8,count);i++){const v=d[0]/d[i];a+=z[i]*v;b+=v}
+ return a/b
+}
+function demo100(){
+ const rows=['X,Y,Z','0,0,1000','150,0,1100','-150,0,1100','0,150,900','0,-150,900']
+ let seed=100
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ for(let i=0;i<50000;i++){
+ const r=Math.sqrt(rand())*149.999,t=2*Math.PI*rand(),x=r*Math.cos(t),y=r*Math.sin(t)
+ const z=1000+100*(x*x-y*y)/22500+12*(1-r*r/22500)*Math.sin(x/13)*Math.cos(y/19)
+ rows.push([x,y,z].map(v=>v.toFixed(7)).join(','))
+ }
+ return rows.join('\n')
+}
+
 // Grid spans ±150 mm, first row at +Y. Keep both numerical functions portable.
 function fit93(o) {
   const a = o.surface ?? [], degree = o.degree ?? 2, bow = o.bow ?? 0
@@ -9061,6 +9107,7 @@ function fit93(o) {
 }
 
 function height93(model,X,Y) {
+  if(model.pts)return scatter100(model,X,Y)
   const x=X/150, y=Y/150
   let z=model.bow*(x*x+y*y)
   for (let i=0; i<model.coeff.length; i++) {
@@ -9192,7 +9239,7 @@ function plot93(root, rows) {
       .p93 article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:10px;margin:10px 0}
       .p93 section{background:white;border-radius:9px;padding:10px;min-width:0;display:block}
       .p93 canvas{display:block;width:100%;height:345px;touch-action:none;cursor:grab}
-      .p93 canvas:last-child{height:165px;cursor:crosshair}
+      .p93 canvas.curve{height:165px;cursor:crosshair}
       .p93 small{display:block;font-size:12px;color:#486073;overflow-wrap:anywhere}
       .p93 input{flex:1;min-width:90px;accent-color:#125d83}
       .p93 output{display:block;margin-top:6px;overflow-wrap:anywhere}
@@ -9208,9 +9255,9 @@ function plot93(root, rows) {
   root.append(box)
   const [scope, zMode, speed] = box.querySelectorAll('select')
   const xMode=document.createElement('select')
-  xMode.setAttribute('aria-label','掩模台横向显示')
-  xMode.add(new Option('掩模 X · 自动放大','auto'))
-  xMode.add(new Option('掩模 X · 真实比例','real'))
+  xMode.setAttribute('aria-label','三维坐标比例')
+  xMode.add(new Option('XYZ · 各轴自动缩放','auto'))
+  xMode.add(new Option('XY · 等比例','real'))
   xMode.add(new Option('两台 XYZ · 等比例','equal'))
   box.querySelector('header').insertBefore(xMode,box.querySelector('button'))
   xMode.onchange=fit
@@ -9246,12 +9293,13 @@ function plot93(root, rows) {
     const card = document.createElement('section')
     card.innerHTML = `<strong>${i?'晶圆台 · Wafer':'掩模台 · Mask'}</strong>
       <small></small><canvas></canvas><small></small>
+      <b style="color:#058260">Z 位移 (nm)</b><canvas class="curve"></canvas>
       <b>角度 (μrad)</b> ${colors.map((c,j)=>'<span style="color:'+c+'">━ R'+'xyz'[j]+'</span>').join(' ')}
-      <canvas></canvas>`
+      <canvas class="curve"></canvas>`
     box.querySelector('article').append(card)
-    const [space,chart] = card.querySelectorAll('canvas')
+    const [space,height,chart] = card.querySelectorAll('canvas')
     const [scale,values] = card.querySelectorAll('small')
-    return {key,space,chart,scale,values,rot:orientation(),zoom:1,panX:0,panY:0}
+    return {key,space,height,chart,scale,values,rot:orientation(),zoom:1,panX:0,panY:0}
   })
   let lo,hi,start,end,t,frame,last,active=false
   // Cache the paths so playback only redraws the cursor and current pose.
@@ -9293,32 +9341,37 @@ function plot93(root, rows) {
   }
   function trajectory(v){
     v.pose=layer(v.space,(c,w,h)=>{
-      const {min,max,mag,xmag,rot}=v
-      const span=min.map((x,j)=>(max[j]-x)*(j===2?mag:j===0?xmag:1))
-      const extent=Math.max(...span)||1
-      const origin=min.map((x,j)=>span[j]?x:x-extent*.15/(j===2?mag:j===0?xmag:1))
-      const s=Math.min(w-54,h-46)*v.zoom/(Math.hypot(...span)||1)
-      const center=min.map((x,j)=>(x+max[j])/2)
+      const {min,max,gain,rot}=v
+      const span=min.map((x,j)=>(max[j]-x)*gain[j])
+      const size=Math.max(1,Math.min(w-90,h-58))*v.zoom/(Math.hypot(...span)||1)
+      // Orthographic projection preserves the displayed scale ratios at every depth.
       function project(p){
-        const x=(p[0]-center[0])*s*xmag,y=(p[1]-center[1])*s,z=(p[2]-center[2])*mag*s
+        const x=((p[0]-min[0])*gain[0]-span[0]/2)*size
+        const y=((p[1]-min[1])*gain[1]-span[1]/2)*size
+        const z=((p[2]-min[2])*gain[2]-span[2]/2)*size
         const dot3=r=>x*r[0]+y*r[1]+z*r[2]
-        const factor=1/(1-dot3(rot[2])/(Math.max(160,h)*2.8*v.zoom))
-        return [w/2+v.panX+factor*dot3(rot[0]),h/2+v.panY+factor*dot3(rot[1])]
+        return [w/2+v.panX+dot3(rot[0]),h/2+v.panY+dot3(rot[1])]
       }
-      const cube=Array.from({length:8},(_,i)=>origin.map((p,k)=>i&(1<<k)?Math.max(max[k],p+extent*.15/(k===2?mag:k===0?xmag:1)):p))
-      for(let i=0;i<8;i++)for(let j=0;j<3;j++)if(!(i&(1<<j)))line(c,project(cube[i]),project(cube[i|(1<<j)]),'#d4e0ea')
+      const cube=Array.from({length:8},(_,i)=>min.map((p,k)=>i&(1<<k)?max[k]:p))
+      const labels=[]
       for(let j=0;j<3;j++){
-        const a=origin.slice()
-        a[j]=cube[1<<j][j]
-        const b=project(a)
-        line(c,project(origin),b,'#9cb0c2')
-        c.fillText('XYZ'[j],b[0]+4,b[1]-4)
-        if(j<2 && span[0] && span[1]) for(let k=1;k<=5;k++){
-          const p=origin.slice()
-          p[j]+=(max[j]-min[j])*k/5
-          const q=p.slice()
-          q[1-j]=max[1-j]
-          line(c,project(p),project(q),'#e2eaf1')
+        if(!span[j])continue
+        const bit=1<<j
+        for(let i=0;i<8;i++)if(!(i&bit))
+          line(c,project(cube[i]),project(cube[i|bit]),'#cedce6')
+        const a=project(min),b=project(cube[bit])
+        const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)
+        line(c,a,b,colors[j],1.4)
+        if(len<2)continue
+        const side=(dx*(a[1]-h/2-v.panY)-dy*(a[0]-w/2-v.panX))<0?-1:1
+        const nx=-side*dy/len,ny=side*dx/len
+        const ticks=len>145?4:2
+        for(let k=0;k<=ticks;k++){
+          const f=k/ticks,x=a[0]+dx*f,y=a[1]+dy*f
+          line(c,[x,y],[x+nx*5,y+ny*5],colors[j])
+          const unit=v.units[j],value=(min[j]+(max[j]-min[j])*f)*unit.factor
+          const text=(k===ticks?'XYZ'[j]+' ':'')+String(+value.toPrecision(5))+(k===ticks?' '+unit.name:'')
+          labels.push({x:x+nx*14,y:y+ny*14,text,color:colors[j],priority:k===ticks?2:k===0?1:0})
         }
       }
       let mode
@@ -9336,6 +9389,19 @@ function plot93(root, rows) {
         c.lineTo(...project(rows[i+1][v.key]))
       }
       if(mode!==undefined)c.stroke()
+      const used=[]
+      c.textAlign='center'
+      c.textBaseline='middle'
+      for(const label of labels.sort((a,b)=>b.priority-a.priority)){
+        const half=Math.min(44,c.measureText(label.text).width/2+3)
+        const x=clamp(label.x,half,w-half),y=clamp(label.y,8,h-8)
+        if(used.some(r=>Math.abs(x-r.x)<half+r.half && Math.abs(y-r.y)<15))continue
+        used.push({x,y,half})
+        c.fillStyle='rgba(255,255,255,.88)'
+        c.fillRect(x-half,y-7,half*2,14)
+        c.fillStyle=label.color
+        c.fillText(label.text,x,y,82)
+      }
       return (ctx,p)=>dot(ctx,project(p),'#e33848',5)
     })
   }
@@ -9343,31 +9409,37 @@ function plot93(root, rows) {
     if(!box.isConnected||!box.clientWidth)return
     for(const v of views){
       trajectory(v)
-      v.angle=layer(v.chart,(c,w,h)=>{
+      function curve(canvas,indices,low,high){
+        return layer(canvas,(c,w,h)=>{
+        const pens=indices.map(j=>colors[j%3])
         const x=time=>55+(w-68)*(time-start)/(end-start||1)
-        const y=value=>h-26-(h-40)*(value-v.low)/(v.high-v.low)
+        const y=value=>h-26-(h-40)*(value-low)/(high-low)
         c.textAlign='right'
         for(let i=0;i<=4;i++){
-          const a=v.low+(v.high-v.low)*i/4
+          const a=low+(high-low)*i/4
           line(c,[55,y(a)],[w-13,y(a)],'#dce6ef')
-          c.fillText(fmt(a),50,y(a)+4,48)
+          c.fillText(fmt(canvas===v.height?a*1e6:a),50,y(a)+4,48)
         }
         c.textAlign='left'
         c.fillText(fmt(start)+' ms',55,h-6)
         c.textAlign='right'
         if(end>start)c.fillText(fmt(end)+' ms',w-13,h-6)
-        colors.forEach((color,j)=>{
+        pens.forEach((color,j)=>{
           c.beginPath()
-          for(let i=lo;i<=hi;i++)c.lineTo(x(rows[i].time),y(rows[i][v.key][j+3]))
+          for(let i=lo;i<=hi;i++)c.lineTo(x(rows[i].time),y(rows[i][v.key][indices[j]]))
           c.strokeStyle=color
           c.lineWidth=1.5
           c.stroke()
         })
         return (ctx,p)=>{
           line(ctx,[x(t),8],[x(t),h-24],'#445469')
-          colors.forEach((color,j)=>dot(ctx,[x(t),y(p[j+3])],color))
+          pens.forEach((color,j)=>dot(ctx,[x(t),y(p[indices[j]])],color))
         }
-      })
+        })
+      }
+      v.angle=curve(v.chart,[3,4,5],v.low,v.high)
+      const pad=(v.max[2]-v.min[2])*.06||Math.abs(v.min[2])*.05||1e-9
+      v.vertical=curve(v.height,[2],v.min[2]-pad,v.max[2]+pad)
     }
     show(t)
   }
@@ -9387,7 +9459,8 @@ function plot93(root, rows) {
       const p=Array.from(r[v.key],(x,j)=>x+(next[v.key][j]-x)*f)
       v.pose(p)
       v.angle(p)
-      v.values.textContent=p.map((x,j)=>['X','Y','Z','Rx','Ry','Rz'][j]+' '+fmt(x)+(j===2?' mm':j===5?' μrad':'')).join('  ·  ')
+      v.vertical(p)
+      v.values.textContent=p.map((x,j)=>['X','Y','Z','Rx','Ry','Rz'][j]+' '+fmt(j===2?x*1e6:x)+(j===2?' nm':j<2?' mm':' μrad')).join('  ·  ')
     }
   }
   function stop(){
@@ -9424,11 +9497,23 @@ function plot93(root, rows) {
         }
       }
       const pad=(high-low)*.06||Math.abs(low)*.05||1
-      const dz=max[2]-min[2]
-      const xmag=v.key==="mask"&&xMode.value==="auto"&&max[0]-min[0]>1e-12?Math.max(1,.65*(max[1]-min[1])/(max[0]-min[0])):1
-      const mag=xMode.value==="equal"?1:+zMode.value||Math.max(1,.35*Math.max(max[0]-min[0],max[1]-min[1])/(dz||Infinity))
-      Object.assign(v,{min,max,mag,xmag,low:low-pad,high:high+pad})
-      v.scale.textContent=min.map((u,i)=>'XYZ'[i]+' ['+fmt(u)+', '+fmt(max[i])+']').join(' · ')+' (mm) · X ×'+fmt(xmag)+' · Z ×'+fmt(mag)+'  ·  ΔZ '+fmt(dz)+' mm'
+      const ranges=max.map((x,j)=>x-min[j])
+      const equal=xMode.value==='equal'
+      zMode.disabled=equal
+      const base=Math.max(...ranges)||1
+      const gain=ranges.map((d,j)=>{
+        if(equal||!d)return 1
+        if(j===2 && +zMode.value)return +zMode.value
+        return j===2||xMode.value==='auto'?base/d:1
+      })
+      const units=ranges.map((d,j)=>j===2||d>0&&d<.001?
+        {factor:1e6,name:'nm'}:{factor:1,name:'mm'})
+      Object.assign(v,{min,max,gain,units,low:low-pad,high:high+pad})
+      v.scale.textContent=(equal?'XYZ 等比例':'三维各轴相对原比例')+' · '+min.map((u,j)=>{
+        const {factor,name}=units[j]
+        return 'XYZ'[j]+' ['+fmt(u*factor)+', '+fmt(max[j]*factor)+'] '+name+
+          (ranges[j]?' ×'+fmt(gain[j]):' 恒定')
+      }).join(' · ')+' · ΔZ '+fmt(ranges[2]*1e6)+' nm'
     }
     rebuild()
   }
@@ -9452,7 +9537,7 @@ function plot93(root, rows) {
     rebuild()
   }
   for(const v of views){
-    const {space,chart}=v
+    const {space}=v
     let drag=null,seek=null
     const paint=()=>{trajectory(v);show(t)}
     space.oncontextmenu=e=>e.preventDefault()
@@ -9477,10 +9562,12 @@ function plot93(root, rows) {
      const z=clamp(v.zoom*Math.exp(-e.deltaY*(e.deltaMode===1?.025:.0015)),.2,30)
      v.panX=x-(x-v.panX)*z/v.zoom;v.panY=y-(y-v.panY)*z/v.zoom;v.zoom=z;paint()
     }
+    for(const chart of [v.height,v.chart]){
     function locate(e){const b=chart.getBoundingClientRect();show(start+(end-start)*((e.clientX-b.left)*chart.clientWidth/b.width-55)/Math.max(1,chart.clientWidth-68))}
     chart.onpointerdown=e=>{if(e.button||seek!==null)return;stop();seek=e.pointerId;chart.setPointerCapture(seek);locate(e)}
     chart.onpointermove=e=>{if(seek===e.pointerId)locate(e)}
     chart.onpointerup=chart.onpointercancel=chart.onlostpointercapture=e=>{if(seek===e.pointerId)seek=null}
+    }
   }
   if(rows.length<250)speed.selectedIndex=0
   select()
@@ -10048,7 +10135,7 @@ function prepare91(env,job){
  function random99(){seed=(seed+0x6d2b79f5)|0;let v=Math.imul(seed^seed>>>15,1|seed);v^=v+Math.imul(v^v>>>7,61|v);return ((v^v>>>14)>>>0)/4294967296}
  const gauss99=()=>Math.sqrt(-Math.log(1-random99()))*Math.cos(2*P*random99())
  const de99=gauss99(),df99=gauss99()
- function height(X,Y){return enabled('surfaceOn')?height93(o.model,X,Y):0}
+ function height(X,Y){return enabled('surfaceOn')?height93(o.model,X,Y)-(o.refZ100||0):0}
  function raw(t,x,y){
  const p=2*P*o.freq*(start+t)/1000,b=step*Math.exp(-t/o.tau),a=2*P*120*t/1000
  const X=fieldX+13*x,Y=fieldY+16.5*y
@@ -10058,9 +10145,10 @@ function prepare91(env,job){
  const yaw=o.yawM-o.yawW
  const dx=-yaw*hy+g*x-h*X/150+(o.drive?o.shake*b*Math.sin(a)*turn:0)
  const dy=yaw*hx+g*y-h*Y/150+nt+(o.drive?o.ret*Math.sin(p+o.phase*P/180)/M-o.stage*Math.sin(p):0)
- const dz=height(X,Y)+o.zBias+o.pitchW*hy-o.rollW*hx+(o.zMask+M*(o.pitchM*hy-o.rollM*hx))/(M*M)+(o.drive?o.z*b*Math.cos(a):0)
+ const surface=height(X,Y)
+ const dz=surface+o.zBias+o.pitchW*hy-o.rollW*hx+(o.zMask+M*(o.pitchM*hy-o.rollM*hx))/(M*M)+(o.drive?o.z*b*Math.cos(a):0)
  const I=enabled('intOn')?1+.01*o.intAmp*(.55*x+.45*Math.sin(2*P*y)):1
- return {dx,dy,dz,I}
+ return {dx,dy,dz,I,surface}
  }
  const series=[],N=Math.max(64,Math.ceil(T*(o.drive?Math.max(120,o.freq):0)*.008))
  for(let j=0;j<=N;j++){
@@ -10124,7 +10212,8 @@ function prepare91(env,job){
  v.I*=Math.max(0,1+o.energy99*.01*(de99+Math.sin(phase)))
  }
  const X=13*x,Y=16.5*y-(entry+sign*(t-o.wait)*o.speed/1000),yaw=get('maskRz')-get('waferRz')
- return {dx:v.dx+get('rx')/M-get('sx')-yaw*Y,dy:v.dy+get('ret')/M-get('stage')+yaw*X,dz:v.dz+get('z')+get('ax')*X+get('ay')*Y+get('maskZ')/(M*M)+(get('maskRx')*Y-get('maskRy')*X)/M,I:v.I*get('dose')}
+ const command=get('z')+get('ax')*X+get('ay')*Y+get('maskZ')/(M*M)+(get('maskRx')*Y-get('maskRy')*X)/M
+ return {dx:v.dx+get('rx')/M-get('sx')-yaw*Y,dy:v.dy+get('ret')/M-get('stage')+yaw*X,dz:v.dz+command,nce:v.surface+command,I:v.I*get('dose')}
  }
  return {series,sample,frames}
 }
@@ -10132,6 +10221,7 @@ function prepare91(env,job){
 function wafer95(root,groups,key,label,mode,active,pick){
  if(root.update95)return root.update95(groups,key,label,mode,active,pick)
  root.innerHTML='<canvas aria-label="全片采样点分布"></canvas><div style="display:flex;align-items:center;gap:8px"><span></span><i style="flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,#263c91,#138ca9,#55c89a,#ffcf55,#db462f)"></i><span></span></div><b></b><output></output><button type="button">复位视图</button> <small></small>'
+ const local=root.id==='single101'
  const c=root.querySelector('canvas'),ctx=c.getContext('2d'),read=root.querySelector('output'),ends=root.querySelectorAll('span')
  const colors=['263c91','138ca9','55c89a','ffcf55','db462f'].map(v=>v.match(/../g).map(h=>parseInt(h,16)))
  const palette=Array.from({length:257},(_,i)=>{const j=Math.min(3,i>>6);return 'rgb('+colors[j].map((v,k)=>Math.round(v+(colors[j+1][k]-v)*(i/64-j))).join(',')+')'})
@@ -10152,7 +10242,7 @@ function wafer95(root,groups,key,label,mode,active,pick){
  function project(x,y,z=0){return [cx+scale*(x*a[0]+y*a[1]+z*a[2]),cy+scale*(x*b[0]+y*b[1]+z*b[2])]}
  ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillStyle='#284e60';ctx.strokeStyle='#96b6ba';ctx.lineWidth=1
  ctx.beginPath()
- for(let i=0;i<=180;i++)ctx.lineTo(...project(150*Math.cos(i*Math.PI/90),150*Math.sin(i*Math.PI/90)))
+ if(local){for(const [x,y] of [[-13,-16.5],[13,-16.5],[13,16.5],[-13,16.5],[-13,-16.5]])ctx.lineTo(...project(x*8,y*8))}else for(let i=0;i<=180;i++)ctx.lineTo(...project(150*Math.cos(i*Math.PI/90),150*Math.sin(i*Math.PI/90)))
  for(let j=0;j<2;j++){
  const p=t=>project(j?0:t,j?t:0)
  ctx.moveTo(...p(-150));ctx.lineTo(...p(150))
@@ -10170,7 +10260,7 @@ function wafer95(root,groups,key,label,mode,active,pick){
  ctx.strokeRect(...project(a.X-13*a.x-13,a.Y-16.5*a.y+16.5),26*scale,33*scale)}
  ctx.restore()}
  for(const p of pts){
- const {X:x,Y:y}=p.r,z=mode===2?(p.t-.5)*84:0
+ const x=p.r.X*(local?8:1),y=p.r.Y*(local?8:1),z=mode===2?(p.t-.5)*84:0
  p.x=cx+scale*(x*a[0]+y*a[1]+z*a[2]);p.y=cy+scale*(x*b[0]+y*b[1]+z*b[2]);p.depth=x*h[0]+y*h[1]+z*h[2]
  }
  if(mode===2){
@@ -10179,13 +10269,13 @@ function wafer95(root,groups,key,label,mode,active,pick){
  ctx.stroke()
  if(!drag)pts.sort((p,q)=>p.depth-q.depth)
  }
- const r=Math.min(5,Math.max(.20,scale*Math.min(.80,13/(groups[0].length/13))))
+ const r=local?2.6:Math.min(5,Math.max(.20,scale*Math.min(.80,13/(groups[0].length/13))))
  for(const p of pts){
  if(p.x<-5||p.y<-5||p.x>w+5||p.y>w+5)continue
  ctx.fillStyle=p.color;ctx.fillRect(p.x-r,p.y-r,r*2,r*2)
  }
  ctx.strokeStyle='#142d49';ctx.lineWidth=1.4;ctx.beginPath()
- for(const p of pts)if(mode===2&&p.r.id===active&&(p.r.index%13===0||p.r.index%13===12||p.r.index<13||p.r.index>=groups[0].length-13))ctx.rect(p.x-r,p.y-r,2*r,2*r)
+ for(const p of pts)if(!local&&mode===2&&p.r.id===active&&(p.r.index%13===0||p.r.index%13===12||p.r.index<13||p.r.index>=groups[0].length-13))ctx.rect(p.x-r,p.y-r,2*r,2*r)
  ctx.stroke()
  if(focus){ctx.beginPath();ctx.arc(focus.x,focus.y,r+5,0,2*Math.PI);ctx.strokeStyle='#f60';ctx.lineWidth=2;ctx.stroke()}
  }
@@ -10248,7 +10338,8 @@ function wafer95(root,groups,key,label,mode,active,pick){
 
 
 
-async function cloud98({file,terms,xy,zs,name}){
+async function cloud98({file,terms,xy,zs,name,direct}){
+ const chunks=[];let minZ=Infinity,maxZ=-Infinity
  const n=terms.length,R=terms.map(()=>new Float64Array(n+1)),p=new Float64Array(n+1)
  let count=0,out=0,bad=0,rss=0,minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity,variable=''
  const progress=(v)=>postMessage({progress:Math.round(v*100),count})
@@ -10257,6 +10348,13 @@ async function cloud98({file,terms,xy,zs,name}){
  if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(z)){bad++;return}
  if(x*x+y*y>22500.000001){out++;return}
  count++;minX=Math.min(x,minX);minY=Math.min(y,minY);maxX=Math.max(x,maxX);maxY=Math.max(y,maxY)
+ if(direct){
+ const k=(count-1)%65536
+ if(!k)chunks.push(new Float64Array(196608))
+ const buf=chunks.at(-1)
+ buf[k*3]=x;buf[k*3+1]=y;buf[k*3+2]=z
+ minZ=Math.min(minZ,z);maxZ=Math.max(maxZ,z);return
+ }
  x/=150;y/=150
  for(let i=0;i<n;i++)p[i]=x**terms[i][0]*y**terms[i][1]
  p[n]=z
@@ -10333,6 +10431,37 @@ async function cloud98({file,terms,xy,zs,name}){
  }
  if(!variable)throw Error('没有找到匹配的 N×3 实数矩阵，请检查变量名及数组维度')
  }else throw Error('请选择 CSV 或 MAT 文件')
+ if(direct){
+ if(count<3)throw Error('请至少提供三个片内散点')
+ progress(.99)
+ const pts=new Float64Array(count*3)
+ for(let i=0;i<chunks.length;i++)pts.set(chunks[i].subarray(0,Math.min(196608,pts.length-i*196608)),i*196608)
+ chunks.length=0
+ function swap(i,j){
+ if(i===j)return
+ for(let k=0;k<3;k++){const a=3*i+k,b=3*j+k,v=pts[a];pts[a]=pts[b];pts[b]=v}
+ }
+ function build(l,h,axis){
+ if(h-l<2)return
+ const m=(l+h)>>>1
+ let a=l,b=h-1
+ while(a<b){
+ const pivot=pts[3*((a+b)>>>1)+axis]
+ let i=a,j=b
+ while(i<=j){
+ while(pts[3*i+axis]<pivot)i++
+ while(pts[3*j+axis]>pivot)j--
+ if(i<=j)swap(i++,j--)
+ }
+ if(m<=j)b=j;else if(m>=i)a=i;else break
+ }
+ build(l,m,1-axis);build(m+1,h,1-axis)
+ }
+ build(0,count,0)
+ postMessage({pts,count,minZ,maxZ,out,bad,variable,range:[minX,maxX,minY,maxY]},[pts.buffer])
+ return
+ }
+
  const coeff=Array(n).fill(0)
  for(let i=n-1;i>=0;i--){
  if(count<n||R[i][i]<1e-10*Math.sqrt(count))throw Error('片内有效点 '+count+'，不足以独立拟合各项。请检查单位、点分布或降低阶数。')
@@ -10371,18 +10500,26 @@ function local91(env,job){
  const fs=c.fields
  const entry=sign>0?job.lo:job.hi,t0=o.wait+sign*(16.5*y-o.sag*x*x-entry)*1000/o.speed
  const orig=fs.reduce((a,b)=>a+b.w,0)
- let dx=0,dy=0,focus=0,ms=0
+ let dx=0,dy=0,focus=0,ms=0,nceMA=0
  for(const f of fs){
   const r=plan.sample(t0+sign*f.pos*o.slit*500/o.speed,x,y,f)
-  f.dx90=r.dx;f.dy90=r.dy;f.z90=r.dz;f.w*=r.I*blade92(o,c.mag,sign,t0+sign*f.pos*o.slit*500/o.speed,x,f.pos,entry).value
+  f.nce=r.nce;f.dx90=r.dx;f.dy90=r.dy;f.z90=r.dz;f.w*=r.I*blade92(o,c.mag,sign,t0+sign*f.pos*o.slit*500/o.speed,x,f.pos,entry).value
  }
  const W=fs.reduce((a,b)=>a+b.w,0)
  if(W<1e-10)return {...job,reason:"blocked",dose:0}
  c.E*=W/orig
  for(const f of fs){
   const q=f.w/W
-  dx+=q*f.dx90;dy+=q*f.dy90;focus+=q*(z0+f.z90-4*Math.sqrt(3)*f.a[3]/c.na**2);ms+=q*(f.dx90**2+f.dy90**2)
+  nceMA+=q*f.nce;dx+=q*f.dx90;dy+=q*f.dy90;focus+=q*(z0+f.z90-4*Math.sqrt(3)*f.a[3]/c.na**2);ms+=q*(f.dx90**2+f.dy90**2)
  }
+ let variance=0,totalVariance=0,samples=0
+ for(const f of fs)if(f.w>0){
+ const q=f.w/W
+ variance+=q*(f.nce-nceMA)**2
+ totalVariance+=q*(z0+f.z90-4*Math.sqrt(3)*f.a[3]/c.na**2-focus)**2
+ samples++
+ }
+ const nceMSD=samples>1?(variance<1e-24?0:Math.sqrt(variance)):null,focusMSD=samples>1?(totalVariance<1e-24?0:Math.sqrt(totalVariance)):null
  c.fields=fs;c.focus=z0;c.tilt=c.driftX=c.driftY=c.jx=c.jy=0
  let layout=rects,goal=target
  if(o.pattern==='line'){
@@ -10392,10 +10529,10 @@ function local91(env,job){
  }
  const r=compute73({c,rects:layout,source:src,mode:'preview',opts:{radius},grid77:o.fine})
  const m=metrics90(r,goal,o.ori)
- return {...job,...m,dose:c.E,dx,dy,focus,blur:Math.sqrt(Math.max(0,ms-dx*dx-dy*dy)),time:start+t0}
+ return {...job,...m,dose:c.E,dx,dy,focus,nceMA,nceMSD,focusMSD,blur:Math.sqrt(Math.max(0,ms-dx*dx-dy*dy)),time:start+t0}
 }
 ;(()=>{
-const g=k=>document.getElementById(k+'90'),keys=['cd','ler','lwr','blur','focus','dx','dy']
+const g=k=>document.getElementById(k+'90'),keys=['cd','ler','lwr','blur','focus','dx','dy','nceMA','nceMSD','focusMSD']
 const inputs=[...g('setup').querySelectorAll('select,input:not([type=file]),textarea')]
 let pathData=null,snapshot=null,workers=[],shots=[],active=1,mode='',running=false,epoch=0
 function settings(){
@@ -10422,6 +10559,10 @@ function params98(o){
  return {terms,coeff}
 }
 function model98(o){
+ if(o.form94==='scatter'){
+ if(!cloudData100)throw Error('请先读取 XYZ 散点或载入示例')
+ return cloudData100
+ }
  const named=o.form94==='named'
  const m=named?params98(o):model94({...o,form94:'poly'})
  const stats=stats98(o)
@@ -10431,7 +10572,7 @@ function stats98(o){
  try{const a=JSON.parse(o.fitMeta);if(a.signature===signature98(o)&&Number.isFinite(a.rms)&&Number.isSafeInteger(a.count))return a}catch{}
 }
 function signature98(o){return o.form94==='named'?JSON.stringify(params98(o)):o.poly94}
-let task98
+let task98,cloudData100
 function stop98(){
  task98?.terminate();task98=null
  q93('fit98').disabled=false;q93('stop98').hidden=true
@@ -10441,37 +10582,50 @@ function preview98(){
  try{
  const o=settings(),m=model98(o)
  show93(q93('preview98'),m)
+ if(m.pts){notice98(m.summary);return}
  const a=stats98(o)
  notice98(a?a.summary:'当前系数 · '+m.terms.length+' 项 · 晶圆中心高度 '+height93(m,0,0).toPrecision(6)+' nm')
  }catch(e){notice98(e.message)}
 }
 q93('openXYZ98').onclick=()=>{
  q93('control91').open=true
- if(g('form94').value==='matrix'){g('form94').value='poly';reset();info()}
+ if(g('form94').value!=='scatter'){g('form94').value='scatter';reset();info()}
  q93('xyz98').scrollIntoView({block:'center'});q93('xyz98').focus({preventScroll:true})
 }
 q93('refresh98').onclick=preview98
 q93('stop98').onclick=()=>{stop98();notice98('已取消，原系数保留。')}
 g('setup').addEventListener('input',e=>{
  if(e.target===g('file'))return
+ if(['xyz98','unitXY90','unitZ90','matVar90'].includes(e.target.id))cloudData100=null
  if(task98){stop98();notice98('输入已变，已停止拟合。')}
  if(e.target.closest('#cloud98')||e.target===g('form94')||e.target===g('poly94')){
- q93('preview98').replaceChildren();notice98('请预览系数或开始拟合。')
+ q93('preview98').replaceChildren();notice98('请选择文件或预览当前面形。')
  }
 })
-q93('fit98').onclick=()=>{
+q93('save100').onclick=()=>download('wafer-1000-PV200.csv',demo100(),'text/csv')
+q93('demo100').onclick=()=>{
+ stop98();cloudData100=null;g('unitXY').value=g('unitZ').value='1';g('matVar').value='';q93('xyz98').value=''
+ reset();load100(new File([demo100()],'wafer-1000-PV200.csv'))
+}
+q93('fit98').onclick=()=>load100(q93('xyz98').files[0])
+function load100(file){
  try{
- const file=q93('xyz98').files[0];if(!file)throw Error('请先选择一个 CSV 或 MAT 文件')
- const o=settings(),named=o.form94==='named',terms=named?params98(o).terms:terms98(+o.fitDegree)
+ if(!file)throw Error('请先选择一个 CSV 或 MAT 文件')
+ const o=settings(),direct=o.form94==='scatter',named=o.form94==='named',terms=named?params98(o).terms:terms98(+o.fitDegree)
  const url=URL.createObjectURL(new Blob([cloud98.toString(),'\nonmessage=e=>cloud98(e.data).catch(err=>postMessage({error:err.message}))'],{type:'text/javascript'}))
  task98=new Worker(url);URL.revokeObjectURL(url)
  q93('fit98').disabled=true;q93('stop98').hidden=false
  notice98('正在读取文件，MAT 压缩变量需要先解压…')
  task98.onerror=e=>{stop98();notice98('后台读取失败 '+e.message)}
  task98.onmessage=({data:a})=>{
- if(a.progress!=null){notice98('拟合进度 '+a.progress+'% · 已处理片内 '+a.count+' 点');return}
+ if(a.progress!=null){notice98('处理进度 '+a.progress+'% · 已处理片内 '+a.count+' 点');return}
  stop98()
- if(a.error){notice98(a.error+'。原系数保留。');return}
+ if(a.error){notice98(a.error);return}
+ if(direct){
+ const summary=file.name+' '+a.variable+' · 散点 '+a.count+' · 片外 '+a.out+' · 无效 '+a.bad+' · X/Y 范围 '+a.range.map(v=>v.toFixed(2)).join(' / ')+' mm · 高度 '+a.minZ.toFixed(3)+' 至 '+a.maxZ.toFixed(3)+' nm · PV '+(a.maxZ-a.minZ).toFixed(3)+' nm · 中心 '+scatter100(a,0,0).toFixed(3)+' nm'
+ cloudData100={...a,summary}
+ g('surfaceOn').value='1';reset('散点已就绪，可直接扫描。');info();preview98();return
+ }
  if(named){
  let k=0
  for(let i=0;i<12;i++)if(o['term98_'+i]!=='off')g('coef98_'+i).value=a.coeff[k++]
@@ -10481,7 +10635,7 @@ q93('fit98').onclick=()=>{
  g('fitMeta').value=JSON.stringify({signature:signature98(settings()),count:a.count,rms:a.rms,summary})
  g('surfaceOn').value='1';reset('面形已更新，请重新计算曝光。');info();preview98()
  }
- task98.postMessage({file,terms,xy:+o.unitXY,zs:+o.unitZ,name:o.matVar.trim()})
+ task98.postMessage({file,direct,terms,xy:+o.unitXY,zs:+o.unitZ,name:o.matVar.trim()})
  }catch(e){stop98();notice98(e.message)}
 }
 
@@ -10495,6 +10649,11 @@ function render93(){
  const menu=q93('pose93').querySelector('select')
  menu.addEventListener('change',()=>{if(menu.selectedIndex&&menu.selectedIndex!==active)show(menu.selectedIndex)})
  show93(q93('height93plot'),model)
+ const command=current94().o
+ let limited=0,total=0
+ for(const seq of series93)for(const r of seq)if(r.valid){total++;if(command.comp!=='off'&&command.servo==='1'&&Math.abs(r.z+r.maskZ/M**2)>=o.limitZ-1e-6)limited++}
+ q93('datumInfo100').textContent='初始对焦基准 '+o.refZ100.toFixed(3)+' nm · 双台 Z 精调触限 '+limited+' / '+total+' 个有效时刻。'+(limited?'请检查精调行程或高度基准。':'')
+ if(model.pts){q93('fit93info').textContent=model.summary;q93('equation93').textContent='原始散点局部插值，不使用多项式。';return}
  q93('fit93info').textContent=(o.surfaceOn==='1'?'':'面形已忽略 · ')+model.degree+' 阶以内 · '+model.count+' 个拟合点 · '+(model.count?'残差 RMS '+model.rms.toFixed(4)+' nm':model.terms.length&&o.form94!=='matrix'?'直接输入系数':'使用解析弯曲面形')
  q93('equation93').textContent=o.form94!=='matrix'?((stats98(o)?.summary||'直接输入')+' · u = X/150，v = Y/150，z / nm = '+model.coeff.map((a,i)=>Number(a.toPrecision(7))+' × '+basis98(model.terms[i])).join(' + ')):'u = X/150，v = Y/150。高度单位 nm。先用圆内点做 QR 最小二乘，点数或秩不足时改用整个矩阵。当前采用'+(model.count===model.rows*model.cols?'全矩阵或解析项':'圆内点')+'。z = '+model.bow+' (u² + v²) '+model.coeff.map((a,i)=>Math.abs(a)<1e-9?'':(a<0?' − ':' + ')+Math.abs(a).toPrecision(5)+' u^'+model.terms[i][0]+' v^'+model.terms[i][1]).join('')
 }
@@ -10524,7 +10683,7 @@ function centers(o){
 function reset(msg='设置已变，请重新计算。'){
  epoch++;workers.forEach(a=>a.terminate());workers=[];running=false;g('cancel').disabled=true;g('start').disabled=false;g('save').disabled=g('exportPath').disabled=g('traj').disabled=true;g('state').textContent=msg
  q93('field94')._dispose94?.();q93('field94').textContent='等待 12 C 计算';q93('summary94').replaceChildren();q93('graphs93').hidden=true;q93('pose93')._dispose93?.();poseRows=[];series93=[]
- pathData=null;g('path').replaceChildren();g('slitPlot').replaceChildren();snapshot=null;g('mirror').replaceChildren();g('trajectory').replaceChildren();g('comparison').hidden=true;q93('grid95').clear95?.();shots=[];g('delta').textContent='';g('progress').value=0;g('whole').hidden=true;g('map').replaceChildren();delete g('map').dataset.cell;g('errors').textContent=g('shot').textContent=''
+ pathData=null;g('path').replaceChildren();g('slitPlot').replaceChildren();snapshot=null;g('mirror').replaceChildren();g('trajectory').replaceChildren();g('comparison').hidden=true;q93('grid95').clear95?.();shots=[];g('delta').textContent='';g('progress').value=0;g('whole').hidden=true;q93('single101').clear95?.();g('map').replaceChildren();delete g('map').dataset.cell;g('errors').textContent=g('shot').textContent=''
 }
 g('preset').onchange=()=>{
  const v=g('preset').value
@@ -10556,13 +10715,18 @@ function layout97(o){
  return a.length
 }
 function info(){
+ const direct=g('form94').value==='scatter'
+ q93('point100').hidden=!direct;q93('fitHelp100').hidden=direct
+ q93('fit98').textContent=direct?'读取并应用散点':'拟合并替换当前系数'
+ q93('refresh98').textContent=direct?'预览散点曲面':'预览当前系数'
+ g('origin100').closest('label').hidden=g('datum100').value!=='manual'
  const poly=g('form94').value!=='matrix',named=g('form94').value==='named'
  q93('cloud98').hidden=!poly;q93('named98').hidden=!named;q93('matrix98').hidden=poly
- g('fitDegree').closest('label').hidden=named
- q93('poly94help').hidden=named;q93('poly94help').nextElementSibling.hidden=named
+ g('fitDegree').closest('label').hidden=named||direct
+ q93('poly94help').hidden=named||direct;q93('poly94help').nextElementSibling.hidden=named||direct
  for(let i=0;i<12;i++)g('coef98_'+i).disabled=!named
  for(const k of ['surface','degree','bow'])g(k).closest('label').hidden=poly
- g('poly94').closest('label').hidden=!poly||named
+ g('poly94').closest('label').hidden=!poly||named||direct
  for(const k of ['servo','doseOn','lensOn'])g(k).disabled=g('scheme').value!=='custom'||g('comp').value==='five'
 
  const o=settings(),n=13,m=o.mesh
@@ -10587,9 +10751,9 @@ g('file').onchange=async e=>{
  v.scan={...defaults93,...v.scan,mesh:({3:3,7:5,13:9})[v.scan.mesh]||19}
  }else if(!['scan-2','scan-3'].includes(v.format))throw Error('请选择扫描设置文件。')
  if(v.format!=='scan-3'&&+v.scan.extent&&v.scan.customShots?.trim())v.scan.extent='custom'
- for(const key of Object.keys(defaults93))if(/^(term98_|coef98_|unitXY|unitZ|fitDegree|matVar|fitMeta|noise99|energy99|focus99|seed99)/.test(key)&&!(key in v.scan))v.scan[key]=defaults93[key]
+ for(const key of Object.keys(defaults93))if(/^(term98_|coef98_|unitXY|unitZ|fitDegree|matVar|fitMeta|noise99|energy99|focus99|seed99|datum100|origin100)/.test(key)&&!(key in v.scan))v.scan[key]=defaults93[key]
  for(const el of inputs){const a=el.cloneNode(true),s=v.scan[el.id.slice(0,-2)];if(typeof s!==(el.type==="number"?"number":"string"))throw Error("扫描设置缺少字段");a.disabled=false;a.value=s;if(!a.value&&a.tagName==='SELECT'||a.value!==String(s)||!a.validity.valid||a.type==='number'&&!Number.isFinite(+s))throw Error('设置无效 '+el.id)}
- stop98();q93('preview98').replaceChildren();notice98('');for(const el of inputs)el.value=v.scan[el.id.slice(0,-2)]
+ stop98();cloudData100=null;q93('xyz98').value='';q93('preview98').replaceChildren();notice98('');for(const el of inputs)el.value=v.scan[el.id.slice(0,-2)]
  reset('已载入扫描设置。12 A 和画板仍使用当前配置。');info()
  }catch(err){g('state').textContent=err.message}e.target.value=''
 }
@@ -10603,10 +10767,15 @@ g('traj').onclick=()=>{
 }
 g('save').onclick=()=>{
  const fields=['id','x','y','X','Y','time','dose',...keys,'reason']
- download('exposure-map.csv','\uFEFFstate,shot,centerX_mm,centerY_mm,xNorm,yNorm,X_mm,Y_mm,time_ms,dose_mJ_cm2,CD_nm,LER_nm,LWR_nm,blur_nm,focus_nm,dx_nm,dy_nm,reason\n'+shots.flatMap(s=>s.rows.flatMap(r=>(r.results?r.results.map((v,i)=>[names94[i],v]):r.before?[['before',r.before],['after',r]]:[['single',r]]).map(([name,v])=>[name,s.id,s.x,s.y,...fields.slice(1).map(k=>v[k])].join(',')))).join('\n'),'text/csv')
+ download('exposure-map.csv','\uFEFFstate,shot,centerX_mm,centerY_mm,xNorm,yNorm,X_mm,Y_mm,time_ms,dose_mJ_cm2,CD_nm,LER_nm,LWR_nm,blur_nm,focus_nm,dx_nm,dy_nm,NCEz_MA_nm,NCEz_MSD_nm,focus_MSD_nm,reason\n'+shots.flatMap(s=>s.rows.flatMap(r=>(r.results?r.results.map((v,i)=>[names94[i],v]):r.before?[['before',r.before],['after',r]]:[['single',r]]).map(([name,v])=>[name,s.id,s.x,s.y,...fields.slice(1).map(k=>v[k])].join(',')))).join('\n'),'text/csv')
 }
 function selected91(s){if(snapshot?.o.comp==='five')return s.rows.map(r=>r.results?.[+g('side').value]||r);return g('side').value==='before'?s.rows.map(r=>r.before||r):s.rows}
 q93('res99').onchange=()=>show()
+q93('toggle101').onclick=()=>{
+ const root=q93('single101');root.hidden=!root.hidden
+ q93('toggle101').textContent=root.hidden?'展开本场三维网格':'收起本场三维网格'
+ if(!root.hidden)show()
+}
 let mode95=0
 const tabs95=[...q93('views95').children]
 tabs95.forEach((b,k)=>b.onclick=()=>{
@@ -10617,6 +10786,21 @@ function show(id=active,jump=false){
  active=id
  const s=shots[id-1];if(!s)return
  const key=g('metric').value
+ if(snapshot&&!running){
+ let a=0,b=0,n=0
+ const pair=snapshot.o.comp==='compare'
+ for(const field of shots)for(const r of selected91(field)){
+ if(!Number.isFinite(r.focus))continue
+ a+=r.focus*r.focus;n++
+ }
+ if(pair){
+ a=0;n=0
+ for(const field of shots)for(const r of field.rows)if(Number.isFinite(r.focus)&&Number.isFinite(r.before?.focus)){
+ a+=r.before.focus**2;b+=r.focus**2;n++
+ }}
+ const fmt=v=>Math.sqrt(v/n).toFixed(3)
+ q93('focusInfo100').textContent=n?'本次扫描 · 等效离焦 RMS '+(pair?'补偿前 '+fmt(a)+' → 补偿后 '+fmt(b):fmt(a))+' nm · '+n+' 个有效位置，先按曝光权重作时间平均再统计。':'暂无有效离焦数据'
+ }else q93('focusInfo100').textContent=''
  const mean=(rows,k)=>{const vs=rows.map(v=>v[k]).filter(Number.isFinite);return vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:null}
  if(shots.length>1||snapshot?.o.extent==='custom'){
  const residual=q93('res99').value==='1',groups=shots.map(selected91),label=g('metric').selectedOptions[0].textContent
@@ -10661,6 +10845,13 @@ function show(id=active,jump=false){
  const rows=selected91(s)
  g('shot').textContent=((shots.length>1||snapshot?.o.extent==="custom")?'场 '+id+' · 中心 ('+s.x+', '+s.y+') mm · ':'')+(mode==='slit'?'弧形狭缝':'场内地图')+' · '+rows.filter(r=>Number.isFinite(r.cd)).length+' 个有效 CD 点'
  maps90(g('map'),rows,mode,g('metric').value)
+ const localRoot=q93('single101')
+ if(!localRoot.hidden)wafer95(localRoot,[rows.map(r=>({...r,X:13*r.x,Y:16.5*r.y}))],key,g('metric').selectedOptions[0].textContent,2,id,r=>{
+ g('map').dataset.cell=r.index;maps90(g('map'),rows,mode,key)
+ })
+ const ok=rows.filter(r=>Number.isFinite(r.nceMA)&&Number.isFinite(r.nceMSD))
+ const rms=k=>Math.sqrt(ok.reduce((s,r)=>s+r[k]**2,0)/ok.length).toFixed(4)
+ q93('nce101').textContent=ok.length?'本场 NCEz · MA 的空间 RMS '+rms('nceMA')+' nm · MSD 的空间 RMS '+rms('nceMSD')+' nm · '+ok.length+' 点':'每点至少需要两个有光的时刻才能计算 MSD。'
  const failures={}
  for(const r of rows)if(r.reason){const label=({open_or_merged:'越界或并线',off_center:'未覆盖目标中心',multiple_runs:'多段开口',blocked:'完全遮挡',outside:'晶圆外',pending:'待计算',broken:'断线',compound_target:'目标相连',too_short:'线段过短',no_line:'缺少对应方向的线',undersampled:'采样不足',split:'图形分裂',merged:'图形合并',clipped:'超出测量区',disconnected:'轮廓中断',no_guard:'缺少空白间隔'})[r.reason]||r.reason;failures[label]=(failures[label]||0)+1}
  g('errors').textContent=Object.entries(failures).map(([k,v])=>k+' × '+v).join('　')
@@ -10672,7 +10863,7 @@ function finish(msg){
  workers.forEach(a=>a.terminate());workers=[];running=false;g('start').disabled=false;g('cancel').disabled=true;g('state').textContent=msg;g('save').disabled=g('exportPath').disabled=g('traj').disabled=!shots.length;show()
 }
 g('cancel').onclick=()=>{epoch++;finish('已停止，保留已算数据，pending 为未算点。')}
-g('start').onclick=()=>{if(task98){notice98('请等待拟合完成或取消后再扫描');return}
+g('start').onclick=()=>{if(task98){notice98('请等待处理完成或取消后再扫描');return}
  reset('准备扫描…')
  try{
  for(const e of inputs)if(e.type==='number'&&!e.disabled&&(!Number.isFinite(e.valueAsNumber)||!e.validity.valid)){e.closest('details')?.setAttribute('open','');e.focus();throw Error('请检查 '+e.parentElement.textContent)}
@@ -10703,6 +10894,7 @@ g('start').onclick=()=>{if(task98){notice98('请等待拟合完成或取消后�
  o.surface=o.form94==="matrix"&&o.surfaceOn==="1"&&o.surface.trim()?table(o.surface,o.surface.trim().split(/\r?\n/)[0].trim().split(/[，,\s]+/).length):[]
  if(o.surface.length&&(o.surface.length<2||o.surface[0].length<2||o.surface.length>201||o.surface[0].length>201||o.surface.flat().some(v=>Math.abs(v)>500)))throw Error('高度图需要 2 至 201 行及列，每项在 ±500 nm 内。')
  o.model=o.surfaceOn==='1'?(o.form94==='matrix'?model94(o):model98(o)):fit93({...o,surface:[],bow:0})
+ o.refZ100=o.surfaceOn==='0'||o.datum100==='zero'?0:o.datum100==='manual'?o.origin100:height93(o.model,0,0)
  refine92(columns,o);const original=structuredClone(columns)
  if(o.comp!=='off'&&o.lensOn==='1'&&fx78.get().aberration){
  const a=lens91(columns);o.bias94=a.q.map((v,i)=>v/[100,100,50,2,2,5][i%6])
@@ -10738,9 +10930,9 @@ g('start').onclick=()=>{if(task98){notice98('请等待拟合完成或取消后�
  const token=epoch,total=jobs.length
  let next=0,done=0,last=0,group=0,inflight=0
  if(!total)throw Error('晶圆内没有采样点。')
- const code=[compute73,metrics90,blade92,height93,optics94,choose94,prepare91,local91,solve90].map(f=>f.toString()).join('\n')+'\nlet env;onmessage=e=>{try{if(e.data.env){env=e.data.env;env.cache=new Map()}else postMessage({r:solve90(env,e.data)})}catch(x){postMessage({error:x.message})}}'
+ const code=[compute73,metrics90,blade92,scatter100,height93,optics94,choose94,prepare91,local91,solve90].map(f=>f.toString()).join('\n')+'\nlet env;onmessage=e=>{try{if(e.data.env){env=e.data.env;env.cache=new Map()}else postMessage({r:solve90(env,e.data)})}catch(x){postMessage({error:x.message})}}'
  const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
- const count=Math.min(total,o.fine===512||src.length>20?2:4,navigator.hardwareConcurrency||2)
+ const count=Math.min(total,o.model.pts?Math.max(1,Math.floor(96000000/o.model.pts.byteLength)):4,o.fine===512||src.length>20?2:4,navigator.hardwareConcurrency||2)
  g('start').disabled=true;g('cancel').disabled=false;running=true
  function dispatch(){
  if(!inflight&&next<total)group=jobs[next].id
@@ -10768,6 +10960,7 @@ g('start').onclick=()=>{if(task98){notice98('请等待拟合完成或取消后�
  }catch(err){reset(err.message)}
 }
 })()
+
 
 
 initRough69()
