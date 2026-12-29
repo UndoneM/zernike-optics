@@ -2933,6 +2933,10 @@ w.oninput=p.oninput=draw;draw()
 #scan90 [hidden]{display:none!important}
 #scan90 .pair90{display:grid;grid-template-columns: minmax(0, .85fr) minmax(0,1.25fr);gap:12px}
 #scan90 .pair90:has(#whole90[hidden]){display:block}
+@media(min-width:960px){#scan90 .pair90:has(#whole90:not([hidden]) #grid95:not([hidden])){grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+#grid95 canvas{display:block;width:100%;aspect-ratio:1;height:auto;touch-action:none;background:#f5faf9;border-radius:12px}
+#grid95{font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#grid95 output{display:block;min-height:3.4em;color:#114d49}
 #scan90 #local90{scroll-margin-top:115px}
 #scan90 pre{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:900px){#scan90 .pair90{display:block}}
@@ -3054,7 +3058,7 @@ w.oninput=p.oninput=draw;draw()
 </details>
 <div class="tools73"><button id="start90">▶ 计算扫描地图</button><button id="cancel90" disabled>停止</button><button id="save90" disabled>下载全部采样 CSV</button><button id="traj90" disabled>导出双台轨迹</button><button id="exportPath90" disabled>导出扫描与换场路径</button><button id="json90">保存 12 C 设置</button><button id="load90">导入 12 C 设置</button><input hidden type="file" id="file90" accept=".json"></div>
 <small id="cost90"></small><progress style="width:100%" id="progress90" max="1" value="0"></progress><div role="status" id="state90"></div></div>
-<div id="summary94" style="overflow:auto"></div><div id="mirror90"></div><div class="tools73" hidden id="comparison90"><b>同一输入 · 显示</b><select style="width:auto" id="side90"><option value="after">补偿后</option><option value="before">补偿前</option></select><span id="delta90"></span></div><div class="pair90"><div id="whole90" hidden><label>整片晶圆 · 场内有效点均值<select id="metric90"><option value="cd">CD</option><option value="ler">LER</option><option value="lwr">LWR</option><option value="blur">运动虚化</option><option value="focus">离焦</option><option value="dx">ΔX</option><option value="dy">ΔY</option></select></label><div id="waferhost90"></div></div>
+<div id="summary94" style="overflow:auto"></div><div id="mirror90"></div><div class="tools73" hidden id="comparison90"><b>同一输入 · 显示</b><select style="width:auto" id="side90"><option value="after">补偿后</option><option value="before">补偿前</option></select><span id="delta90"></span></div><div class="pair90"><div id="whole90" hidden><label>整片晶圆 · 显示指标<select id="metric90"><option value="cd">CD</option><option value="ler">LER</option><option value="lwr">LWR</option><option value="blur">运动虚化</option><option value="focus">离焦</option><option value="dx">ΔX</option><option value="dy">ΔY</option></select></label><div class="bar90" id="views95" style="display:flex;gap:5px;flex-wrap:wrap;margin:8px 0"><button type="button" aria-pressed="true">场均值</button><button type="button">逐点地图</button><button type="button">三维网格</button></div><div id="waferhost90"></div><div id="grid95" hidden></div></div>
 <div id="local90"><b id="shot90"></b><div id="map90"></div><div id="errors90"></div></div></div>
 <div id="graphs93" hidden><div class="tools73"><b>双台六自由度 · 名义运动与前馈指令</b><button id="csv93">下载两台 XYZ 与 Rx/Ry/Rz</button></div>
 <p>拖动旋转，滚轮缩放。切换全片与单场，查看曝光、换向和转场。掩模台主要沿 Y 扫描，X 只有微小校正。默认分别放大掩模 X 和两台 Z，倍率见图例。选「两台 XYZ · 等比例」恢复真实比例。这里显示设定轨迹，不包含随机跟踪偏差或初始装调误差。关闭补偿时 Z 和角度指令为零，建议选择综合误差并开启补偿来观察曲线。切换复算方案后，轨迹和焦面图一起更新。</p>
@@ -10087,6 +10091,118 @@ function prepare91(env,job){
  return {series,sample,frames}
 }
 
+function wafer95(root,groups,key,label,mode,active,pick){
+ if(root.update95)return root.update95(groups,key,label,mode,active,pick)
+ root.innerHTML='<canvas aria-label="全片采样点分布"></canvas><div style="display:flex;align-items:center;gap:8px"><span></span><i style="flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,#263c91,#138ca9,#55c89a,#ffcf55,#db462f)"></i><span></span></div><b></b><output></output><button type="button">复位视图</button> <small></small>'
+ const c=root.querySelector('canvas'),ctx=c.getContext('2d'),read=root.querySelector('output'),ends=root.querySelectorAll('span')
+ const colors=['263c91','138ca9','55c89a','ffcf55','db462f'].map(v=>v.match(/../g).map(h=>parseInt(h,16)))
+ const palette=Array.from({length:257},(_,i)=>{const j=Math.min(3,i>>6);return 'rgb('+colors[j].map((v,k)=>Math.round(v+(colors[j+1][k]-v)*(i/64-j))).join(',')+')'})
+ const fmt=v=>String(+v.toPrecision(6))
+ let pts=[],lo,hi,zoom=1,px=0,py=0,drag,frame,rot,focus,scene,hit=[]
+ function reset(){zoom=1;px=py=0;rot=[[1,0,0],[0,-1,0],[0,0,1]]
+ if(mode===2){const a=.55,b=.67,C=Math.cos(a),S=Math.sin(a),u=Math.sin(b),v=Math.cos(b)
+ rot=[[C,-S,0],[-S*u,-C*u,-v],[-S*v,-C*v,u]]}
+ schedule()}
+ function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
+ function draw(){
+ frame=0
+ const w=c.clientWidth;if(!w)return
+ const d=Math.min(2,devicePixelRatio||1),size=Math.round(w*d)
+ if(c.width!==size||c.height!==size)c.width=c.height=size
+ ctx.setTransform(size/w,0,0,size/w,0,0);ctx.clearRect(0,0,w,w)
+ const scale=w*zoom/(mode===2?410:365),cx=w/2+px,cy=w/2+py,[a,b,h]=rot
+ function project(x,y,z=0){return [cx+scale*(x*a[0]+y*a[1]+z*a[2]),cy+scale*(x*b[0]+y*b[1]+z*b[2])]}
+ ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillStyle='#284e60';ctx.strokeStyle='#96b6ba';ctx.lineWidth=1
+ ctx.beginPath()
+ for(let i=0;i<=180;i++)ctx.lineTo(...project(150*Math.cos(i*Math.PI/90),150*Math.sin(i*Math.PI/90)))
+ for(let j=0;j<2;j++){
+ const p=t=>project(j?0:t,j?t:0)
+ ctx.moveTo(...p(-150));ctx.lineTo(...p(150))
+ if(mode===1)for(const v of [-100,-50,50,100]){let [x,y]=p(v);ctx.fillText(v,x+(j?15:0),y+(j?0:14))}
+ ctx.fillText(j?'Y mm':'X mm',...p(164))
+ }
+ ctx.stroke()
+ if(mode===2&&pts.length){
+ const zx=-164*a[0],zy=-164*a[1];ctx.beginPath();ctx.moveTo(...project(zx,zy,-42));ctx.lineTo(...project(zx,zy,42));ctx.stroke()
+ ctx.fillText(fmt(hi)+' nm',...project(zx,zy,49));ctx.fillText(fmt(lo),...project(zx,zy,-49))
+ }
+ for(const p of pts){
+ const {X:x,Y:y}=p.r,z=mode===2?(p.t-.5)*84:0
+ p.x=cx+scale*(x*a[0]+y*a[1]+z*a[2]);p.y=cy+scale*(x*b[0]+y*b[1]+z*b[2]);p.depth=x*h[0]+y*h[1]+z*h[2]
+ }
+ if(mode===2){
+ ctx.beginPath();ctx.strokeStyle='#34567366';ctx.lineWidth=.65
+ for(const p of pts)for(const q of [p.left,p.down])if(q){ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y)}
+ ctx.stroke()
+ if(!drag)pts.sort((p,q)=>p.depth-q.depth)
+ }
+ const r=Math.min(5,Math.max(.82,scale*Math.min(.96,15/(groups[0].length/13))))
+ for(const p of pts){
+ if(p.x<-5||p.y<-5||p.x>w+5||p.y>w+5)continue
+ ctx.fillStyle=p.color;ctx.fillRect(p.x-r,p.y-r,r*2,r*2)
+ }
+ ctx.strokeStyle='#142d49';ctx.lineWidth=1.4;ctx.beginPath()
+ for(const p of pts)if(p.r.id===active&&(Math.abs(p.r.x)===1||Math.abs(p.r.y)===1))ctx.rect(p.x-r,p.y-r,2*r,2*r)
+ ctx.stroke()
+ if(focus){ctx.beginPath();ctx.arc(focus.x,focus.y,r+5,0,2*Math.PI);ctx.strokeStyle='#f60';ctx.lineWidth=2;ctx.stroke()}
+ }
+ function inspect(e,click){
+ const rect=c.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top
+ let dist=121,best
+ for(const p of pts){const dd=(x-p.x)**2+(y-p.y)**2;if(dd<=dist){best=p;dist=dd}}
+ if(!best){if(focus){focus=null;read.textContent=scene;schedule()}return}
+ const {X,Y}=best.r
+ hit=pts.filter(p=>Math.abs(p.r.X-X)<1e-7&&Math.abs(p.r.Y-Y)<1e-7).sort((a,b)=>a.r.id-b.r.id)
+ focus=best
+ read.textContent='X '+fmt(X)+' mm · Y '+fmt(Y)+' mm ｜ '+hit.map(p=>'场 '+p.r.id+'　'+label+' '+fmt(p.r[key])+' nm').join(' / ')+(hit.length>1&&mode===1?' · 重复点击切换场':'')
+ schedule()
+ if(click&&mode===2&&hit.some(p=>p.r[key]!==best.r[key]))pick(best.r);else if(click)pick(hit[(hit.findIndex(p=>p.r.id===active)+1)%hit.length].r)
+ }
+ c.oncontextmenu=e=>e.preventDefault()
+ c.onpointerdown=e=>{if(drag)return;c.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,pan:mode===1||e.shiftKey||e.button!==0,moved:false,button:e.button}}
+ c.onpointermove=e=>{
+ if(!drag){if(e.pointerType==='mouse')inspect(e,false);return}
+ if(e.pointerId!==drag.id)return
+ let dx=e.clientX-drag.x,dy=e.clientY-drag.y,L=Math.hypot(dx,dy)
+ if(!L||!drag.moved&&L<3)return
+ drag.moved=true;drag.x=e.clientX;drag.y=e.clientY
+ if(drag.pan){px+=dx;py+=dy}else{
+ const x=dx/L,y=dy/L,t=L*3/c.clientWidth,u=Math.cos(t),v=Math.sin(t),[A,B,C]=rot
+ for(let j=0;j<3;j++){const k=x*A[j]+y*B[j],f=(u-1)*k+v*C[j];A[j]+=x*f;B[j]+=y*f;C[j]=u*C[j]-v*k}
+ }
+ schedule()}
+ c.onlostpointercapture=c.onpointercancel=c.onpointerup=e=>{if(drag?.id===e.pointerId){const click=!drag.moved&&!drag.button&&e.type==='pointerup';drag=null;if(click)inspect(e,true);schedule()}}
+ c.onwheel=e=>{e.preventDefault();const z=Math.max(.65,Math.min(32,zoom*Math.exp(-e.deltaY*.0015))),k=z/zoom
+ px=k*px+(1-k)*(e.offsetX-c.clientWidth/2);py=k*py+(1-k)*(e.offsetY-c.clientHeight/2);zoom=z;schedule()}
+ root.querySelector('button').onclick=reset
+ const ro=new ResizeObserver(schedule);ro.observe(c)
+ root.clear95=()=>{ro.disconnect();cancelAnimationFrame(frame);root.replaceChildren();delete root.update95;delete root.clear95}
+ root.update95=(rows,k,l,m,id,fn)=>{
+ const change=m!==mode||!rot
+ groups=rows;key=k;label=l;mode=m;active=id;pick=fn
+ if(change)reset()
+ pts=[];lo=Infinity;hi=-Infinity;let total=0
+ for(const group of groups){
+ const grid=[]
+ group.forEach((r,i)=>{
+ if(r.reason==='outside')return
+ total++
+ const v=r[key];if(!Number.isFinite(v))return
+ lo=Math.min(lo,v);hi=Math.max(hi,v)
+ const p={r,left:i%13?grid[i-1]:null,down:grid[i-13]};grid[i]=p;pts.push(p)
+ })}
+ for(const p of pts){p.t=hi===lo?.5:(p.r[key]-lo)/(hi-lo);p.color=palette[Math.round(256*p.t)]}
+ ends[0].textContent=pts.length?fmt(lo):'—';ends[1].textContent=pts.length?fmt(hi)+' nm':'—'
+ root.querySelector('i').style.visibility=hi>lo?'visible':'hidden'
+ root.querySelector('b').textContent=(mode===2?'Z = ':'')+label+' · 有效 '+pts.length+' / 片内 '+total+' 点次 · 当前场 '+id
+ scene=(mode===2?'拖动旋转，Shift 拖动平移。Z 按当前极差放大，仅连接场内相邻有效点。':'拖动平移。颜色按当前有效范围映射。')+'滚轮缩放，悬停读数，点击查看场内位置。'
+ focus=null;hit=[];read.textContent=scene
+ root.querySelector('small').textContent='空缺点不补值。重合点可能互相遮挡，悬停可查看同一 XY 的各场有效值。'
+ schedule()}
+ root.update95(groups,key,label,mode,active,pick)
+}
+
+
 function choose94(env,id){
  const o={...env.o,scheme:String(id),comp:id?'on':'off',servo:'1',doseOn:'0'}
  return {...env,o,columns:id>=2?env.columns:env.original}
@@ -10184,7 +10300,7 @@ function centers(o){
 function reset(msg='设置已变，请重新计算。'){
  epoch++;workers.forEach(a=>a.terminate());workers=[];running=false;g('cancel').disabled=true;g('start').disabled=false;g('save').disabled=g('exportPath').disabled=g('traj').disabled=true;g('state').textContent=msg
  q93('field94')._dispose94?.();q93('field94').textContent='等待 12 C 计算';q93('summary94').replaceChildren();q93('graphs93').hidden=true;q93('pose93')._dispose93?.();poseRows=[];series93=[]
- pathData=null;g('path').replaceChildren();g('slitPlot').replaceChildren();snapshot=null;g('mirror').replaceChildren();g('trajectory').replaceChildren();g('comparison').hidden=true;shots=[];g('delta').textContent='';g('progress').value=0;g('whole').hidden=true;g('map').replaceChildren();delete g('map').dataset.cell;g('errors').textContent=g('shot').textContent=''
+ pathData=null;g('path').replaceChildren();g('slitPlot').replaceChildren();snapshot=null;g('mirror').replaceChildren();g('trajectory').replaceChildren();g('comparison').hidden=true;q93('grid95').clear95?.();shots=[];g('delta').textContent='';g('progress').value=0;g('whole').hidden=true;g('map').replaceChildren();delete g('map').dataset.cell;g('errors').textContent=g('shot').textContent=''
 }
 g('preset').onchange=()=>{
  const v=g('preset').value
@@ -10239,12 +10355,19 @@ g('save').onclick=()=>{
  download('exposure-map.csv','\uFEFFstate,shot,centerX_mm,centerY_mm,xNorm,yNorm,X_mm,Y_mm,time_ms,dose_mJ_cm2,CD_nm,LER_nm,LWR_nm,blur_nm,focus_nm,dx_nm,dy_nm,reason\n'+shots.flatMap(s=>s.rows.flatMap(r=>(r.results?r.results.map((v,i)=>[names94[i],v]):r.before?[['before',r.before],['after',r]]:[['single',r]]).map(([name,v])=>[name,s.id,s.x,s.y,...fields.slice(1).map(k=>v[k])].join(',')))).join('\n'),'text/csv')
 }
 function selected91(s){if(snapshot?.o.comp==='five')return s.rows.map(r=>r.results?.[+g('side').value]||r);return g('side').value==='before'?s.rows.map(r=>r.before||r):s.rows}
+let mode95=0
+const tabs95=[...q93('views95').children]
+tabs95.forEach((b,k)=>b.onclick=()=>{
+ mode95=k;tabs95.forEach((el,i)=>el.setAttribute('aria-pressed',i===k))
+ g('waferhost').hidden=!!k;q93('grid95').hidden=!k;show()
+})
 function show(id=active,jump=false){
  active=id
  const s=shots[id-1];if(!s)return
  const key=g('metric').value
  const mean=(rows,k)=>{const vs=rows.map(v=>v[k]).filter(Number.isFinite);return vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:null}
- if(shots.length>1)wafer90(g('waferhost'),shots.map(a=>({...a,[key]:mean(selected91(a),key)})),key,i=>show(i,true),active)
+ if(shots.length>1&&mode95)wafer95(q93('grid95'),shots.map(a=>selected91(a)),key,g('metric').selectedOptions[0].textContent,mode95,id,r=>{g('map').dataset.cell=r.index;show(r.id,true)})
+ else if(shots.length>1)wafer90(g('waferhost'),shots.map(a=>({...a,[key]:mean(selected91(a),key)})),key,i=>show(i,true),active)
  if(snapshot){
  if(!running||jump||!g('path').firstChild||g('path').dataset.key!==id+'-'+g('side').value){g('path').dataset.key=id+'-'+g('side').value;
  view92(g('path'),pathData,active,i=>show(i,true))
