@@ -748,7 +748,7 @@ body:not(.open79) :is(#old,#block68,#guide69){max-width:1580px!important}
 <svg id="path15" viewBox="0 0 840 168" style="background:#102931;border-radius:12px;margin:10px auto"></svg>
 <p class="read" id="ex15"></p>
 <details><summary>为什么不能只数镜子？</summary>想象把曲折的光路沿传播方向展开。这里规定物面和像面的 +X 都向右、+Y 都向上，不单独翻转掩模背面的观察方向。单透镜的倍率为 −1×，物点在右上方，像点就在左下方。六镜示例假设前后两段各形成一次倒置实像，两个负倍率相乘为正。总倍率为 +¼×，所以右上方的物点仍成像在右上方，到中心的距离缩为原来的四分之一。中间像的大小仅为示意。若改变坐标方向、折叠方式或设计，方向可能不同。仅凭 NA、镜片数和缩小倍数无法确认某台设备的有符号倍率。</details>
-<style>#opt .pick67{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0}#opt .pick67 select{padding:6px 10px;border-radius:8px;border:1px solid #95bcb5;background:white;color:#08453f}#opt .img67{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;text-align:center}#opt .img67 canvas{display:block;width:min(200px,36vw);height:auto;border-radius:8px;margin:6px auto;cursor:default}#opt .hvgrid [hidden]{display:none!important}</style><div class="row63 pick67">成像目标 <select aria-label="成像目标" id="shapeA67" class=""><option value="both">H + V 组合</option><option value="dot">圆点</option><option value="H">H 横线</option><option value="V">V 竖线</option></select></div><div class="lineGrid"><aside>物面 · 发光图形<canvas id="obj10" width="400" height="400"></canvas><span id="os10"></span></aside><aside>理想像 · 名义像面<canvas id="ideal10" width="400" height="400"></canvas><span id="is10"></span></aside><aside>当前像面 · 光线落点密度<canvas id="real10" width="400" height="400"></canvas><span id="rs10"></span></aside></div>
+<style>#opt .pick67{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0}#opt .pick67 select{padding:6px 10px;border-radius:8px;border:1px solid #95bcb5;background:white;color:#08453f}#opt .img67{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;text-align:center}#opt .img67 canvas{display:block;width:min(200px,36vw);height:auto;border-radius:8px;margin:6px auto;cursor:default}#opt .hvgrid [hidden]{display:none!important}</style><div class="row63 pick67">成像目标 <select aria-label="成像目标" id="shapeA67" class=""><option value="both">H + V 组合</option><option value="dot">圆点</option><option value="H">H 横线</option><option value="V">V 竖线</option></select><label class="dim119"><span id="labelA119"></span><input id="cdA119" type="number" step=".1"></label><small id="hintA119"></small></div><div class="lineGrid"><aside>物面 · 发光图形<canvas id="obj10" width="400" height="400"></canvas><span id="os10"></span></aside><aside>理想像 · 名义像面<canvas id="ideal10" width="400" height="400"></canvas><span id="is10"></span></aside><aside>当前像面 · 光线落点密度<canvas id="real10" width="400" height="400"></canvas><span id="rs10"></span></aside></div>
 <div id="sixctl15" hidden><button id="flat15">六镜归零</button><button id="bend15">M4 弯曲</button><button id="fix15">M6 补偿</button>　<a href="#euv">修改六镜参数 ↓</a><p id="sum15"></p></div><div id="quick10"></div>
 <div class="pair"><div><label>物方长度 μm<input id="len10" type="range" min="10" max="120" value="40"><output></output></label><label>物方宽度 μm<input id="wid10" type="range" min=".5" max="8" step=".5" value="3"><output></output></label></div><div><label>探测面 z / μm<input id="z10" type="range" step="any"><output></output></label><button id="nom10">回名义面</button><button id="best10">最佳点焦</button><button id="ref10">隐藏理想轮廓</button></div></div>
 <p id="stat10" class="read"></p>
@@ -761,8 +761,9 @@ body:not(.open79) :is(#old,#block68,#guide69){max-width:1580px!important}
 <p id="msg20" role="status"></p><div style="overflow:auto" id="detail20"></div>
 <small>先在弧缝图上找到要研究的列，再点击这一列中的任意一个点。系统会一次读入整列五个视场的光程差系数（每个视场有 Z1–Z64，单位 nm）。五个视场按 Y 从小到大排列。H 表示相对弧缝中心线的位置，经过归一化，没有长度单位。这里的 H 用来标记视场，图形选项中的 H 则表示横线。切换列或位姿时保留目标、光强分布和焦面。手动修改某个视场的系数后，这组数据会成为独立副本，之后第 07 节的调整不会再自动传到这里。</small></details><div class="tools16"><label style="display:inline-flex;align-items:center"><input style="width:auto" type="checkbox" id="toggleB21">启用 08 的物方 3D 遮挡</label><b id="mode21"></b><a href="#mask21">对比平面和立体掩模 ↓</a></div>
 <div class="tools16">积分点数 <select id="num16" aria-label="积分点数"><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select><button id="mix16">生成不同像差</button><button id="clean16">理想对照</button><button id="copy16">读取当前六镜的波前误差并扫描</button></div>
+<p class="mut16"><b>CD 是图纸上指定的关键尺寸。</b>选 H 时量上下两边的距离，选 V 时量左右两边的距离。晶圆侧设计 20 nm，对应掩模上 80 nm。下方沿用 12 A 的默认波长、数值孔径和缩小倍率，不随 12 A 的临时配置变化。这里按非相干强度叠加，未套用 12 A 的照明与光刻胶模型。</p>
 <div class="tools16">晶圆面目标 <select id="target17"><option value="dot">● 圆点</option><option value="V">V 竖线</option><option value="H">H 横线</option></select> 光强分布 <select id="dist17"><option value="flat">匀强</option><option value="trap">梯形</option><option value="gauss">高斯</option><option value="custom">自定义</option></select></div>
-<div class="pair"><label><span id="dim17">直径 nm</span><input id="wide17" type="range" min="8" max="48" value="16"><output></output></label><label>线长 nm<input id="long17" type="range" min="56" max="176" value="112"><output></output></label></div>
+<div class="pair"><label><span id="dim17">直径 nm</span><input id="wide17" type="range" min="4" max="100" step="0.1" value="20"><output></output></label><label>线长 nm<input id="long17" type="range" min="56" max="180" value="180"><output></output></label></div>
 <div id="weights17"></div><p class="read" id="hint17"></p>
 <p id="source18"></p><svg id="flow16" viewBox="0 0 900 172" style="background:#102931;border-radius:12px"></svg>
 <div id="row16"></div><p class="mut16">点选缩略图，单独编辑该次曝光。每幅图共用亮度标尺，显示已乘相对光强的衍射像。曝光权重等于相对光强乘以图形在该位置停留的时间（驻留时间）。默认各次驻留时间相同，所以相对光强加倍，该次曝光的权重也加倍。</p>
@@ -920,12 +921,12 @@ body:not(.open79) :is(#old,#block68,#guide69){max-width:1580px!important}
 <label>入射角 α / °<input type="range" id="in21" min="0" max="12" step=".5" value="6"><output></output></label>
 <label>收集角 β / °<input type="range" id="out21" min="0" max="12" step=".5" value="6"><output></output></label>
 <div class="tools16">入射面 <select id="az21"><option>X–Z</option><option>Y–Z</option></select> 目标 <select id="shape21"><option value="dot">圆点</option><option value="V">V 竖线</option><option value="H">H 横线</option></select></div>
-<label>宽或直径 nm<input id="width21" type="range" min="8" max="48"><output></output></label>
-<label>线长 nm<input id="length21" type="range" min="56" max="176"><output></output></label>
+<label>宽或直径 nm<input id="width21" type="range" min="4" max="100" step="0.1" value="20"><output></output></label>
+<label>线长 nm<input id="length21" type="range" min="56" max="180" value="180"><output></output></label>
 <p id="dim21"></p></div></div>
 <p class="read" id="math21"></p>
 <details><summary>方向差异与遮挡公式</summary>
-<p>入射面选 X–Z 时，从上方看，阴影沿 X 方向伸入开口。竖线 V 的宽度沿 X 方向量，所以可见线宽减小。横线 H 的长度沿 X 方向量，所以主要是两端被挡住。同样少了 3 nm，对 16 nm 的线宽很明显，对 112 nm 的长度就小得多。把入射面旋转 90° 后，阴影改沿 Y 方向伸入，受影响的就变成横线的宽度和竖线的长度。</p>
+<p>入射面选 X–Z 时，从上方看，阴影沿 X 方向伸入开口。竖线 V 的宽度沿 X 方向量，所以可见线宽减小。横线 H 的长度沿 X 方向量，所以主要是两端被挡住。以默认尺寸为例，同样少了 3 nm，线宽从 20 nm 减到 17 nm，少了 15%。线长从 180 nm 减到 177 nm，只少了约 1.7%。把入射面旋转 90° 后，阴影改沿 Y 方向伸入，受影响的就变成横线的宽度和竖线的长度。</p>
 <p>先看俯视图，把槽底开口所占的区域记作 Ω。沿入射光在俯视图中的行进方向画一个箭头，把箭头长度定为 1，得到单位向量 e。它只用来指方向。看剖面图，光线在高度方向走过 h，沿槽底方向就移动了 h 乘以相应角度的正切。</p><p>从槽底反射点 r 逆着入射光找入口，要沿 e 后退 h tan α。顺着收集方向找出口，要沿 e 前进 h tan β。因此，反射点、入口和出口这三个位置 r、r − h tan α · e、r + h tan β · e 都在 Ω 内，光路才畅通。</p><p>对图中矩形槽，设沿 e 的原始开口长度为 D。两端各扣除一段遮挡长度，最少只能剩零，所以有效长度为 max(0, D − h tan α − h tan β)，只要还有一段可见，它的中心就沿 e 偏移两端遮挡长度之差的一半，即 h(tan α − tan β)/2。</p><p>这里的 D、有效长度和偏移量都在掩模侧。换到晶圆侧将上述长度和偏移量分别除以 4。例如掩模开口宽 64 nm，两侧各挡住 6 nm，掩模侧还剩 64 − 6 − 6 = 52 nm，折算到晶圆的几何可见宽度为 13 nm。对于圆点，上面三个位置必须同时落在圆形开口内。把这三个条件分别画成圆，三圆重叠的部分就是可见区域。</p>
 <p>以镜面反射为基准时，α = β，两侧挡住的长度相等，所以中心偏移公式中的两项正好抵消。选“对称遮挡”，增加 h，观察开口变窄而中心不动。再选“非对称收集”，核对中心是否向遮挡较少的一侧移动。当 β 与 α 不同时，模型只是用不同的出射方向来模拟不对称的收集窗口，帮助判断可见区域向哪边偏。镜面反射定律仍然成立。示意图横向按开口缩放，纵向独立放大。</p></details>
 <h3 class="topic22" id="result22">08.2　固定各视场的波前系数和曝光权重，只改变掩模高度</h3>
@@ -990,7 +991,7 @@ body:not(.open79) :is(#old,#block68,#guide69){max-width:1580px!important}
 <div class="read63" id="lineRead65"></div>
 <p>青线记录横跨两条亮线时的亮度变化。测横线 H 时从上往下扫，测竖线 V 时从左往右扫。曲线横轴表示沿扫描方向的位置。读横线 H 的曲线时，左端对应图像上方，右端对应下方。读竖线 V 的曲线时，左端和右端就对应图像的左侧和右侧。两个峰对应两条亮线，中间的谷越深，越容易分清两条线。各图把各自的峰值显示得一样亮，便于比较形状。</p>
 <details class="read"><summary>为什么换个方向，结果就反过来了？</summary><p>光瞳左右两端的光能帮助光点在水平方向收紧。削弱它们，亮点就更容易左右铺开，竖线之间的暗缝先被填亮。换成上下减光，横线之间的缝就更受影响。如果整个圆周均匀减光，旋转 90° 后光瞳不变，理想系统中的 H、V 结果也相同。</p>
-<p>这里假设两条线极细、很长，系统准确对焦且没有像差。把瞳心作为原点，用瞳半径作长度单位，得到水平坐标 x 和竖直坐标 y。用 a 表示减光最强处的边缘振幅。三种模式都用 A = 1 − (1 − a)q。</p><p>四周减光时 q 取 x²+y²，左右减光取 x²，上下减光取 y²。以竖线为例，把圆瞳看成一排排水平的细条。对每一排的振幅做一维傅里叶变换，像分析振动信号那样，先求出各频率分量的幅值，再把幅值平方。这里的频率按单位长度计算。最后把各排在同一水平频率处的结果沿竖直方向累加（积分）。这样就得到横跨一条理想细线时的亮度分布，叫线扩散函数。</p><p>算横线时把两个方向对调。这里假设不同物点发出的光在空间上互不相干，所以把两份分布分别移到两条线的中心位置，逐点相加强度即可。暗缝深度 = 1 − 中点亮度 / 峰值亮度。例如中点亮度是峰值的一半，暗缝深度就是 50%。它衡量图像对比，不能直接给出显影后的线宽。</p></details></section>
+<p>这里假设两条线很长，宽度由设计 CD 决定，系统准确对焦且没有像差。把瞳心作为原点，用瞳半径作长度单位，得到水平坐标 x 和竖直坐标 y。用 a 表示减光最强处的边缘振幅。三种模式都用 A = 1 − (1 − a)q。</p><p>四周减光时 q 取 x²+y²，左右减光取 x²，上下减光取 y²。以竖线为例，把圆瞳看成一排排水平的细条。对每一排的振幅做一维傅里叶变换，像分析振动信号那样，先求出各频率分量的幅值，再把幅值平方。这里的频率按单位长度计算。最后把各排在同一水平频率处的结果沿竖直方向累加（积分）。这样就得到横跨一条理想细线时的亮度分布，叫线扩散函数。</p><p>算横线时把两个方向对调。这里假设不同物点发出的光在空间上互不相干，先把线扩散函数沿每条线的实际宽度积分，再将两条线的光强相加。若两线相接或重叠，按一个连续开口计算。暗缝深度 = 1 − 中点亮度 / 峰值亮度。例如中点亮度是峰值的一半，暗缝深度就是 50%。它衡量图像对比，不能直接给出显影后的线宽。</p></details></section>
 <section id="dose67"><h3>09.3　换回第 08 节的掩模，同样曝光时间能收到多少光？</h3>
 <p>这里恢复四周一起减光。想象用同一台相机拍两次，快门时间相同，第二次加上渐暗滤片。比较两次曝光时，要先决定是否让两张图共用同一把亮度标尺。<b>先选“看亮度”，比较同一位置的明暗。再选“看形状”，比较亮区宽度。</b> “看形状”会把两幅图各自的峰值显示成同样的亮度，不能据此判断损失了多少光。</p>
 <p>下面沿用<a href="#mask21">第 08 节的立体掩模</a>。掩模的立体结构会遮住部分入射光，决定图案中哪些位置能被照到。切趾则改变从不同角度到达晶圆的光的强弱。两次计算采用相同的掩模、焦面、像差和扫描过程，只改变瞳面上各处的振幅权重。</p>
@@ -999,8 +1000,23 @@ body:not(.open79) :is(#old,#block68,#guide69){max-width:1580px!important}
 <div class="read63" id="result63"></div>
 <p>在这里直接切换横线和竖线，或回到第 08 节换图形后再比较。延长曝光时间可以补足剂量，但亮区和暗区收到的能量会一起增加。如果两条线已经糊在一起，照得更久也无法让暗缝重新出现。</p>
 <details class="read"><summary>怎样把这个实验用到六镜系统？</summary><p>在第 07 节把一列视场的数据送入 05 B，再到第 08 节选横线或竖线，回到这里比较。光线打到镜面上的角度不同，反射率也可能不同。经过六次反射，各条光路上累积的振幅损失就可能不同。</p><p>真实瞳面的明暗分布还可能不对称，并随视场位置和偏振状态改变。这里给各视场使用同一条随半径变化的振幅曲线，采用标量非相干模型，按强度叠加各物点的贡献，没有模拟真实多层膜。把各图峰值调成一样亮只改变显示色标，既补不回损失的光子，也不能据此读出光刻胶显影后的线宽。</p></details></section>
+<style>
+.cd119{border:1px solid #c1ded9;background:#f4faf8;border-radius:10px;padding:10px 14px;margin:10px 0;min-width:0;color:#164441;font:15px/1.6 system-ui}
+.cd119>div,.dim119,#opt .cd119 label{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px}
+#opt .cd119 label,.cd119 label,.dim119{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:15px}
+body .cd119 input[type=number],body #opt .cd119 input[type=number],body #opt #cdA119{width:5.4em;min-width:0;max-width:100%;box-sizing:border-box;border:1px solid #86b5ae;background:white;color:#124842;padding:6px;border-radius:6px;font:600 16px system-ui}
+.cd119 small,#opt .cd119 small,#hintA119{display:block;font:14px/1.65 system-ui;color:#375e60;margin:4px 0 0}
+.cd119 [hidden]{display:none!important}
+#opt .cd119 svg{width:100%;max-width:590px;display:block;margin:auto;background:#102931;border-radius:8px}
+#opt .cd119 b{color:#095e57}
+#opt .cd119 .key119{color:#964007}
+#opt .cd119 button{font:14px system-ui;padding:6px 10px}
+@media(max-width:540px){.cd119{padding:9px}.cd119>div{gap:8px}}
+</style>
 <script>
 (()=>{
+window.optics119=Object.freeze({lambda:13.5,na:.33,mag:4,width:20,length:180})
+const spec119=window.optics119
 const el=id=>document.getElementById(id),pi=Math.PI,sq=Math.sqrt,hyp=Math.hypot
 let side=0
 function lens(){
@@ -1350,11 +1366,11 @@ setup((locked11?'保留当前系数':'视场示例')+' · 物高 '+h+' mm。比�
 }
 Array.from(el('fields').children).forEach((b,i)=>b.onclick=()=>choose((i-1)*5))
 let six15=false,dx15=0,dz15=0,z15=0,ref10=true,last10=[]
-let dims17=[[40,3],[320,48]]
+let dims17=[[40,3],[spec119.length*4,spec119.width*4]]
 function switch15(v){
 dims17[+six15]=['len10','wid10'].map(id=>+el(id).value)
 for(let [i,id] of ['len10','wid10'].entries()){
-let c=el(id);c.min=v?[120,8][i]:[10,.5][i];c.max=v?[720,96][i]:[120,8][i];c.step=v?[4,1][i]:[1,.5][i];c.value=dims17[+v][i];c.parentNode.firstChild.nodeValue=(i?'物方宽度 ':'物方长度 ')+(v?'nm':'μm')}
+let c=el(id);c.min=v?[120,8][i]:[10,.5][i];c.max=v?[720,400][i]:[120,8][i];c.step=v?[4,.4][i]:[1,.1][i];c.value=dims17[+v][i];c.parentNode.firstChild.nodeValue=(i?'物方宽度 ':'物方长度 ')+(v?'nm':'μm')}
 el('z10').parentNode.firstChild.nodeValue='探测面 z / '+(v?'nm':'μm')
 six15=v;stop12()
 Array.from(el('sys15').children).forEach((b,i)=>b.classList.toggle('active',i===+v))
@@ -1374,7 +1390,11 @@ function lines10(points){
 const target=el('shapeA67').value;
 last10=points
 let L=num10('len10'),w=num10('wid10'),z=el('plane'),s=el('z10')
-let mag=six15?.25:1
+let mag=six15?1/spec119.mag:1
+const cd=el('cdA119')
+cd.min=six15?2:.5;cd.max=six15?100:8;cd.value=+(w*mag).toFixed(2)
+el('labelA119').textContent=(six15?'晶圆':'像面')+(target==='dot'?'直径':'设计 CD')+' / '+(six15?'nm':'μm')
+el('hintA119').textContent=(six15?'掩模侧 '+w+' nm · 4 倍缩小':'单透镜等大成像')+' · 几何光线模型'+(target!=='dot'&&w>L?' · 宽度已超过长度，请增大物方长度':'')
 if(six15){
 let D=Math.max(600,Math.abs(dz15)*2000,Math.abs(z15)*1000);s.min=-D;s.max=D;s.value=z15*1000
 points=rays16.map(([u,v,x,y])=>[x-330*z15*u,y-330*z15*v])
@@ -1417,6 +1437,7 @@ if(target!=='both')el('stat10').textContent=(target==='dot'?'圆点 · 宽度滑
 
 }
 el('shapeA67').onchange=()=>lines10(last10)
+el('cdA119').onchange=e=>{if(e.target.value)el('wid10').value=+e.target.value*(six15?spec119.mag:1);lines10(last10)}
 function num10(id){let c=el(id);c.nextElementSibling.value=c.value;return +c.value}
 for(let id of ['len10','wid10'])el(id).oninput=()=>lines10(last10)
 el('z10').oninput=()=>{if(six15){z15=+el('z10').value/1000;return lines10(last10)}el('plane').value=el('z10').value;scatter()}
@@ -1564,7 +1585,7 @@ let b=document.createElement('button');b.dataset.j=j;b.textContent=titles[j]+' '
 b.onclick=()=>{proofJ=j;let {n,m,N}=B[j];el('proofText').textContent='n = '+n+'，m = '+m+'。单给 0.10 μm 时，横向质心 ΔX = '+(m===1?N:0).toFixed(3)+' μm，ΔY = 0，最佳 ΔZ = '+(m===0?40*N:0).toFixed(3)+' μm。';for(let c of el('proof').children)c.classList.toggle('active',b===c)}}
 el('proof').children[1].click()
 el('applyProof').onclick=()=>{lock11();A=new Map([[proofJ,.1]]);setup('奇偶阶验证 · '+label9(proofJ));el('bench').scrollIntoView()}
-const blank16=()=>Array(64).fill(0),na16=.33,lambda16=13.5
+const blank16=()=>Array(64).fill(0),na16=spec119.na,lambda16=spec119.lambda
 let extra16=blank16(),total16=blank16(),rays16=[],sets16=[],selected16=0,seed16=12347,curves16=[],curve16=[],peak16=300
 function rng16(){seed16=seed16*16807%2147483647;return seed16/2147483647}
 function random16(rms){let v=fringe9.map((j,i)=>(rng16()-.5)/(1+B[j].n*.24));let r=hyp(...v.slice(1));return v.map(x=>x*rms/r)}
@@ -1590,7 +1611,7 @@ for(let i=k;i<128;i+=n){let x=off+i*stride,y=x+n/2*stride,re=c*a[y]-s*b[y],im=s*
 let pupil16=[]
 for(let j=-24;j<=24;j++)for(let i=-24;i<=24;i++)if(i*i+j*j<=576)pupil16.push([i/24,j/24,(64-j)*128+64+i,i*i+j*j])
 const rate16=2*pi/lambda16,def16=rate16*na16**2/1152
-const pitch17=13.5/.33*24/128,saved17={},profiles17={flat:'匀强',trap:'梯形',gauss:'高斯',custom:'自定义'}
+const pitch17=lambda16/na16*24/128,saved17={},profiles17={flat:'匀强',trap:'梯形',gauss:'高斯',custom:'自定义'}
 let offsets17=[],norm17=1,ideal17=null
 let maskOn21=false,flatK21=[],thickK21=[],mask21,peak21=0
 function readMask21(){
@@ -1642,6 +1663,53 @@ let cross=(i,k)=>i+(k-i)*(v[i]-cut)/(v[i]-v[k])
 return '<tr><td>'+(j?'有限高度':'平面')+'</td><td>'+((j?b:a)[8256]*100).toFixed(2)+'%</td><td>'+(100*f).toFixed(2)+'%</td><td>'+(f<1e-12?'—':(p*2-600)+' nm')+'</td><td>'+(f<cut?'未达标':(l===0||r===600?'≥ ':'')+(2*((r===600?r:cross(r,r+1))-(l===0?l:cross(l,l-1)))).toFixed(1)+' nm')+'</td></tr>'}).join('')+'</table>'
 let area=v=>v.reduce((t,x)=>t+x[2],0)
 el('read21').textContent='有效反射面积保留 '+(100*area(thickK21)/area(flatK21)).toFixed(1)+'% · 中心光强变化 '+(100*(b[8256]-a[8256])).toFixed(2)+' 个百分点。当前判据 '+100*cut+'%。'}
+
+const shared119=['target17','sixTarget67','arcTarget67','shape21','maskTarget67','expose67']
+function box119(id,shared=true){
+ const box=document.createElement('div')
+ box.className='cd119';box.id='box_'+id
+ box.innerHTML='<div><label><span>晶圆设计 CD</span><input type="number" min="4" max="100" step="0.1" value="20"> nm</label>'+(shared?'<label>线长 <input type="number" min="56" max="180" step="1" value="180"> nm</label><button type="button">恢复默认尺寸</button>':'')+'</div><small></small>'
+ el(id).parentElement.after(box)
+ return box
+}
+for(const id of shared119){
+ const box=box119(id),[w,l]=box.querySelectorAll('input')
+ function apply(){
+  if(w.value)el('wide17').value=w.value
+  if(l.value)el('long17').value=l.value
+  sync21()
+ }
+ w.onchange=l.onchange=apply
+ box.querySelector('button').onclick=()=>{w.value=spec119.width;l.value=spec119.length;apply()}
+}
+function describe119(){
+ const shape=el('target17').value,w=+el('wide17').value,l=+el('long17').value,dot=shape==='dot'
+ for(const id of shared119){
+  const box=el('box_'+id),[a,b]=box.querySelectorAll('input')
+  a.value=w;b.value=l;b.parentElement.hidden=dot
+  box.querySelector('span').textContent=dot?'晶圆设计直径':'晶圆设计 CD'
+  box.querySelector('small').textContent=(dot?'圆点直径':shape+' 线宽')+' '+w+' nm · 掩模侧 '+ +(w*spec119.mag).toFixed(1)+' nm · λ '+lambda16+' nm · NA '+na16+' · 4 倍缩小。与 05 B、06、07、08、09.3 同步。'+(!dot?' CD 范围 4–100 nm，线长 56–180 nm，且不小于 CD。':'')
+ }
+}
+function section119(id,images){
+ let box=el('trace_'+id)
+ if(!box){
+  box=document.createElement('div');box.className='cd119';box.id='trace_'+id
+  el(id).parentElement.parentElement.after(box)
+ }
+ const {shape,w,L}=mask21,h=shape==='H',dot=shape==='dot'
+ const title=(dot?'设计直径':shape+' 设计 CD')+' '+w+' nm'+(dot?'':' · 长 '+L+' nm')+' · '+(h?'沿 Y':'沿 X')+' 穿过设计中心'
+ const x=i=>300+i*16,colors=['#ffc36d','#70efdb']
+ let peak=0
+ const lines=images.map(([name,v])=>{
+  const vals=Array.from({length:31},(_,j)=>v[8256+(j-15)*(h?128:1)])
+  peak=Math.max(peak,...vals);return [name,vals]
+ })
+ const paths=lines.map(([name,vals],i)=>'<polyline fill="none" stroke="'+colors[i]+'" stroke-width="2.6" '+(i?'':'stroke-dasharray="6 4"')+' points="'+vals.map((v,j)=>x(j-15)+','+(125-103*v/(peak||1))).join(' ')+'"/>').join('')
+ const edge=w*8/pitch17
+ box.innerHTML='<b>'+title+'</b><small><span class="key119">橙色虚线 · '+lines[0][0]+'</span>　<b>青色实线 · '+lines[1][0]+'</b>　浅色带为设计范围</small><svg viewBox="0 0 600 158" role="img" aria-label="两组线性光强剖面，横轴为晶圆位置"><rect x="'+(300-edge)+'" y="15" width="'+(2*edge)+'" height="110" fill="#b9e6fc" opacity=".21"/><path stroke="#8ca5ad" fill="none" d="M60 16V125H540 M300 15V125 M60 73.5H540" stroke-dasharray="3 4"/>'+paths+'<g fill="white" font-size="16" text-anchor="middle"><text x="30" y="27">100%</text><text x="30" y="79">50%</text><text x="60" y="148">−115</text><text x="300" y="148">0 nm</text><text x="540" y="148">+115</text></g></svg><small>'+(peak>1e-10?'两条剖面共用较高峰值作为 100%。':'当前剖面几乎没有信号。')+' '+lines.map(([name,v])=>name+'中心 '+(100*v[15]).toFixed(1)+'%').join('，')+'（相对同尺寸理想像中心）。</small><small>'+(id==='now67'?'调镜按波像差优化，改 CD 只改变成像检验目标。':'单场与积分保留各自偏移，不把光斑重新居中。')+' 这里看光强分布，显影后的 CD 请到 <a href="#lab68">12 A</a> 结合剂量与胶阈值计算。</small>'
+}
+
 function preview67(id,arr){
  const W=wf16(arr)
  const ps=psf16({phase:pupil16.map(([x,y])=>W(x,y)*rate16)},0)
@@ -1654,7 +1722,7 @@ function mirrors67(){
  heat16(el('six67'),v,Math.max(...v),32)
  if(!field)return
  let a=preview67('old67',field.raw),b=preview67('now67',field.now),peak=Math.max(...a,...b)
- heat16(el('old67'),a,peak,32);heat16(el('now67'),b,peak,32)
+ heat16(el('old67'),a,peak,32);heat16(el('now67'),b,peak,32);section119('now67',[['初始',a],['当前',b]])
 }
 let frame67
 function later67(){cancelAnimationFrame(frame67);frame67=requestAnimationFrame(mirrors67)}
@@ -1662,6 +1730,7 @@ for(const sel of document.querySelectorAll('.target67'))sel.onchange=()=>{
  el('target17').value=sel.value;sync21()
 }
 function sync67(){
+ describe119()
  for(const sel of document.querySelectorAll('.target67'))sel.value=el('target17').value
  later67()
 }
@@ -1676,25 +1745,57 @@ el('nom21').onclick=()=>el('zero16').click()
 el('focus21').onclick=()=>{el('plane16').value=peak21*2-600;render16()}
 el('toggleB21').onchange=el('toggle21').onclick=()=>{maskOn21=!maskOn21;for(let s of sets16)s.curve=maskOn21?s.thickCurve:s.flatCurve;offsets17=maskOn21?thickK21:flatK21;layout21();render16()}
 function kernel17(){
-sync67()
+ if(el('target17').value!=='dot'&&+el('long17').value<+el('wide17').value)el('long17').value=Math.ceil(+el('wide17').value)
+ sync67()
 mask21=readMask21();layout21();flatK21=[];thickK21=[]
 let shape=el('target17').value,ell=+el('long17').value,w=+el('wide17').value
 el('long17').disabled=shape==='dot'
 el('dim17').textContent=shape==='dot'?'直径 nm':'线宽 nm'
 el('long17').nextElementSibling.value=ell;el('wide17').nextElementSibling.value=w
 offsets17=[]
-for(let i=-13;i<=13;i++)for(let j=-13;j<=13;j++){
-let count=0,seen=0
-for(let u=-10;u<=10;u++)for(let v=-10;v<=10;v++){
-let x=(i+u/21)*pitch17,y=(j+v/21)*pitch17
-if(mask21.inside(x,y)){count++;if(mask21.clear(x,y))seen++}}
-if(shape!=='dot'){
-let {dx,dy,Y,l,r}=mask21
-let length=(k,a,b)=>Math.max(0,Math.min(k+.5,b/pitch17)-Math.max(k-.5,a/pitch17))
-count=441*length(i,-dx,dx)*length(j,-dy,dy)
-seen=441*length(i,-dx+(Y?0:l),dx-(Y?0:r))*length(j,-dy+(Y?r:0),dy-(Y?l:0))
+let length=(k,a,b)=>{
+ if(b<=a)return 0
+ function primitive(x){
+  const t=Math.abs(x)
+  return Math.sign(x)*(t>=2?.5:t<=1?t-5*t**3/6+3*t**4/8:.5-(2-t)**4/8+(2-t)**3/6)
+ }
+ return primitive(b/pitch17-k)-primitive(a/pitch17-k)
 }
-if(count)flatK21.push([i,j,count]);if(seen)thickK21.push([i,j,seen])}
+const {dx,dy,Y,l,r}=mask21
+if(shape==='dot'){
+ const radius=w/2,steps=128
+ const addDisk=(left,right,table)=>{
+  const h=(left+right)/2,center=(left-right)/2
+  if(h>=radius)return
+  const extent=Math.sqrt(radius*radius-h*h),dt=2*extent/steps
+  for(let a=0;a<steps;a++){
+   const t=-extent+(a+.5)*dt,b=Math.sqrt(Math.max(0,radius*radius-t*t))-h
+   if(b<=0)continue
+   for(let j=Math.floor(t/pitch17)-2;j<=Math.floor(t/pitch17)+2;j++){
+    const v=441*length(j,t-dt/2,t+dt/2)
+    if(!v)continue
+    for(let i=-9;i<=9;i++){
+     const weight=v*length(i,center-b,center+b)
+     if(weight){const key=Y?j+128*i:i+128*j;table.set(key,(table.get(key)||0)+weight)}
+    }
+   }
+  }
+ }
+ const a=new Map(),b=new Map()
+ addDisk(0,0,a);addDisk(Y?r:l,Y?l:r,b)
+ for(const key of new Set([...a.keys(),...b.keys()])){
+  const y=Math.round(key/128),x=key-128*y
+  flatK21.push([x,y,a.get(key)||0])
+  if(b.get(key))thickK21.push([x,y,b.get(key)])
+ }
+}else{
+ for(let i=-14;i<=14;i++)for(let j=-14;j<=14;j++){
+  const count=441*length(i,-dx,dx)*length(j,-dy,dy)
+  const seen=441*length(i,-dx+(Y?0:l),dx-(Y?0:r))*length(j,-dy+(Y?r:0),dy-(Y?l:0))
+  if(count||seen)flatK21.push([i,j,count])
+  if(seen)thickK21.push([i,j,seen])
+ }
+}
 offsets17=maskOn21?thickK21:flatK21
 ideal17=psf16({phase:pupil16.map(()=>0)},0)
 norm17=flatK21.reduce((sum,[x,y,c])=>sum+c*ideal17[8256+x+128*y],0)
@@ -1705,7 +1806,7 @@ let out=new Float64Array(16384)
 for(let [x,y,c] of kernel){
 let shift=x+y*128,t=c/norm17
 for(let j=45;j<=83;j++)for(let i=45;i<=83;i++){let k=j*128+i;out[k]+=p[k-shift]*t}}
-out.fine71=()=>fine71(p,kernel,norm17);return out}
+for(let k=0;k<out.length;k++)out[k]=Math.max(0,out[k]);const norm=norm17;out.fine71=()=>fine71(p,kernel,norm);return out}
 function curve17(s){
 let curve=new Float64Array(601),thick=new Float64Array(601),map=new Map(thickK21.map(([x,y,w])=>[128*y+x,w]))
 for(let [x,y,w] of flatK21){
@@ -1750,6 +1851,7 @@ out[start]+=G[k];if(end%256!==255)out[end+1]-=G[k]}}
 for(let i=0;i<65536;i++)if(i%256)out[i]+=out[i-1]
 return out}
 el('dist17').onchange=()=>{profile17();chart17();render16()}
+for(const id of ['wide17','long17','width21','length21'])el(id).oninput=()=>el(id).nextElementSibling.value=el(id).value
 for(let id of ['target17','long17','wide17'])el(id).onchange=()=>{kernel17();render16()}
 kernel17()
 function prepare16(s){
@@ -1775,12 +1877,19 @@ function demo67(id,q,mode){
  const g=E(id).getContext('2d'),im=g.createImageData(240,240)
  const lut=new Float64Array(240*240)
  let mx=0
- for(let j=0;j<120;j++)for(let i=0;i<120;i++){
+ const half=+cdSingle119.value/1.04
+ for(let i=0;i<120;i++){
+ const prefix=[0]
+ for(let j=0;j<222;j++){
  let v=0
  for(let u=-82;u<=82;u+=2)v+=q[Math.round(Math.hypot(i+.5-u,j+.5)*2.6)]
+ prefix.push(prefix[j]+v)}
+ const integral=x=>{const a=Math.abs(x),k=Math.floor(a);return Math.sign(x)*(prefix[k]+(a-k)*(prefix[k+1]-prefix[k]))}
+ for(let j=0;j<120;j++){
+ let v=integral(j+.5+half)-integral(j+.5-half)
  mx=Math.max(mx,v)
  for(const x of [119-i,120+i])for(const y of [119-j,120+j])lut[mode==='H'?y*240+x:x*240+y]=v
- }
+ }}
  for(let i=0;i<lut.length;i++){
  const t=(lut[i]/mx)**.32,k=i*4
  im.data[k]=7+245*t;im.data[k+1]=29+222*t;im.data[k+2]=41+170*t;im.data[k+3]=255
@@ -1795,6 +1904,14 @@ function point67(id,a,mode){
  for(let i=0;i<v.length;i++)v[i^8256]=A[i]**2+B[i]**2
  heat16(E(id),v,Math.max(...v),16)
 }
+
+function independent119(id){
+ const box=box119(id,false),input=box.querySelector('input')
+ input.max=id==='single67'?85:100;input.onchange=()=>{input.value=Math.max(4,Math.min(+input.max,+input.value||20));refresh()}
+ return input
+}
+const cdSingle119=independent119('single67'),cdPair119=independent119('pair67')
+
 E('single67').onchange=E('pair67').onchange=refresh
 
 function dots(id,q){
@@ -1806,7 +1923,7 @@ function dots(id,q){
 }
 function chord66(){
  const N=72,rows=[]
- for(let i=0;i<=400;i++){
+ for(let i=0;i<=660;i++){
   let C=0,D=0,F=0,k=2*pi*na16*i*.2/lambda16
   for(let j=0;j<N;j++){
    let v=(j+.5)/N,h=Math.sqrt(1-v*v),s=0,t=0
@@ -1828,7 +1945,12 @@ function lines(id,horizontal,a,gap,mode){
  }
  return sum
  })
- const y=Array.from({length:401},(_,i)=>L[Math.abs(i-200-2.5*gap)]+L[Math.abs(i-200+2.5*gap)])
+ const cd=+cdPair119.value
+ const sum=[0]
+ for(let k=1;k<L.length;k++)sum.push(sum[k-1]+(L[k-1]+L[k])/2)
+ const area=t=>{let u=Math.abs(t)*5,k=Math.floor(u),f=u-k;return Math.sign(t)*(sum[k]+f*L[k]+f*f*(L[k+1]-L[k])/2)}
+ const stripe=(x,w)=>area(x+w/2)-area(x-w/2)
+ const y=Array.from({length:401},(_,i)=>{const x=(i-200)*.2;return gap<=cd?stripe(x,gap+cd):stripe(x-gap/2,cd)+stripe(x+gap/2,cd)})
  const top=Math.max(...y),g=E(id).getContext('2d')
  g.fillStyle='#08202c';g.fillRect(0,0,400,340)
  g.save();g.translate(200,103);if(horizontal)g.rotate(Math.PI/2)
@@ -1872,12 +1994,16 @@ function draw(){
  for(let i=-800;i<=800;i++)g.lineTo(330+i*.3,24-54*Math.log10(Math.max(.0001,q[Math.abs(i)])))
  g.stroke()}
  E('stats63').textContent='半高全宽 '+width(ref)+' → '+width(p)+' nm　｜　第一旁瓣 / 主峰 '+pc(ring(ref))+' → '+pc(ring(p))+'　｜　通光量 '+pc((1+a+a*a)/3)+'　｜　理想点像峰值保留 '+pc(((1+a)/2)**2)
+ E('box_single67').hidden=E('single67').value==='dot'
+ E('box_pair67').hidden=E('pair67').value==='dot'
+ E('box_single67').querySelector('small').textContent='单线长约 86 nm · λ 13.5 nm · NA 0.33。下方半高全宽仍表示点像。'
  let single=E('single67').value;demo67('dotA65',ref,single);demo67('dotB65',p,single)
  E('dotRead65').textContent=a===1?'两张点像完全相同。点“边缘最暗”，观察亮环和亮斑一起怎样变。':'把中心亮度都当成 100，第一圈光环最亮处从 1.75 变成 '+(100*ring(p)).toFixed(2)+'。代价是中央亮斑的宽度从 '+width(ref)+' 变为 '+width(p)+' 纳米。'
  for(let id of ['local65','edge65'])E(id).value=E('amp63').value
  E('lv65').textContent=E('ev65').textContent=E('val63').textContent
  let gap=+E('gap65').value
  E('gapRead65').textContent=gap+' nm'
+ E('box_pair67').querySelector('small').textContent='长线中段 · λ 13.5 nm · NA 0.33 · '+(gap>+cdPair119.value?'设计净间距 '+ +(gap-cdPair119.value).toFixed(1)+' nm':'两线已相接或重叠，设计图上没有暗缝。')
  let mode=E('dir66').selectedIndex
  let before=lines('hA66',true,1,gap,0)
  lines('linesA65',false,1,gap,0)
@@ -1895,6 +2021,7 @@ function draw(){
  point67('p0_67',1,mode);point67('p1_67',a,mode)
  E('lineRead65').textContent='圆点模式只看一个点。比较切趾前后光斑沿左右和上下的展宽。切回 H 或 V 可观察两条线之间的暗缝。'
  }else if(target!=='both')E('lineRead65').textContent=target+' 方向的暗缝深度从 '+pc(before)+' 变为 '+pc(target==='H'?H:V)+'。数值越低，两条线越难分开。'
+ if(target!=='dot'&&gap<=+cdPair119.value)E('lineRead65').textContent='设计图形已经连通。增大中心距或减小 CD，再比较暗缝。'
  if(!state)return
  let [P,z,W]=state,B=new Float64Array(P.length)
  for(let s of sets16){if(!s.w)continue;let q=psf16(s,z,a);for(let i=0;i<B.length;i++)B[i]+=s.w/W*q[i]}
@@ -2009,6 +2136,7 @@ for(let [u,v,a,c] of s.rays){let x=Math.round(128+(a-z*.33*u)*256/245.455),y=Mat
 if(x>=0&&x<256&&y>=0&&y<256)G[256*y+x]+=w}
 })
 el('geo16').rays71=()=>rays71(z,W);el('all16').fine71=()=>fine71(P21,offsets17,norm17);compare21(P21,z,cut,W);updateApo63(P21,z,W);G=maskOn21?geo21(G):geo17(G);el('flow16').innerHTML=flow+'</g>';heat16(el('all16'),A,1,32);heat16(el('geo16'),G,G.reduce((a,b)=>Math.max(a,b)),256)
+section119('all16',[['当前场',el('one16').map71[0]],['积分',A]])
 let peak=Math.max(...curve16);peak16=curve16.indexOf(peak);el("best16").disabled=peak<1e-12
 let lo=peak16,hi=peak16
 while(lo>0&&curve16[lo-1]>=cut)lo--
@@ -2524,7 +2652,7 @@ run30()
 })()
 
 window.fields68=col=>{
-const q=Array.from(document.querySelectorAll('#dose68 input'),e=>+e.value)
+const q=Array.from(document.querySelectorAll('#dose68 .controls68 input[type=range]'),e=>+e.value)
 return {modes:fringe9.map(j=>[B[j].n,B[j].m]),arc:Array.from({length:5},(_,i)=>fields18[col+13*i]),scan:sets16,single:fringe9.map(j=>(A.get(j)||0)*1000),
 prev:{col:idx18%13+1,height:+el('ht21').value,alpha:+el('in21').value,beta:+el('out21').value,axis:el('az21').selectedIndex?'y':'x',edge:+el('amp63').value,apo:['radial','x','y'][el('dir66').selectedIndex],flare:q[0],oob:q[2],sens:q[3],ghost:q[4]}}
 }
@@ -2598,8 +2726,8 @@ prev:{col:idx18%13+1,height:+el('ht21').value,alpha:+el('in21').value,beta:+el('
 <p>把波长想成来料规格。波长超出工作带的光叫带外光（out-of-band，OOB），例如深紫外光。带外光也可能沿正常光路到达晶圆。只要掩模上不同区域对这种光的反射仍有强弱之分，镜组又能把这种差别传到晶圆，带外光就可能形成图像。常见的结果是大轮廓还在，细节已经模糊。</p>
 <p><b>落点和波长要分开判断。</b>带外光也会散射，所以只看暗处变亮了多少，无法判断光的来源。下面按波长分两路计算。第一路包括带内主光束和带内散射光，第二路包括全部带外光，其中也有带外散射光。</p>
 <div class="read68">例如，晶圆上整个图案区域收到 100 份带内能量，另有 15 份带外能量。假设单位能量的带外光引起的光刻胶响应是带内光的 1.5 倍，那么带外光的作用就相当于 15 × 1.5 = 22.5 份带内曝光。整幅图的实际能量是 115 份，折算后的作用相当于 122.5 份带内曝光。要知道某一点得到多少，还得看两种光分别落在哪里。</div>
-<h3 id="try69">03　逐步实验 · 盯住白圈里的暗点</h3>
-<p>依次点击四个步骤，每步都会载入一组固定参数，方便重复比较。可以随时换图形。白圈标出距亮区中心 16 格的暗点。读百分数时先看分母。看白圈处的读数，用该点剂量除以原图亮区中心的剂量。看整幅图的读数，用全图剂量总和除以原图剂量总和。两种读数的 100% 代表不同的量。</p>
+<h3 id="try69">03　逐步实验 · 跟踪白圈内的剂量</h3>
+<p>依次点击四个步骤，每步都会载入一组固定参数，方便重复比较。可以随时换图形。白圈标出距亮区中心 16 格的测点。读百分数时先看分母。看白圈处的读数，用该点剂量除以原图亮区中心的剂量。看整幅图的读数，用全图剂量总和除以原图剂量总和。两种读数的 100% 代表不同的量。</p>
 <label>亮图形　<select id="shape69"><option value="dot">● 圆点</option><option value="H">H 横线</option><option value="V">V 竖线</option></select></label>
 <div class="steps69" role="group" aria-label="分步实验"><button type="button">① 建基准</button><button type="button">② 开散射</button><button type="button">③ 加带外</button><button type="button">④ 胶不响应</button></div>
 <div class="read68" id="flInstructions69" role="status"></div>
@@ -2621,7 +2749,7 @@ prev:{col:idx18%13+1,height:+el('ht21').value,alpha:+el('in21').value,beta:+el('
 <figure><figcaption>C · 带外有效剂量</figcaption><canvas width="101" height="101"></canvas></figure>
 <figure><figcaption>B + C · 合计有效剂量</figcaption><canvas width="101" height="101"></canvas></figure>
 </div>
-<p>四张图共用亮度标尺。为了让暗处也看得清，画图时先对剂量数值开平方，再用结果表示亮度。例如剂量变为原来的 4 倍，开平方后的数值只变为 2 倍。比较剂量时请直接看读数。白圈始终标出距中心 16 格的同一个暗点。对横线 H 沿上下方向取样，对竖线 V 沿左右方向取样，取样方向都垂直于线条。模型假设各方向的散射相同，所以把线条转过 90°，读数也相同。</p>
+<p>四张图共用亮度标尺。为了让暗处也看得清，画图时先对剂量数值开平方，再用结果表示亮度。例如剂量变为原来的 4 倍，开平方后的数值只变为 2 倍。比较剂量时请直接看读数。白圈始终标出距中心 16 格的同一个测点。对横线 H 沿上下方向取样，对竖线 V 沿左右方向取样，取样方向都垂直于线条。模型假设各方向的散射相同，所以把线条转过 90°，读数也相同。</p>
 
 <p>点“加入带外”，把轮廓保留率从 100% 拉到 0%。图 C 中模糊的轮廓逐渐变成均匀底色。带外光只是换了分布，整幅图的有效剂量总和不变。再把胶的相对响应调到零，图 C 就会变黑。此时带外光仍能到达晶圆，只是光刻胶对它没有反应。反过来，如果胶对带外光很敏感，少量带外光也能贡献可观的有效剂量。</p>
 <details><summary>展开算式 · 光晕和模糊轮廓怎样画出来？</summary>
@@ -2639,9 +2767,14 @@ prev:{col:idx18%13+1,height:+el('ht21').value,alpha:+el('in21').value,beta:+el('
 (()=>{
  const root=document.currentScript.parentElement;
  const all=q=>Array.from(root.querySelectorAll(q));
- const inputs=all('input'), outputs=all('output'), buttons=all('.bar68 button'), maps=all('canvas');
+ const inputs=all('.controls68 input[type=range]'), outputs=all('.controls68 output'), buttons=all('.bar68 button'), maps=all('canvas');
  const n=101,c=50,center=c*n+c;
  const select=root.querySelector('#shape69'),steps=all('.steps69 button');
+ const box=document.createElement('div');box.className='cd119'
+ box.innerHTML='<label>设计 CD <input type="number" min="4" max="100" step=".1" value="20"> nm</label><small>本节单独设置。每格代表 2 nm，白圈距中心 32 nm。用高斯模糊演示散射与背景，未计算物镜衍射。</small>'
+ select.parentElement.after(box)
+ const cd=box.querySelector('input');cd.id='flareCD119';cd.onchange=()=>{cd.value=Math.min(100,Math.max(4,+cd.value||20));draw()}
+
  const presets=[[0,12,0,1.5,80],[20,12,0,1.5,80],[20,12,15,1.5,80],[20,12,15,0,80]];
  const tips=['两路干扰都关闭。比较 A 和 B，白圈处几乎没有曝光。','只把散射比例从 0 调到 20%。亮心下降，暗点升高。看整幅总量是否仍为 100%。','保持散射不变，另加 15% 带外能量。比较 B 与合计图，橙色部分来自胶对带外光的响应。','只把响应从 1.5 倍降到 0。带外能量仍有 15%，C 图却变黑。对照第②步，两个结果相同，原因不同。'];
  const field=fn=>Float64Array.from({length:n*n},(_,i)=>fn(i%n-c,Math.floor(i/n)-c));
@@ -2666,8 +2799,10 @@ prev:{col:idx18%13+1,height:+el('ht21').value,alpha:+el('in21').value,beta:+el('
    outputs.forEach((el,i)=>el.value=values[i]+['%',' 格','%',' 倍','%'][i]);
    const step=presets.findIndex(row=>row.every((v,i)=>v===values[i]));
    steps.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===step)));
-   root.querySelector('#flInstructions69').textContent=tips[step]||'自由实验 · 每次只动一个滑块，比较白圈和整幅读数。点任一步可回到示例。';
-   const I=blur(field((x,y)=>+(shape===0?x*x+y*y<=100:Math.abs(shape===1?y:x)<=9)),1.5);
+   root.querySelector('#flInstructions69').textContent=shape&&+cd.value>=50?'白圈靠近或进入亮区，不能当作暗区读数。减小 CD 后再比较暗区。':tips[step]||'自由实验 · 每次只动一个滑块，比较白圈和整幅读数。点任一步可回到示例。';
+   box.hidden=!shape
+   box.querySelector('label').lastChild.textContent=+cd.value>=64?' nm（白圈已在亮区或边界）':' nm'
+   const I=blur(field((x,y)=>shape===0?+(x*x+y*y<=100):Math.max(0,Math.min(1,+cd.value/4+.5-Math.abs(shape===1?y:x)))),1.5);
    const halo=blur(I,w),soft=blur(I,6),mean=I.reduce((a,b)=>a+b,0)/I.length;
    const B=I.map((v,i)=>(1-f)*v+f*halo[i]);
    const E=soft.map(v=>r*s*(m*v+(1-m)*mean));
@@ -2686,7 +2821,7 @@ prev:{col:idx18%13+1,height:+el('ht21').value,alpha:+el('in21').value,beta:+el('
    const pct=v=>(100*v/I[center]).toFixed(2)+'%';
    const bar=(a,b,max)=>'<div class="track69" aria-hidden="true"><span style="width:'+100*a/max+'%"></span><span style="width:'+100*b/max+'%"></span></div>';
    root.querySelector('#meter69').innerHTML='<small>青色为带内，橙色为带外有效贡献。两条满格均为原图亮心的 190%。</small><br>'+'<b>亮心</b>　100% → 散射后 '+pct(B[center])+' + 带外有效 '+pct(E[center])+' ≈ '+pct(D[center])+bar(B[center],E[center],1.9*I[center])+
-    '<b>暗点</b>　原图 '+pct(I[p])+' → 带内 '+pct(B[p])+' + 带外有效 '+pct(E[p])+' ≈ '+pct(D[p])+bar(B[p],E[p],1.9*I[center])+
+    '<b>白圈测点</b>　原图 '+pct(I[p])+' → 带内 '+pct(B[p])+' + 带外有效 '+pct(E[p])+' ≈ '+pct(D[p])+bar(B[p],E[p],1.9*I[center])+
     '<b>整幅有效剂量</b>　为原图的 '+(100*(1+r*s)).toFixed(1)+'%';
  }
  select.onchange=draw;
@@ -2697,7 +2832,7 @@ prev:{col:idx18%13+1,height:+el('ht21').value,alpha:+el('in21').value,beta:+el('
  buttons[0].onclick=()=>{inputs[2].value=0;draw()};
  buttons[1].onclick=()=>{inputs.slice(2).forEach(el=>el.value=el.defaultValue);draw()};
  buttons[2].onclick=()=>{
-   select.selectedIndex=0;
+   select.selectedIndex=0;cd.value=20;
    inputs.forEach(el=>el.value=el.defaultValue);
    draw();
  };
@@ -3004,10 +3139,22 @@ html:has(#source72[open]){overflow:hidden}
 </div>
 <div class="out" id="out68">
 <div class="primary80"><div class="results80"><h3>12.1　同样的图纸，经过镜头和光刻胶后</h3>
-<div hidden id="compare87" style="background:#eff8f6;padding:12px;border-radius:12px;margin:8px 0"><div id="stats87" style="line-height:1.7"></div><button type="button" id="fixed87">固定原焦面与剂量</button><button type="button" id="new87">看重新选优结果</button></div><output id="result78"></output><button hidden id="back78">回到联合搜索结果</button><div class="strip"><b id="focus68"></b><input id="scrub68" type="range" min="0" max="40" aria-label="浏览已经计算的焦面"><button id="best68">当前剂量下选焦</button><button id="zero68">回设定面与最近剂量</button></div>
+<div hidden id="compare87" style="background:#eff8f6;padding:12px;border-radius:12px;margin:8px 0"><div id="stats87" style="line-height:1.7"></div><button type="button" id="fixed87">固定原焦面与剂量</button><button type="button" id="new87">看重新选优结果</button></div><output id="result78"></output><div class="cd119" id="browse119">
+<div><b id="focus68">焦面 z</b><input id="scrub68" type="range" min="0" max="40" aria-label="浏览已经计算的焦面" disabled></div>
+<div id="doseRow119" hidden><b id="doseRead119">有效剂量</b><input id="doseScrub119" type="range" min="0" max="0" step="1" aria-label="浏览搜索范围内的有效剂量"></div>
+<div><button type="button" hidden id="back78">返回最佳焦面与最佳剂量</button><button id="best68">当前剂量下选焦</button><button id="zero68">回设定面与最近剂量</button></div>
+<small id="help119">开启“扫焦同时搜索最佳剂量”并完成计算后，可独立拖动焦面和剂量。</small>
+</div>
+<style>
+#sim68 #browse119>div{display:grid;grid-template-columns:minmax(13em,auto) minmax(100px,1fr);margin:5px 0}
+#sim68 #browse119>div:last-of-type{display:flex;flex-wrap:wrap}
+#sim68 #browse119 input[type=range]{width:100%;margin:0;min-width:0;accent-color:#08766b;cursor:pointer}
+#sim68 #browse119 #back78{background:#ffce70;color:#49300c;border:1px solid #ce8922;font-weight:700}
+@media(max-width:850px){#sim68 #browse119>div{grid-template-columns:1fr;gap:2px}}
+</style>
 <div class="sk" id="kpi68"></div><p class="mut" id="progress68" aria-live="polite"></p>
 <canvas id="images68" width="1152" height="764" aria-label="H 和 V 掩模图案、曝光与显影对照"></canvas>
-<p class="mut">每组依次展示目标、有效曝光和正胶显影。中图已按光刻胶对带外光的灵敏度折算曝光量。再计入胶内扩散，按阈值判断哪些地方会被洗掉，就得到显影图。显影图中浅色为洗掉的区域，深色为留胶。两组测试图形独立计算，视野相同。金色短线标示测量方向。</p>
+<p class="mut">每组依次展示目标、有效曝光和正胶显影。中图已按光刻胶对带外光的灵敏度折算曝光量。切换焦面与剂量时沿用同一亮度标尺，取基准剂量和浏览上限中的较大值为满刻度，超过时显示为最亮。显示亮度按剂量平方根映射，计算仍用线性剂量。再计入胶内扩散，按阈值判断哪些地方会被洗掉，就得到显影图。显影图中浅色为洗掉的区域，深色为留胶。两组测试图形独立计算，视野相同。金色短线标示测量方向。</p>
 <div id="tips68" class="tip"></div>
 <canvas id="profile68" width="1152" height="426" aria-label="横线和竖线的有效剂量与胶阈值"></canvas>
 <p class="mut">横线沿 Y 量，竖线沿 X 量。虚线是显影阈值。沿截面看，每段达到或超过虚线的区域都会被洗掉。读出这一段两端的横坐标，相减就得到开口宽度 CD。暗缝太亮会把本应留下的胶也洗掉。</p>
@@ -4165,10 +4312,10 @@ update()
 const $=id=>document.getElementById(id+'68'),form=$('cfg'),el=k=>form.elements.namedItem(k)
 const groups=[
 ['01　晶圆侧目标尺寸与计算精度',[
- ['width','单条开口宽度 / nm',20,4,100],['space','相邻开口净间距 / nm',24,1,400],['length','单条亮线长度 / nm',180,20,700],['layout','线条排布方式',{count:'指定根数',fit:'在给定宽度内尽量多排'}],['count','每组线条数',5,1,40],['span','整组可用宽度 / nm',200,4,2000],
+ ['width','单条开口宽度 / nm',window.optics119.width,4,100],['space','相邻开口净间距 / nm',24,1,400],['length','单条亮线长度 / nm',window.optics119.length,20,700],['layout','线条排布方式',{count:'指定根数',fit:'在给定宽度内尽量多排'}],['count','每组线条数',5,1,40],['span','整组可用宽度 / nm',200,4,2000],
  ['tol','线宽 CD 允许偏差 / ±%',10,1,50],['margin','剂量上下浮动 / ±%',2,0,30],['epeMax','边缘位置误差上限 / nm（0 关闭）',0,0,100],['pad','计算视野放大倍数（增加外围留白）',1,1,3],['quality','空间与光源采样',{std:'标准',fine:'加密空间与光源',quick:'快速预览'}]]],
 ['02　物镜与照明',[
- ['lambda','真空波长 λ / nm',13.5,5,248],['na','像方数值孔径 NA',.33,.03,.9],
+ ['lambda','真空波长 λ / nm',window.optics119.lambda,5,248],['na','像方数值孔径 NA',window.optics119.na,.03,.9],
  ['orders','保留的衍射频带',{all:'瞳内全部频率（推荐）',zero:'仅零级带',three:'零级与 ±1 带',plus:'零级与 +1 带',minus:'零级与 −1 带',noDC:'仅 ±1 带'}],['source','光源分布',{disk:'圆盘',ring:'环形',x:'双极 X',y:'双极 Y',quad:'轴向四极 ＋',quad45:'对角四极 ×',axis:'轴上单点'}],
  ['pol','偏振计算方式',{scalar:'标量基准（忽略电场方向）',x:'线偏振 X',y:'线偏振 Y',unpol:'非偏振 · 两种正交偏振取平均'}],['outer','圆盘或圆环外半径 σ',.6,.01,1],['inner','圆环内半径 σ',.4,0,.99],['pole','光斑中心到光轴的距离（σ）',.7,0,1],['radius','单个光斑半径（σ）',.14,.001,.6],
  ['apo','光瞳振幅衰减方向',{radial:'径向',x:'左右',y:'上下'}],['edge','边缘振幅占中心的比例 / %',96,0,100]]],
@@ -4179,7 +4326,7 @@ const groups=[
  ['jx','晶圆台 X 向抖动均方根 / nm',0,0,50],['jy','晶圆台 Y 向抖动均方根 / nm',0,0,50],['tilt','焦移半程值（带符号）/ nm',0,-300,300],['driftX','X 漂移半程值（带符号）/ nm',0,-100,100],['driftY','Y 漂移半程值（带符号）/ nm',0,-100,100],
  ['coeff','各场共用的附加 Fringe 系数 Z1～Z64 / nm，按「项号:系数」填写，如 5:0.2 7:-0.4','']]],
 ['04　掩模 3D 阴影',[
- ['height','掩模侧结构高度 / nm',24,0,160],['mag','尺寸比（掩模侧 ÷ 晶圆侧）',4,1,10],['alpha','入射光与法线夹角 α / °',6,0,30],['beta','收集光与法线夹角 β / °',6,0,30],['axis','入射面方向',{x:'X–Z',y:'Y–Z'}]]],
+ ['height','掩模侧结构高度 / nm',24,0,160],['mag','尺寸比（掩模侧 ÷ 晶圆侧）',window.optics119.mag,1,10],['alpha','入射光与法线夹角 α / °',6,0,30],['beta','收集光与法线夹角 β / °',6,0,30],['axis','入射面方向',{x:'X–Z',y:'Y–Z'}]]],
 ['05　散射与带外光',[
  ['stage','计入的光路',{both:'主像、散射和带外光',clean:'仅带内主像',scatter:'带内含散射'}],['flare','带内能量中散射占比 f / %',4,0,100],['halo','近散射光晕标准差 σ / nm',65,0,5000],['wing','远散射占全部散射能量的比例 / %',0,0,100],['halo2','远散射光晕标准差 σ / nm',400,0,10000],['oob','带外能量 ÷ 带内能量 r / %',3,0,100],['sens','胶灵敏度比 s（带外 ÷ 带内）',1,0,10],['ghost','带外光中保留模糊图案的比例 / %（其余均匀分布）',30,0,100],['blur','带外图案模糊标准差 σ / nm',22,0,500]]],
 ['06　曝光剂量与正胶',[
@@ -5329,7 +5476,7 @@ function simple75(root, key) {
     <article><header></header><section></section><div role="status"></div><aside></aside></article>`
   const find = s => shadow.querySelector(s)
   find('header').textContent = config.tip
-  const resolve = (id,tag) => typeof id === 'number' ? dose.querySelectorAll(tag)[id] : by(id)
+  const resolve = (id,tag) => typeof id === 'number' ? dose.querySelectorAll(tag==='input'?'.controls68 input[type=range]':tag)[id] : by(id)
   const controls = config.controls.map(([id,title,unit]) => {
     const src = resolve(id,'input')
     const label = document.createElement('label')
@@ -5824,6 +5971,7 @@ function controls(){
  txt(g,165,248,'照明 · '+result.src.length+' 个方向');txt(g,473,248,'出瞳振幅')
 }
 function images(f,E){
+ const display119=Math.max(cfg.E,doseAt(grid.length-1))
  let g=ctx('images'),N=result.N,dx=result.dx,c=cfg
  const snapshot=result
  $('images').detail71=(h,k)=>{
@@ -5834,7 +5982,7 @@ function images(f,E){
  let u=(x+.5)/size*N,v=((size-.5)-y)/size*N,X=(u-N/2)*dx,Y=(v-N/2)*dx
  let i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,K=i+N*j,I=(i+1)%N,J=(j+1)%N
  let val=A=>(1-b)*((1-a)*A[K]+a*A[I+j*N])+b*((1-a)*A[i+J*N]+a*A[I+J*N])
- let t=k===0?+(Math.abs(h?Y:X)<=c.length/2&&snapshot.centers.some(z=>Math.abs((h?X:Y)-z)<=c.width/2)):k===1?Math.sqrt(Math.min(1,Math.max(0,val(d.band)+val(d.out)))):+(val(d.dose)*E>=c.threshold)
+ let t=k===0?+(Math.abs(h?Y:X)<=c.length/2&&snapshot.centers.some(z=>Math.abs((h?X:Y)-z)<=c.width/2)):k===1?Math.sqrt(Math.min(1,Math.max(0,(val(d.band)+val(d.out))*E/display119))):+(val(d.dose)*E>=c.threshold)
  let l=(y*size+x)*4;q[l]=8+t*(k===1?244:135);q[l+1]=24+t*212;q[l+2]=36+t*(k===1?140:176);q[l+3]=255
  }
  p.putImageData(img,0,0);return t}
@@ -5850,7 +5998,7 @@ function images(f,E){
  let u=(x+.5)/336*N,v=(335.5-y)/336*N,X=(u-N/2)*dx,Y=(v-N/2)*dx
  let i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,K=i+N*j,I=(i+1)%N,J=(j+1)%N
  let val=A=>(1-b)*((1-a)*A[K]+a*A[I+j*N])+b*((1-a)*A[i+J*N]+a*A[I+J*N])
- let t=k===0?+(Math.abs(h?Y:X)<=c.length/2&&result.centers.some(z=>Math.abs((h?X:Y)-z)<=c.width/2)):k===1?Math.sqrt(Math.min(1,Math.max(0,val(d.band)+val(d.out)))):+(val(d.dose)*E>=c.threshold)
+ let t=k===0?+(Math.abs(h?Y:X)<=c.length/2&&result.centers.some(z=>Math.abs((h?X:Y)-z)<=c.width/2)):k===1?Math.sqrt(Math.min(1,Math.max(0,(val(d.band)+val(d.out))*E/display119))):+(val(d.dose)*E>=c.threshold)
  let l=(y*336+x)*4;q[l]=8+t*(k===1?244:135);q[l+1]=24+t*212;q[l+2]=36+t*(k===1?140:176);q[l+3]=255
  }
  p.putImageData(img,0,0);let x0=58+366*k;g.drawImage(canvas,x0,y0)
@@ -5910,7 +6058,7 @@ function imageFocus(f,E){$('images').refresh71?.(false);ctx('profile');
  const g=ctx('images');txt(g,576,382,'正在重算 z = '+fmt(f.z)+' nm 的二维像…',jade,36)
  let url=URL.createObjectURL(new Blob(['const simulate='+engine68.toString()+';onmessage=e=>postMessage({answer:simulate(e.data)})'],{type:'text/javascript'}))
  spotWorker=new Worker(url);URL.revokeObjectURL(url)
- spotWorker.onerror=e=>{status('焦面计算失败，'+e.message)};spotWorker.onmessage=e=>{
+ spotWorker.onerror=e=>{loading119=null;status('焦面计算失败，'+e.message)};spotWorker.onmessage=e=>{
  if(!e.data.answer||token!==spotToken)return
  spotWorker.terminate();spotWorker=null
  if(!result||result.all[focusIndex]!==f)return
@@ -5919,12 +6067,23 @@ function imageFocus(f,E){$('images').refresh71?.(false);ctx('profile');
  }
  spotWorker.postMessage({...cfg,focus:f.z,steps:0})
 }
+let loading119=null
 function render(){
- spotToken++;if(spotWorker){spotWorker.terminate();spotWorker=null}
+ const same119=spotWorker&&loading119===result.all[focusIndex]
+ if(!same119){spotToken++;if(spotWorker){spotWorker.terminate();spotWorker=null}}
  const c=cfg,row=grid[doseIndex],p=row[focusIndex],f=result.all[focusIndex],E=doseAt(doseIndex),n=row.length
  const pass=t=>aimed78(t).every(d=>d.pass),span=longest(row.map(pass)),b=best(row),z=i=>result.all[i].z,ex=longest(grid.map(r=>pass(r[focusIndex])))
  $('scrub').value=focusIndex
- $('focus').textContent='z = '+fmt(f.z)+' nm　剂量 '+fmt(E,5)+' mJ/cm²'
+ const doseControl=by72('doseScrub119'),joint=!!cfg.doses78
+ $('scrub').disabled=false
+ $('focus').textContent='焦面 z = '+fmt(f.z,4)+' nm'+(joint?'':' · '+fmt(E,5)+' mJ/cm²')
+ $('scrub').setAttribute('aria-valuetext',fmt(f.z,4)+' nm')
+ by72('doseRow119').hidden=!joint
+ doseControl.max=grid.length-1;doseControl.value=doseIndex
+ doseControl.setAttribute('aria-valuetext',fmt(E,5)+' mJ/cm²')
+ by72('doseRead119').textContent='剂量 '+fmt(E,5)+' mJ/cm²'
+ by72('help119').textContent=joint?'剂量第 '+(doseIndex+1)+' / '+grid.length+' 档（'+fmt(doseAt(0),5)+' 至 '+fmt(doseAt(grid.length-1),5)+' mJ/cm²）。拖动一项时另一项固定。中图按同一剂量标尺显示，右图按显影阈值重算。':'开启“扫焦同时搜索最佳剂量”并重新计算，可独立拖动焦面和剂量。'
+
  let dof=span?span[1]===span[0]?'单点，待细扫':((span[0]===0||span[1]===n-1)?'≥ ':'')+fmt(z(span[1])-z(span[0]))+' nm':'无合格区间'
  $('kpi').innerHTML=['H 参考开口','V 参考开口',name78()+'焦深 DOF'].map((s,i)=>'<div>'+s+'<b>'+(i===2?dof:fmt(p[i].cd)+(Number.isFinite(p[i].cd)?' nm':''))+'</b></div>').join('')
  $('tips').textContent='参考第 '+((c.count>>1)+1)+' 根，共 '+c.count+' 根，节距 '+fmt(c.pitch)+' nm。'+(c.orders==='all'?'':'已启用频带过滤，仅供诊断。')+(c.fields.some(v=>Math.hypot(...v.a.slice(1))>c.lambda/3)?'强像差，可能超出周期视野。请检查视场与采样。 ':'')+(pass(p)?name78()+'全部开口合格。':aimed78(p).some(r=>!isFinite(r.worst))?'此焦面有开口消失、相连或偏出测量区。请检查照明、焦面与阈值。':'此焦面至少一根线超出 CD 或边缘位置公差。')+' 每根开口需在 '+fmt(c.width*(1-c.tol/100))+' ～ '+fmt(c.width*(1+c.tol/100))+' nm 内。单图宽 '+fmt(result.D)+' nm。'+(result.dx>Math.min(c.pitch-c.width,c.width)/6?' 当前采样偏粗，建议加密。':'')
@@ -5936,14 +6095,17 @@ function render(){
  return [j?'V':'H',fmt(m.cd),isFinite(m.worst)?fmt(m.worst*100)+'%':'图形失效',fmt(Math.min(slope(mid-c.width/2),slope(mid+c.width/2))),v?v[0]===v[1]?'单点':((!v[0]||v[1]===n-1)?'≥ ':'')+fmt(z(v[1])-z(v[0])):'无']
  }))
  controls();plots(row);orderPanel69();extra69(f,p,E);renderRough69(c,result,f,E)
- if(!f.data[0].dose){imageFocus(f,E);return}
+ if(!f.data[0].dose){if(!same119){loading119=f;imageFocus(f,E)}return}
  $('ledger').innerHTML=table(['累加到这一步','H 暗缝','H 开口','V 暗缝','V 开口'],['clean','only','line'].map((k,i)=>[['带内主像（基准）','含带内散射','加带外响应'][i],...f.data.flatMap(d=>{let v=measure(d[k],E);return [c.count===1?'无相邻线':fmt(v.dark),fmt(v.cd)]})]))
  const mean=x=>x.reduce((a,b)=>a+b,0)/x.length
  const err=Math.max(...f.data.map(d=>Math.abs(mean(d.band)-d.mean)/Math.max(1e-15,d.mean)))
  $('inspect').innerHTML='<p>所选焦面 · 带内散射前后平均强度相对差 '+err.toExponential(2)+'。扫描焦面图只缓存截面；完整二维图在切换焦面时重算。</p>'+table(['方向',...result.centers.map((v,i)=>'第 '+(i+1)+' 根')],p.map((m,i)=>[i?'V':'H',...m.cds.map(v=>fmt(v))]))+'<p>空间网格 '+result.N+' × '+result.N+'，步长 '+fmt(result.dx,3)+' nm。下表只计带内散射前像面中心剂量，含各场权重。</p>'+table(['扫描位置','H 中心','V 中心','非活塞 RMS / nm'],c.fields.map((v,i)=>[i+1,...f.data.map(d=>fmt(E*d.parts[i],3)),fmt(Math.hypot(...v.a.slice(1)),3)]))
  images(f,E)
 }
-$('scrub').oninput=()=>{if(!result)return;focusIndex=+$('scrub').value;render()}
+let frame119
+function browse119(){cancelAnimationFrame(frame119);frame119=requestAnimationFrame(()=>{if(result)render()})}
+$('scrub').oninput=()=>{if(!result)return;focusIndex=+$('scrub').value;browse119()}
+by72('doseScrub119').oninput=e=>{if(!result||!cfg.doses78)return;doseIndex=+e.target.value;browse119()}
 $('best').onclick=()=>{if(!result)return;let i=best(grid[doseIndex]);if(i>=0){focusIndex=i;render()}else status('当前剂量下没有完整图形。')}
 $('zero').onclick=()=>{if(!result)return;focusIndex=cfg.steps;doseIndex=center78();render()}
 for(let k of ['boss','window','arc'])$(k).onclick=e=>{
@@ -9130,6 +9292,7 @@ function joint78(){
  focusIndex=i;doseIndex=j
  out.textContent=name78()+' · '+(ok?'联合搜索 · 最佳合格采样点':'未达标 · 最接近的可测组合')+'　z = '+fmt(result.all[i].z,4)+' nm，剂量 '+fmt(doseAt(j),5)+' mJ/cm²，最差 CD 偏差 '+fmt(100*cd,3)+'%，最大 EPE '+fmt(ep,3)+' nm。共 '+grid.length+' 档 × '+result.all.length+' 面。'+((!j||j===grid.length-1||!i||i===result.all.length-1)?'选点触边，建议扩扫。':'')
  button.hidden=false;button.style.display='inline-block'
+ button.textContent=ok?'返回最佳焦面与最佳剂量':'返回最接近的可测组合'
  button.onclick=()=>{focusIndex=i;doseIndex=j;render()}
 }
 function center78(){return cfg.doses78?cfg.doses78.reduce((k,d,i)=>Math.abs(d-cfg.E)<Math.abs(cfg.doses78[k]-cfg.E)?i:k,0):15}
