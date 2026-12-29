@@ -2971,7 +2971,7 @@ w.oninput=p.oninput=draw;draw()
 <label>变形通道每秒最大行程比例<input type="number" id="dmRate9490" value="30" min="0" max="1000" step="any"></label>
 <label>单通道峰值 Z4 / nm<input type="number" id="dm9490" value="0.15" min="0" max="2" step="any"></label>
 <label>刚体正则权重 / nm²<input type="number" id="reg9490" value="8" min=".001" max="10000" step="any"></label></div></details>
-<details id="control91"><summary>选择误差源与补偿执行器 · 晶圆高度图、双台、五镜和剂量</summary>
+<button type="button" id="openXYZ98">导入晶圆面形 · CSV / MAT</button><details id="control91"><summary>选择误差源与补偿执行器 · 晶圆高度图、双台、五镜和剂量</summary>
 <p>下方“计入”决定仿真中的误差来源。关闭上方补偿后，这些误差仍会产生影响。想对照理想情况，可将双台设为理想，并忽略以下各项。波像差、胶等其他开关仍跟随 12 A。</p>
 <div class="line90"><label>晶圆面形<select id="surfaceOn90"><option value="1" selected>计入</option><option value="0" >忽略</option></select></label><label>物方非远心<select id="ntOn90"><option value="1" >计入</option><option value="0" selected>忽略</option></select></label><label>物像方栅格<select id="gridOn90"><option value="1" >计入</option><option value="0" selected>忽略</option></select></label><label>光强不均匀<select id="intOn90"><option value="1" >计入</option><option value="0" selected>忽略</option></select></label><label>双台位移和调焦指令<select id="servo90"><option value="1" selected>参与补偿</option><option value="0" >忽略</option></select></label><label>低阶波像差反馈<select id="lowOn90"><option value="1" selected>参与补偿</option><option value="0" >忽略</option></select></label><label>剂量指令<select id="doseOn90"><option value="1" selected>参与补偿</option><option value="0" >忽略</option></select></label><label>物镜五镜位姿<select id="lensOn90"><option value="1" selected>参与补偿</option><option value="0" >忽略</option></select></label>
 <label>晶圆台倾角调平<select id="tiltOn90"><option value="1">参与补偿</option><option value="0">忽略</option></select></label><label>调平斜率限幅 / μrad<input id="angleLimit90" type="number" min="0" max="50" step=".1" value="2"></label><label>物方高度起伏系数 / nm<input id="maskBow90" type="number" min="-200" max="200" value="30"></label>
@@ -2986,10 +2986,23 @@ w.oninput=p.oninput=draw;draw()
 <label>晶圆面形输入方式
   <select id="form9490">
     <option value="matrix" selected>高度矩阵拟合</option>
-    <option value="poly">直接输入多项式</option>
+    <option value="poly">通用多项式 · 可导入 XYZ</option><option value="named">具名曲面系数 · 可导入 XYZ</option>
   </select>
 </label>
-<label>多项式系数 / nm（每行 i,j,系数）
+<div id="cloud98" hidden style="background:#edf6f4;padding:14px;border-radius:10px">
+<div id="named98"><b>曲面拟合参数 · z = 各项系数 × 对应基函数之和</b>
+<p>u = X/150，v = Y/150，X、Y 以 mm 计。c0 为中心高度。此处暂按 Ry 乘 u、Rx 乘 v 定义两个方向的高度增量，正值表示沿对应正方向升高。若用小角度右手旋转，绕 Y 的 1 μrad 对应 Ry = −150 nm，绕 X 的 1 μrad 对应 Rx = 150 nm。Ryy、XTZ、YTZ、YRY 暂无已确认的设备定义，默认关闭。下拉框只支持单项式，不代表设备标定函数。</p>
+<div class="line90"><div><label>c0 · 基函数<select id="term98_090"><option value="off">关闭</option><option value="0,0" selected>1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_090" value="0"></label></div><div><label>Ry · 基函数<select id="term98_190"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0" selected>u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_190" value="0"></label></div><div><label>Rx · 基函数<select id="term98_290"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1" selected>v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_290" value="0"></label></div><div><label>Ryy · 基函数<select id="term98_390"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_390" value="0"></label></div><div><label>y2 · 基函数<select id="term98_490"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2" selected>v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_490" value="0"></label></div><div><label>x2 · 基函数<select id="term98_590"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0" selected>u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_590" value="0"></label></div><div><label>xy2 · 基函数<select id="term98_690"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2" selected>uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_690" value="0"></label></div><div><label>x2y · 基函数<select id="term98_790"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1" selected>u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_790" value="0"></label></div><div><label>y3 · 基函数<select id="term98_890"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3" selected>v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_890" value="0"></label></div><div><label>XTZ · 基函数<select id="term98_990"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_990" value="0"></label></div><div><label>YTZ · 基函数<select id="term98_1090"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_1090" value="0"></label></div><div><label>YRY · 基函数<select id="term98_1190"><option value="off">关闭</option><option value="0,0">1</option><option value="1,0">u</option><option value="0,1">v</option><option value="2,0">u^2</option><option value="1,1">uv</option><option value="0,2">v^2</option><option value="3,0">u^3</option><option value="2,1">u^2v</option><option value="1,2">uv^2</option><option value="0,3">v^3</option><option value="4,0">u^4</option><option value="3,1">u^3v</option><option value="2,2">u^2v^2</option><option value="1,3">uv^3</option><option value="0,4">v^4</option><option value="5,0">u^5</option><option value="4,1">u^4v</option><option value="3,2">u^3v^2</option><option value="2,3">u^2v^3</option><option value="1,4">uv^4</option><option value="0,5">v^5</option><option value="6,0">u^6</option><option value="5,1">u^5v</option><option value="4,2">u^4v^2</option><option value="3,3">u^3v^3</option><option value="2,4">u^2v^4</option><option value="1,5">uv^5</option><option value="0,6">v^6</option></select></label><label>系数 / nm<input type="number" step="any" id="coef98_1190" value="0"></label></div></div></div>
+<b>从实测点拟合晶圆面形</b>
+<p>每行 X、Y、Z，原点在晶圆中心。CSV 可带 X,Y,Z 表头。MAT 支持 -v6、-v7 实数矩阵，默认读取首个 N×3 数组。v7.3 请转 CSV 或 -v7。压缩 MAT 需先解压单个变量，超大文件建议 CSV。</p>
+<div class="line90"><label>本地测量文件<input type="file" id="xyz98" accept=".csv,.mat"></label><label>MAT 变量名（可空）<input id="matVar90" type="text"></label>
+<label>X、Y 单位<select id="unitXY90"><option value="1">mm</option><option value=".001">μm</option><option value="1000">m</option><option value=".000001">nm</option></select></label>
+<label>Z 单位<select id="unitZ90"><option value="1">nm</option><option value="1000">μm</option><option value="1000000">mm</option><option value="1000000000">m</option></select></label>
+<label>拟合总阶数<select id="fitDegree90"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+<textarea hidden id="fitMeta90"></textarea>
+<button type="button" id="fit98" style="background:#ffc854">拟合并替换当前系数</button> <button type="button" id="stop98" hidden>取消拟合</button> <button type="button" id="refresh98">预览当前系数</button>
+<p>按每个片内有效点等权做 QR 最小二乘。具名模式只拟合已启用项。成功后自动计入面形，扫描使用拟合曲面，配置只保存系数与摘要。残差 RMS 是测量高度与拟合高度之差的均方根，局部起伏可能被平滑。</p>
+<p role="status" id="notice98" style="overflow-wrap:anywhere"></p><div id="preview98"></div></div><label>多项式系数 / nm（每行 i,j,系数）
   <textarea id="poly9490" rows="8" spellcheck="false" aria-describedby="poly94help">0,0,3
 1,0,8
 0,1,-5
@@ -3002,7 +3015,7 @@ w.oninput=p.oninput=draw;draw()
 <p id="poly94help">矩阵模式使用下方的拟合阶数和高度矩阵，并叠加上方的边缘弯曲高度。直接输入多项式时，仅使用这里的系数，忽略矩阵、拟合阶数和边缘弯曲高度。</p>
 <p>以晶圆中心为原点，X、Y 用 mm 表示。令 u = X/150，v = Y/150，高度 z = Σ c<sub>ij</sub> u<sup>i</sup> v<sup>j</sup>（nm）。i、j 为非负整数，0 ≤ i+j ≤ 6。空行跳过，同类项相加。示例中 <code>1,1,-18</code> 表示交叉项 −18uv，中心高度为 3 nm。</p>
 <label>曲面多项式总阶数（2–6）<input type="number" id="degree90" value="4" min="2" max="6"></label><label>晶圆高度残差矩阵 / nm（可留空，叠加在上方弯曲面形上）<textarea id="surface90" rows="3" placeholder="0,3,0&#10;2,8,2&#10;0,3,0"></textarea></label>
-<p>输入至少 2 × 2 的等距网格，左上角为 (−150, +150) mm，右下角为 (+150, −150) mm。以 X/150、Y/150 为自变量，按指定总阶数拟合二元多项式，再叠加弯曲项。扫描配置文件保存本节参数，12 A、12 B 配置沿用原来的导出入口。</p></details>
+<p id="matrix98">输入至少 2 × 2 的等距网格，左上角为 (−150, +150) mm，右下角为 (+150, −150) mm。以 X/150、Y/150 为自变量，按指定总阶数拟合二元多项式，再叠加弯曲项。扫描配置文件保存本节参数，12 A、12 B 配置沿用原来的导出入口。</p></details>
 <details><summary>怎样把测得的偏差换成可以执行的指令？</summary>
 <p>先看同一时刻横跨狭缝的 13 列。晶圆台只能同时执行一组平移。左侧高 10 nm、右侧低 10 nm 时，整台上移会帮到一侧、伤到另一侧。程序用强度作权重，寻找共同的折中指令。场边界只保留实际照到的区域。</p>
 <p>① 先调整物镜。读取 07 的五镜灵敏度，沿窄缝方向插值。所有曝光场共用 M1–M4、M6 的 30 个静态位姿增量。最小化 Z2–Z64 加权残差平方均值，加上 0.002 倍归一化位姿平方和。只有本次扫描使用该增量，不回写 07。</p>
@@ -3268,14 +3281,14 @@ LWR = 3 √mean((r − l)²)</pre>
   </ol>
   <p>以上文献支撑公开的光学原理与控制方法，无法据此确认特定 EUV 量产机型的算法、参数或校正精度。</p>
 </div>
-<h3>曝光场顺序、扫描转场与移动遮光</h3>
+<h3>晶圆面形与局部形貌</h3><p><a href="https://doi.org/10.1149/2.0211505jss" target="_blank" rel="noopener">Local Wafer Shape Characterization</a> · <a href="https://doi.org/10.1117/12.2257799" target="_blank" rel="noopener">Wafer-shape metrics based foundry lithography</a>。延伸阅读。网页采用归一化坐标的二元多项式拟合，具名系数按界面给出的基函数解释，未取得设备专用参数定义。</p><h3>曝光场顺序、扫描转场与移动遮光</h3>
 <p><a href="https://doi.org/10.1299/jamdsm.7.608" target="_blank" rel="noopener">Shinano 等，2013 · Optimizing Movement Sequences for Step-and-Scan Lithography Equipment</a>。本页按第 4.4 节复现最短移动时间最近邻初解，固定左下首场，假定已对准，终点自由。转场代价由本页双台曲线模型给出。论文另用对称旅行商转化与 Concorde 精确求解，这一步不在浏览器中执行。</p>
 <p><a href="https://patents.google.com/patent/US20030164702" target="_blank" rel="noopener">ASML · US20030164702</a>　相邻场步进换向和掩模台运动。<a href="https://patents.google.com/patent/US6486939B1/en" target="_blank" rel="noopener">US6486939B1</a>　用速度、加速度和加加速度约束轨迹。这里用五次曲线和保守的导数上界估时。</p>
 <p><a href="https://patents.google.com/patent/US6608665B1/en" target="_blank" rel="noopener">US6608665B1</a>　曝光起止、开闭挡板和半影。<a href="https://patents.google.com/patent/EP3497531B1/en" target="_blank" rel="noopener">EP3497531B1</a>　光刻系统的可动遮光机构与位置控制。本页采用物方等效几何开口与线性半影，未复刻量产机构。</p>
 <p><a href="https://patents.google.com/patent/US10048592B2/en" target="_blank" rel="noopener">US10048592B2 · EUV 投影物镜的动态波前校正</a>。当两个正交方向的成像倍率不同时，掩模沿光轴移动会引入像散。专利提出在一次扫描内调节物镜反射镜以补偿这部分像散。两个方向倍率相同时，这一项像散为零。专利示例也不能用来标定本页各镜的灵敏度和执行器带宽。</p>
 <p><a href="https://patents.google.com/patent/US7372539B2/en" target="_blank" rel="noopener">US7372539B2 · 掩模台与晶圆台协同倾斜</a>。在物方非远心、像场离轴的示例中，倾斜掩模校正畸变也会使最佳焦面倾斜。晶圆台随之调平，表 2 的 1∶4 缩小示例中两台倾角幅值分别为 4 和 1 μrad。这个比例适用于该倾斜几何，不能套用于两台的轴向位移分配。</p>
 <p><a href="https://patents.google.com/patent/US6924884B2/en" target="_blank" rel="noopener">US6924884B2 · 晶圆高度图与扫描调焦调平</a>。式（1）逐时刻在矩形曝光狭缝内用最小二乘法拟合晶圆台高度 Z 和倾角 Rx、Ry。式（2）和（3）分别定义同一点在曝光期间的离焦均值与波动。逐时刻拟合没有单独约束各点的离焦波动，光强加权与斜率正则化也属于本页的模型选择。</p><div id="refs90" style="scroll-margin-top:120px"><h3>整版曝光、双台同步与晶圆测量</h3>
-<p><a target="_blank" rel="noopener" href="https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe3400b">ASML · NXE:3400B 产品规格</a>　300 mm 晶圆、26 × 33 mm 场和 96 场产能条件。未获得逐场坐标。96 场逐行取 6、8、10、12、12、12、12、10、8、6。87 场取 7、9、11、11、11、11、11、9、7，后者为用户指定的场数。两套排布均按中心对称推定，含部分边缘场。</p>
+<p><a target="_blank" rel="noopener" href="https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe3400b">ASML · NXE:3400B 产品规格</a>　300 mm 晶圆、26 × 33 mm 场和 96 场产能条件。未获得逐场坐标。96 场 B 逐行取 8、10、12、12、12、12、12、10、8。96 场 A 逐行取 6、8、10、12、12、12、12、10、8、6。87 场取 7、9、11、11、11、11、11、9、7，后者为用户指定的场数。三套排布均按中心对称推定，含部分边缘场。</p>
 <p><a target="_blank" rel="noopener" href="https://doi.org/10.1002/msd2.12010">光刻机机械系统与动力学控制综述</a> · <a target="_blank" rel="noopener" href="https://www.sciencedirect.com/science/article/pii/S0030402613008358">双台同步误差与相位差</a> · <a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/39573058/">平台振动与光源掩模优化</a>。本页借用移动均值及移动标准差的概念，按曝光权重计算。以投影后的同向坐标比较两台。振动频率、衰减和台速是算例，非厂商标定数据。</p>
 <p><a target="_blank" rel="noopener" href="https://www.nist.gov/publications/issues-line-edge-and-linewidth-roughness-metrology">NIST · LER 和 LWR 的测量问题</a>　关注测量长度和采样间距。比较地图时应固定线长、网格和阈值，不能从本页数据推断实际良率。</p></div><div id="refs88"  style="overflow-wrap:anywhere;scroll-margin-top:110px"><h3>亚分辨率辅助图形与联合优化</h3><p>本页借鉴论文中的放置、工艺窗口和误印检查思路。示例参数由本页设定，未用量产设备数据标定。</p><div style="border-left:3px solid #87bcb3;padding-left:12px;margin:16px 0"><small>[01]　Jayaram 等 · 2007 · SPIE 6730, 67302E</small><br><b><a target="_blank" rel="noopener" href="https://doi.org/10.1117/12.748035">Automatic assist feature placement optimization based on process-variability reduction</a></b><br><small>DOI 10.1117/12.748035</small><p>迭代生成间距与宽度规则，用工艺波动指标比较候选方案。主图形的关键尺寸（CD）控制和工艺窗口是优化目标，窗口内辅助图形（SRAF）不印出是约束。</p></div><div style="border-left:3px solid #87bcb3;padding-left:12px;margin:16px 0"><small>[02]　Jayaram 等 · 2009 · SPIE 7274, 72742F</small><br><b><a target="_blank" rel="noopener" href="https://doi.org/10.1117/12.814679">Automatic SRAF size optimization during OPC</a></b><br><small>DOI 10.1117/12.814679</small><p>把辅助图形尺寸调整纳入光学邻近效应校正（OPC）。对照上一篇，可分别追踪两个决策：初始位置如何选，主图形边缘移动后辅助条宽度如何调。</p></div><div style="border-left:3px solid #87bcb3;padding-left:12px;margin:16px 0"><small>[03]　Melvin 等 · 2006 · SPIE 6349</small><br><b><a target="_blank" rel="noopener" href="https://doi.org/10.1117/12.692464">Identification of subresolution assist features that are susceptible to imaging through process</a></b><br><small>DOI 10.1117/12.692464　<a target="_blank" rel="noopener" href="https://www.researchgate.net/publication/252782165_Identification_of_subresolution_assist_features_that_are_susceptible_to_imaging_through_process">论文与图示</a></small><p>图 2 与观察剂量变化时辅助条所在区域的残胶，再区分哪些痕迹会转移到刻蚀后的结构。复核时应记录邻近图形、焦距偏差、剂量和检测工序。单张标称条件下的轮廓图只能说明该条件。</p></div><div style="border-left:3px solid #87bcb3;padding-left:12px;margin:16px 0"><small>[04]　Xu 等 · 2021 · SPIE 11614, 116140Q</small><br><b><a target="_blank" rel="noopener" href="https://doi.org/10.1117/12.2584730">EUV single patterning exploration for pitch 28 nm</a></b><br><small>DOI 10.1117/12.2584730　<a target="_blank" rel="noopener" href="https://imec-publications.be/bitstream/handle/20.500.12860/37771.2/116140Q.pdf?isAllowed=y&amp;sequence=1#page=5">imec 全文 · 第 5 页</a></small><p>PDF 第 5、11 页｜在该亮场掩模与负调显影案例中，8 nm 辅助条处的最低光强触及 OPC 模型阈值。作者将该方案列入后续晶圆验证。这里的 8 nm 是特定条件下的误印风险示例，不能作为通用安全线。</p></div><div style="border-left:3px solid #87bcb3;padding-left:12px;margin:16px 0"><small>[05]　Rosenbluth 等 · 2002 · JM3 1(1)</small><br><b><a target="_blank" rel="noopener" href="https://doi.org/10.1117/1.1448500">Optimum mask and source patterns to print a given shape</a></b><br><small>DOI 10.1117/1.1448500</small><p>从目标晶圆图形反求照明分布和掩模图形。对照教学演示时，先列出两组可调变量，再核对优化目标，尤其要区分单一焦面的形状误差与离焦容忍度。</p></div><div style="border-left:3px solid #87bcb3;padding-left:12px;margin:16px 0"><small>[06]　Melville 等 · 2010 · SPIE 7640, 764006</small><br><b><a target="_blank" rel="noopener" href="https://doi.org/10.1117/12.846716">Demonstrating the benefits of source-mask optimization and enabling technologies through experiment and simulations</a></b><br><small>DOI 10.1117/12.846716　<a target="_blank" rel="noopener" href="https://research.ibm.com/publications/demonstrating-the-benefits-of-source-mask-optimization-and-enabling-technologies-through-experiment-and-simulations">IBM 研究摘要</a></small><p>作者用像素化照明实验比较不同节距下的表现，并用仿真研究曝光次数和掩模误差放大等问题。查阅时可按实验与仿真两类证据分别记录联合优化（SMO）的收益。</p></div><div style="border-left:3px solid #87bcb3;padding-left:12px;margin:16px 0"><small>[07]　Xu 等 · 2022 · JM3 21(2), 024401</small><br><b><a target="_blank" rel="noopener" href="https://doi.org/10.1117/1.JMM.21.2.024401">Exploration of alternative mask for 0.33NA extreme ultraviolet single patterning at pitch 28-nm metal design</a></b><br><small>DOI 10.1117/1.JMM.21.2.024401　<a target="_blank" rel="noopener" href="https://imec-publications.be/server/api/core/bitstreams/a7e931c5-1e61-433a-9297-d4b97a0f9270/content#page=4">imec 全文 · 第 4 页</a></small><p>第 2.2、3.1.1 节及图 4｜先用 28 nm 节距光栅优化光源，再在逻辑版图上比较掩模。暗场低折射率衰减相移掩模的仿真显示，三维掩模效应使不同图形的最佳焦点分离，插入辅助条后焦点差缩小，共同工艺窗口恢复。</p></div><div style="border-left:3px solid #87bcb3;padding-left:12px;margin:16px 0"><small>[08]　De Bisschop · 2022 · JM3 21(3), 033201</small><br><b><a target="_blank" rel="noopener" href="https://doi.org/10.1117/1.JMM.21.3.033201">Empirical correlator for stochastic local CD uniformity in extreme ultraviolet lithography</a></b><br><small>DOI 10.1117/1.JMM.21.3.033201</small><p>研究对象｜局部关键尺寸均匀性（LCDU）反映重复图形之间的尺寸离散。即使平均轮廓吻合，仍需单独评估随机波动。若要估计辅助条误印概率，还需针对误印事件统计样本数与发生次数。</p></div><p><a target="_blank" rel="noopener" href="https://research.ibm.com/publications/euv-sub-resolution-assist-feature-impact-experimental-and-simulation-evaluation">EUV sub-resolution assist feature impact: experimental and simulation evaluation</a> · 比较不同照明和节距下辅助条对最佳焦点、焦深及曝光宽容度的影响。</p><p><a target="_blank" rel="noopener" href="https://doi.org/10.1117/12.3071663">Integrated curvilinear OPC and SRAF optimization through reinforcement learning</a> · 论文联合调整曲线主图形和辅助图形。本页采用有限候选与交替搜索，未实现强化学习。</p></div>
 <p>以下链接需联网。初次阅读可先看光阑与入瞳，弄清哪些光能进入物镜，再看文末的曝光与显影入门资料。核对仿真时，可按主题查阅下面的英文资料，注意区分公开数据和本页自行设定的参数。</p><h3>波像差、编号与归一化</h3><p>参阅 Ansys OpticStudio 的 <a href="https://ansyshelp.ansys.com/public/Views/Secured/Zemax/v26101/en/OpticStudio_User_Guide/OpticStudio_Help/topics/RMS_vs_Field.html" target="_blank" rel="noopener">RMS vs. Field</a> 和 <a href="https://ansyshelp.ansys.com/public/Views/Secured/Zemax/v252/en/OpticStudio_User_Guide/OpticStudio_Help/topics/Zernike_Standard_Coefficients.html" target="_blank" rel="noopener">Zernike Standard Coefficients</a>，核对参考球面、光瞳权重及系数的归一化。</p>
@@ -10209,6 +10222,102 @@ function wafer95(root,groups,key,label,mode,active,pick){
 }
 
 
+async function cloud98({file,terms,xy,zs,name}){
+ const n=terms.length,R=terms.map(()=>new Float64Array(n+1)),p=new Float64Array(n+1)
+ let count=0,out=0,bad=0,rss=0,minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity,variable=''
+ const progress=(v)=>postMessage({progress:Math.round(v*100),count})
+ function add(x,y,z){
+ x*=xy;y*=xy;z*=zs
+ if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(z)){bad++;return}
+ if(x*x+y*y>22500.000001){out++;return}
+ count++;minX=Math.min(x,minX);minY=Math.min(y,minY);maxX=Math.max(x,maxX);maxY=Math.max(y,maxY)
+ x/=150;y/=150
+ for(let i=0;i<n;i++)p[i]=x**terms[i][0]*y**terms[i][1]
+ p[n]=z
+ for(let i=0;i<n;i++){
+ if(!p[i])continue
+ const row=R[i],h=Math.hypot(row[i],p[i]),u=row[i]/h,v=p[i]/h
+ row[i]=h
+ for(let j=i+1;j<=n;j++){const t=row[j];row[j]=u*t+v*p[j];p[j]=u*p[j]-v*t}
+ }
+ rss+=p[n]*p[n]
+ }
+ if(/\.csv$/i.test(file.name)){
+ let tail='',line=0,first=true
+ const decoder=new TextDecoder()
+ for(let offset=0;offset<file.size;offset+=1048576){
+ const end=Math.min(file.size,offset+1048576)
+ const lines=(tail+decoder.decode(await file.slice(offset,end).arrayBuffer(),{stream:end<file.size})).split(/\r?\n/)
+ tail=end===file.size?'':lines.pop()
+ if(tail.length>65536)throw Error('单行过长，请用换行符分隔各点')
+ for(let s of lines){
+ line++;s=s.trim();if(!s)continue
+ const a=s.split(/\s*[,，;]\s*|\s+/).map(t=>t.replace(/^"|"$/g,''))
+ if(a.length!==3)throw Error('第 '+line+' 行需要三列 X,Y,Z')
+ if(first&&a.every((v,i)=>v.toLowerCase().startsWith('xyz'[i]))){first=false;continue}
+ first=false
+ if(a.some(v=>!v||/^[-+]?nan$/i.test(v))){bad++;continue}
+ if(a.some(v=>Number.isNaN(+v)))throw Error('第 '+line+' 行有非数字内容')
+ add(+a[0],+a[1],+a[2])
+ }
+ progress(end/file.size)
+ }
+ }else if(/\.mat$/i.test(file.name)){
+ const header=await file.slice(0,128).arrayBuffer(),code=new TextDecoder().decode(header)
+ if(code.includes('MATLAB 7.3')||code.includes('HDF'))throw Error('v7.3 为 HDF5 格式，请在 MATLAB 另存为 -v7 或 CSV')
+ const le=code.endsWith('IM')
+ if(!le&&!code.endsWith('MI'))throw Error('需要 MATLAB Level 5 文件（-v6 或 -v7）')
+ const read=async(b,i,len)=>new DataView(await b.slice(i,i+len).arrayBuffer())
+ for(let off=128;off+8<=file.size;){
+ const h=await read(file,off,8),type=h.getUint32(0,le),len=h.getUint32(4,le)
+ if(off+8+len>file.size)throw Error('MAT 文件被截断')
+ let b=file.slice(off+8,off+8+len)
+ off+=8+(type===15?len:Math.ceil(len/8)*8)
+ if(type===15){
+ const stream=b.stream().pipeThrough(new DecompressionStream('deflate'))
+ const unpack=await new Response(stream).blob()
+ const top=await read(unpack,0,8)
+ if(top.getUint32(0,le)!==14)continue
+ b=unpack.slice(8,8+top.getUint32(4,le))
+ }else if(type!==14)continue
+ const d=await read(b,0,4096)
+ let pos=0
+ function tag(){
+ const v=d.getUint32(pos,le),small=v>65535,t=small?d.getUint16(pos,le):v,size=small?d.getUint16(pos+2,le):d.getUint32(pos+4,le),at=pos+(small?4:8)
+ if(at+size>b.size||small&&size>4)throw Error('MAT 数据长度错误')
+ pos+=small?8:8+Math.ceil(size/8)*8
+ return {t,size,at}
+ }
+ const flags=d.getUint32(tag().at,le),dim=tag(),nm=tag()
+ if(dim.size!==8||d.getInt32(dim.at+4,le)!==3||(flags&255)<6||(flags&255)>15||(flags&0xa00))continue
+ const key=new TextDecoder().decode(new Uint8Array(d.buffer,nm.at,nm.size))
+ if(name&&key!==name)continue
+ const m=d.getInt32(dim.at,le),data=tag(),kind=({1:'Int8',2:'Uint8',3:'Int16',4:'Uint16',5:'Int32',6:'Uint32',7:'Float32',9:'Float64',12:'BigInt64',13:'BigUint64'})[data.t]
+ if(!kind||m<=0)continue
+ const size=Number(kind.match(/\d+/)[0])/8
+ if(data.size!==size*m*3)throw Error('MAT 数组大小不符')
+ variable=key
+ for(let r=0;r<m;r+=65536){
+ const k=Math.min(65536,m-r),a=await Promise.all([0,1,2].map(j=>read(b,data.at+(j*m+r)*size,k*size)))
+ const get=(j,i)=>Number(a[j]['get'+kind](i*size,le))
+ for(let i=0;i<k;i++)add(get(0,i),get(1,i),get(2,i))
+ progress((r+k)/m)
+ }
+ break
+ }
+ if(!variable)throw Error('没有找到匹配的 N×3 实数矩阵，请检查变量名及数组维度')
+ }else throw Error('请选择 CSV 或 MAT 文件')
+ const coeff=Array(n).fill(0)
+ for(let i=n-1;i>=0;i--){
+ if(count<n||R[i][i]<1e-10*Math.sqrt(count))throw Error('片内有效点 '+count+'，不足以独立拟合各项。请检查单位、点分布或降低阶数。')
+ let v=R[i][n]
+ for(let j=i+1;j<n;j++)v-=R[i][j]*coeff[j]
+ coeff[i]=v/R[i][i]
+ }
+ if(!coeff.every(Number.isFinite)||!Number.isFinite(rss))throw Error('数值超出范围，请检查高度单位')
+ postMessage({count,out,bad,variable,coeff,rms:Math.sqrt(rss/count),range:[minX,maxX,minY,maxY]})
+}
+
 function choose94(env,id){
  const o={...env.o,scheme:String(id),comp:id?'on':'off',servo:'1',doseOn:'0'}
  return {...env,o,columns:id>=2?env.columns:env.original}
@@ -10272,6 +10381,84 @@ function current94(){
  return snapshot.o.comp==='five'?choose94(snapshot,+v):snapshot.o.comp==='compare'&&v==='before'?choose94(snapshot,0):snapshot
 }
 const defaults93=settings(),q93=id=>document.getElementById(id)
+const names98='c0 Ry Rx Ryy y2 x2 xy2 x2y y3 XTZ YTZ YRY'.split(' ')
+const terms98=d=>Array.from({length:d+1},(_,k)=>Array.from({length:k+1},(_,j)=>[k-j,j])).flat()
+const basis98=t=>['u','v'].map((s,i)=>t[i]?s+(t[i]>1?'^'+t[i]:''):'').join('')||'1'
+function params98(o){
+ const terms=[],coeff=[]
+ for(let i=0;i<12;i++){
+ const a=o['term98_'+i],v=o['coef98_'+i]
+ if(!a||a==='off'){if(v)throw Error(names98[i]+' 尚未指定基函数');continue}
+ if(terms.some(t=>t.join(',')===a))throw Error('基函数重复，请检查 '+names98[i])
+ terms.push(a.split(',').map(Number));coeff.push(v)
+ }
+ if(!terms.length)throw Error('请至少启用一个基函数')
+ return {terms,coeff}
+}
+function model98(o){
+ const named=o.form94==='named'
+ const m=named?params98(o):model94({...o,form94:'poly'})
+ const stats=stats98(o)
+ return {...m,bow:0,degree:Math.max(...m.terms.map(([i,j])=>i+j)),count:stats?.count||0,rms:stats?.rms||0,rows:0,cols:0}
+}
+function stats98(o){
+ try{const a=JSON.parse(o.fitMeta);if(a.signature===signature98(o)&&Number.isFinite(a.rms)&&Number.isSafeInteger(a.count))return a}catch{}
+}
+function signature98(o){return o.form94==='named'?JSON.stringify(params98(o)):o.poly94}
+let task98
+function stop98(){
+ task98?.terminate();task98=null
+ q93('fit98').disabled=false;q93('stop98').hidden=true
+}
+function notice98(s){q93('notice98').textContent=s}
+function preview98(){
+ try{
+ const o=settings(),m=model98(o)
+ show93(q93('preview98'),m)
+ const a=stats98(o)
+ notice98(a?a.summary:'当前系数 · '+m.terms.length+' 项 · 晶圆中心高度 '+height93(m,0,0).toPrecision(6)+' nm')
+ }catch(e){notice98(e.message)}
+}
+q93('openXYZ98').onclick=()=>{
+ q93('control91').open=true
+ if(g('form94').value==='matrix'){g('form94').value='poly';reset();info()}
+ q93('xyz98').scrollIntoView({block:'center'});q93('xyz98').focus({preventScroll:true})
+}
+q93('refresh98').onclick=preview98
+q93('stop98').onclick=()=>{stop98();notice98('已取消，原系数保留。')}
+g('setup').addEventListener('input',e=>{
+ if(e.target===g('file'))return
+ if(task98){stop98();notice98('输入已变，已停止拟合。')}
+ if(e.target.closest('#cloud98')||e.target===g('form94')||e.target===g('poly94')){
+ q93('preview98').replaceChildren();notice98('请预览系数或开始拟合。')
+ }
+})
+q93('fit98').onclick=()=>{
+ try{
+ const file=q93('xyz98').files[0];if(!file)throw Error('请先选择一个 CSV 或 MAT 文件')
+ const o=settings(),named=o.form94==='named',terms=named?params98(o).terms:terms98(+o.fitDegree)
+ const url=URL.createObjectURL(new Blob([cloud98.toString(),'\nonmessage=e=>cloud98(e.data).catch(err=>postMessage({error:err.message}))'],{type:'text/javascript'}))
+ task98=new Worker(url);URL.revokeObjectURL(url)
+ q93('fit98').disabled=true;q93('stop98').hidden=false
+ notice98('正在读取文件，MAT 压缩变量需要先解压…')
+ task98.onerror=e=>{stop98();notice98('后台读取失败 '+e.message)}
+ task98.onmessage=({data:a})=>{
+ if(a.progress!=null){notice98('拟合进度 '+a.progress+'% · 已处理片内 '+a.count+' 点');return}
+ stop98()
+ if(a.error){notice98(a.error+'。原系数保留。');return}
+ if(named){
+ let k=0
+ for(let i=0;i<12;i++)if(o['term98_'+i]!=='off')g('coef98_'+i).value=a.coeff[k++]
+ }else g('poly94').value=terms.map((t,i)=>t.join(',')+','+a.coeff[i]).join('\n')
+ const r=a.range.map(v=>+v.toFixed(3))
+ const summary=file.name+' '+a.variable+' · 片内 '+a.count+' 点 · 片外 '+a.out+' · 无效 '+a.bad+' · X '+r[0]+' 至 '+r[1]+' mm，Y '+r[2]+' 至 '+r[3]+' mm · 残差 RMS '+a.rms.toPrecision(5)+' nm。覆盖区外为外推。'
+ g('fitMeta').value=JSON.stringify({signature:signature98(settings()),count:a.count,rms:a.rms,summary})
+ g('surfaceOn').value='1';reset('面形已更新，请重新计算曝光。');info();preview98()
+ }
+ task98.postMessage({file,terms,xy:+o.unitXY,zs:+o.unitZ,name:o.matVar.trim()})
+ }catch(e){stop98();notice98(e.message)}
+}
+
 let poseRows=[],series93=[]
 function render93(){
  const o=snapshot.o,M=snapshot.columns[0].mag,model=o.model
@@ -10282,8 +10469,8 @@ function render93(){
  const menu=q93('pose93').querySelector('select')
  menu.addEventListener('change',()=>{if(menu.selectedIndex&&menu.selectedIndex!==active)show(menu.selectedIndex)})
  show93(q93('height93plot'),model)
- q93('fit93info').textContent=(o.surfaceOn==='1'?'':'面形已忽略 · ')+model.degree+' 阶以内 · '+model.count+' 个拟合点 · '+(model.count?'残差 RMS '+model.rms.toFixed(4)+' nm':model.terms.length&&o.form94==='poly'?'直接输入系数':'使用解析弯曲面形')
- q93('equation93').textContent='u = X/150，v = Y/150。高度单位 nm。先用圆内点做 QR 最小二乘，点数或秩不足时改用整个矩阵。当前采用'+(model.count===model.rows*model.cols?'全矩阵或解析项':'圆内点')+'。z = '+model.bow+' (u² + v²) '+model.coeff.map((a,i)=>Math.abs(a)<1e-9?'':(a<0?' − ':' + ')+Math.abs(a).toPrecision(5)+' u^'+model.terms[i][0]+' v^'+model.terms[i][1]).join('')
+ q93('fit93info').textContent=(o.surfaceOn==='1'?'':'面形已忽略 · ')+model.degree+' 阶以内 · '+model.count+' 个拟合点 · '+(model.count?'残差 RMS '+model.rms.toFixed(4)+' nm':model.terms.length&&o.form94!=='matrix'?'直接输入系数':'使用解析弯曲面形')
+ q93('equation93').textContent=o.form94!=='matrix'?((stats98(o)?.summary||'直接输入')+' · u = X/150，v = Y/150，z / nm = '+model.coeff.map((a,i)=>Number(a.toPrecision(7))+' × '+basis98(model.terms[i])).join(' + ')):'u = X/150，v = Y/150。高度单位 nm。先用圆内点做 QR 最小二乘，点数或秩不足时改用整个矩阵。当前采用'+(model.count===model.rows*model.cols?'全矩阵或解析项':'圆内点')+'。z = '+model.bow+' (u² + v²) '+model.coeff.map((a,i)=>Math.abs(a)<1e-9?'':(a<0?' − ':' + ')+Math.abs(a).toPrecision(5)+' u^'+model.terms[i][0]+' v^'+model.terms[i][1]).join('')
 }
 q93('csv93').onclick=()=>download('stages-6dof.csv','shot,segment,time_ms,'+['mask','wafer'].flatMap(s=>['X_mm','Y_mm','Z_mm','Rx_urad','Ry_urad','Rz_urad'].map(k=>s+'_'+k)).join(',')+'\n'+poseRows.map(r=>[r.id,r.segment,r.time,...r.mask,...r.wafer].join(',')).join('\n'),'text/csv')
 function table(s,n){
@@ -10343,9 +10530,13 @@ function layout97(o){
  return a.length
 }
 function info(){
- const poly=g('form94').value==='poly'
+ const poly=g('form94').value!=='matrix',named=g('form94').value==='named'
+ q93('cloud98').hidden=!poly;q93('named98').hidden=!named;q93('matrix98').hidden=poly
+ g('fitDegree').closest('label').hidden=named
+ q93('poly94help').hidden=named;q93('poly94help').nextElementSibling.hidden=named
+ for(let i=0;i<12;i++)g('coef98_'+i).disabled=!named
  for(const k of ['surface','degree','bow'])g(k).closest('label').hidden=poly
- g('poly94').closest('label').hidden=!poly
+ g('poly94').closest('label').hidden=!poly||named
  for(const k of ['servo','doseOn','lensOn'])g(k).disabled=g('scheme').value!=='custom'||g('comp').value==='five'
 
  const o=settings(),n=13,m=o.mesh
@@ -10369,8 +10560,9 @@ g('file').onchange=async e=>{
  v.scan={...defaults93,...v.scan,mesh:({3:3,7:5,13:9})[v.scan.mesh]||19}
  }else if(!['scan-2','scan-3'].includes(v.format))throw Error('请选择扫描设置文件。')
  if(v.format!=='scan-3'&&+v.scan.extent&&v.scan.customShots?.trim())v.scan.extent='custom'
+ for(const key of Object.keys(defaults93))if(/^(term98_|coef98_|unitXY|unitZ|fitDegree|matVar|fitMeta)/.test(key)&&!(key in v.scan))v.scan[key]=defaults93[key]
  for(const el of inputs){const a=el.cloneNode(true),s=v.scan[el.id.slice(0,-2)];if(typeof s!==(el.type==="number"?"number":"string"))throw Error("扫描设置缺少字段");a.disabled=false;a.value=s;if(!a.value&&a.tagName==='SELECT'||a.value!==String(s)||!a.validity.valid||a.type==='number'&&!Number.isFinite(+s))throw Error('设置无效 '+el.id)}
- for(const el of inputs)el.value=v.scan[el.id.slice(0,-2)]
+ stop98();q93('preview98').replaceChildren();notice98('');for(const el of inputs)el.value=v.scan[el.id.slice(0,-2)]
  reset('已载入扫描设置。12 A 和画板仍使用当前配置。');info()
  }catch(err){g('state').textContent=err.message}e.target.value=''
 }
@@ -10437,7 +10629,7 @@ function finish(msg){
  workers.forEach(a=>a.terminate());workers=[];running=false;g('start').disabled=false;g('cancel').disabled=true;g('state').textContent=msg;g('save').disabled=g('exportPath').disabled=g('traj').disabled=!shots.length;show()
 }
 g('cancel').onclick=()=>{epoch++;finish('已停止，保留已算数据，pending 为未算点。')}
-g('start').onclick=()=>{
+g('start').onclick=()=>{if(task98){notice98('请等待拟合完成或取消后再扫描');return}
  reset('准备扫描…')
  try{
  for(const e of inputs)if(e.type==='number'&&!e.disabled&&(!Number.isFinite(e.valueAsNumber)||!e.validity.valid)){e.closest('details')?.setAttribute('open','');e.focus();throw Error('请检查 '+e.parentElement.textContent)}
@@ -10466,7 +10658,7 @@ g('start').onclick=()=>{
  if(!src.length||rects&&!rects.length||!Number.isFinite(c.E)||c.E<=0)throw Error('请检查照明、画板和剂量。')
  o.surface=o.form94==="matrix"&&o.surfaceOn==="1"&&o.surface.trim()?table(o.surface,o.surface.trim().split(/\r?\n/)[0].trim().split(/[，,\s]+/).length):[]
  if(o.surface.length&&(o.surface.length<2||o.surface[0].length<2||o.surface.length>201||o.surface[0].length>201||o.surface.flat().some(v=>Math.abs(v)>500)))throw Error('高度图需要 2 至 201 行及列，每项在 ±500 nm 内。')
- o.model=o.surfaceOn==='1'?model94(o):fit93({...o,surface:[],bow:0})
+ o.model=o.surfaceOn==='1'?(o.form94==='matrix'?model94(o):model98(o)):fit93({...o,surface:[],bow:0})
  refine92(columns,o);const original=structuredClone(columns)
  if(o.comp!=='off'&&o.lensOn==='1'&&fx78.get().aberration){
  const a=lens91(columns);o.bias94=a.q.map((v,i)=>v/[100,100,50,2,2,5][i%6])
