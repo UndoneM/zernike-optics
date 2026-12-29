@@ -2954,10 +2954,17 @@ w.oninput=p.oninput=draw;draw()
 <label>场间运动<select id="drive90"><option value="1">同步扫描与转场残振</option><option value="0">理想双台对照</option></select></label>
 <label>晶圆边缘相对中心高度 / nm<input type="number" id="bow90" min="-300" max="300" value="25" step="any"></label>
 </div>
+<details id="noisePanel99"><summary>全片场间误差 · 可选的剂量与焦面漂移</summary>
+<p>各场重复使用同一掩模与物镜。基础模型已有晶圆面形、双台振动和转场残振，未额外加入随机剂量误差。开启下方示例后，按实际曝光时间叠加缓慢漂移和逐场偏差，作用在补偿后的曝光时刻。五种方案共用同一扰动。参数仅用于灵敏度试验，未经设备标定。</p>
+<div class="line90"><label>附加残差<select id="noise9990"><option value="0">关闭 · 保留原模型</option><option value="1">开启 · 可复现实验</option></select></label>
+<label>剂量波动标准差 / %<input type="number" step="any" value="0.5" min="0" max="10" id="energy9990"></label>
+<label>离焦波动标准差 / nm<input type="number" step="any" value="3" min="0" max="100" id="focus9990"></label>
+<label>随机种子<input type="number" step="1" min="0" max="2147483647" value="42" id="seed9990"></label></div>
+<small>各项由独立的逐场高斯偏差和周期约 3 秒的正弦漂移合成，方差各占一半。设定值为名义标准差，单片统计量可能不同。此处模拟控制系统未观测的残差，无法由轨迹预先消除。</small></details>
 <div id="layout97" hidden style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:#eff7f6;padding:12px;border-radius:12px">
 <svg id="preview97" style="width:min(100%,310px);height:auto" viewBox="-185 -185 370 370" aria-label="晶圆场中心布局预览"></svg>
 <div style="flex:1 1 260px;min-width:0"><b>全片布局预览 · 直径 300 mm</b>
-<p id="status97" aria-live="polite"></p><small>晶圆中心为原点，右为 +X，上为 +Y。每场 26 × 33 mm，黄色为首场。预设为几何示例，B 将 A 的 Y 网格上移 16.5 mm 后重新选场。最近邻策略会重排后续场。</small>
+<p id="status97" aria-live="polite"></p><small>每场按格心采样，纵向间距等于 33 mm 除以行数，上下各留半格。晶圆中心为原点，右为 +X，上为 +Y。每场 26 × 33 mm，黄色为首场。预设为几何示例，B 将 A 的 Y 网格上移 16.5 mm 后重新选场。最近邻策略会重排后续场。</small>
 <div id="edit97"><label>每行一个场中心 X,Y（mm），按访问顺序输入，场数自动识别<textarea id="customShots90" rows="6" placeholder="-26,0&#10;0,0&#10;26,0"></textarea></label></div>
 <button type="button" id="copy97">用当前布局创建自定义副本</button> <button type="button" id="save97">下载中心坐标 CSV</button>
 </div></div>
@@ -3077,7 +3084,9 @@ w.oninput=p.oninput=draw;draw()
 </details>
 <div class="tools73"><button id="start90">▶ 计算扫描地图</button><button id="cancel90" disabled>停止</button><button id="save90" disabled>下载全部采样 CSV</button><button id="traj90" disabled>导出双台轨迹</button><button id="exportPath90" disabled>导出扫描与换场路径</button><button id="json90">保存 12 C 设置</button><button id="load90">导入 12 C 设置</button><input hidden type="file" id="file90" accept=".json"></div>
 <small id="cost90"></small><progress style="width:100%" id="progress90" max="1" value="0"></progress><div role="status" id="state90"></div></div>
-<div id="summary94" style="overflow:auto"></div><div id="mirror90"></div><div class="tools73" hidden id="comparison90"><b>同一输入 · 显示</b><select style="width:auto" id="side90"><option value="after">补偿后</option><option value="before">补偿前</option></select><span id="delta90"></span></div><div class="pair90"><div id="whole90" hidden><label>整片晶圆 · 显示指标<select id="metric90"><option value="cd">CD</option><option value="ler">LER</option><option value="lwr">LWR</option><option value="blur">运动虚化</option><option value="focus">离焦</option><option value="dx">ΔX</option><option value="dy">ΔY</option></select></label><div class="bar90" id="views95" style="display:flex;gap:5px;flex-wrap:wrap;margin:8px 0"><button type="button" aria-pressed="true">场均值</button><button type="button">逐点地图</button><button type="button">三维网格</button></div><div id="waferhost90"></div><div id="grid95" hidden></div></div>
+<div id="summary94" style="overflow:auto"></div><div id="mirror90"></div><div class="tools73" hidden id="comparison90"><b>同一输入 · 显示</b><select style="width:auto" id="side90"><option value="after">补偿后</option><option value="before">补偿前</option></select><span id="delta90"></span></div><div class="pair90"><div id="whole90" hidden><label>整片晶圆 · 显示指标<select id="metric90"><option value="cd">CD</option><option value="ler">LER</option><option value="lwr">LWR</option><option value="blur">运动虚化</option><option value="focus">离焦</option><option value="dx">ΔX</option><option value="dy">ΔY</option></select></label><label>整片数值<select id="res99"><option value="0">原始值</option><option value="1">场间残差 · 扣除共同指纹</option></select></label><div id="stats99" style="font-size:14px;margin:6px 0"></div>
+<details><summary>为什么各场看起来相似？</summary>同一块掩模反复扫描，同一列也经过相同的弧缝位置，所以物镜像差、照明和图案会留下重复的空间分布。切换到场间残差，可从每点减去所有场在相同场内位置的有效均值，保留不同场之间的差异。至少需要两场有读数。场均值模式先逐点相减再取平均。显示的 RMS 按所有可比较点统计。边缘场只使用片内有效点。场内小图和 CSV 始终显示原始值，场内小图按本场范围着色。</details>
+<div class="bar90" id="views95" style="display:flex;gap:5px;flex-wrap:wrap;margin:8px 0"><button type="button" aria-pressed="true">场均值</button><button type="button">逐点地图</button><button type="button">三维网格</button></div><div id="waferhost90"></div><div id="grid95" hidden></div></div>
 <div id="local90"><b id="shot90"></b><div id="map90"></div><div id="errors90"></div></div></div>
 <div id="graphs93" hidden><div class="tools73"><b>双台六自由度 · 名义运动与前馈指令</b><button id="csv93">下载两台 XYZ 与 Rx/Ry/Rz</button></div>
 <p>拖动旋转，滚轮缩放。切换全片与单场，查看曝光、换向和转场。掩模台主要沿 Y 扫描，X 只有微小校正。默认分别放大掩模 X 和两台 Z，倍率见图例。选「两台 XYZ · 等比例」恢复真实比例。这里显示设定轨迹，不包含随机跟踪偏差或初始装调误差。关闭补偿时 Z 和角度指令为零，建议选择综合误差并开启补偿来观察曲线。切换复算方案后，轨迹和焦面图一起更新。</p>
@@ -8668,7 +8677,7 @@ function maps90(root, rows, mode = 'mask',startKey='cd') {
     if (!r) return;
     selected = i;root.dataset.cell=i;
     outlines.forEach(p => p.setAttribute('d',shape(r)));
-    get('.values90').innerHTML = '<div>列号<b>'+(i%13+1)+'</b></div><div>场内 X / mm<b>'+fmt(13*r.x)+'</b></div>'+['x','y',...keys].map(k =>
+    get('.values90').innerHTML = '<div>列号<b>'+(i%13+1)+'</b></div><div>场内 Y / mm<b>'+fmt(16.5*r.y)+'</b></div><div>场内 X / mm<b>'+fmt(13*r.x)+'</b></div>'+['x','y',...keys].map(k =>
       `<div style="${k===metric?'background:#c9ede3':''}">${labels[k] || k}<b>${fmt(r[k])}</b></div>`).join('');
   }
   cells.forEach((p,i) => {
@@ -8704,16 +8713,16 @@ function maps90(root, rows, mode = 'mask',startKey='cd') {
 }
 
 /* Shot centers in mm, +Y upwards. The caller owns the selected id. */
-function wafer90(root, shots, key, select, active) {
+function wafer90(root, shots, key, select, active,residual=false) {
   const labels = {cd:'CD', ler:'LER', lwr:'LWR', focus:'离焦', blur:'虚化', dx:'ΔX', dy:'ΔY'};
-  const metric = labels[key] || key;
+  const metric = (residual?'场间残差 ':'')+(labels[key] || key);
   const fmt = n => String(+n.toPrecision(7));
   const box = document.createElement('div');
   box.className = 'wafer90';
   box.innerHTML = `
     <style>
       .wafer90{max-width:640px;margin:auto;font:14px/1.6 "Microsoft YaHei",sans-serif;color:#153238;font-variant-numeric:tabular-nums}
-      .wafer90 svg{display:block;width:100%;height:auto;clip-path:circle(50%);background:#edf3f5;border-radius:50%;box-shadow:inset 0 0 0 1px #799499}
+      .wafer90 svg{display:block;width:100%;height:auto;background:#edf3f5;box-shadow:inset 0 0 0 1px #799499}
       .wafer90 g{cursor:pointer;outline:none}
       .wafer90 rect{stroke:white;stroke-width:.65}
       .wafer90 g:hover rect,.wafer90 g:focus-visible rect{stroke:#153238;stroke-width:1.6}
@@ -8724,7 +8733,7 @@ function wafer90(root, shots, key, select, active) {
       .wafer90 output{display:block;text-align:center;margin-top:8px;overflow-wrap:anywhere}
     </style>
     <div class="scale90"><strong></strong><span></span><i></i><span></span></div>
-    <svg viewBox="-150 -150 300 300" role="group" aria-label="300 mm 晶圆"></svg>
+    <svg viewBox="-183 -187 366 374" role="group" aria-label="300 mm 晶圆"></svg>
     <output></output>`;
   const svg = box.querySelector('svg');
   const output = box.querySelector('output');
@@ -8734,7 +8743,7 @@ function wafer90(root, shots, key, select, active) {
   const fields = shots.filter(({x,y}) =>
     Math.hypot(Math.max(0,Math.abs(x)-13), Math.max(0,Math.abs(y)-16.5)) < 150);
   const values = fields.map(s => s[key]).filter(Number.isFinite);
-  const lo = Math.min(...values), hi = Math.max(...values);
+  let lo = Math.min(...values), hi = Math.max(...values);if(residual&&values.length){hi=Math.max(Math.abs(lo),Math.abs(hi));lo=-hi}
   const palette = [[39,121,203],[242,245,237],[242,100,53]];
   function color(t) {
     const j = t < .5 ? 0 : 1;
@@ -8764,7 +8773,7 @@ function wafer90(root, shots, key, select, active) {
     // Move edge labels toward the center while keeping them within their field.
     const scale = Math.min(1,141/Math.hypot(x,y));
     const inset = (n,d) => Math.sign(n)*Math.max(Math.abs(n)*scale,Math.abs(n)-d);
-    add(g,'text',{x:inset(x,6),y:inset(-y,11),fill:!valid || t<.12 ? 'white' : '#102938'}).textContent = id;
+    add(g,'text',{x,y:-y,fill:!valid || t<.12 ? 'white' : '#102938'}).textContent = id;
     const choose = () => { output.textContent = info; select?.(id); };
     g.onclick = choose;
     g.onkeydown = e => {
@@ -8776,6 +8785,7 @@ function wafer90(root, shots, key, select, active) {
     g.onmouseenter = g.onfocus = () => { output.textContent = info; };
     g.onmouseleave = g.onblur = () => { output.textContent = summary; };
   }
+  add(svg,'circle',{r:150,fill:'none',stroke:'#153238','stroke-width':1,'pointer-events':'none'});
   output.textContent = summary;
   root.replaceChildren(box);
 }
@@ -10034,6 +10044,10 @@ function prepare91(env,job){
  const enabled=k=>o[k]==='1',mov=enabled('servo')&&o.comp!=='off',P=Math.PI
  const fieldX=job.X-job.x*13,fieldY=job.Y-job.y*16.5
  const T=(job.hi-job.lo)*1000/o.speed,entry=sign>0?job.lo:job.hi,groups=[]
+ let seed=((o.seed99||0)^Math.imul(job.id,0x9e3779b1))>>>0
+ function random99(){seed=(seed+0x6d2b79f5)|0;let v=Math.imul(seed^seed>>>15,1|seed);v^=v+Math.imul(v^v>>>7,61|v);return ((v^v>>>14)>>>0)/4294967296}
+ const gauss99=()=>Math.sqrt(-Math.log(1-random99()))*Math.cos(2*P*random99())
+ const de99=gauss99(),df99=gauss99()
  function height(X,Y){return enabled('surfaceOn')?height93(o.model,X,Y):0}
  function raw(t,x,y){
  const p=2*P*o.freq*(start+t)/1000,b=step*Math.exp(-t/o.tau),a=2*P*120*t/1000
@@ -10104,6 +10118,11 @@ function prepare91(env,job){
  const q=series[i].q94,b=series[i+1].q94
  for(let l=1;l<64;l++){const row=f.g94[l];let z=0;for(let k=0;k<row.length;k++)z+=row[k]*(q[k]+(b[k]-q[k])*(u-i));f.a[l]+=z}
  }
+ if(o.noise99==='1'){
+ const phase=2*P*((start+t)/3000+o.seed99*.61803398875%1)
+ v.dz+=o.focus99*(df99+Math.sin(phase+.93))
+ v.I*=Math.max(0,1+o.energy99*.01*(de99+Math.sin(phase)))
+ }
  const X=13*x,Y=16.5*y-(entry+sign*(t-o.wait)*o.speed/1000),yaw=get('maskRz')-get('waferRz')
  return {dx:v.dx+get('rx')/M-get('sx')-yaw*Y,dy:v.dy+get('ret')/M-get('stage')+yaw*X,dz:v.dz+get('z')+get('ax')*X+get('ay')*Y+get('maskZ')/(M*M)+(get('maskRx')*Y-get('maskRy')*X)/M,I:v.I*get('dose')}
  }
@@ -10145,6 +10164,11 @@ function wafer95(root,groups,key,label,mode,active,pick){
  const zx=-164*a[0],zy=-164*a[1];ctx.beginPath();ctx.moveTo(...project(zx,zy,-42));ctx.lineTo(...project(zx,zy,42));ctx.stroke()
  ctx.fillText(fmt(hi)+' nm',...project(zx,zy,49));ctx.fillText(fmt(lo),...project(zx,zy,-49))
  }
+ if(mode===1){
+ ctx.save();ctx.beginPath();ctx.arc(cx,cy,150*scale,0,Math.PI*2);ctx.clip()
+ for(const group of groups){const a=group[0];ctx.strokeStyle=a.id===active?'#192e50':'#61878d77';ctx.lineWidth=a.id===active?1.5:.65
+ ctx.strokeRect(...project(a.X-13*a.x-13,a.Y-16.5*a.y+16.5),26*scale,33*scale)}
+ ctx.restore()}
  for(const p of pts){
  const {X:x,Y:y}=p.r,z=mode===2?(p.t-.5)*84:0
  p.x=cx+scale*(x*a[0]+y*a[1]+z*a[2]);p.y=cy+scale*(x*b[0]+y*b[1]+z*b[2]);p.depth=x*h[0]+y*h[1]+z*h[2]
@@ -10155,13 +10179,13 @@ function wafer95(root,groups,key,label,mode,active,pick){
  ctx.stroke()
  if(!drag)pts.sort((p,q)=>p.depth-q.depth)
  }
- const r=Math.min(5,Math.max(.82,scale*Math.min(.96,15/(groups[0].length/13))))
+ const r=Math.min(5,Math.max(.20,scale*Math.min(.80,13/(groups[0].length/13))))
  for(const p of pts){
  if(p.x<-5||p.y<-5||p.x>w+5||p.y>w+5)continue
  ctx.fillStyle=p.color;ctx.fillRect(p.x-r,p.y-r,r*2,r*2)
  }
  ctx.strokeStyle='#142d49';ctx.lineWidth=1.4;ctx.beginPath()
- for(const p of pts)if(p.r.id===active&&(p.r.index%13===0||p.r.index%13===12||Math.abs(p.r.y)===1))ctx.rect(p.x-r,p.y-r,2*r,2*r)
+ for(const p of pts)if(mode===2&&p.r.id===active&&(p.r.index%13===0||p.r.index%13===12||p.r.index<13||p.r.index>=groups[0].length-13))ctx.rect(p.x-r,p.y-r,2*r,2*r)
  ctx.stroke()
  if(focus){ctx.beginPath();ctx.arc(focus.x,focus.y,r+5,0,2*Math.PI);ctx.strokeStyle='#f60';ctx.lineWidth=2;ctx.stroke()}
  }
@@ -10210,16 +10234,18 @@ function wafer95(root,groups,key,label,mode,active,pick){
  lo=Math.min(lo,v);hi=Math.max(hi,v)
  const p={r,left:i%13?grid[i-1]:null,down:grid[i-13]};grid[i]=p;pts.push(p)
  })}
+ if(label.startsWith('Δ场间')&&pts.length){hi=Math.max(Math.abs(lo),Math.abs(hi));lo=-hi}
  for(const p of pts){p.t=hi===lo?.5:(p.r[key]-lo)/(hi-lo);p.color=palette[Math.round(256*p.t)]}
  ends[0].textContent=pts.length?fmt(lo):'—';ends[1].textContent=pts.length?fmt(hi)+' nm':'—'
  root.querySelector('i').style.visibility=hi>lo?'visible':'hidden'
  root.querySelector('b').textContent=(mode===2?'Z = ':'')+label+' · 有效 '+pts.length+' / 片内 '+total+' 点次 · 当前场 '+id
  scene=(mode===2?'拖动旋转，Shift 拖动平移。Z 按当前极差放大，仅连接场内相邻有效点。':'拖动平移。颜色按当前有效范围映射。')+'滚轮缩放，悬停读数，点击查看场内位置。'
  focus=null;hit=[];read.textContent=scene
- root.querySelector('small').textContent='空缺点不补值。重合点可能互相遮挡，悬停可查看同一 XY 的各场有效值。'
+ root.querySelector('small').textContent='缺测点留空。采样密集时可滚轮放大查看相邻点。'
  schedule()}
  root.update95(groups,key,label,mode,active,pick)
 }
+
 
 
 async function cloud98({file,terms,xy,zs,name}){
@@ -10542,6 +10568,7 @@ function info(){
  const o=settings(),n=13,m=o.mesh
  g('mesh').disabled=o.extent==='slit'
  g('widthMap').disabled=o.pattern!=='line'
+ q93('noisePanel99').hidden=['mask','slit'].includes(o.extent)
  const count97=layout97(o);g('zones').disabled=o.pattern!=='line'
  g('cost').textContent=(o.extent==='slit'?'13 列，各列积分整个缝宽':(o.extent==='mask'?'1 场':count97+' 场')+' × '+n+' 列 × '+m+' 行，最多 '+(count97*m*n)+' 个局部曝光点')+'。'+(o.pattern==='line'?'双极中心 ±2/3，等能量，V 用 X 双极，H 用 Y 双极。':'沿用画板光源。')+' 运行时锁定本次输入快照。'
 }
@@ -10560,7 +10587,7 @@ g('file').onchange=async e=>{
  v.scan={...defaults93,...v.scan,mesh:({3:3,7:5,13:9})[v.scan.mesh]||19}
  }else if(!['scan-2','scan-3'].includes(v.format))throw Error('请选择扫描设置文件。')
  if(v.format!=='scan-3'&&+v.scan.extent&&v.scan.customShots?.trim())v.scan.extent='custom'
- for(const key of Object.keys(defaults93))if(/^(term98_|coef98_|unitXY|unitZ|fitDegree|matVar|fitMeta)/.test(key)&&!(key in v.scan))v.scan[key]=defaults93[key]
+ for(const key of Object.keys(defaults93))if(/^(term98_|coef98_|unitXY|unitZ|fitDegree|matVar|fitMeta|noise99|energy99|focus99|seed99)/.test(key)&&!(key in v.scan))v.scan[key]=defaults93[key]
  for(const el of inputs){const a=el.cloneNode(true),s=v.scan[el.id.slice(0,-2)];if(typeof s!==(el.type==="number"?"number":"string"))throw Error("扫描设置缺少字段");a.disabled=false;a.value=s;if(!a.value&&a.tagName==='SELECT'||a.value!==String(s)||!a.validity.valid||a.type==='number'&&!Number.isFinite(+s))throw Error('设置无效 '+el.id)}
  stop98();q93('preview98').replaceChildren();notice98('');for(const el of inputs)el.value=v.scan[el.id.slice(0,-2)]
  reset('已载入扫描设置。12 A 和画板仍使用当前配置。');info()
@@ -10579,6 +10606,7 @@ g('save').onclick=()=>{
  download('exposure-map.csv','\uFEFFstate,shot,centerX_mm,centerY_mm,xNorm,yNorm,X_mm,Y_mm,time_ms,dose_mJ_cm2,CD_nm,LER_nm,LWR_nm,blur_nm,focus_nm,dx_nm,dy_nm,reason\n'+shots.flatMap(s=>s.rows.flatMap(r=>(r.results?r.results.map((v,i)=>[names94[i],v]):r.before?[['before',r.before],['after',r]]:[['single',r]]).map(([name,v])=>[name,s.id,s.x,s.y,...fields.slice(1).map(k=>v[k])].join(',')))).join('\n'),'text/csv')
 }
 function selected91(s){if(snapshot?.o.comp==='five')return s.rows.map(r=>r.results?.[+g('side').value]||r);return g('side').value==='before'?s.rows.map(r=>r.before||r):s.rows}
+q93('res99').onchange=()=>show()
 let mode95=0
 const tabs95=[...q93('views95').children]
 tabs95.forEach((b,k)=>b.onclick=()=>{
@@ -10590,8 +10618,23 @@ function show(id=active,jump=false){
  const s=shots[id-1];if(!s)return
  const key=g('metric').value
  const mean=(rows,k)=>{const vs=rows.map(v=>v[k]).filter(Number.isFinite);return vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:null}
- if((shots.length>1||snapshot?.o.extent==="custom")&&mode95)wafer95(q93('grid95'),shots.map(a=>selected91(a)),key,g('metric').selectedOptions[0].textContent,mode95,id,r=>{g('map').dataset.cell=r.index;show(r.id,true)})
- else if((shots.length>1||snapshot?.o.extent==="custom"))wafer90(g('waferhost'),shots.map(a=>({...a,[key]:mean(selected91(a),key)})),key,i=>show(i,true),active)
+ if(shots.length>1||snapshot?.o.extent==='custom'){
+ const residual=q93('res99').value==='1',groups=shots.map(selected91),label=g('metric').selectedOptions[0].textContent
+ const average=new Float64Array(s.rows.length),count=new Uint16Array(s.rows.length)
+ for(const group of groups)for(const r of group)if(Number.isFinite(r[key])){
+ const i=r.index;average[i]+=(r[key]-average[i])/++count[i]
+ }
+ let n=0,ss=0,peak=0
+ const maps=groups.map(rows=>rows.map(r=>{
+ const valid=Number.isFinite(r[key])&&count[r.index]>1
+ const delta=valid?r[key]-average[r.index]:null
+ if(valid){n++;ss+=delta*delta;peak=Math.max(peak,Math.abs(delta))}
+ return residual?{id:r.id,index:r.index,X:r.X,Y:r.Y,x:r.x,y:r.y,reason:r.reason,[key]:delta}:r
+ }))
+ q93('stats99').textContent=(running?'计算中 · ':'')+label+(n?' 场间残差 RMS '+Number(Math.sqrt(ss/n).toPrecision(5))+' nm，最大绝对差 '+Number(peak.toPrecision(5))+' nm · '+n+' 个可比点':' · 暂无可比较的同位置数据')
+ if(mode95)wafer95(q93('grid95'),maps,key,(residual?'Δ场间 ':'')+label,mode95,id,r=>{g('map').dataset.cell=r.index;show(r.id,true)})
+ else wafer90(g('waferhost'),shots.map((a,i)=>({...a,[key]:mean(maps[i],key)})),key,i=>show(i,true),active,residual)
+ }
  if(snapshot){
  if(!running||jump||!g('path').firstChild||g('path').dataset.key!==id+'-'+g('side').value){g('path').dataset.key=id+'-'+g('side').value;
  view92(g('path'),pathData,active,i=>show(i,true))
@@ -10634,6 +10677,7 @@ g('start').onclick=()=>{if(task98){notice98('请等待拟合完成或取消后�
  try{
  for(const e of inputs)if(e.type==='number'&&!e.disabled&&(!Number.isFinite(e.valueAsNumber)||!e.validity.valid)){e.closest('details')?.setAttribute('open','');e.focus();throw Error('请检查 '+e.parentElement.textContent)}
  const o=settings()
+ if(['mask','slit'].includes(o.extent))o.noise99='0'
  for(const k of ['sub','drive','fine','mesh'])o[k]=+o[k]
  o.zones=o.pattern==='line'?table(o.zones,6):[]
  if(o.zones.some(([a,b,c,d,w,l])=>a>=b||c>=d||w<6||w>60||l<=w||l>250))throw Error('请按升序设置范围，线宽 6–60 nm，线长大于线宽且不超过 250 nm。')
@@ -10679,7 +10723,7 @@ g('start').onclick=()=>{if(task98){notice98('请等待拟合完成或取消后�
  const {sign,step,turn,start,lo,hi}=pathData.fields[i]
  const s={x:cx,y:cy,id:i+1,rows:[]}
  for(let j=0;j<m;j++)for(let k=0;k<n;k++){
- const x=(k-6)*2/13,y=m===1?0:2*j/(m-1)-1,X=cx+x*13,Y=cy+y*16.5
+ const x=(k-6)*2/13,y=m===1?0:(2*j+1-m)/m,X=cx+x*13,Y=cy+y*16.5
  const job={x,y,X,Y,id:i+1,index:s.rows.length,sign,step,turn,start,lo,hi}
  const out=(dims.length>1||o.extent==="custom")&&Math.hypot(X,Y)>150
  s.rows.push({...job,reason:out?'outside':'pending'})
@@ -11349,7 +11393,7 @@ matches.href='#'+key;matches.textContent=key==='review59'?'查看成像回顾 �
 Array.from(list.children).forEach((b,j)=>b.classList.toggle('on',i===j))
 let item=list.children[i];if(!item.hidden&&!panel.hidden&&!get('find34').value)list.scrollTop+=item.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight*.32
 }
-const [clips,total,step,digest,version]=[["clip-3ad9b45d0edf1cdbbfad.bin", "clip-7fefdf535d6964790764.bin", "clip-1a29b83179af6868282b.bin", "clip-db5bfca6f9d04d8ca311.bin", "clip-f1aeb5547bd5122474e4.bin", "clip-3a1619d20c0c770e752f.bin", "clip-96020f5e380750c159c5.bin", "clip-a99b063ae61126da7f0b.bin", "clip-395bcc5b0d9e4687fe8c.bin", "clip-16df08921fa8a8e298f3.bin", "clip-2ac6577b980c6564ba32.bin", "clip-74c446f93b484f905d33.bin", "clip-284c488d78d045348aa5.bin", "clip-5ac231b5c367cfb58c36.bin", "clip-d51cfd8d3eec8d916042.bin", "clip-771a7a739d073a2f8117.bin", "clip-f367d761797c6b1769bd.bin", "clip-649e3bc27ff9df42ff37.bin", "clip-4c7785dec28859979570.bin", "clip-af707a4e33d37d94088f.bin", "clip-49952d92db7b4a963c9d.bin", "clip-3942c625036f5ba7be09.bin", "clip-a8ca85a9c62cec48c559.bin", "clip-3e5e482ce720538f7ddc.bin", "clip-c4331c54a828916e9c48.bin", "clip-cd296250e8a930f2ce87.bin", "clip-500f66cfea752f5b4228.bin", "clip-c92a572b2e725e08da03.bin", "clip-3fdfcdd75914d8183b1b.bin", "clip-209908c111e1f94c8f75.bin", "clip-693d5e08d91c3cf2ceff.bin", "clip-5667554cb66f6228faf3.bin", "clip-f44706e4703831451715.bin", "clip-65da4a04067d8b2087ef.bin", "clip-55d0754be10bd8b99a76.bin", "clip-8405cbe26fbfd85e08d9.bin", "clip-f1b68181a221e652fc13.bin", "clip-104d29190fedeb052ef2.bin", "clip-b0205fb9ceffe50e94a0.bin", "clip-082e177e7c19ee25efb1.bin", "clip-e625faf4666a72b26440.bin", "clip-e791ba0009b49f33d2a1.bin", "clip-6cad3944f6d4adbe5087.bin", "clip-75af35da700cb62b76a5.bin", "clip-143701e80ccdeccab28b.bin", "clip-aac18f74b8b899862cbd.bin", "clip-62508ea69ebd49d20bfa.bin", "clip-dd0554e69db024e85ca8.bin", "clip-662e4a0aa66c18b44a57.bin", "clip-75a4b432173e78f3248c.bin", "clip-22649532d3ac248b4e42.bin", "clip-f2f8ae49af13b69ac35d.bin", "clip-4d1c21ca264949e00c4a.bin", "clip-40a3b05a296fab6afd22.bin", "clip-9314f1b947e47de5b84a.bin", "clip-100a0c0bc3e443e5703e.bin", "clip-bab00243f89ec1c26619.bin", "clip-8c394d43801d288f0d31.bin", "clip-1ced4806d2f884f58353.bin", "clip-6c6f73e8a8e30163fd57.bin", "clip-d94cd8119ee5035e4ff3.bin", "clip-a7941a6dbff1f4b81d82.bin", "clip-79dd43eea99504eb7bee.bin", "clip-55fc5f9aef8e92bf529b.bin", "clip-a08ce461149f2f0f2d67.bin", "clip-75a0aed181143341df83.bin", "clip-e0713fe28359ed52b71c.bin", "clip-43a5519066d2af2fd3a2.bin", "clip-0cdf1e95b237ecea23bf.bin", "clip-1482e23ae2627e721bf5.bin", "clip-30404a0e281087ff5acb.bin", "clip-526923cea1c1d9f4bcc7.bin", "clip-2deca5e1c6b86b027376.bin", "clip-4efb88a6b17c68a29203.bin", "clip-710a905c488d71f35ea2.bin", "clip-8736c0ba832d9020f800.bin", "clip-0bc48e1356fe2c7a7948.bin", "clip-4ca2f0c041e70fa7bab3.bin", "clip-115d29b42d7d0941f249.bin", "clip-8be4f456bd5b825ff82b.bin", "clip-67f6f15683ceda4337e6.bin", "clip-6287a8f0c51752d92e85.bin", "clip-4bc91dc3435c8a80b097.bin", "clip-1e0828b3f58dc87b01c3.bin", "clip-007b77886d8750a62027.bin", "clip-6dd7b9d8ba50789885b1.bin", "clip-f3c28a8ef7083ab58d8e.bin", "clip-2ccca6b57e8e3579f13b.bin", "clip-d0bfc9c15053c6ecbf3d.bin", "clip-ea7926d1affe009c9c88.bin", "clip-46be50a21d41eb4def4b.bin", "clip-2b6df8942ef38b4b439f.bin", "clip-7b68cb48f49ecef99b58.bin", "clip-ed8501297934dc072081.bin", "clip-a192e504bb16723d3c3d.bin", "clip-714b4ac84bc18ffda3ce.bin", "clip-d4731f4b4e33c04924af.bin", "clip-7f3adab0679e854fb542.bin", "clip-660405fd1493a4491630.bin", "clip-f67ad5d2896375c5894b.bin", "clip-da601b14fbbceafc8571.bin", "clip-a9429e69a799b26771fc.bin", "clip-4f2c64f44402fcef6c0a.bin", "clip-95dfa7715dded6b93a59.bin", "clip-63a338b69ad3b7c0ca6a.bin", "clip-f404f77dd08009bea4f6.bin", "clip-64f26397f34a08fbcc1b.bin", "clip-4a1fc57ea6fee67f0024.bin", "clip-ce7b0131c2ba95927db3.bin", "clip-2e33cd3e421653b204b6.bin", "clip-a1921760cf531e0d4275.bin", "clip-ef7bb667fc6d26356d35.bin", "clip-67c7a98ea51cfa1b6934.bin", "clip-b94bae1821861f7be40e.bin", "clip-55c9724658f1507c47a1.bin", "clip-2c2f2c0041125256b5bc.bin", "clip-d48ae065fa6983d6d1d6.bin", "clip-1f65b3c44ab9969da56c.bin"], 492580543, 4194304, "358ae9fcf2eb958d28f672dd2983cee2b17baf0e98e89fed70750839a2e7d087", "12c905a86630a221"]
+const [clips,total,step,digest,version]=[["clip-3ad9b45d0edf1cdbbfad.bin", "clip-7fefdf535d6964790764.bin", "clip-1a29b83179af6868282b.bin", "clip-db5bfca6f9d04d8ca311.bin", "clip-f1aeb5547bd5122474e4.bin", "clip-3a1619d20c0c770e752f.bin", "clip-96020f5e380750c159c5.bin", "clip-a99b063ae61126da7f0b.bin", "clip-395bcc5b0d9e4687fe8c.bin", "clip-16df08921fa8a8e298f3.bin", "clip-2ac6577b980c6564ba32.bin", "clip-74c446f93b484f905d33.bin", "clip-284c488d78d045348aa5.bin", "clip-5ac231b5c367cfb58c36.bin", "clip-d51cfd8d3eec8d916042.bin", "clip-771a7a739d073a2f8117.bin", "clip-f367d761797c6b1769bd.bin", "clip-649e3bc27ff9df42ff37.bin", "clip-4c7785dec28859979570.bin", "clip-af707a4e33d37d94088f.bin", "clip-49952d92db7b4a963c9d.bin", "clip-3942c625036f5ba7be09.bin", "clip-a8ca85a9c62cec48c559.bin", "clip-3e5e482ce720538f7ddc.bin", "clip-c4331c54a828916e9c48.bin", "clip-cd296250e8a930f2ce87.bin", "clip-500f66cfea752f5b4228.bin", "clip-c92a572b2e725e08da03.bin", "clip-3fdfcdd75914d8183b1b.bin", "clip-209908c111e1f94c8f75.bin", "clip-693d5e08d91c3cf2ceff.bin", "clip-5667554cb66f6228faf3.bin", "clip-f44706e4703831451715.bin", "clip-65da4a04067d8b2087ef.bin", "clip-55d0754be10bd8b99a76.bin", "clip-8405cbe26fbfd85e08d9.bin", "clip-f1b68181a221e652fc13.bin", "clip-104d29190fedeb052ef2.bin", "clip-b0205fb9ceffe50e94a0.bin", "clip-082e177e7c19ee25efb1.bin", "clip-e625faf4666a72b26440.bin", "clip-e791ba0009b49f33d2a1.bin", "clip-6cad3944f6d4adbe5087.bin", "clip-75af35da700cb62b76a5.bin", "clip-143701e80ccdeccab28b.bin", "clip-aac18f74b8b899862cbd.bin", "clip-62508ea69ebd49d20bfa.bin", "clip-dd0554e69db024e85ca8.bin", "clip-662e4a0aa66c18b44a57.bin", "clip-75a4b432173e78f3248c.bin", "clip-22649532d3ac248b4e42.bin", "clip-f2f8ae49af13b69ac35d.bin", "clip-4d1c21ca264949e00c4a.bin", "clip-40a3b05a296fab6afd22.bin", "clip-9314f1b947e47de5b84a.bin", "clip-100a0c0bc3e443e5703e.bin", "clip-bab00243f89ec1c26619.bin", "clip-8c394d43801d288f0d31.bin", "clip-1ced4806d2f884f58353.bin", "clip-6c6f73e8a8e30163fd57.bin", "clip-d94cd8119ee5035e4ff3.bin", "clip-a7941a6dbff1f4b81d82.bin", "clip-79dd43eea99504eb7bee.bin", "clip-55fc5f9aef8e92bf529b.bin", "clip-a08ce461149f2f0f2d67.bin", "clip-75a0aed181143341df83.bin", "clip-e0713fe28359ed52b71c.bin", "clip-43a5519066d2af2fd3a2.bin", "clip-0cdf1e95b237ecea23bf.bin", "clip-1482e23ae2627e721bf5.bin", "clip-30404a0e281087ff5acb.bin", "clip-526923cea1c1d9f4bcc7.bin", "clip-2deca5e1c6b86b027376.bin", "clip-4efb88a6b17c68a29203.bin", "clip-710a905c488d71f35ea2.bin", "clip-8736c0ba832d9020f800.bin", "clip-0bc48e1356fe2c7a7948.bin", "clip-4ca2f0c041e70fa7bab3.bin", "clip-115d29b42d7d0941f249.bin", "clip-8be4f456bd5b825ff82b.bin", "clip-67f6f15683ceda4337e6.bin", "clip-6287a8f0c51752d92e85.bin", "clip-4bc91dc3435c8a80b097.bin", "clip-1e0828b3f58dc87b01c3.bin", "clip-007b77886d8750a62027.bin", "clip-6dd7b9d8ba50789885b1.bin", "clip-f3c28a8ef7083ab58d8e.bin", "clip-2ccca6b57e8e3579f13b.bin", "clip-d0bfc9c15053c6ecbf3d.bin", "clip-ea7926d1affe009c9c88.bin", "clip-46be50a21d41eb4def4b.bin", "clip-2b6df8942ef38b4b439f.bin", "clip-7b68cb48f49ecef99b58.bin", "clip-ed8501297934dc072081.bin", "clip-a192e504bb16723d3c3d.bin", "clip-714b4ac84bc18ffda3ce.bin", "clip-d4731f4b4e33c04924af.bin", "clip-7f3adab0679e854fb542.bin", "clip-660405fd1493a4491630.bin", "clip-f67ad5d2896375c5894b.bin", "clip-da601b14fbbceafc8571.bin", "clip-a9429e69a799b26771fc.bin", "clip-4f2c64f44402fcef6c0a.bin", "clip-95dfa7715dded6b93a59.bin", "clip-63a338b69ad3b7c0ca6a.bin", "clip-f404f77dd08009bea4f6.bin", "clip-64f26397f34a08fbcc1b.bin", "clip-4a1fc57ea6fee67f0024.bin", "clip-ce7b0131c2ba95927db3.bin", "clip-2e33cd3e421653b204b6.bin", "clip-a1921760cf531e0d4275.bin", "clip-ef7bb667fc6d26356d35.bin", "clip-67c7a98ea51cfa1b6934.bin", "clip-b94bae1821861f7be40e.bin", "clip-55c9724658f1507c47a1.bin", "clip-2c2f2c0041125256b5bc.bin", "clip-d48ae065fa6983d6d1d6.bin", "clip-1f65b3c44ab9969da56c.bin"], 492580543, 4194304, "c13442164b68a040d5977c5c7211f2b9e59d9531010faea2e6bd19a9b7ed8704", "12c905a86630a221"]
 async function readPart(url){
  const r=await fetch(url)
  if(!r.ok)throw Error('下载失败，请刷新重试')
