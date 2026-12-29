@@ -164,7 +164,7 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 @media(max-width:550px){#hero13 h1 span{display:block}#hero13 .repo78 small{display:none}}
 </style>
 <div class="repo78"><small>交互式仿真与可视化示教</small><a target="_blank" rel="noopener" href="https://github.com/UndoneM/zernike-optics/blob/main/index.html" title="查看网页源代码">〈/〉 GitHub 源码</a><a target="_blank" rel="noopener" href="https://github.com/UndoneM/zernike-optics" title="在仓库右上角点击 Star">☆ 去加星 ↗</a></div>
-<h1>光学与机械：<span>从成像基础到计算光刻</span></h1><div style="font-size:clamp(16px,1.55vw,23px);font-weight:600;line-height:1.5;margin:6px 0">波前像差、光学成像与多镜系统调控</div><p>一个亮点经过镜头，为什么会变成一片光斑？从追踪一束光开始，用 Zernike 多项式描述波像差，计算光斑偏移，再看怎样从位移反推像差。接着调节 EUV 六镜物镜，观察弧缝扫描、掩模高度、切趾、杂散光和带外光怎样影响成像，最后动手校正圆镜面形。<strong class="nav76">第 12 节可进行全量简易成像仿真</strong>自己画版图、选照明、扫焦和剂量，试用光源掩模联合优化（SMO）与光学邻近校正（OPC），比较校正前后的显影轮廓。</p></div><button id="watch34" type="button" aria-controls="course34" aria-expanded="false"><svg aria-hidden="true" class="beam" viewBox="0 0 190 120" preserveAspectRatio="none"><defs><linearGradient id="ray59"><stop stop-color="#44dacc" stop-opacity="0"/><stop offset=".7" stop-color="#67f6dc" stop-opacity=".65"/><stop offset="1" stop-color="#61d5bf" stop-opacity=".2"/></linearGradient><radialGradient id="flare59"><stop stop-color="#fff"/><stop offset=".16" stop-color="#ffdf80"/><stop offset="1" stop-color="#ffcb71" stop-opacity="0"/></radialGradient></defs><g fill="none"><path d="M0 4 H52 L146 60 L190 86.3" stroke="url(#ray59)"/><path d="M0 14 H52 L146 60 L190 81.6" stroke="url(#ray59)"/><path d="M0 24 H52 L146 60 L190 76.9" stroke="url(#ray59)"/><path d="M0 34 H52 L146 60 L190 72.2" stroke="url(#ray59)"/><path d="M0 44 H52 L146 60 L190 67.5" stroke="url(#ray59)"/><path d="M0 54 H52 L146 60 L190 62.8" stroke="url(#ray59)"/><path d="M0 64 H52 L146 60 L190 58.1" stroke="url(#ray59)"/><path d="M0 74 H52 L146 60 L190 53.4" stroke="url(#ray59)"/><path d="M0 84 H52 L146 60 L190 48.7" stroke="url(#ray59)"/><path d="M0 94 H52 L146 60 L190 44.0" stroke="url(#ray59)"/><path d="M0 104 H52 L146 60 L190 39.3" stroke="url(#ray59)"/><path d="M0 114 H52 L146 60 L190 34.6" stroke="url(#ray59)"/></g><path d="M52 2 Q23 60 52 118 Q81 60 52 2" fill="#68fbe3" fill-opacity=".09" stroke="#83eada" stroke-opacity=".45"/><circle cx="146" cy="60" r="14" fill="url(#flare59)"/></svg><span class="play" aria-hidden="true"></span><span class="caption"><span class="cap">播放示教视频</span><span class="meta">可选 4K　·　37 分 06 秒　·　98 节</span></span></button><div class="jump22"><button id="saveFull" class="jump34">下载离线完整版</button><a href="#bench">调节 64 项像差</a><a href="#scan16">扫描积分与 DOF</a><a href="#arc18">五镜联合优化</a><button id="open22">展开全部讲解</button><button id="close22">收起讲解</button></div></header><style>
+<h1>光学与机械：<span>从成像基础到计算光刻</span></h1><div style="font-size:clamp(16px,1.55vw,23px);font-weight:600;line-height:1.5;margin:6px 0">波前像差、光学成像与多镜系统调控</div><p>从一束光出发，看懂波前、Zernike 波像差和六镜成像。动手调镜，观察掩模三维效应、切趾和杂散光怎样改变显影轮廓。</p><p><strong class="nav76">第 12 节 · 简易计算光刻（非工业）</strong>　自绘版图，联合优化 SMO、OPC 与 SRAF，导入晶圆面形，模拟四刀片遮光和全片扫描。</p><p><strong class="nav76">4 种 ETC 补偿仿真</strong>　从双台补偿到静态五镜、动态五镜和变形镜协同，另设无补偿对照。还能提取场内指纹，查看 NCEz 地图，亲自调试双台六轴控制。</p></div><button id="watch34" type="button" aria-controls="course34" aria-expanded="false"><svg aria-hidden="true" class="beam" viewBox="0 0 190 120" preserveAspectRatio="none"><defs><linearGradient id="ray59"><stop stop-color="#44dacc" stop-opacity="0"/><stop offset=".7" stop-color="#67f6dc" stop-opacity=".65"/><stop offset="1" stop-color="#61d5bf" stop-opacity=".2"/></linearGradient><radialGradient id="flare59"><stop stop-color="#fff"/><stop offset=".16" stop-color="#ffdf80"/><stop offset="1" stop-color="#ffcb71" stop-opacity="0"/></radialGradient></defs><g fill="none"><path d="M0 4 H52 L146 60 L190 86.3" stroke="url(#ray59)"/><path d="M0 14 H52 L146 60 L190 81.6" stroke="url(#ray59)"/><path d="M0 24 H52 L146 60 L190 76.9" stroke="url(#ray59)"/><path d="M0 34 H52 L146 60 L190 72.2" stroke="url(#ray59)"/><path d="M0 44 H52 L146 60 L190 67.5" stroke="url(#ray59)"/><path d="M0 54 H52 L146 60 L190 62.8" stroke="url(#ray59)"/><path d="M0 64 H52 L146 60 L190 58.1" stroke="url(#ray59)"/><path d="M0 74 H52 L146 60 L190 53.4" stroke="url(#ray59)"/><path d="M0 84 H52 L146 60 L190 48.7" stroke="url(#ray59)"/><path d="M0 94 H52 L146 60 L190 44.0" stroke="url(#ray59)"/><path d="M0 104 H52 L146 60 L190 39.3" stroke="url(#ray59)"/><path d="M0 114 H52 L146 60 L190 34.6" stroke="url(#ray59)"/></g><path d="M52 2 Q23 60 52 118 Q81 60 52 2" fill="#68fbe3" fill-opacity=".09" stroke="#83eada" stroke-opacity=".45"/><circle cx="146" cy="60" r="14" fill="url(#flare59)"/></svg><span class="play" aria-hidden="true"></span><span class="caption"><span class="cap">播放示教视频</span><span class="meta">可选 4K　·　37 分 06 秒　·　98 节</span></span></button><div class="jump22"><button id="saveFull" class="jump34">下载离线完整版</button><a href="#bench">调节 64 项像差</a><a href="#scan16">扫描积分与 DOF</a><a href="#arc18">五镜联合优化</a><button id="open22">展开全部讲解</button><button id="close22">收起讲解</button></div></header><style>
 #course34{margin:12px auto 22px;max-width:1380px;background:#102d39;color:#effaf8;border-radius:16px;padding:16px}
 #course34[hidden],#course34 [hidden]{display:none!important}
 #course34 .grid34{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(270px,1fr);gap:14px}
@@ -2822,7 +2822,7 @@ html:has(#source72[open]){overflow:hidden}
 #status73{scroll-margin-top:85px;background:#e7f5f3;padding:12px;border-radius:10px;font-variant-numeric:tabular-nums}
 @media(max-width:820px){#custom73 .boards73{grid-template-columns:1fr}#maps73{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<h3>12 B　自绘版图与 SMO / OPC / SRAF 联合优化</h3><button id="watchB86" data-watch34="90">▶ 自绘版图、OPC 与 SMO 示教</button>
+<h3>12 B　自绘版图与 SMO / OPC / SRAF 联合优化</h3><div class="from106" style="margin:10px 0 14px;padding:10px 14px;background:#edf7f4;color:#184d4c;border-left:4px solid #248579;border-radius:6px;font-size:14px;line-height:1.75"><b>沿用 12 A</b>　波长、NA、波像差、扫描权重和光刻胶参数沿用当前设置。版图、照明瞳和优化策略在这里单独设置。改完参数后重新运行 12 B。</div><button id="watchB86" data-watch34="90">▶ 自绘版图、OPC 与 SMO 示教</button>
 <p>目标画板上画的是希望在晶圆上洗掉的区域，照明画板上画的是光从哪些方向照来。第一次可保留默认的 L 形，照明不用动。先取消三项勾选并点「预览原图」，看直角有没有变圆、线端有没有缩短，再勾选照明和 OPC 并点「运行优化」比较校正前后。</p><p>仅优化照明和联合 SMO 默认搜索整片可用照明瞳，手绘亮点只提供初值，导入的非网格方向会映射到最近的候选点。在默认搜索范围内，清空照明画板后，这两种优化都从均匀照明开始。光学邻近效应校正（OPC）类似加工时预留补偿量，先把掩模边缘向外或向内挪，让显影后的边缘更接近图纸。光源与掩模联合优化（SMO）还会调整各照明方向分到的光能。</p>
 <div class="tools73" id="controls77"><button>教学模式</button><button>计算光刻分析</button><small></small></div><div class="boards73"><div><b>① 目标版图 · 晶圆尺度</b><div id="cad73"></div></div><div><b>② 照明瞳 · 入射方向与权重</b><div id="fly73"></div></div></div>
 <div id="facet77"></div><p>④ 一个亮点可以代表单一方向，也可以代表一小束方向相近的光。「单元半径」越大，这束光覆盖的角度越宽。先用 0 快速试算，再用 0.08 检查有限光斑。本节沿用上方曝光配置中的中心焦面、基准剂量、各场像差、偏振、NA、波长、掩模阴影、切趾、运动误差、背景光及胶参数。这里使用画板图形、复眼照明和完整二维频带，独立于上方 H/V 阵列、照明预设和选级开关。</p><details open style="border:1px solid #c4deda;border-radius:14px;padding:12px;margin:14px 0;background:#f7fbfa">
@@ -2941,7 +2941,7 @@ w.oninput=p.oninput=draw;draw()
 #scan90 pre{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:900px){#scan90 .pair90{display:block}}
 </style>
-<h3>12 C　从弧形狭缝到整片晶圆 · 双台扫描与场内地图</h3>
+<h3>12 C　从弧形狭缝到整片晶圆 · 双台扫描与场内地图</h3><div class="from106" style="margin:10px 0 14px;padding:10px 14px;background:#edf7f4;color:#184d4c;border-left:4px solid #248579;border-radius:6px;font-size:14px;line-height:1.75"><b>默认沿用 12 A</b>　读取成像参数、剂量和光刻胶设置。弧缝光强可独立选择。默认使用标准孤立线，切换“局部图案来源”可读取 12 B 画板或最近的校正结果。加载校正结果时，光学设置和剂量仍取当前 12 A。若改了优化条件，先重跑 12 B 再扫描。启用闭环时还会读取 12 E 的控制参数。</div>
 <p>把一条测试线放在掩模的不同位置，观察同一条线经过不同视场、不同扫描时刻后会印多宽。先试整条狭缝，再换成整版，最后点击晶圆上的场号查看局部。每个色块代表一个采样位置。<b>第一次看补偿效果</b>，选「综合」和「成对复算」，点击「计算扫描地图」。比较同一位置补偿前后的 CD，再切换到离焦。</p>
 <div class="config85" id="setup90"><div class="title85">扫描范围与测量图案</div>
 <div class="line90">
@@ -3041,7 +3041,7 @@ w.oninput=p.oninput=draw;draw()
 <p>③ 分配指令。每场至少取 65 个时刻，按最高设定振动频率每周期至少取 8 点。用狭缝加权平均的横向误差 e，在行程内近似最小化 Σ(eᵢ−uᵢ)² + λΣ(uᵢ−uᵢ₋₁)²。将校正量 u 按比例 a 拆给掩模台 −Mau 和晶圆台 (1−a)u，调焦时先拟合狭缝上的平面 z = z₀ + pX + qY，按光强加权，在两项斜率上各加 0.02 mm² 的正则项以稳定边缘场。再对高度和斜率分别限幅和平滑。坐标用 mm、高度用 nm，因此斜率数值对应 μrad。斜率服从双台开关。光强取加权平均的倒数再平滑，剂量倍率限于 0.8–1.2。可选低阶波像差反馈用 Z2、Z3 的斜率和 Z4 的近轴焦移估计，不把它们重复加到光场。</p>
 <p>④ 插值到实际曝光时刻，按补偿后的完整波像差、同步偏移和剂量重新衍射成像。补偿指令在场序确定后计算。没有求最短转场路线，也未验证电机力、加速度、加加速度或闭环稳定性。五镜与双台分步求解，可能改善平均误差却使个别图形变差。</p>
 </details>
-<label>曝光时采用的 Y 向跟踪误差<select id="loop10490"><option value="simple">原模型 · 正弦跟踪误差</option><option value="servo">双独立平衡台 + 宏微台闭环</option></select></label><a href="#lesson105">进入 12 E · 双台控制试验与响应曲线 ↓</a><details open><summary>弧缝沿 Y 的相对光强 · 12 C</summary>
+<label>曝光时采用的跟踪模型<select id="loop10490"><option value="simple">原模型 · 正弦跟踪误差</option><option value="servo">双独立平衡台 + 六轴宏微台闭环</option></select></label><a href="#lesson105">进入 12 E · 双台控制试验与响应曲线 ↓</a><details open><summary>弧缝沿 Y 的相对光强 · 12 C</summary>
 <div class="line90"><label>光强分布<select id="light10490"><option value="inherit">跟随 12 A</option><option value="uniform">均匀</option><option value="trap">梯形</option><option value="gauss">高斯</option><option value="manual">手动各点</option><option value="scan">05 扫描权重</option></select></label>
 <label>手动权重 · 点数与 12 A 一致<input id="weights10490" type="text" value="0.5 1 1 1 0.5"></label></div><div id="bars104"></div>
 <p>12 A 和 12 C 可以各自选择。12 C 按与 12 A 相同的节点顺序读取，再按时间子采样细分。所有权重同时放大不改变总剂量。实际曝光还乘挡板透光率和光强扰动。关闭扫描积分时仅使用一个瞬时位置。</p></details><details><summary>物方掩模台与像方晶圆台 · 扫描速度、同步误差、转场和调焦</summary>
@@ -3081,16 +3081,174 @@ w.oninput=p.oninput=draw;draw()
 <p><b>晶圆坐标中，弧缝开口朝 +Y。</b> 中心线 Y = Y₀(t) + 弓高 × (X / 13 mm)²，X 从场中心算起。向 +Y 扫时，同一水平线上的两侧先过缝中心，向 −Y 扫时中间先过。反扫只改变运动方向。弓高为 0 时退化为直缝。</p><p>边缘场按与圆片相交的最宽纵向范围裁剪，只在 Y 向有空白时缩短。两端都再留半缝宽和弓高，另加上面设定的匀速缓冲。入场前还有稳定等待对应的距离。加减速发生在转场段。预求解仅支持完整扫描且附加缓冲均为零。地图按晶圆坐标表示狭缝扫过的位置，实际工作台在固定狭缝下反向移动。默认从最下排最左场向 +Y 扫描，首行从左向右，以后逐行折返。自定义坐标以文件首行为起点。每场试算向上和向下两种方向，逐一连接上场出口与下场稳定段起点，包含缩小倍率对应的掩模台回程。等速稳定段之后才开光。</p>
 <p>每轴用五次 Bézier 曲线衔接位置、扫描速度和零端点加速度。按导数控制点上界检验速度、加速度与加加速度，按 4.5% 递增试算转场时长。掩模台速度与加加速度限值按倍率折算。用递推 Cᵢ(d) = minₑ [Cᵢ₋₁(e) + Tᵢ(e,d)] 选择方向并回溯。动态规划固定场序。论文最近邻模式固定首场和初始向上方向，之后每步比较所有未访问场和两种方向的可行转场时间，选耗时最短者。等时取原序靠前者。首场向上是本页起扫约束。</p>
 <p><b>论文 MSOP · 预求解</b> 在指定 4×、500 mm/s、缝宽 2 mm、弓高 1 mm、等待 5 ms、速度上限 1200 mm/s、两台加速度 50 / 200 m/s²、加加速度 30000 m/s³ 下使用离线整数规划解。固定左下首场向上，假定对准已完成，终点自由。每场两种方向选一，满足出入流守恒，反复加入子回路消除约束，最小化各次转场的时间总和。87 与 96 场的转场和分别为 5046.483、5552.675 ms，不含扫描、稳定等待。两者在这组参数下恰好都得到蛇形交替路线。这里用 HiGHS 求解有向模型，没有执行原论文的对称旅行商转换与 Concorde。改变运动参数后请切回动态规划或最近邻。地图编号按实际访问先后排列。限值只校验名义转场，各场微调指令独立计算，转场中以五次平滑函数拼接相邻补偿端点，未校验叠加后的整机动态。转场残振幅度按晶圆台加速度上界占比估算。</p></details>
-<details><summary>物方可变狭缝 · 挡板跟随、开闭延时和半影</summary>
+<details id="shutter106"><summary>物方可变狭缝 · 挡板跟随、开闭延时和半影</summary>
 <div class="line90">
 <label>掩模遮光机构<select id="blade90"><option value="0">忽略 · 固定狭缝</option><option value="1">计入 · 同步移动挡板</option></select></label>
 <label>最大开口 / 标称缝宽 %<input id="openPct90" type="number" value="100" min="5" max="100"></label>
+<label>每侧 X 刀预开行程 / mm（物方）<input id="xTravel10690" type="number" min="0" max="12" value="2" step="any"></label>
+<label>X 刀开合时间 / ms<input id="xRamp10690" type="number" min=".1" max="50" value="5" step="any"></label>
 <label>物方全半影宽度 / μm<input id="pen90" type="number" min="0" max="3000" value="200"></label>
 <label>物方边界外放 / μm<input id="guard90" type="number" min="-500" max="3000" value="150"></label>
 <label>开板延时 / μs<input id="openDelay90" type="number" min="-1000" max="1000" value="60"></label>
 <label>关板延时 / μs<input id="closeDelay90" type="number" min="-1000" max="1000" value="0"></label>
-</div><p>像两扇跟着掩模移动的遮光门。场首逐渐打开，场尾逐渐关闭，中间受最大开口限制。开板晚会削掉场首剂量，关板早会削掉场尾剂量。反向扫描时场首和场尾也会交换。半影让边缘由暗渐亮，宽度设为零便得到硬边。</p>
-<p>每个采样时刻先将挡板位置折算到像方，再求光线到两侧挡板和横向限幅边缘的有符号距离。两边采用线性渐变响应之差，将透过率乘进分时剂量，损失的能量不重新归一。忽略挡板衍射和漏光，假定开闭段匀速跟踪，遮光区外的加速行程未建模。开启挡板时按开口和半影端点分段，采用中点积分。高频时自动细分，单区间最多 32 份。开启剂量指令会尝试部分补偿挡板损失。可试开板延时 150 μs，并比较首尾两行。</p></details>
+</div><p>Y 刀跟随掩模扫过场首、场尾，X 刀限定左右边界。默认在入场和退场各用 5 ms 做一次五次曲线开合，将 X 行程设为 0 可保持横向开口。横向动作是可选试验假设。若缓冲时间不够，刀片会在有效曝光期间截光。</p>
+<details id="inspect106"><summary>四刀片动画、位置轨迹与半影试验</summary>
+<p>选择同步移动挡板后运行 12 C。也可以先看单场示例。图中位置为物方等效刀口，+Y 向上。反扫时上下刀片交换开闭任务。Y 刀行程裁到光束外的停放位，转场在两场端点间用五次曲线连接，转场、稳定段不计曝光。这里不求刀片电机动力学。</p>
+<div class="tools73"><button type="button" id="bladeDemo106">预览本组参数</button><button type="button" id="bladeAll106">全程</button><button type="button" id="bladeShot106">当前场</button><button type="button" id="bladeCSV106">导出四刀片轨迹</button></div>
+<p id="bladeHint106"></p><div id="anim106"></div><p>下图按绝对时间显示物方位置。青色为左刀或下刀，橙色为右刀或上刀。悬停比较同一时刻的四个读数。</p><div id="plots106"></div>
+<p>动画内的比例按均匀照明计算几何透过面积。扫描求解对每个时刻的实际光强乘以横向与纵向透过率，再积分得到剂量。每个方向的半影由两个线性渐变边缘之差近似。快速开合时会加密积分，每区间最多 32 份。极短开合、窄半影或硬边仍可能有采样误差。忽略衍射、漏光及机械变形。</p></details><details id="bladeLesson106" lang="zh-CN">
+<summary>12 C　物方四刀片怎样围出曝光窗口？从机械剖面看刀口半影</summary>
+<style>
+#bladeLesson106 .bl106body{font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;color:#193944;overflow-wrap:anywhere;padding:8px 0}
+#bladeLesson106 .bl106body p{margin:8px 0 14px;max-width:none}
+#bladeLesson106 .bl106pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:16px;align-items:start}
+#bladeLesson106 .bl106card{min-width:0;border-radius:14px;border:1px solid #ccddde;overflow:hidden;background:#fff}
+#bladeLesson106 .bl106card svg{display:block;width:100%;max-width:none;height:auto;margin:0;background:#102738;font:16px system-ui,"Microsoft YaHei",sans-serif;cursor:default;touch-action:auto}
+#bladeLesson106 .bl106card svg text{font:inherit;fill:#e8f3f6}
+#bladeLesson106 .bl106card svg .bl106gold{fill:#ffd281}
+#bladeLesson106 .bl106card svg .bl106cyan{fill:#74e5d4}
+#bladeLesson106 .bl106copy{padding:14px 16px 4px}
+#bladeLesson106 .bl106title{display:block;color:#096c67;font-size:17px;font-weight:700;margin-top:6px}
+#bladeLesson106 .bl106eq{padding:10px 14px;background:#e6f4f0;color:#104e51;border-radius:8px;font-variant-numeric:tabular-nums}
+</style>
+<div class="bl106body">
+<p>掩模上有一块要曝光的图形，旁边还可能有标记和其他图形。扫描时，照明带会扫到这块图形的边缘。怎样让光只照进指定区域？可以在照明光路中布置四片不透光的薄板，让四条直边围成一个可变窗口。这里的“刀”指遮光边，运动时不接触掩模。</p>
+<div class="bl106pair">
+<div class="bl106card">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-labelledby="bl106mt bl106md">
+<title id="bl106mt">四片遮光刀的俯视装配与沿 Y 方向的机械剖面</title>
+<desc id="bl106md">左右两刀限定 X 宽度，上下两刀限定扫描方向的前后边界。剖面显示驱动器、导轨、滑座和悬伸刀片，光从两片刀之间穿过。</desc>
+<defs>
+ <linearGradient id="bl106steel" x2="0" y2="1"><stop stop-color="#a5bdcc"/><stop offset=".18" stop-color="#587990"/><stop offset="1" stop-color="#304e64"/></linearGradient>
+ <linearGradient id="bl106light" x2="0" y2="1"><stop stop-color="#ffe799" stop-opacity=".1"/><stop offset="1" stop-color="#ffcb61" stop-opacity=".55"/></linearGradient>
+ <pattern id="bl106cut" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#abc5d6" stroke-width="1.5"/></pattern>
+ <g id="bl106drive">
+  <rect x="26" y="384" width="138" height="9" rx="2" fill="url(#bl106steel)"/>
+  <path d="M30 393H160V403H30Z" fill="url(#bl106cut)" stroke="#a2bbca"/>
+  <rect x="32" y="349" width="61" height="33" rx="4" fill="url(#bl106steel)" stroke="#adc1cf"/>
+  <path d="M42 355V376M51 355V376M60 355V376M69 355V376M78 355V376" stroke="#203e54" stroke-width="4"/>
+  <rect x="93" y="362" width="31" height="7" fill="#c6d9e3"/>
+  <rect x="117" y="345" width="42" height="39" rx="3" fill="#277575" stroke="#79d7c9"/>
+  <circle cx="137" cy="364" r="6" fill="#163341" stroke="#afdadb"/>
+  <path d="M145 345V335H205L220 342V345Z" fill="#b69564" stroke="#ffda8c"/>
+  <path d="M220 342V345" stroke="#fff1b4" stroke-width="3"/>
+ </g>
+</defs>
+<text x="20" y="28" class="bl106cyan">01　俯视 · 四条边分别定位</text>
+<rect x="82" y="45" width="356" height="215" rx="15" fill="#1e394c" stroke="#638195"/>
+<rect x="103" y="62" width="314" height="181" rx="7" fill="#0a1c2b" stroke="#415f73"/>
+<g fill="#0d2231" stroke="#97b3c2" stroke-width="2">
+ <circle cx="95" cy="57" r="5"/><circle cx="425" cy="57" r="5"/><circle cx="95" cy="248" r="5"/><circle cx="425" cy="248" r="5"/>
+</g>
+<path d="M110 75H198V230H110ZM322 75H410V230H322Z" fill="url(#bl106steel)" stroke="#8caebf"/>
+<path d="M198 75V230M322 75V230" stroke="#64e3ce" stroke-width="4"/>
+<path d="M162 60H358V114H162ZM162 191H358V245H162Z" fill="#77593e" stroke="#d9ae77"/>
+<path d="M162 114H358M162 191H358" stroke="#ffcf74" stroke-width="4"/>
+<path d="M199 116H321V189H199Z" fill="#448d8d" opacity=".35"/>
+<path d="M260 42V264" stroke="#cae3ed" stroke-dasharray="8 5" opacity=".66"/>
+<g text-anchor="middle">
+ <text x="260" y="86" class="bl106gold">+Y 侧刀</text><text x="260" y="231" class="bl106gold">−Y 侧刀</text>
+ <text x="147" y="145">−X</text><text x="373" y="145">+X</text>
+ <text x="260" y="158">有效开口</text>
+</g>
+<path d="M120 164H181M173 157L181 164L173 171M400 164H339M347 157L339 164L347 171" fill="none" stroke="#74e5d4" stroke-width="2.5"/>
+<path d="M260 91V108M254 102L260 108L266 102M260 215V198M254 204L260 198L266 204" stroke="#ffcf74" stroke-width="2.5" fill="none"/>
+<path d="M465 202V101M458 110L465 101L472 110" stroke="#a6c4d1" fill="none" stroke-width="2"/>
+<text transform="translate(493 205) rotate(-90)">扫描轴 Y</text>
+<text x="267" y="56">A</text><text x="267" y="259">A′</text>
+<path d="M20 276H500" stroke="#355367"/>
+<text x="20" y="300" class="bl106cyan">A—A′　沿 Y 剖开 · 两刀向中间伸出</text>
+<path d="M221 311H299V457H221Z" fill="url(#bl106light)"/>
+<g stroke="#ffd281" stroke-width="2" fill="none">
+ <path d="M238 313V446M232 436L238 446L244 436M260 313V446M254 436L260 446L266 436M282 313V446M276 436L282 446L288 436"/>
+</g>
+<use href="#bl106drive"/><use href="#bl106drive" transform="translate(520 0) scale(-1 1)"/>
+<g fill="none" stroke="#a1bcc8">
+ <path d="M63 349V327H28M137 384V419H173M55 403V418M191 345V366H213M313 457H336V445"/>
+</g>
+<text x="27" y="323">驱动器</text><text x="26" y="436">导轨</text><text x="122" y="436">滑座</text>
+<text x="175" y="385" class="bl106gold">刀片</text><text x="342" y="446">等效受光面</text>
+<rect x="60" y="457" width="400" height="9" rx="2" fill="url(#bl106steel)"/>
+<path d="M221 457H299" stroke="#ffe195" stroke-width="4"/>
+<text x="260" y="500" text-anchor="middle">示意构型 · 省略中继光学与外壳</text>
+</svg>
+<div class="bl106copy">
+<b class="bl106title">为什么用四片刀？</b>
+<p>把左右边的位置记为 x₋、x₊。开口宽度是两者之差，中心位置是两者的平均值。两刀同向移动相同距离，窗口平移；两刀各向内走 1 mm，窗口缩窄 2 mm，中心不变。沿 Y 的两片刀也遵循同样的关系。</p>
+<p>剖面中，驱动器推拉滑座，导轨约束滑座的运动方向，薄刀片从滑座伸入光束。两对刀在俯视图的四角有重叠，可以沿光路分层安装，给交叉运动留出间隙。刀口若有偏摆，同一条边的两端就会在不同时间放光。</p>
+<b class="bl106title">扫描时谁在动？</b>
+<p>12 C 用左右刀限制横向范围，用沿 Y 的两条边控制场首放光和场尾收光。中段开口还受最大缝宽限制。反向扫描会交换先后经过的场边。图示给出一种机械实现，程序直接计算边界位置，未求解四套驱动器的动力学。</p>
+</div>
+</div>
+<div class="bl106card">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-labelledby="bl106pt bl106pd">
+<title id="bl106pt">有限光源形成半影的几何光学示意图</title>
+<desc id="bl106pd">光源左右端发出的两条极限光线在刀口相交，在受光面分开。左侧全暗，中间逐渐变亮，右侧全亮。下方曲线与受光面共用横坐标。</desc>
+<defs>
+ <linearGradient id="bl106fade"><stop stop-color="#172d40"/><stop offset="1" stop-color="#ffdc82"/></linearGradient>
+ <pattern id="bl106hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#7395ac" stroke-width="2"/></pattern>
+</defs>
+<text x="20" y="28" class="bl106cyan">02　光路剖面 · 从暗到亮有多宽？</text>
+<g text-anchor="middle">
+ <text x="260" y="56" class="bl106gold">有限光源　宽 S</text>
+ <rect x="160" y="64" width="200" height="12" rx="6" fill="#ffc459" opacity=".3"/>
+ <path d="M160 70H360" stroke="#ffe097" stroke-width="6" stroke-linecap="round"/>
+ <text x="138" y="76">A</text><text x="382" y="76">B</text>
+</g>
+<path d="M160 70H360L454 310H360Z" fill="#ffcd71" opacity=".11"/>
+<path d="M160 70H360L260 190Z" fill="#ffd16b" opacity=".14"/>
+<path d="M260 190L160 310H360Z" fill="url(#bl106fade)" opacity=".68"/>
+<path d="M160 70L360 310" stroke="#ffd281" stroke-width="2.5"/>
+<path d="M360 70L160 310" stroke="#70e7d7" stroke-width="2.5"/>
+<path d="M160 70L210 190" stroke="#ffdc92" stroke-dasharray="5 4" stroke-width="2"/>
+<path d="M360 70L260 310" stroke="#eaf9ff" stroke-dasharray="5 4" stroke-width="2"/>
+<path d="M260 70V310" stroke="#f2f8ff" opacity=".65" stroke-dasharray="3 5"/>
+<path d="M65 170H219L260 190H65Z" fill="#324e64" stroke="#aec4d0"/>
+<path d="M65 170H219L260 190H65Z" fill="url(#bl106hatch)"/>
+<circle cx="260" cy="190" r="4" fill="#fff"/>
+<text x="75" y="158">遮光刀片</text>
+<path d="M269 190H336L353 172" fill="none" stroke="#e9f6ff"/>
+<text x="355" y="170">刀口</text>
+<g fill="none" stroke="#9dbaca">
+ <path d="M43 70V310M36 70H51M36 190H60M36 310H60"/>
+ <path d="M160 328V353M360 328V353M160 346H360M168 342L160 346L168 350M352 342L360 346L352 350"/>
+</g>
+<text x="22" y="135">L</text><text x="22" y="257">d</text>
+<text x="65" y="293">受光面</text>
+<path d="M65 310H160" stroke="#081521" stroke-width="14"/>
+<rect x="160" y="303" width="200" height="14" fill="url(#bl106fade)"/>
+<path d="M360 310H455" stroke="#ffdc82" stroke-width="14"/>
+<circle cx="260" cy="310" r="4" fill="#fff"/>
+<g text-anchor="middle">
+ <text x="260" y="337" class="bl106gold">全半影宽度 w</text>
+ <text x="110" y="376">全暗</text><text x="260" y="376">部分可见</text><text x="408" y="376">全亮</text>
+</g>
+<path d="M160 354V468M360 354V468M260 388V468M65 428H455" stroke="#65899d" stroke-dasharray="4 5"/>
+<path d="M65 388V468H455" stroke="#90aebb" fill="none"/>
+<path d="M65 468H160L360 388H455" stroke="#70e7d7" stroke-width="3" fill="none"/>
+<circle cx="260" cy="428" r="5" fill="#fff" stroke="#136c70" stroke-width="2"/>
+<g text-anchor="end"><text x="55" y="394">100%</text><text x="55" y="434">50%</text><text x="55" y="473">0</text></g>
+<text x="260" y="501" text-anchor="middle">相对照度随受光面位置变化　→</text>
+</svg>
+<div class="bl106copy">
+<b class="bl106title">站在受光面上，能看见多少光源？</b>
+<p>从白点向上看，通往 A 的虚线被刀片截断，通往 B 的虚线从刀口右侧通过。白点恰好能看到右半段光源。沿受光面向右移动，能看到的光源越来越长，直到整段都可见。</p>
+<p>绿色线从 B 擦过刀口，到达刚刚见光的位置。金色线从 A 擦过刀口，到达刚好全亮的位置。两处之间就是半影。刀口本身即使非常锋利，只要光从一段角度范围入射，这个过渡区就可能存在。</p>
+<div class="bl106eq">相似三角形给出　w / d = S / L<br><b>全半影宽度 w = d × S / L</b></div>
+<p>S 是沿刀口法向量得的光源宽度，L 是光源到刀口的距离，d 是刀口到受光面的距离。例取 S = 10 mm、L = 100 mm、d = 2 mm，得到 w = 0.2 mm，也就是 200 μm。保持其他条件不变，d 减半，半影也减半。</p>
+<p>图中采用均匀线光源和直线传播近似。真实照明系统还会经过中继成像，角度分布也可能不均匀。12 C 直接输入物方等效宽度，不需要用设备内部的实际间距反推。</p>
+</div>
+</div>
+<div class="bl106copy">
+<b class="bl106title">把刀口位置换成曝光剂量</b>
+<p><b>先看一条边。</b>以几何刀口为零点，向开口内的距离记为正。全半影宽度取 200 μm 时，从开口外 100 μm 到开口内 100 μm，透光率从 0 线性升至 100%，刀口处为 50%。宽度设为零时采用硬边。若缩小倍率 M = 4，物方 200 μm 对应像方 50 μm。</p>
+<p><b>再看两条边。</b>沿扫描方向，程序用开边的渐亮曲线减去关边的渐亮曲线。若两条边只相距 80 μm，且全半影宽度仍为 200 μm，两个过渡区相互重叠，即便在开口中央，透光率也只有 80 / 200 = 40%。横向限幅还会再乘一个透光因子。</p>
+<p><b>最后看时间。</b>边界外放把几何边缘向场外移，正的开板延时让场首更晚见光，负的关板延时让场尾更早失光。例如晶圆扫描速度为 500 mm/s，晚开 100 μs 就相当于像方少走了 50 μm 的有效行程。每个时刻的光强乘以透光率和停留时间，再把各段相加，才得到该点的剂量。刀口处瞬时透过一半，不代表这个点最终只得到一半剂量。</p>
+<p class="bl106eq"><b>建议对照：</b>启用同步移动挡板，先关闭剂量补偿，将边界外放和两项延时归零。把全半影宽度从 0 改到 200 μm，观察场首与场尾。再单独增加开板延时，比较哪一端受到影响。换向后按扫描先后辨认场首。</p>
+</div>
+</div>
+</details>
+</details>
 <details><summary>自定义整版图案与场中心坐标 · 可导入布局</summary>
 <p>默认在全场重复测试图案。也可在下方逐行指定局部图案，格式为 X下限,X上限,Y下限,Y上限,线宽,线长。前四项按像方毫米，后两项按晶圆纳米。矩形分区只替换标准线，方向沿用测量方向，最后一条匹配优先。</p>
 <textarea rows="2" id="zones90" placeholder="-13,0,-16.5,16.5,20,160"></textarea>
@@ -3142,7 +3300,7 @@ LWR = 3 √mean((r − l)²)</pre>
 
 </details></section>
 
-<section id="lesson94" style="scroll-margin-top:115px"><h3>12 D　让焦面跟着晶圆弯曲 · 双台和物镜如何分工？</h3>
+<section id="lesson94" style="scroll-margin-top:115px"><h3>12 D　让焦面跟着晶圆弯曲 · 双台和物镜如何分工？</h3><div class="from106" style="margin:10px 0 14px;padding:10px 14px;background:#edf7f4;color:#184d4c;border-left:4px solid #248579;border-radius:6px;font-size:14px;line-height:1.75"><b>直接查看 12 C 的结果</b>　先运行一次扫描，再在上方选择曝光场和补偿方案。这里同步展示同一组指令与焦面，不需要重复配置。</div>
 <p>把狭缝想成一把横跨晶圆的直尺。两个端点刚好接触晶圆，中间却差 10 nm。抬高直尺会让两端一起离开，倾斜直尺只会让一端更高。双台能调整这把尺的高度和倾角。想让中间也对焦，还需要改变不同位置的光束会聚深度。</p>
 <p><b>先做一个对照。</b> 在 12 C 选整版、综合误差和第五种方案。用多项式输入 <code>2,0,250</code>，它表示从圆心往左右逐渐升高。选「五组同条件复算」并运行。下面的四张图表示同一时刻的狭缝，拖动时间看各列怎样改变。晶圆图显示的是整片，狭缝图只显示此刻被照亮的部分。</p>
 <div id="field94">等待 12 C 计算。计算后在结果区切换方案或点击晶圆上的场。</div>
@@ -3159,8 +3317,8 @@ LWR = 3 √mean((r − l)²)</pre>
 <p>这是分步的受限最小二乘前馈。动态联合更新的是双台高度与物镜；其他台自由度沿用前一级拟合。没有直接优化 CD 或随机粗糙度，也没有求解柔性结构动力学、执行器力矩或闭环稳定性。镜片位姿和带宽参数均为教学假设。</p></details>
 <details><summary>第四步 · 怎么知道真的印得更好？</summary><p>把指令插值到每个曝光时刻，重新生成光瞳相位，再进行二维衍射、强度积分、胶扩散和显影。看同一场、同一线宽的 CD 和有效点数，再比较等效离焦。平均离焦能正负抵消，所以另报离焦均方根。出现断线的点不能算成零误差。动态模式可能改善离焦却损害图形，五组结果不保证依次变好。</p></details></section>
 <section id="lesson105" style="scroll-margin-top:120px">
-<h3>12 E　双台控制试验 · 反力去了哪里？</h3>
-<p>沿扫描轴 Y 拆开两套机构。晶圆台 WS 和掩模台 RS 各有一块独立的反力平衡台。宏台电机向右推宏台，向左推本侧平衡台；微台电机则在微台与宏台之间施加一对反向力。两侧通过同步误差信号协调，模型不设跨台机械连接。</p>
+<h3>12 E　双台控制试验 · 反力去了哪里？</h3><div class="from106" style="margin:10px 0 14px;padding:10px 14px;background:#edf7f4;color:#184d4c;border-left:4px solid #248579;border-radius:6px;font-size:14px;line-height:1.75"><b>可以独立运行</b>　不需要先做曝光。快捷试验使用示例指令，手动试验可下发六轴轨迹。若要联动曝光，请在 12 C 选择双独立平衡台闭环后重新计算。曝光使用扫描规划轨迹，独立试验指令不会替换它。</div>
+<p>两侧各有 15 个机械自由度。平衡台只沿 X、Y 平移并绕 Z 转动，宏台和微台各有 X、Y、Z、Rx、Ry、Rz 六个自由度。晶圆台 WS 和掩模台 RS 各有一块独立的反力平衡台。宏台电机向右推宏台，向左推本侧平衡台；微台电机则在微台与宏台之间施加一对反向力。两侧通过同步误差信号协调，模型不设跨台机械连接。</p>
 <style>
 #lesson105{color:#163e49;line-height:1.65}
 #lesson105 .line90{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:10px 0}
@@ -3174,30 +3332,108 @@ LWR = 3 √mean((r − l)²)</pre>
 #lesson105 .flow105 div{padding:9px;border:1px solid #60939d;border-radius:10px}
 #lesson105 .flow105 .line90{padding:0;border:0}
 </style>
-<div class="flow105"><b>① 位置、速度、加速度指令</b>　↓　前馈 + 反馈
-<div class="line90"><div><b>WS 控制器</b><br>↓ 晶圆台电机力<br>平衡台 ⇄ 宏台 ⇄ 微台<br>↓ 晶圆位置反馈</div><div><b>RS 控制器</b><br>↓ 掩模台电机力<br>平衡台 ⇄ 宏台 ⇄ 微台<br>↓ 掩模位置反馈</div></div>
-<b>② 两侧跟踪误差折算到像方</b>　e = eRS / M − eWS<br>↶ 交叉反馈修正两侧微台推力 ↷</div>
+<details id="diagram106"><summary>展开控制结构示意图与传递函数框图</summary>
+<style>
+#diagram106{margin:12px 0;padding:12px;background:#edf5f6;border-radius:12px}
+#diagram106 svg{width:100%;min-width:760px;display:block;background:#fff;border-radius:9px;font:15px system-ui;fill:#143b4c}
+#diagram106 svg text{text-anchor:middle;dominant-baseline:middle}
+#diagram106 .scroll106{overflow:auto}
+#diagram106 .eq106{padding:10px;background:#fff;border-left:4px solid #118778;overflow:auto;line-height:2}
+#diagram106 svg .node{fill:#e5f5ef;stroke:#328778;stroke-width:1.4}
+#diagram106 svg .act{fill:#fff3cf;stroke:#c98b21;stroke-width:1.4}
+#diagram106 svg .mech{fill:#eaf0ff;stroke:#5070aa;stroke-width:1.4}
+</style>
+<h4>① 控制结构 · 两套独立的反力路径</h4>
+<div class="scroll106"><svg viewBox="0 0 960 365" role="img" aria-label="晶圆台和掩模台的控制器、传感器、独立平衡台及交叉反馈连接">
+<defs><marker id="tip106" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#28516b"/></marker>
+</defs>
+<g transform="translate(0 7)">
+<rect class="node" x="120" y="20" width="130" height="70" rx="7"/><text x="185" y="43">轨迹前馈</text><text x="185" y="68">宏 / 微反馈</text>
+<rect class="act" x="307" y="20" width="116" height="70" rx="7"/><text x="365" y="43">推力 / 力矩</text><text x="365" y="68">双通道限幅</text>
+<rect class="mech" x="470" y="20" width="112" height="70" rx="7"/><text x="526" y="43">平衡台</text><text x="526" y="68">X Y Rz</text>
+<rect class="mech" x="635" y="20" width="96" height="70" rx="7"/><text x="683" y="43">宏台</text><text x="683" y="68">6 DOF</text>
+<rect class="mech" x="785" y="20" width="96" height="70" rx="7"/><text x="833" y="43">微台</text><text x="833" y="68">6 DOF</text>
+<g fill="none" stroke="#28516b" stroke-width="1.8" marker-end="url(#tip106)">
+<path d="M88 55H120"/><path d="M250 55H307"/><path d="M423 55H444V8H683V20"/><path d="M683 8H833V20"/>
+<path marker-start="url(#tip106)" d="M582 55H635"/><path marker-start="url(#tip106)" d="M731 55H785"/>
+<path d="M881 55H939"/><path stroke="#128778" d="M906 55V118H148V90"/><path stroke="#128778" d="M683 90V118"/>
+</g><text x="488" y="106" fill="#11796a">宏台与微台位置、速度反馈</text>
+</g><g transform="translate(0 224)">
+<rect class="node" x="120" y="20" width="130" height="70" rx="7"/><text x="185" y="43">轨迹前馈</text><text x="185" y="68">宏 / 微反馈</text>
+<rect class="act" x="307" y="20" width="116" height="70" rx="7"/><text x="365" y="43">推力 / 力矩</text><text x="365" y="68">双通道限幅</text>
+<rect class="mech" x="470" y="20" width="112" height="70" rx="7"/><text x="526" y="43">平衡台</text><text x="526" y="68">X Y Rz</text>
+<rect class="mech" x="635" y="20" width="96" height="70" rx="7"/><text x="683" y="43">宏台</text><text x="683" y="68">6 DOF</text>
+<rect class="mech" x="785" y="20" width="96" height="70" rx="7"/><text x="833" y="43">微台</text><text x="833" y="68">6 DOF</text>
+<g fill="none" stroke="#28516b" stroke-width="1.8" marker-end="url(#tip106)">
+<path d="M88 55H120"/><path d="M250 55H307"/><path d="M423 55H444V8H683V20"/><path d="M683 8H833V20"/>
+<path marker-start="url(#tip106)" d="M582 55H635"/><path marker-start="url(#tip106)" d="M731 55H785"/>
+<path d="M881 55H939"/><path stroke="#128778" d="M906 55V118H148V90"/><path stroke="#128778" d="M683 90V118"/>
+</g><text x="488" y="106" fill="#11796a">宏台与微台位置、速度反馈</text>
+</g>
+<text x="51" y="62">WS 指令</text><text x="50" y="279">RS 指令</text>
+<rect class="act" x="315" y="152" width="354" height="56" rx="8"/><text x="492" y="170">双台同步控制器 C×(s)</text><text x="492" y="191">e = δRS / κ − δWS</text>
+<g fill="none" stroke="#bd7619" stroke-width="2" marker-end="url(#tip106)"><path d="M906 125V166H669"/><path d="M906 342H922V196H669"/><path d="M315 166H220V97"/><path d="M315 196H220V244"/></g>
+<text x="793" y="153">δWS = yf,W − rW</text><text x="793" y="211">δRS = yf,R − rR</text><text x="260" y="151">+u×</text><text x="255" y="211">−κu×</text>
+</svg></div>
+<p>蓝色双向箭头表示机械作用与反作用，绿色是本侧反馈，橙色只传递误差信号。Z、Rx、Ry 的宏台反力由固定支承承担，两侧没有共用的平衡质量。</p>
+<h4>② 单轴控制传函 · 展开一侧的两条反馈环</h4>
+<div class="line90"><label>选择控制器<select id="side106"><option>WS</option><option>RS</option></select></label><label>自由度<select id="axis106"><option>X</option><option selected>Y</option><option>Z</option><option>Rx</option><option>Ry</option><option>Rz</option></select></label></div>
+<div class="scroll106"><svg viewBox="0 0 980 400" role="img" aria-label="前馈、宏台跟踪、微台跟踪、交叉补偿、二输入三输出机械传函和反馈求和节点">
+<g fill="none" stroke="#28516b" stroke-width="1.7" marker-end="url(#tip106)">
+<path d="M40 158H136"/><path d="M74 158V265H136"/><path d="M74 158V37H311"/><path d="M455 37H511V140"/><path d="M74 265V365H311"/><path d="M455 365H511V283"/>
+<path d="M174 158H254"/><path d="M421 158H493"/><path d="M174 265H254"/><path d="M421 265H493"/><path d="M529 158H650"/><path d="M529 265H650"/>
+<path d="M810 158H954"/><path d="M810 265H954"/><path d="M810 211H838"/>
+<path d="M855 158V83H155V140" stroke="#008578"/><path d="M855 265V317H155V283" stroke="#008578"/><path d="M855 265V229H155V176" stroke="#008578"/>
+<path d="M560 206V239H511V247" stroke="#bc6b0c"/>
+</g>
+<g class="node"><rect x="254" y="136" width="167" height="44" rx="5"/><rect x="254" y="243" width="167" height="44" rx="5"/></g>
+<g class="act"><rect x="311" y="15" width="144" height="44" rx="5"/><rect x="311" y="343" width="144" height="44" rx="5"/></g>
+<rect class="mech" x="650" y="118" width="160" height="183" rx="8"/>
+<g stroke="#28516b" stroke-width="2" fill="white"><circle cx="155" cy="158" r="18"/><circle cx="155" cy="265" r="18"/><circle cx="511" cy="158" r="18"/><circle cx="511" cy="265" r="18"/></g>
+<text x="22" y="158">r</text><text x="155" y="158">Σ</text><text x="155" y="265">Σ</text><text x="511" y="158">Σ</text><text x="511" y="265">Σ</text>
+<text x="120" y="143">+</text><text x="178" y="127">−2</text><text x="176" y="190">+</text><text x="119" y="251">+</text><text x="175" y="298">−</text>
+<text x="337" y="158">Jc Cc(s)</text><text x="337" y="265">Jf Cf(s)</text><text x="383" y="37">α(Jc + Jf) s²</text><text x="383" y="365">α Jf s²</text>
+<text x="539" y="129">+</text><text x="539" y="294">+</text><text x="473" y="144">+</text><text x="473" y="251">+</text><text x="537" y="234">+</text>
+<text x="584" y="141">Fc</text><text x="584" y="249">Ff</text>
+<text x="560" y="193" fill="#ae650b">Jf β C×(s) e</text>
+<text x="730" y="169">机械对象</text><text x="730" y="201">G(s) = A⁻¹ B</text><text x="730" y="245">含反力与阻尼</text>
+<text x="918" y="143">yc 宏台</text><text x="903" y="210">yb 基台</text><text x="917" y="250">yf 微台</text>
+<text x="330" y="71" fill="#007c68">宏台负反馈</text><text x="342" y="199" fill="#007c68">微台跟随</text><text x="318" y="306" fill="#007c68">微台负反馈</text>
+</svg></div>
+<p>实线交叉处不相连。r 为本侧指令，δ = yf − r。宏台跟踪指令并跟随微台，误差为 r + yf − 2yc。微台直接跟踪 r。图中 J 对平移是质量，对旋转是转动惯量。运行后显示本次试验使用的参数。</p>
+<div class="eq106" id="gain106"></div>
+<details><summary>展开机械对象 G(s) 的矩阵推导</summary>
+<p>以 [yc, yb, yf] 为输出，输入为 [Fc, Ff]。令 H = k + cs 表示宏微连接，D = c基 s 表示宏台与支承的相对阻尼，B₀ = Jb(s² + 2ζbωb s + ωb²)。分别对三个质量块列力或力矩平衡。</p>
+<pre class="eq106">[ Jc s² + D + H    −D       −H    ] [yc]   [ 1 −1 ] [Fc]
+[ −D               B₀ + D    0    ] [yb] = [−1  0 ] [Ff]
+[ −H                0     Jf s²+H ] [yf]   [ 0  1 ]</pre>
+<p>Z、Rx、Ry 令 yb = 0，删去第二行和第二列，输入矩阵也删去第二行。实际计算为离散采样、保持电机力及限幅。传函图描述无饱和、零初值的连续线性近似。</p></details>
+</details>
 <p><b>先试一次单边运动。</b> 点击下方按钮后，WS 走 5 mm，RS 指令保持零。独立基台和零交叉增益下，RS 应保持静止。再开交叉反馈，看另一侧怎样响应跟踪误差。三个试验均关闭外部振动，独立试验不会改变曝光方案。</p>
 <div><button type="button" id="single105">① 仅 WS · 解耦</button><button type="button" id="linked105">② 仅 WS · 开交叉反馈</button><button type="button" id="both105">③ 双台 4 倍同步</button></div>
 <label>独立试验 · WS 平衡台质量倍率<input type="range" id="mass105" min="0.25" max="3" step=".25" value="1"></label>
 <output id="massInfo105">1 × · 调整后重算当前独立试验</output>
 <div id="summary105"></div>
 <p>可用下方独立试验继续调参，或<a href="#loop10490">回到 12 C 选择曝光控制模型</a>。下方控制器参数同时供曝光求解使用，修改后需重算曝光。快捷试验只临时覆盖指令、扰动、倍率和交叉增益。</p>
-<details id="control104" open><summary>WS / RS 双台同步控制 · Y 轴位置指令与宏微台响应</summary>
+<details id="control104" open><summary>WS / RS 双台同步控制 · 六轴位置指令与宏微台响应</summary>
 
 <p>下面可以单独下发指令。选择闭环并运行扫描时，程序自动使用曝光场序、速度和转场曲线，叠加两台的 Y 向扰动（振幅设零可关闭），并把闭环残差传给每个曝光时刻。请保持场间运动为同步扫描模式。独立指令不会覆盖曝光路径。</p>
-<div class="line90"><label>独立试验<select id="input10490"><option value="step">目标位置 · 五次曲线</option><option value="path">自定轨迹 · 逐段到位</option></select></label><label>WS 目标 / mm<input type="number" step="any" value="5" min="-100" max="100" id="target10490"></label><label>运动时长 / ms<input type="number" step="any" value="60" min="2" max="2000" id="duration10490"></label><label>独立指令缩小倍率 M<input type="number" step="any" value="4" min="1" max="10" id="ratio10490"></label></div>
-<label id="pathbox104">时间 ms，WS 位置 mm，RS 位置 mm。各节点速度、加速度为零。<textarea rows="4" id="path10490">0,0,0
+<div class="line90"><label>独立试验<select id="input10490"><option value="step">目标位置 · 五次曲线</option><option value="path">自定轨迹 · 逐段到位</option><option value="six">六轴联动 · 13 列轨迹</option></select></label><label>指令轴<select id="select10690"><option value="0">X</option><option value="1" selected>Y</option><option value="2">Z</option><option value="3">Rx</option><option value="4">Ry</option><option value="5">Rz</option></select></label><label>WS 目标 / mm 或 μrad<input type="number" step="any" value="5" min="-100" max="100" id="target10490"></label><label>运动时长 / ms<input type="number" step="any" value="60" min="2" max="2000" id="duration10490"></label><label>独立指令缩小倍率 M<input type="number" step="any" value="4" min="1" max="10" id="ratio10490"></label></div>
+<label id="pathbox104">时间 ms，WS 指令，RS 指令。平移用 mm，角度用 μrad。各节点速度、加速度为零。<textarea rows="4" id="path10490">0,0,0
 60,5,20
 120,5,20
 180,0,0</textarea></label>
+<label id="rows106">每行 13 列，依次为时间 ms、WS 六轴、RS 六轴。轴序 X Y Z Rx Ry Rz，单位 mm 和 μrad。各段用五次曲线连接，节点处速度与加速度为零。<textarea id="multi10690" rows="5">0,0,0,0,0,0,0,0,0,0,0,0,0
+80,1,5,0.001,10,-5,2,4,20,-0.016,-40,20,2
+160,0,0,0,0,0,0,0,0,0,0,0,0</textarea></label>
+<details><summary>转动惯量、扭矩与扭转刚度</summary><div class="line90"><label>WS 宏台 Jx / kg·m²<input id="wc310690" type="number" step="any" min=".001" max="10000" value="1.4"></label><label>WS 宏台 Jy / kg·m²<input id="wc410690" type="number" step="any" min=".001" max="10000" value="1.6"></label><label>WS 宏台 Jz / kg·m²<input id="wc510690" type="number" step="any" min=".001" max="10000" value="2"></label><label>WS 微台 Jx / kg·m²<input id="wf310690" type="number" step="any" min=".001" max="10000" value="0.13"></label><label>WS 微台 Jy / kg·m²<input id="wf410690" type="number" step="any" min=".001" max="10000" value="0.14"></label><label>WS 微台 Jz / kg·m²<input id="wf510690" type="number" step="any" min=".001" max="10000" value="0.22"></label><label>RS 宏台 Jx / kg·m²<input id="rc310690" type="number" step="any" min=".001" max="10000" value="0.75"></label><label>RS 宏台 Jy / kg·m²<input id="rc410690" type="number" step="any" min=".001" max="10000" value="0.78"></label><label>RS 宏台 Jz / kg·m²<input id="rc510690" type="number" step="any" min=".001" max="10000" value="0.93"></label><label>RS 微台 Jx / kg·m²<input id="rf310690" type="number" step="any" min=".001" max="10000" value="0.04"></label><label>RS 微台 Jy / kg·m²<input id="rf410690" type="number" step="any" min=".001" max="10000" value="0.05"></label><label>RS 微台 Jz / kg·m²<input id="rf510690" type="number" step="any" min=".001" max="10000" value="0.08"></label><label>WS 平衡台 Jz / kg·m²<input id="wb510690" type="number" step="any" min=".001" max="10000" value="420"></label><label>RS 平衡台 Jz / kg·m²<input id="rb510690" type="number" step="any" min=".001" max="10000" value="180"></label><label>宏台扭矩上限 / N·m<input id="torqueC10690" type="number" step="any" min="0" max="100000" value="400"></label><label>微台扭矩上限 / N·m<input id="torqueF10690" type="number" step="any" min="0" max="100000" value="80"></label><label>扭转刚度 / N·m/rad<input id="kRot10690" type="number" step="any" min="0" max="100000" value="15"></label><label>宏微阻尼 / N·m·s/rad<input id="dRot10690" type="number" step="any" min="0" max="100000" value="0.1"></label><label>支承阻尼 / N·m·s/rad<input id="bRot10690" type="number" step="any" min="0" max="100000" value="0.3"></label></div></details>
 <details><summary>调控制器、质量、刚度、阻尼和推力</summary><div class="line90"><label>宏台频率 / Hz<input type="number" step="any" value="65" min="1" max="300" id="longHz10490"></label><label>WS 微台频率 / Hz<input type="number" step="any" value="220" min="10" max="1200" id="fineHz10490"></label><label>RS 微台频率 / Hz<input id="rsHz10490" type="number" min="10" max="1200" step="any" value="260"></label><label>阻尼比<input type="number" step="any" value="0.8" min="0.1" max="2" id="damp10490"></label><label>加速度前馈 / %<input type="number" step="any" value="99" min="0" max="120" id="ff10490"></label><label>同步交叉增益<input type="number" step="any" value="0.6" min="0" max="3" id="cross10490"></label><label>采样周期 / μs<input type="number" step="any" value="50" min="5" max="200" id="tick10490"></label><label>WS 宏台 / kg<input type="number" step="any" value="40" min="1" max="500" id="wsM10490"></label><label>WS 微台 / kg<input type="number" step="any" value="8" min="0.5" max="100" id="wsF10490"></label><label>RS 宏台 / kg<input type="number" step="any" value="22" min="1" max="500" id="rsM10490"></label><label>RS 微台 / kg<input type="number" step="any" value="4" min="0.5" max="100" id="rsF10490"></label><label>WS 平衡台 / kg<input type="number" step="any" value="2200" min="100" max="15000" id="baseMass10490"></label><label>WS 平衡台固有频率 / Hz<input type="number" step="any" value="3" min="0.1" max="100" id="baseHz10490"></label><label>WS 平衡台阻尼比<input type="number" step="any" value="0.35" min="0.01" max="3" id="baseZ10490"></label><label>WS 平衡台与宏台阻尼 / N·s/m<input type="number" step="any" value="12" min="0" max="500" id="baseDrag10490"></label><label>RS 平衡台 / kg<input type="number" id="rsBase10590" value="1200" min="100" max="15000" step="any"></label><label>RS 平衡台固有频率 / Hz<input type="number" id="rsSpring10590" value="4" min=".1" max="100" step="any"></label><label>RS 平衡台阻尼比<input type="number" id="rsZ10590" value=".4" min=".01" max="3" step="any"></label><label>RS 平衡台与宏台阻尼 / N·s/m<input type="number" id="rsDrag10590" value="8" min="0" max="500" step="any"></label><label>宏微台刚度 / N/m<input type="number" step="any" value="800" min="0" max="100000" id="link10490"></label><label>宏微台阻尼 / N·s/m<input type="number" step="any" value="10" min="0" max="500" id="drag10490"></label><label>宏台推力上限 / N<input type="number" step="any" value="9000" min="1" max="50000" id="longForce10490"></label><label>微台推力上限 / N<input type="number" step="any" value="1800" min="1" max="20000" id="fineForce10490"></label></div></details>
 <button type="button" style="background:#ffc854" id="run104">下发指令并仿真</button><output id="err104"></output>
-<div id="scope104" hidden><p id="summary104"></p><canvas id="rig104" width="960" height="405" style="max-width:760px;width:100%;height:auto;display:block;margin:auto"></canvas><button type="button" id="play104">播放双台运动</button> <small>两条轨道按各台行程独立缩放，平衡台共用位移比例，微台相对偏移放大显示。滑动下方时间轴可逐点查看。</small><div id="curves104" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:8px"></div><label>联动读数 · <output id="clock104"></output><input id="time104" type="range" min="0" value="0" step="1"></label><button type="button" id="out104">下载响应 CSV</button></div>
+<div id="scope104" hidden><b>各轴同步误差 RMS · 点击切换</b><div id="results106"></div><label>查看轴<select id="view106"><option value="0">X</option><option value="1" selected>Y</option><option value="2">Z</option><option value="3">Rx</option><option value="4">Ry</option><option value="5">Rz</option></select></label><button id="allCsv106" type="button">导出六轴 CSV</button><p id="summary104"></p><canvas id="rig104" width="960" height="405" style="max-width:760px;width:100%;height:auto;display:block;margin:auto"></canvas><button type="button" id="play104">播放双台运动</button> <small>各轴用水平标尺显示有符号位移或角度。两条轨道按各台行程独立缩放，平衡台共用位移比例，微台相对偏移放大显示。滑动下方时间轴可逐点查看。</small><div id="curves104" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:8px"></div><label>联动读数 · <output id="clock104"></output><input id="time104" type="range" min="0" value="0" step="1"></label><button type="button" id="out104">下载响应 CSV</button></div>
 <details><summary>六个质量块怎样共同运动？</summary><p>WS 为晶圆台，RS 为掩模台。每套宏台负责长行程，微台承载工件并精确跟踪。微台电机对宏台施加等大反力，每套宏台电机反力传到各自的平衡台，两个平衡台各自通过等效弹簧和阻尼连接地面。</p>
 <p>设连接力 L = k(y微 − y宏) + c(v微 − v宏)，宏台净驱动力 D = F宏 − c基(v宏 − v基)。三类运动方程为 m微 a微 = F微 − L，m宏 a宏 = D − F微 + L，m基 a基 = −D − k基 y基 − c地 v基。</p>
 <p>位置跟踪误差取实际减指令，同步误差 e = eRS/M − eWS。两台微台使用加速度前馈和位置、速度反馈。交叉控制将 e 及其变化率反馈到两台，WS 加速的同时 RS 按倍率反向修正。增益为 0 时关闭交叉反馈。宏台反馈同时追踪指令和微台。反馈力按对应运动质量折算。交叉项用 WS 微台频率，两台微台可设不同带宽。频率 f 对应 ω = 2πf，位置和速度反馈系数为 ω² 与 2ζω。</p>
-<p>首场假定已进入匀速，后续转场保留全部状态。用采样保持力和分步积分计算 Y 向名义轨迹误差，曝光时按时间插值。规划器不预知闭环残差，避免按未来误差提前抵消。其他五轴及额外前馈修正仍按设定轨迹执行。独立试验从首个指令位置静止启动。曲线与 CSV 最多约 12000 个显示样本，RMS 用全部控制采样。振幅扰动为加在微台上的等效外力除以质量，用对应带宽的平方乘给定振幅计算。无结构柔性模态、传感器噪声与电流环，不能用于实机稳定性认证。</p></details></details>
+<p>首场假定已进入匀速，后续转场保留全部状态。用采样保持力和分步积分计算六轴轨迹跟踪误差，曝光时按时间插值。规划器不预知闭环残差，避免按未来误差提前抵消。六轴按主惯性轴分别积分，计入规划修正量。角度按小转角线性化，忽略陀螺项、偏心力矩和轴间柔性耦合。独立试验从首个指令位置静止启动。曲线与 CSV 最多约 12000 个显示样本，RMS 用全部控制采样。振幅扰动为加在微台上的等效外力除以质量，用对应带宽的平方乘给定振幅计算。无结构柔性模态、传感器噪声与电流环，不能用于实机稳定性认证。</p></details></details>
 </section>
 </section>
 <section id="guide69" lang="zh-CN" aria-labelledby="guide69-title">
@@ -9816,33 +10052,99 @@ function view92(root,R,active,choose){
  }
 }
 
-function blade92(o,M,sign,t,x,u,entry){
+function blade92(o,M,sign,t,x,u,entry,exit){
  const h=o.slit/2,v=o.speed/1000,L=16.5+o.sag+h
- const s=(t-o.wait)*v+(entry==null?-L:sign*entry), z=sign*(o.sag*x*x-u*h)
- const pad=o.guard/M/1000
+ const s=(t-o.wait)*v+(entry==null?-L:sign*entry), z=o.sag*x*x-u*h
+ const pad=o.guard/M/1000,w=o.pen/M/1000
  const A=-16.5-pad+v*o.openDelay/1000-s,B=16.5+pad+v*o.closeDelay/1000-s
  const R=h*o.openPct/100
- const a=Math.max(A,sign*o.sag*x*x-R),b=Math.min(B,sign*o.sag*x*x+R)
- const w=o.pen/M/1000
- const ramp=d=>w?Math.max(0,Math.min(1,.5+d/w)):+(d>=-1e-10)
- const value=b<=a?0:(w?Math.max(0,ramp(z-a)-ramp(z-b)):ramp(z-a)*ramp(b-z))*ramp(13+pad-Math.abs(13*x))
- return {value:o.blade==='1'?value:1,a:Math.max(-h,Math.min(h,a-sign*o.sag*x*x))*M,b:Math.max(-h,Math.min(h,b-sign*o.sag*x*x))*M}
+ const end=(exit==null?L:sign*exit),timeLeft=(end-s)/v
+ const smooth=t=>{const p=Math.max(0,Math.min(1,t));return p*p*p*(10+p*(6*p-15))}
+ const d=o.xTravel106/M
+ const remaining=d*(1-smooth(Math.min(t,timeLeft)/o.xRamp106))
+ const xr=Math.max(0,13+pad-remaining),xl=-xr
+ const park=y=>Math.max(-h-w-.1,Math.min(o.sag+h+w+.1,y))
+ const yb=park(sign>0?A:-B),yt=park(sign>0?B:-A)
+ const a=Math.max(yb,o.sag*x*x-R),b=Math.min(yt,o.sag*x*x+R)
+ const window=(v,l,r)=>{
+ if(l>=r)return 0
+ if(!w)return +(v>=l-1e-10&&v<=r+1e-10)
+ const ramp=d=>Math.max(0,Math.min(1,.5+d/w))
+ return Math.max(0,ramp(v-l)-ramp(v-r))
+ }
+ const value=window(z,a,b)*window(13*x,xl,xr)
+ return {value:o.blade==='1'?value:1,xl:xl*M,xr:xr*M,yb:yb*M,yt:yt*M,a:a*M,b:b*M}
 }
-function plot92(root,o,M,sign,job){
- const entry=sign>0?job.lo:job.hi
- const T=(job.hi-job.lo)*1000/o.speed
- root.replaceChildren()
- if(o.blade!=='1')return
- const rows=Array.from({length:301},(_,i)=>{
- const t=o.wait+T*i/300,b=blade92(o,M,sign,t,0,0,entry)
- let r=0
- for(let k=0;k<1000;k++)r+=blade92(o,M,sign,t,0,(k+.5)/500-1,entry).value
- return {t,a:b.a,b:b.b,I:r/1000}})
- const pts=(key,f)=>rows.map((r,i)=>(22+i*2)+','+f(r[key])).join(' ')
- root.innerHTML='<p><b>中心列的物方开口</b>　青色和橙色为两片挡板的有效边缘，蓝色为狭缝截面平均透光率。拖动时间查看场首与场尾。</p><svg viewBox="0 0 645 166" style="width:100%;background:#112f40;border-radius:10px"><path d="M22 55h600 M22 150h600" stroke="#779298"/><polyline points="'+pts('a',a=>55+76*a/M/o.slit)+'" stroke="#4cd6bf" fill="none" stroke-width="2"/><polyline points="'+pts('b',a=>55+76*a/M/o.slit)+'" stroke="#ffbd54" fill="none" stroke-width="2"/><polyline points="'+pts('I',a=>150-40*a)+'" stroke="#87c6ff" fill="none" stroke-width="2"/><path stroke="white" d="M0 6V156"/></svg><input aria-label="挡板时间" type="range" min="0" max="300" value="12"><output></output>'
- const slider=root.querySelector('input')
- slider.oninput=()=>{const r=rows[+slider.value];root.querySelector('svg path:last-child').setAttribute('transform','translate('+(22+slider.value*2)+' 0)');root.querySelector('output').textContent='场内 '+(r.t-o.wait).toFixed(2)+' ms · 开口 '+Math.max(0,r.b-r.a).toFixed(3)+' mm · 平均透光 '+(r.I*100).toFixed(1)+'%'}
- slider.oninput()
+function bladePath106(route,o,M,select){
+ const all=[]
+ let last
+ route.fields.forEach((field,k)=>{
+ const entry=field.sign>0?field.lo:field.hi,exit=field.sign>0?field.hi:field.lo
+ const frame=(t,segment)=>{
+ const {xl,xr,yb,yt}=blade92(o,M,field.sign,t,0,0,entry,exit)
+ return {id:k+1,t:field.start+t,xl,xr,yb,yt,M,slit:o.slit,pen:o.pen/1000,sag:o.sag,open:o.openPct/100,segment}
+ }
+ const initial=frame(0,'settle')
+ if(last&&initial.t>last.t)for(let i=1;i<33;i++){
+ const x=i/33,u=x*x*x*(10+x*(6*x-15)),a={...initial,t:last.t+x*(initial.t-last.t),segment:'transfer'}
+ for(const key of ['xl','xr','yb','yt'])a[key]=last[key]+u*(initial[key]-last[key])
+ all.push(a)
+ }
+ const T=field.end-field.start
+ const ticks=new Set([0,o.wait,T])
+ for(let i=0;i<241;i++)ticks.add(T*i/241)
+ for(let i=0;i<30;i++){const t=o.xRamp106*i/30;if(t<T){ticks.add(t);ticks.add(T-t)}}
+ for(const t of [...ticks].sort((x,y)=>x-y))all.push(frame(t,t<o.wait?'settle':'scan'))
+ last=all.at(-1)
+ })
+ return all
+}
+function bladeCurves106(root,all,shot){
+ const active=shot?all.filter(p=>p.id===shot&&p.segment!=='transfer'):all
+ if(!active.length)return
+ root.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:9px"></div><output></output>'
+ const grid=root.firstElementChild,read=root.lastElementChild,t0=active[0].t,T=active.at(-1).t-t0||1
+ const colors=['#008374','#bf5d23']
+ const panels=[['X 左 / 右刀口 · mm',['xl','xr']],['Y 下 / 上刀口 · mm',['yb','yt']]]
+ const redraw=[]
+ for(const [title,keys] of panels){
+ const slot=document.createElement('div')
+ slot.innerHTML='<b>'+title+'</b><canvas width="820" height="360" style="width:100%;height:auto;cursor:crosshair;background:#f4f8fb"></canvas>'
+ grid.append(slot)
+ const c=slot.lastElementChild,g=c.getContext('2d')
+ let high=-Infinity,low=Infinity
+ for(const r of active)for(const k of keys){high=Math.max(high,r[k]);low=Math.min(low,r[k])}
+ const X=t=>110+(t-t0)/T*680,Y=v=>302-(v-low)/(high-low||1)*260
+ g.font='22px system-ui';g.fillStyle='#213c50'
+ for(let j=0;j<5;j++){
+ const v=low+(high-low)*j/4
+ g.fillText(v.toFixed(2),6,Y(v)+7);g.fillStyle='#c5d4e0';g.fillRect(110,Y(v),680,1);g.fillStyle='#213c50'
+ }
+ g.fillText(t0.toFixed(2)+' ms',110,343);g.fillText((T+t0).toFixed(2)+' ms',605,343)
+ keys.forEach((k,i)=>{
+ g.lineWidth=3;g.strokeStyle=colors[i];g.beginPath()
+ for(const r of active)g.lineTo(X(r.t),Y(r[k]))
+ g.stroke()
+ })
+ const bg=g.getImageData(0,0,c.width,c.height)
+ redraw.push(r=>{g.putImageData(bg,0,0);g.fillStyle='#344963';g.fillRect(X(r.t),25,2,285)})
+ c.onpointermove=e=>{
+ const t=t0+T*(820*e.offsetX/c.clientWidth-110)/680
+ let l=0,h=active.length-1
+ while(l<h){const m=(l+h)>>1;if(active[m].t<t)l=m+1;else h=m}
+ seek(active[l]);document.getElementById('anim106').seek106?.(active[l].t)
+ }
+ }
+ function seek(r){
+ for(const f of redraw)f(r)
+ read.textContent='第 '+r.id+' 场 · '+r.t.toFixed(3)+' ms · '+({transfer:'转场',settle:'稳定',scan:'扫描'})[r.segment]+' · 左 / 右 '+r.xl.toFixed(3)+' / '+r.xr.toFixed(3)+' mm · 下 / 上 '+r.yb.toFixed(3)+' / '+r.yt.toFixed(3)+' mm'
+ }
+ root.follow106=t=>{
+ let l=0,h=active.length-1
+ while(l<h){const m=(l+h)>>1;if(active[m].t<t)l=m+1;else h=m}
+ seek(active[l])
+ }
+ seek(active[0])
 }
 
 function refine92(columns,o){
@@ -9850,7 +10152,7 @@ function refine92(columns,o){
  if(!c.effects.scan)continue
  const base=c.fields,n=base.length-1,h=o.slit/2
  const freq=o.drive?Math.max(120,o.freq):0
- const m=Math.max(o.sub,Math.ceil(8*freq*o.slit/(o.speed*n)))
+ const m=Math.max(o.sub,o.blade==="1"&&o.xTravel106>0?Math.min(32,Math.ceil(4*o.slit*1000/(o.speed*n*o.xRamp106))):1,Math.ceil(8*freq*o.slit/(o.speed*n)))
  if(m>32)throw Error('当前频率与速度组合需要更多积分点。请增加 12 A 积分点或提高扫描速度。')
  if(m===1&&o.blade!=='1')continue
  const cuts=new Set(Array.from({length:n*m+1},(_,i)=>2*i/(n*m)-1))
@@ -9867,6 +10169,258 @@ function refine92(columns,o){
  c.fields.push({pos,a:A.a.map((a,k)=>a+(B.a[k]-a)*f),w:((1-f)*A.w+f*B.w)*(right-left)})
  }
  }
+}
+
+function bladeAnim106(root, rows) {
+  root._stop106?.()
+  const host = document.createElement('div')
+  root.replaceChildren(host)
+  const data = (rows || []).filter(r => r && r.M > 0 && r.slit >= 0 &&
+    ['t','xl','xr','yb','yt','M','sag','slit','pen','open'].every(k=>Number.isFinite(r[k])))
+  let raf = null, observer, disposed = false
+  root._stop106 = function dispose() {
+    if (disposed) return
+    disposed = true
+    if (raf !== null) cancelAnimationFrame(raf)
+    observer?.disconnect()
+    delete root.seek106;host.remove()
+    if (root._stop106 === dispose) delete root._stop106
+  }
+  if (!data.length) {
+    host.textContent = '暂无刀片时序数据'
+    return
+  }
+  const ui = host.attachShadow({mode:'open'})
+  ui.innerHTML = `
+    <style>
+      :host{display:block;min-width:0;color:#dceaf5;font:13px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+      *{box-sizing:border-box}
+      section{background:#0c1c2c;border:1px solid #284359;border-radius:15px;overflow:hidden;container-type:inline-size}
+      header,footer,nav,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:12px 15px}
+      header{background:linear-gradient(110deg,#18344a,#0d2032)}
+      strong{font-size:15px;letter-spacing:.04em}
+      small,.legend{color:#a7bfd2;font-size:12px}
+      header div{margin-right:auto}
+      output{color:#78f4d4;font-size:21px;font-weight:650}
+      canvas{display:block;width:100%;height:clamp(245px,44cqw,440px)}
+      .legend{padding-block:8px;border-bottom:1px solid #21384b}
+      .legend span:before{content:"";display:inline-block;width:15px;height:8px;border-radius:2px;margin-right:5px;background:#64f7ce}
+      .legend span:nth-child(2):before{background:linear-gradient(90deg,#263d53,#64f7ce)}
+      .legend span:nth-child(3):before{height:3px;border-top:1px dashed #ffd28d;background:none}
+      .legend small{margin-left:auto}
+      .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 14px}
+      .stats div{background:#142b40;border-radius:7px;padding:6px 9px;overflow-wrap:anywhere}
+      b{display:block;font-size:15px;color:#8ed6ff}
+      .stats div:nth-child(n+3) b{color:#ffce92}
+      nav{padding-block:0;color:#bbd0e1;font-size:12px;overflow-wrap:anywhere}
+      footer{gap:8px;background:#102539;margin-top:10px}
+      button,select{font:inherit;cursor:pointer;border-radius:7px;padding:6px 10px;color:#e2eff8;background:#193850;border:1px solid #365974;min-height:36px}
+      button:hover,select:hover{border-color:#65dfc9}
+      footer button{background:#73ebcd;color:#052e30;font-weight:bold;min-width:72px}
+      :disabled{opacity:.55;cursor:default}
+      input{flex:1 1 120px;margin:0;min-width:70px;height:32px;accent-color:#69e6c9;cursor:pointer}
+      time{overflow-wrap:anywhere}
+      @container(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}footer input{order:-1;flex-basis:100%}.legend small{margin:0}header,footer,.legend,nav{padding-inline:10px}}
+    </style>
+    <section>
+      <header><div><strong>四刀片 · 物方俯视</strong><br><small></small></div>
+        <div><small>弧缝透光率</small><br><output></output></div>
+        <button type="button">全行程</button></header>
+      <canvas role="img" aria-label="四刀片矩形窗口与弧缝交叠，横向为 X，向上为正 Y"></canvas>
+      <div class="legend"><span>透光区</span><span>半影</span><span>完整弧缝</span><small></small></div>
+      <div class="stats">${['左 · XL','右 · XR','下 · YB','上 · YT'].map(k=>'<div><small>'+k+' / mm</small><b></b></div>').join('')}</div>
+      <nav></nav>
+      <footer><button type="button">▶ 播放</button>
+        <select aria-label="播放速度">${[.001,.005,.01,.02,.05,.1,.25,.5,1,2,5,10].map(v=>'<option value="'+v+'">'+v+'×</option>').join('')}</select>
+        <input type="range" min="0" step="any" value="0" aria-label="刀片时间">
+        <time></time></footer>
+    </section>`
+  const el = s=>ui.querySelector(s)
+  const canvas=el('canvas'), ctx=canvas.getContext('2d')
+  const layer=document.createElement('canvas'), light=layer.getContext('2d')
+  const slider=el('input'), speed=el('select'), play=el('footer button'), toggle=el('header button')
+  const stats=ui.querySelectorAll('b')
+  const first=data[0].t, last=data[data.length-1].t, duration=last-first
+  let full=false, time=first, stamp=0, field=0, travel=0, low=0, high=0, bottom=0, top=0
+  for(const r of data){
+    field=Math.max(field,13*r.M)
+    travel=Math.max(travel,Math.abs(r.xl),Math.abs(r.xr))
+    low=Math.min(low,r.M*(Math.min(0,r.sag)-r.slit/2))
+    high=Math.max(high,r.M*(Math.max(0,r.sag)+r.slit/2))
+    bottom=Math.min(bottom,r.yb,r.yt)
+    top=Math.max(top,r.yb,r.yt)
+  }
+  slider.max=duration
+  slider.disabled=play.disabled=speed.disabled=duration<=0
+  speed.value=String([.001,.005,.01,.02,.05,.1,.25,.5,1].find(v=>duration/v<=6500)||1)
+  const fmt=n=>Number(n.toFixed(4)).toString()
+  const clamp=(x,l,h)=>Math.max(l,Math.min(h,x))
+  function sample(t){
+    let l=0,h=data.length
+    while(l+1<h){
+      const m=(l+h)>>1
+      if(data[m].t<=t)l=m
+      else h=m
+    }
+    const a=data[l],b=data[l+1]
+    if(!b||a.id!==b.id||t===a.t)return a
+    const f=(t-a.t)/(b.t-a.t),r={...a}
+    for(const k of ['xl','xr','yb','yt','M','sag','slit','pen','open'])r[k]+=f*(b[k]-a[k])
+    return r
+  }
+  root.seek106=t=>{pause();time=clamp(t,first,last);draw()}
+  function draw(){
+    document.getElementById('plots106')?.follow106?.(time)
+    if(disposed)return
+    const r=sample(time),{xl,xr,yb,yt,M}=r
+    const L=13*M,H=M*r.slit/2,A=M*r.sag,R=H*clamp(r.open,0,1),pen=Math.max(0,r.pen)
+    const center=x=>A*(x/L)**2
+    // A box-filtered aperture preserves the attenuation of sub-penumbra gaps.
+    const ramp=d=>pen?clamp(.5+d/pen,0,1):+(d>=0)
+    const tx=x=>xr>xl?(pen?ramp(x-xl)-ramp(x-xr):+(x>=xl&&x<=xr)):0
+    const integral=d=>!pen?Math.max(0,d):d<=-pen/2?0:d>=pen/2?d:(d+pen/2)**2/(2*pen)
+    // Integrate transmission over the full nominal slit, independent of view scale.
+    let sum=0
+    const cuts=[-L,L]
+    for(const edge of [xl,xr])for(const s of [-.5,0,.5])cuts.push(clamp(edge+s*pen,-L,L))
+    cuts.sort((a,b)=>a-b)
+    for(let j=1;j<cuts.length;j++){
+      const width=cuts[j]-cuts[j-1]
+      if(width<=0)continue
+      const n=Math.ceil(512*width/(2*L)),dx=width/n
+      for(let i=0;i<n;i++){
+        const x=cuts[j-1]+(i+.5)*dx,c=center(x),a=Math.max(yb,c-R),b=Math.min(yt,c+R)
+        if(b<=a)continue
+        const area=y=>integral(y-a)-integral(y-b)
+        sum+=dx*tx(x)*(area(c+H)-area(c-H))
+      }
+    }
+    const fraction=H?clamp(sum/(4*L*H),0,1):0
+    el('output').textContent=(100*fraction).toFixed(2)+'%'
+    el('header small').textContent='场 '+(r.id??'—')+'  ·  M '+fmt(M)+'×'
+    el('.legend small').textContent=full?'XY 等比例':'弧缝特写 · Y 独立缩放'
+    stats.forEach((b,i)=>b.textContent=fmt([xl,xr,yb,yt][i]))
+    el('nav').textContent='窗口 '+fmt(Math.max(0,xr-xl))+' × '+fmt(Math.max(0,yt-yb))+' mm　半影 '+fmt(pen)+' mm　最大开口 '+fmt(100*r.open)+'%'
+    el('time').textContent=fmt(time)+' / '+fmt(last)+' ms'
+    slider.value=time-first
+    slider.setAttribute('aria-valuetext',fmt(time)+' ms')
+    const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,window.devicePixelRatio||1)
+    if(w<80||h<80)return
+    const W=Math.round(w*d),D=Math.round(h*d)
+    if(canvas.width!==W||canvas.height!==D){
+      canvas.width=W;canvas.height=D
+    }
+    const mid=full?(Math.max(top,high)+Math.min(bottom,low))/2:(high+low)/2
+    const sx=full?Math.min((w-52)/(2*Math.max(field,travel)),(h-62)/Math.max(.01,Math.max(top,high)-Math.min(bottom,low))):(w-48)/(2*field)
+    const sy=full?sx:(h-94)/Math.max(.01,high-low)
+    const X=x=>w/2+x*sx,Y=y=>h/2-(y-mid)*sy
+    const c=ctx
+    c.setTransform(d,0,0,d,0,0)
+    c.fillStyle='#071524';c.fillRect(0,0,w,h)
+    function line(x,y,u,v,color,size=1){
+      c.strokeStyle=color;c.lineWidth=size;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()
+    }
+    const grid=scale=>{
+      const base=10**Math.floor(Math.log10(56/scale))
+      return [1,2,5,10].find(n=>n*base*scale>=42)*base
+    }
+    const gx=grid(sx),gy=grid(sy)
+    for(let i=0;i*gx*sx<w/2;i++)for(const sign of [-1,1])line(X(sign*i*gx),0,X(sign*i*gx),h,'#152d41')
+    for(let y=Math.ceil((mid-h/2/sy)/gy)*gy;Y(y)>=0;y+=gy)line(0,Y(y),w,Y(y),'#152d41')
+    // Orthogonal blade pairs use separate metal finishes and bright cutting edges.
+    const tags=[]
+    function blade(vertical,edge,side,label){
+      const length=vertical?h:w,span=vertical?w:h
+      const pos=clamp(edge,-2,length+2),end=side<0?0:length
+      c.save()
+      if(vertical)c.transform(0,1,1,0,0,0)
+      const g=c.createLinearGradient(pos,0,pos+side*85,0)
+      g.addColorStop(0,vertical?'#9a7048bb':'#426e91dd')
+      g.addColorStop(.08,vertical?'#594639cc':'#254865dd')
+      g.addColorStop(1,vertical?'#342f31bb':'#172f46ee')
+      c.fillStyle=g;c.fillRect(pos,0,end-pos,span)
+      c.save()
+      c.beginPath();c.rect(pos,0,end-pos,span);c.clip()
+      for(let i=-length;i<span+length;i+=13)line(0,i,length,i+length,'#d6efff0b')
+      c.restore()
+      const color=vertical?'#ffc480':'#89d5ff'
+      line(pos,0,pos,span,color,1.6)
+      c.restore()
+      const x=vertical?w*.5:clamp(edge+side*16,16,w-16)
+      const y=vertical?clamp(edge+side*14,34,h-20):h*.5
+      tags.push({x,y,label,color})
+    }
+    function tag({x,y,label,color}){
+      c.fillStyle='#081929';c.fillRect(x-13,y-9,26,18)
+      c.fillStyle=color;c.textAlign='center';c.font='bold 11px system-ui'
+      c.fillText(label,x,y+4)
+    }
+    blade(false,X(xl),-1,'XL');blade(false,X(xr),1,'XR')
+    blade(true,Y(yt),-1,'YT');blade(true,Y(yb),1,'YB')
+    // Rasterize only the slit bounding box. Alpha encodes local transmission.
+    const x0=Math.max(0,Math.floor(X(-L)*d)),y0=Math.max(0,Math.floor(Y(Math.max(A,0)+H)*d))
+    const nw=Math.min(W,Math.ceil(X(L)*d))-x0,nh=Math.min(D,Math.ceil(Y(Math.min(A,0)-H)*d))-y0
+    if(nw>0&&nh>0&&H>0){
+      if(layer.width!==nw||layer.height!==nh){layer.width=nw;layer.height=nh}
+      const img=light.createImageData(nw,nh),pixels=img.data
+      for(let i=0;i<nw;i++){
+        const x=((i+x0+.5)/d-w/2)/sx
+        if(Math.abs(x)>L)continue
+        const cy=center(x),a=Math.max(yb,cy-R),b=Math.min(yt,cy+R),v=tx(x)
+        const from=Math.max(0,Math.floor(Y(cy+H)*d-y0)),to=Math.min(nh,Math.ceil(Y(cy-H)*d-y0))
+        for(let j=from;j<to;j++){
+          const y=mid+(h/2-(j+y0+.5)/d)/sy
+          const k=(j*nw+i)*4
+          const z=b<=a?0:v*(pen?ramp(y-a)-ramp(y-b):+(y>=a&&y<=b))
+          pixels[k]=99;pixels[k+1]=249;pixels[k+2]=208;pixels[k+3]=Math.round(17+232*z)
+        }
+      }
+      light.putImageData(img,0,0)
+      c.drawImage(layer,x0/d,y0/d,nw/d,nh/d)
+    }
+    c.setLineDash([5,4])
+    c.beginPath()
+    c.moveTo(X(-L),Y(A+H))
+    c.quadraticCurveTo(X(0),Y(-A+H),X(L),Y(A+H))
+    c.lineTo(X(L),Y(A-H))
+    c.quadraticCurveTo(X(0),Y(-A-H),X(-L),Y(A-H))
+    c.closePath();c.strokeStyle='#ffda96';c.lineWidth=1.2;c.stroke()
+    c.setLineDash([])
+    tags.forEach(tag)
+    c.font='11px system-ui';c.textAlign='left'
+    c.fillStyle='#071524db';c.fillRect(5,5,100,22)
+    c.fillStyle='#d9ecff';c.fillText('↑ +Y    → +X',12,20)
+    const bar=gx*sx
+    c.fillStyle='#071524db';c.fillRect(w-bar-28,h-35,bar+24,31)
+    line(w-bar-16,h-13,w-16,h-13,'#d9ecff',2)
+    c.fillStyle='#d9ecff';c.textAlign='center';c.fillText(fmt(gx)+' mm · X',w-16-bar/2,h-19)
+  }
+  function pause(){
+    if(raf!==null)cancelAnimationFrame(raf)
+    raf=null
+    play.textContent='▶ 播放'
+  }
+  function tick(now){
+    if(disposed)return
+    time=Math.min(last,time+Math.max(0,now-stamp)*Number(speed.value))
+    stamp=now
+    draw()
+    if(time>=last)pause()
+    else raf=requestAnimationFrame(tick)
+  }
+  play.onclick=()=>{
+    if(raf!==null)return pause()
+    if(time>=last)time=first
+    stamp=performance.now()
+    play.textContent='Ⅱ 暂停'
+    raf=requestAnimationFrame(tick)
+  }
+  slider.oninput=()=>{pause();time=first+Number(slider.value);draw()}
+  toggle.onclick=()=>{full=!full;toggle.textContent=full?'弧缝特写':'全行程';draw()}
+  observer=new ResizeObserver(draw)
+  observer.observe(canvas)
+  draw()
+  return root._stop106
 }
 
 function model94(o) {
@@ -10196,10 +10750,11 @@ function prepare91(env,job){
  const de99=gauss99(),df99=gauss99()
  function height(X,Y){return enabled('surfaceOn')?height93(o.model,X,Y)-(o.refZ100||0):0}
  function tracking104(t){
- const {times,sync}=o.response104
+ const {times,axes}=o.response104
  let l=0,h=times.length-1
  while(h-l>1){const m=(l+h)>>1;if(times[m]>t)h=m;else l=m}
- return sync[l]+(sync[h]-sync[l])*Math.max(0,Math.min(1,(t-times[l])/(times[h]-times[l])))
+ const f=Math.max(0,Math.min(1,(t-times[l])/(times[h]-times[l])))
+ return axes.map(sync=>sync[l]+(sync[h]-sync[l])*f)
  }
  function raw(t,x,y,exposing=false){
  const p=2*P*o.freq*(start+t)/1000,b=step*Math.exp(-t/o.tau),a=2*P*120*t/1000
@@ -10209,7 +10764,7 @@ function prepare91(env,job){
  const hx=13*x,hy=16.5*y-(entry+sign*(t-o.wait)*o.speed/1000)
  const yaw=o.yawM-o.yawW
  const dx=-yaw*hy+g*x-h*X/150+(o.drive?o.shake*b*Math.sin(a)*turn:0)
- const dy=yaw*hx+g*y-h*Y/150+nt+(o.drive?o.response104?(exposing?tracking104(start+t):0):o.ret*Math.sin(p+o.phase*P/180)/M-o.stage*Math.sin(p):0)
+ const dy=yaw*hx+g*y-h*Y/150+nt+(o.drive?o.response104?0:o.ret*Math.sin(p+o.phase*P/180)/M-o.stage*Math.sin(p):0)
  const surface=height(X,Y)
  const dz=surface+o.zBias+o.pitchW*hy-o.rollW*hx+(o.zMask+M*(o.pitchM*hy-o.rollM*hx))/(M*M)+(o.drive?o.z*b*Math.cos(a):0)
  const I=enabled('intOn')?1+.01*o.intAmp*(.55*x+.45*Math.sin(2*P*y)):1
@@ -10225,7 +10780,7 @@ function prepare91(env,job){
  if(!f.w)continue
  const y=((entry+sign*(t-o.wait)*o.speed/1000)+o.sag*x*x-f.pos*o.slit/2)/16.5
  if(Math.abs(y)>1||Math.hypot(fieldX+13*x,fieldY+16.5*y)>150)continue
- const r=raw(t,x,y),w=f.w/total*r.I*blade92(o,M,sign,t,x,f.pos,entry).value
+ const r=raw(t,x,y),w=f.w/total*r.I*blade92(o,M,sign,t,x,f.pos,entry,sign>0?job.hi:job.lo).value
  let xx=0,yy=0,zz=0
  if(enabled('lowOn'))for(let l=1;l<4;l++){
  const [n,m]=c.modes[l]
@@ -10277,8 +10832,9 @@ function prepare91(env,job){
  v.I*=Math.max(0,1+o.energy99*.01*(de99+Math.sin(phase)))
  }
  const X=13*x,Y=16.5*y-(entry+sign*(t-o.wait)*o.speed/1000),yaw=get('maskRz')-get('waferRz')
- const command=get('z')+get('ax')*X+get('ay')*Y+get('maskZ')/(M*M)+(get('maskRx')*Y-get('maskRy')*X)/M
- return {dx:v.dx+get('rx')/M-get('sx')-yaw*Y,dy:v.dy+get('ret')/M-get('stage')+yaw*X,dz:v.dz+command,nce:v.surface+command,I:v.I*get('dose')}
+ const e=o.response104?tracking104(start+t):[0,0,0,0,0,0]
+ const command=-e[2]-e[3]*Y/1000+e[4]*X/1000+get('z')+get('ax')*X+get('ay')*Y+get('maskZ')/(M*M)+(get('maskRx')*Y-get('maskRy')*X)/M
+ return {dx:v.dx+e[0]-e[5]*Y/1000+get('rx')/M-get('sx')-yaw*Y,dy:v.dy+e[1]+e[5]*X/1000+get('ret')/M-get('stage')+yaw*X,dz:v.dz+command,nce:v.surface+command,I:v.I*get('dose')}
  }
  return {series,sample,frames}
 }
@@ -10601,7 +11157,7 @@ function plant104(o,M,segments){
  const drive=force[2*k]-(k?o.rsDrag105:o.baseDrag104)*(x[i+1]+vel(c,u,D)-x[b0+1])
  reaction[k]=-drive
  const ab=-drive/B-W*W*x[b0]-2*Z*W*x[b0+1]
- x[b0]+=h*(x[b0+1]+.5*h*ab);x[b0+1]+=h*ab
+ if(o.free){x[b0]+=h*(x[b0+1]+.5*h*ab);x[b0+1]+=h*ab}
  const v0=vel(c,u,D),p0=pos(c,u),v1=vel(c,(j+1)/N,D),p1=pos(c,(j+1)/N)
  for(let m=0;m<2;m++){
  const disturbance=m?(k?wr*wr*o.ret:wf*wf*o.stage)*1e-9*Math.sin(tau*o.freq*t+(k?o.phase*Math.PI/180:0)):0
@@ -10612,7 +11168,7 @@ function plant104(o,M,segments){
  }
  }
 
- if(!Number.isFinite(x[0])||Math.max(Math.abs(x[4]),Math.abs(x[8]),Math.abs(x[0]),Math.abs(x[10]))>.1)throw Error('响应发散或偏差超过 100 mm，请减小指令或降低带宽、耦合增益。')
+ if(!Number.isFinite(x[0])||Math.max(Math.abs(x[4]),Math.abs(x[8]),Math.abs(x[0]),Math.abs(x[10]))>.1)throw Error('响应发散或偏差超过 100 mm 或 100 mrad，请减小指令或降低带宽、耦合增益。')
  }
  t=seg.end
  }
@@ -10621,21 +11177,10 @@ function plant104(o,M,segments){
  traces.push([t*1e3,w,w+x[2]*1e3,w+x[4]*1e3,r,r+x[6]*1e3,r+x[8]*1e3,x[0]*1e6,(x[4]-x[2])*1e6,(x[8]-x[6])*1e6,x[4]*1e9,x[8]*1e9/M,sync.at(-1),...force,x[10]*1e6,...reaction])
  return {times:Float64Array.from(times),sync:Float64Array.from(sync),traces,peak,peakF,steps,clipped}
 }
-function path104(path,o,M){
- const seg=[]
- let prev
- for(const field of path.fields){
- const p=field.points.at(-3),q=field.points.at(-1),v=-field.sign*o.speed/1000
- const w=-p[2]/1000,r=-p[3]/1000
- if(prev)seg.push({end:field.start/1000,ws:[prev.w,w,prev.v,v],rs:[prev.r,r,M*prev.v,M*v]})
- prev={w:-q[2]/1000,r:-q[3]/1000,v}
- seg.push({end:field.end/1000,ws:[w,prev.w,v,v],rs:[r,prev.r,M*v,M*v]})
- }
- return plant104(o,M,seg)
-}
 
 function choose94(env,id){
  const o={...env.o,scheme:String(id),comp:id?'on':'off',servo:'1',doseOn:'0'}
+ if(env.o.runs106)o.response104=env.o.runs106[id]
  return {...env,o,columns:id>=2?env.columns:env.original}
 }
 function solve90(env,job){
@@ -10664,7 +11209,7 @@ function local91(env,job){
  let dx=0,dy=0,focus=0,ms=0,nceMA=0
  for(const f of fs){
   const r=plan.sample(t0+sign*f.pos*o.slit*500/o.speed,x,y,f)
-  f.nce=r.nce;f.dx90=r.dx;f.dy90=r.dy;f.z90=r.dz;f.w*=r.I*blade92(o,c.mag,sign,t0+sign*f.pos*o.slit*500/o.speed,x,f.pos,entry).value
+  f.nce=r.nce;f.dx90=r.dx;f.dy90=r.dy;f.z90=r.dz;f.w*=r.I*blade92(o,c.mag,sign,t0+sign*f.pos*o.slit*500/o.speed,x,f.pos,entry,sign>0?job.hi:job.lo).value
  }
  const W=fs.reduce((a,b)=>a+b.w,0)
  if(W<1e-10)return {...job,reason:"blocked",dose:0}
@@ -10695,6 +11240,39 @@ function local91(env,job){
 ;(()=>{
 const g=k=>document.getElementById(k+'90'),keys=['cd','ler','lwr','blur','focus','dx','dy','nceMA','nceMSD','focusMSD']
 const inputs=[g('setup'),document.getElementById('control104')].flatMap(p=>Array.from(p.querySelectorAll('select,input:not([type=file]):not([type=range]),textarea')))
+const q93=id=>document.getElementById(id);let actual106=null,bladeRows106=[],full106=false,source106=''
+function drawBlades106(){
+ const a=full106?bladeRows106:bladeRows106.filter(r=>r.id===(source106==='示例'?1:active)&&r.segment!=='transfer')
+ if(!a.length)return
+ const owner=q93('anim106')
+ if(owner._stop106&&owner._first===a[0]&&owner._count===a.length)return
+ owner._first=a[0];owner._count=a.length
+ q93('bladeHint106').textContent=(source106==='示例'?'单场示例 · 未参与曝光':source106)+' · '+(full106?'全程':'第 '+a[0].id+' 场')+' · '+a.length+' 帧'
+ bladeCurves106(q93('plots106'),bladeRows106,full106?0:a[0].id)
+ bladeAnim106(q93('anim106'),a)
+}
+q93('bladeDemo106').onclick=()=>{
+ try{
+ const o=settings(),M=params(6).mag
+ const L=16.5+o.sag+o.slit/2
+ o.route='up';o.edge94='full'
+ source106='示例';full106=false
+ bladeRows106=bladePath106(route92([[0,0]],o,M),o,M)
+ drawBlades106()
+ }catch(e){q93('bladeHint106').textContent=e.message}
+}
+q93('bladeAll106').onclick=()=>{if(actual106){bladeRows106=actual106;source106='本次扫描'}full106=true;drawBlades106()}
+q93('bladeShot106').onclick=()=>{if(actual106){bladeRows106=actual106;source106='本次扫描'}full106=false;drawBlades106()}
+q93('inspect106').ontoggle=()=>{
+ if(q93('inspect106').open){
+ if(bladeRows106.length)drawBlades106();else q93('bladeDemo106').click()
+ }else q93('anim106')._stop106?.()
+}
+q93('bladeCSV106').onclick=()=>{
+ if(!bladeRows106.length)return
+ const a=full106?bladeRows106:bladeRows106.filter(r=>r.id===(source106==='示例'?1:active)&&r.segment!=='transfer')
+ download('blades.csv','time_ms,field,segment,x_left_mm,x_right_mm,y_bottom_mm,y_top_mm\n'+a.map(r=>[r.t,r.id,r.segment,r.xl,r.xr,r.yb,r.yt].join(',')).join('\n'),'text/csv')
+}
 let pathData=null,snapshot=null,workers=[],shots=[],active=1,mode='',running=false,epoch=0
 function settings(){
  return Object.fromEntries(inputs.map(e=>[e.id.slice(0,-2),e.type==='number'?e.valueAsNumber:e.value]))
@@ -10704,7 +11282,7 @@ function current94(){
  const v=g('side').value
  return snapshot.o.comp==='five'?choose94(snapshot,+v):snapshot.o.comp==='compare'&&v==='before'?choose94(snapshot,0):snapshot
 }
-const defaults93=settings(),q93=id=>document.getElementById(id)
+const defaults93=settings()
 const names98='c0 Ry Rx Ryy y2 x2 xy2 x2y y3 XTZ YTZ YRY'.split(' ')
 const terms98=d=>Array.from({length:d+1},(_,k)=>Array.from({length:k+1},(_,j)=>[k-j,j])).flat()
 const basis98=t=>['u','v'].map((s,i)=>t[i]?s+(t[i]>1?'^'+t[i]:''):'').join('')||'1'
@@ -10756,7 +11334,7 @@ q93('openXYZ98').onclick=()=>{
 q93('refresh98').onclick=preview98
 q93('stop98').onclick=()=>{stop98();notice98('已取消，原系数保留。')}
 g('setup').addEventListener('input',e=>{
- if(e.target===g('file')||e.target.id==='time104')return
+ if(e.target.closest('#anim106')||e.target===g('file')||e.target.id==='time104')return
  if(['xyz98','unitXY90','unitZ90','matVar90'].includes(e.target.id))cloudData100=null
  if(task98){stop98();notice98('输入已变，已停止拟合。')}
  if(e.target.closest('#cloud98')||e.target===g('form94')||e.target===g('poly94')){
@@ -10843,7 +11421,8 @@ function centers(o){
 }
 function reset(msg='设置已变，请重新计算。'){
  epoch++;workers.forEach(a=>a.terminate());workers=[];running=false;g('cancel').disabled=true;g('start').disabled=false;g('save').disabled=g('exportPath').disabled=g('traj').disabled=true;g('state').textContent=msg
- pause104();record104=null;q93('summary105').textContent='';q93('scope104').hidden=true;q93('field94')._dispose94?.();q93('field94').textContent='等待 12 C 计算';q93('summary94').replaceChildren();q93('graphs93').hidden=true;q93('pose93')._dispose93?.();poseRows=[];series93=[]
+ pause104();record104=null;bundle106=null;q93('summary105').textContent='';q93('scope104').hidden=true;q93('field94')._dispose94?.();q93('field94').textContent='等待 12 C 计算';q93('summary94').replaceChildren();q93('graphs93').hidden=true;q93('pose93')._dispose93?.();poseRows=[];series93=[]
+ actual106=null;bladeRows106=[];q93('anim106')._stop106?.();q93('plots106').replaceChildren();q93('bladeHint106').textContent='设置改变后请重新预览或运行。'
  pathData=null;g('path').replaceChildren();g('slitPlot').replaceChildren();snapshot=null;g('mirror').replaceChildren();g('trajectory').replaceChildren();g('comparison').hidden=true;q93('grid95').clear95?.();shots=[];g('delta').textContent='';g('progress').value=0;g('whole').hidden=true;q93('single101').clear95?.();g('map').replaceChildren();delete g('map').dataset.cell;g('errors').textContent=g('shot').textContent=''
 }
 g('preset').onchange=()=>{
@@ -10888,6 +11467,100 @@ function command104(o){
  if(a.length<2||a[0][0]!==0||a.some(([t],i)=>i&&t<=a[i-1][0]))throw Error('请从 0 ms 开始，输入至少两个时刻，时间严格递增。')
  return a.slice(1).map(([t,w,r],j)=>({end:t/1000,ws:[a[j][1]/1000,w/1000,0,0],rs:[a[j][2]/1000,r/1000,0,0]}))
 }
+const axes106=['X','Y','Z','Rx','Ry','Rz']
+function ratio106(M,i){return [M,M,-M*M,-M,-M,1][i]}
+function axisParams106(o,i){
+ const rot=i>2,free=i<2||i===5
+ const a={...o,free,rot}
+ if(i!==1){a.stage=0;a.ret=0}
+ if(rot){
+ for(const [key,k] of Object.entries({baseMass104:'wb',rsBase105:'rb',wsM104:'wc',wsF104:'wf',rsM104:'rc',rsF104:'rf'})){
+ if(!free&&(k==='wb'||k==='rb'))continue
+ a[key]=o[k+i+'106']
+ }
+ Object.assign(a,{longForce104:o.torqueC106,fineForce104:o.torqueF106,link104:o.kRot106,drag104:o.dRot106,baseDrag104:o.bRot106,rsDrag105:o.bRot106})
+ }
+ return a
+}
+function blocks106(){
+ const o=bundle106?.[0].options106||settings(),i=q93('axis106').selectedIndex,rs=q93('side106').selectedIndex,a=axisParams106(o,i)
+ const M=o.ratio104,k=ratio106(M,i),v=x=>Number(x.toPrecision(5))
+ const C=f=>v((2*Math.PI*f)**2)+' + '+v(4*Math.PI*f*o.damp104)+' s'
+ q93('gain106').innerHTML='<b>'+(bundle106?'本次运行 · ':'当前设置 · ')+axes106[i]+' · '+(rs?'RS':'WS')+' · '+(a.free?'平衡台参与':'固定支承，yb = 0')+'</b><br>Jc = '+(rs?a.rsM104:a.wsM104)+'，Jf = '+(rs?a.rsF104:a.wsF104)+(a.free?'，Jb = '+(rs?a.rsBase105:a.baseMass104):'')+(a.rot?' kg·m²':' kg')+'。α = '+o.ff104/100+'，κ = '+k+'，β = '+(rs?-k:1)+'<br>Cc(s) = '+C(a.longHz104)+'　 Cf(s) = '+C(rs?a.rsHz104:a.fineHz104)+'<br>C×(s) = '+v(o.cross104/2)+' × ('+C(o.fineHz104)+')。同步通道的 κ 按 X、Y、Z、Rx、Ry、Rz 依次取 M、M、−M²、−M、−M、1。'
+}
+q93('side106').onchange=q93('axis106').onchange=blocks106
+q93('diagram106').ontoggle=blocks106
+function sixRun106(o,M,make){
+ return axes106.map((name,i)=>{
+ const a=axisParams106(o,i),r=plant104(a,ratio106(M,i),make(i))
+ r.axis=i;r.options106={...o,ratio104:M,model:null,response104:null,runs106:null}
+ return r
+ })
+}
+function manual106(o){
+ const seg=o.input104==="six"?[]:command104(o),k=+o.select106
+ let rows
+ if(o.input104==='six'){
+ rows=table(o.multi106,13)
+ if(rows.length<2||rows[0][0]!==0||rows.some((a,i)=>i&&a[0]<=rows[i-1][0]))throw Error('六轴指令需要至少两行，时间从 0 开始严格递增。')
+ }
+ return sixRun106(o,o.ratio104,i=>{
+ if(rows){
+ const scale=i<3?.001:1e-6
+ return rows.slice(1).map((r,j)=>({end:r[0]/1000,ws:[rows[j][1+i]*scale,r[1+i]*scale,0,0],rs:[rows[j][7+i]*scale,r[7+i]*scale,0,0]}))
+ }
+ return seg.map(s=>{
+ const factor=i!==k?0:i<3?1:.001
+ return {end:s.end,ws:s.ws.map(v=>v*factor),rs:s.rs.map(v=>v*factor*(o.input104==='step'?ratio106(o.ratio104,i)/o.ratio104:1))}
+ })
+ })
+}
+function exposure106(o,M,route,rows){
+ const points=rows.filter(r=>r.segment!=='transfer')
+ return sixRun106(o,M,i=>{
+ const scale=i<3?.001:1e-6
+ const reference=key=>{
+ const p=points.map(r=>r[key][i]*scale)
+ const v=points.map((r,j)=>{
+ const l=j>0&&points[j-1].id===r.id?j-1:j,h=j+1<p.length&&points[j+1].id===r.id?j+1:j
+ return l===h?0:(p[h]-p[l])*1000/(points[h].time-points[l].time)
+ })
+ return j=>[p[j],p[j+1],v[j],v[j+1]]
+ }
+ const ws=reference('wafer'),rs=reference('mask')
+ return points.slice(1).map((p,j)=>({end:p.time/1000,ws:ws(j),rs:rs(j)}))
+ })
+}
+let bundle106,title106
+function display106(bundle,title,index=1){
+ bundle106=bundle;title106=title;blocks106()
+ q93('view106').selectedIndex=index
+ q93('results106').innerHTML=bundle.map((r,i)=>{
+ let ss=0
+ for(const v of r.sync)ss+=v*v
+ return '<button type="button" data-index="'+i+'">'+axes106[i]+'　'+Number(Math.sqrt(ss/r.sync.length).toPrecision(4))+(i>2?' nrad':' nm')+'</button>'
+ }).join('')
+ q93('results106').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>switch106(i))
+ display104(bundle[index],title+' · '+axes106[index])
+}
+function switch106(i){
+ if(!bundle106)return
+ const t=+q93('time104').value
+ q93('view106').selectedIndex=i
+ display104(bundle106[i],title106+' · '+axes106[i])
+ q93('time104').value=t;q93('time104').oninput()
+}
+q93('view106').onchange=e=>switch106(e.target.selectedIndex)
+q93('allCsv106').onclick=()=>{
+ if(!bundle106)return
+ const names=['WS_ref','WS_macro','WS_fine','RS_ref','RS_macro','RS_fine','WS_support','WS_rel','RS_rel','WS_error','RS_equiv','sync','WS_motor_c','WS_motor_f','RS_motor_c','RS_motor_f','RS_support','WS_reaction','RS_reaction']
+ const header=['time_ms']
+ for(let i=0;i<6;i++)names.forEach((name,j)=>header.push(axes106[i]+'_'+name+'_'+(j<6?(i<3?'mm':'mrad'):j<9||j===16?(i<3?'um':'urad'):j<12?(i<3?'nm':'nrad'):(i<3?'N':'Nm'))))
+ const lines=[header.join(',')]
+ bundle106[0].traces.forEach((r,j)=>lines.push([r[0],...bundle106.flatMap(b=>b.traces[j].slice(1))].join(',')))
+ download('WS-RS-6DOF.csv',lines.join('\n'),'text/csv')
+}
+
 let animation104,record104
 function pause104(){
  cancelAnimationFrame(animation104);animation104=null;q93('play104').textContent='播放双台运动'
@@ -10908,6 +11581,7 @@ q93('play104').onclick=()=>{
  animation104=requestAnimationFrame(frame)
 }
 function rig104(rows){
+ const iAxis=record104.axis,rot=iAxis>2,fixed=iAxis>=2&&iAxis<=4,unit=rot?" μrad":" μm"
  const ctx=q93('rig104').getContext('2d')
  const peak=k=>rows.reduce((v,r)=>Math.max(v,Math.abs(r[k])),0)
  const bounds=[1,4].map(k=>{
@@ -10917,7 +11591,8 @@ function rig104(rows){
  })
  const base=Math.max(.01,peak(7),peak(17)),fine=Math.max(.01,peak(8),peak(9))
  const F=Math.max(1,peak(18),peak(19))
- q93('summary105').textContent='两侧平衡台最大绝对位移　WS '+Number(peak(7).toPrecision(5))+' μm　·　RS '+Number(peak(17).toPrecision(5))+' μm'
+ q93('summary105').textContent='两侧平衡台最大绝对位移　WS '+Number(peak(7).toPrecision(5))+unit+'　·　RS '+Number(peak(17).toPrecision(5))+unit
+ if(fixed)q93('summary105').textContent='本轴由固定支承承接反力，平衡台不参与。'
  return row=>{
  ctx.fillStyle='#102e41';ctx.fillRect(0,0,960,405);ctx.font='18px system-ui'
  for(let i=0;i<2;i++){
@@ -10930,18 +11605,18 @@ function rig104(rows){
  ctx.fillStyle='#ffce63';ctx.fillRect(x-26+40*row[8+i]/fine,y-36,52,28)
  ctx.fillStyle='white';ctx.fillRect(X(row[k]),y-44,2,73)
  ctx.fillText(i?'RS 掩模台':'WS 晶圆台',18,y-7)
- ctx.fillText(row[k+2].toFixed(5)+' mm',18,y+22)
- ctx.fillText('平衡台',18,y+53)
- ctx.fillText(b.toFixed(3)+' μm',788,y+53)
- ctx.fillText('微−宏 '+row[8+i].toFixed(4)+' μm',176,y+96)
+ ctx.fillText(row[k+2].toFixed(5)+(rot?' mrad':' mm'),18,y+22)
+ ctx.fillText(fixed?'固定支承':'平衡台',18,y+53)
+ ctx.fillText(b.toFixed(3)+unit,788,y+53)
+ ctx.fillText('微−宏 '+row[8+i].toFixed(4)+unit,176,y+96)
  const f=row[18+i],dx=120*f/F
- ctx.fillStyle='#ffb189';ctx.fillText('平衡台受力 '+f.toFixed(2)+' N',575,y+96)
+ ctx.fillStyle='#ffb189';ctx.fillText('平衡台受力 '+f.toFixed(2)+(rot?' N·m':' N'),575,y+96)
  if(Math.abs(dx)>1)for(let j=0;j<2;j++){
  const Y=y+45-j*36,d=j?-dx:dx,A=490+d
  ctx.strokeStyle='#ff835a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(490,Y);ctx.lineTo(A,Y);ctx.lineTo(A-8*Math.sign(d),Y-6);ctx.moveTo(A,Y);ctx.lineTo(A-8*Math.sign(d),Y+6);ctx.stroke()
  }
  }
- ctx.fillStyle='#bdd9ec';ctx.fillText('白线 指令　青色 宏台　黄色 微台　蓝色 反力平衡台　橙色 作用力与反作用力　　+Y →',30,390)
+ ctx.fillStyle='#bdd9ec';ctx.fillText('白线 指令　青色 宏台　黄色 微台　蓝色 反力平衡台　橙色 作用力与反作用力　　+'+axes106[iAxis]+' →',30,390)
  }
 }
 let trial105=''
@@ -10951,12 +11626,12 @@ function run105(id){
  o.baseMass104*=scale
  q93('massInfo105').textContent=scale+' × · WS 平衡台 '+o.baseMass104+' kg'
  if(id==='manual'){q93('run104').click();return}
- Object.assign(o,{stage:0,ret:0,input104:'step',duration104:60,target104:5,cross104:id==='single105'?0:.6})
+ Object.assign(o,{ratio104:4,stage:0,ret:0,input104:'step',duration104:60,target104:5,cross104:id==='single105'?0:.6})
  const seg=command104(o)
  if(id!=='both105')for(const p of seg)p.rs=[0,0,0,0]
  try{
  q93('err104').textContent=''
- display104(plant104(o,4,seg),q93(id).textContent+' · 交叉增益 '+o.cross104)
+ display106(sixRun106(o,4,i=>i===1?seg:seg.map(s=>({end:s.end,ws:[0,0,0,0],rs:[0,0,0,0]}))),q93(id).textContent+' · 交叉增益 '+o.cross104)
  q93('play104').click()
  }catch(e){q93('err104').textContent=e.message}
 }
@@ -10964,6 +11639,8 @@ for(const id of ['single105','linked105','both105'])q93(id).onclick=()=>run105(i
 q93('mass105').oninput=()=>run105(trial105||'single105')
 
 function display104(result,title){
+ const rot=result.axis>=3,fixed=result.axis>=2&&result.axis<=4
+ const units=s=>rot?s.replaceAll('mm','mrad').replaceAll('μm','μrad').replaceAll('nm','nrad').replaceAll(' N',' N·m').replaceAll('推力','扭矩'):s
  const root=q93('scope104')
  pause104();record104=result
  const {steps,clipped,peak,peakF,traces:a,sync}=result
@@ -10972,7 +11649,10 @@ function display104(result,title){
  const fmt=v=>String(+v.toPrecision(5))
  root.hidden=false
  q93('summary104').textContent=title+' · 全程同步误差 RMS '+fmt(Math.sqrt(sum/sync.length))+' nm · 峰值 '+fmt(pk)+' nm · 最大相对行程 '+fmt(peak*1e6)+' μm · 微台峰值推力 '+fmt(peakF)+' N · 限力 '+clipped+'/'+steps+' 步'
+ q93('summary104').textContent=units(q93('summary104').textContent)
  const panels=[['WS · 晶圆台 / mm',[1,2,3],['指令','宏台','微台']],['RS · 掩模台 / mm',[4,5,6],['指令','宏台','微台']],['平衡台位移 / μm',[7,17],['WS','RS']],['微台相对宏台 / μm',[8,9],['WS','RS']],['平衡台反力 / N',[18,19],['WS','RS']],['跟踪与同步误差 / nm',[10,11,12],['WS','RS / M','RS / M − WS']],['宏台电机力 / N',[13,15],['WS','RS']],['微台电机力 / N',[14,16],['WS','RS']]]
+ for(const p of panels){p[0]=units(p[0]).replace('平衡台反力',fixed?'固定支承反力':'平衡台反力');if(rot)p[0]=p[0].replace('电机力','电机扭矩')}
+ panels[5][2]=['WS','RS / κ','RS / κ − WS']
  const colors=['#217782','#cc6036','#493ab8']
  const area=q93('curves104')
  area.innerHTML=panels.map(([label,keys,names])=>'<div style="min-width:0;background:#f4f8fa;border-radius:10px;padding:8px"><b>'+label+'</b><br>'+names.map((name,j)=>'<span style="color:'+colors[j]+'">'+name+'</span>').join('　')+'<canvas style="display:block;width:100%;height:auto;cursor:crosshair" width="920" height="310"></canvas><output></output></div>').join('')
@@ -11014,12 +11694,12 @@ q93('run104').onclick=()=>{
  try{
  const o=settings()
  for(const e of q93('control104').querySelectorAll('input[type=number]'))if(!e.validity.valid||!Number.isFinite(e.valueAsNumber))throw Error('请检查控制参数范围。')
- trial105='manual';o.baseMass104*=+q93('mass105').value;display104(plant104(o,o.ratio104,command104(o)),'独立指令')
+ trial105='manual';o.baseMass104*=+q93('mass105').value;display106(manual106(o),'独立指令',o.input104==='six'?1:+o.select106)
  }catch(e){q93('err104').textContent=e.message;return}
  q93('err104').textContent=''
 }
 q93('out104').onclick=()=>{
- if(record104)download('WS-RS.csv','time_ms,WS_ref_mm,WS_macro_mm,WS_fine_mm,RS_ref_mm,RS_macro_mm,RS_fine_mm,WS_base_um,WS_relative_um,RS_relative_um,WS_error_nm,RS_image_error_nm,sync_nm,WS_macro_N,WS_fine_N,RS_macro_N,RS_fine_N,RS_base_um,WS_reaction_N,RS_reaction_N\n'+record104.traces.map(v=>v.join(',')).join('\n'),'text/csv')
+ if(record104){const head='time_ms,WS_ref_mm,WS_macro_mm,WS_fine_mm,RS_ref_mm,RS_macro_mm,RS_fine_mm,WS_base_um,WS_relative_um,RS_relative_um,WS_error_nm,RS_image_error_nm,sync_nm,WS_macro_N,WS_fine_N,RS_macro_N,RS_fine_N,RS_base_um,WS_reaction_N,RS_reaction_N\n';download('WS-RS-'+axes106[record104.axis]+'.csv',(record104.axis>2?head.replaceAll('_mm','_mrad').replaceAll('_nm','_nrad').replaceAll('_um','_urad').replaceAll('_N','_Nm'):head)+record104.traces.map(v=>v.join(',')).join('\n'),'text/csv')}
 }
 function fingerprint104(groups,key,label,s,active,average,count){
  const root=q93('print104')
@@ -11075,6 +11755,11 @@ q93('print104').ontoggle=()=>{if(q93('print104').open&&shots.length)show()}
 
 function lightPreview104(){
  g('weights104').closest('label').hidden=g('light104').value!=='manual'
+ blocks106()
+ const multi=g('input104').value==='six'
+ q93('rows106').hidden=!multi
+ g('select106').closest('label').hidden=multi
+ for(const k of ['target104','duration104'])g(k).closest('label').hidden=g('input104').value!=='step'
  q93('pathbox104').hidden=g('input104').value!=='path'
  const b=q93('bars104')
  try{
@@ -11108,11 +11793,11 @@ function info(){
  g('cost').textContent=(o.extent==='slit'?'13 列，各列积分整个缝宽':(o.extent==='mask'?'1 场':count97+' 场')+' × '+n+' 列 × '+m+' 行，最多 '+(count97*m*n)+' 个局部曝光点')+'。'+(o.pattern==='line'?'双极中心 ±2/3，等能量，V 用 X 双极，H 用 Y 双极。':'沿用画板光源。')+' 运行时锁定本次输入快照。'
 }
 q93('control104').addEventListener('input',e=>{
- if(e.target.id==='time104')return
+ if(['time104','view106'].includes(e.target.id))return
  if(['input10490','target10490','duration10490','ratio10490','path10490'].includes(e.target.id)){info();return}
  reset();info()
 })
-g('setup').addEventListener('input',e=>{if(e.target===g('scheme')&&g('comp').value==='off')g('comp').value='on';if(e.target!==g('file')&&e.target.id!=='time104'){if(['input10490','target10490','duration10490','ratio10490','path10490'].includes(e.target.id)){info();return}reset();info()}})
+g('setup').addEventListener('input',e=>{if(e.target.closest('#anim106'))return;if(e.target===g('scheme')&&g('comp').value==='off')g('comp').value='on';if(e.target!==g('file')&&e.target.id!=='time104'){if(['input10490','target10490','duration10490','ratio10490','path10490'].includes(e.target.id)){info();return}reset();info()}})
 info()
 function download(name,data,type){
  const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([data],{type}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000)
@@ -11132,7 +11817,7 @@ g('file').onchange=async e=>{
  a.limitXY=Number((a.limitXY/1e6).toPrecision(14));a.limitY103=a.limitXY;a.limitZ=Number((a.limitZ/1e7).toPrecision(14))
  a.angleLimit=Number((a.angleLimit/1000).toPrecision(14));a.angleY103=a.angleZ103=a.angleLimit;a.mirrorGain103=1
  }
- for(const key of Object.keys(defaults93))if((key.endsWith("104")||key.endsWith("105")||/^(term98_|coef98_|unitXY|unitZ|fitDegree|matVar|fitMeta|noise99|energy99|focus99|seed99|datum100|origin100)/.test(key))&&!(key in v.scan))v.scan[key]=defaults93[key]
+ for(const key of Object.keys(defaults93))if((key.endsWith("104")||key.endsWith("105")||key.endsWith("106")||/^(term98_|coef98_|unitXY|unitZ|fitDegree|matVar|fitMeta|noise99|energy99|focus99|seed99|datum100|origin100)/.test(key))&&!(key in v.scan))v.scan[key]=defaults93[key]
  for(const el of inputs){const a=el.cloneNode(true),s=v.scan[el.id.slice(0,-2)];if(typeof s!==(el.type==="number"?"number":"string"))throw Error("扫描设置缺少字段");a.disabled=false;a.value=s;if(!a.value&&a.tagName==='SELECT'||a.value!==String(s)||!a.validity.valid||a.type==='number'&&!Number.isFinite(+s))throw Error('设置无效 '+el.id)}
  stop98();cloudData100=null;q93('xyz98').value='';q93('preview98').replaceChildren();notice98('');for(const el of inputs)el.value=v.scan[el.id.slice(0,-2)]
  reset('已载入扫描设置。12 A 和画板仍使用当前配置。');info()
@@ -11204,7 +11889,11 @@ function show(id=active,jump=false){
  if(snapshot){
  if(!running||jump||!g('path').firstChild||g('path').dataset.key!==id+'-'+g('side').value){g('path').dataset.key=id+'-'+g('side').value;
  view92(g('path'),pathData,active,i=>show(i,true))
- plot92(g('slitPlot'),snapshot.o,snapshot.columns[0].mag,s.rows[0].sign,s.rows[0])
+ if(snapshot.o.blade==='1'){
+ g('slitPlot').innerHTML='<a href="#inspect106">查看四刀片轨迹和开闭动画 ↑</a>'
+ g('slitPlot').firstChild.onclick=()=>{q93('shutter106').open=true;q93('inspect106').open=true}
+ if(q93('inspect106').open)drawBlades106()
+ }
  const chosen=current94()
  view94(q93('field94'),prepare91({...chosen,animate94:true},s.rows[0]).frames)
  g('mirror').hidden=chosen.o.comp==='off'||+chosen.o.scheme<2
@@ -11295,10 +11984,11 @@ g('start').onclick=()=>{if(task98){notice98('请等待处理完成或取消后�
  const n=13,m=mode==='slit'?1:o.mesh
  const jobs=[]
  pathData=route92(dims,o,c.mag)
+ if(o.blade==='1'){
+ bladeRows106=bladePath106(pathData,o,c.mag);source106='本次扫描';actual106=bladeRows106;full106=false
+ }
  if(o.loop104==='servo'&&o.drive){
- const response=path104(pathData,o,c.mag)
- display104(response,'曝光轨迹 · M = '+c.mag)
- o.response104={times:response.times,sync:response.sync}
+ o.response104=true
  q93('control104').open=true;trial105=''
  }
  shots=dims.map(([cx,cy],i)=>{
@@ -11315,6 +12005,18 @@ g('start').onclick=()=>{if(task98){notice98('请等待处理完成或取消后�
  return s})
  active=1
  jobs.sort((a,b)=>a.id-b.id||a.sign*(16.5*(a.y-b.y)-o.sag*(a.x*a.x-b.x*b.x))||a.x-b.x)
+ if(o.response104){
+ const runs={},ids=o.comp==='five'?[0,1,2,3,4]:o.comp==='compare'?[0,-1]:[-1]
+ for(const id of ids){
+ const pass=id<0?env:choose94(env,id)
+ pass.o.response104=true
+ const rows=stage93(pathData,shots.map(s=>prepare91(pass,s.rows[0]).series),c.mag)
+ const bundle=exposure106(pass.o,c.mag,pathData,rows)
+ runs[id]={times:bundle[0].times,axes:bundle.map(r=>r.sync)}
+ if(id===ids.at(-1))display106(bundle,'曝光轨迹 · '+(o.comp==='five'?'方案⑤ · ':o.comp==='compare'?'补偿后 · ':'')+'M = '+c.mag)
+ }
+ o.runs106=runs;o.response104=runs[ids.at(-1)]
+ }
  render93()
  g('whole').hidden=shots.length===1&&o.extent!=='custom'
  g('metric').value='cd';show()
@@ -11323,7 +12025,7 @@ g('start').onclick=()=>{if(task98){notice98('请等待处理完成或取消后�
  if(!total)throw Error('晶圆内没有采样点。')
  const code=[compute73,metrics90,blade92,scatter100,height93,optics94,choose94,prepare91,local91,solve90].map(f=>f.toString()).join('\n')+'\nlet env;onmessage=e=>{try{if(e.data.env){env=e.data.env;env.cache=new Map()}else postMessage({r:solve90(env,e.data)})}catch(x){postMessage({error:x.message})}}'
  const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
- const count=Math.min(total,o.model.pts?Math.max(1,Math.floor(96000000/o.model.pts.byteLength)):4,o.fine===512||src.length>20?2:4,navigator.hardwareConcurrency||2)
+ const count=Math.min(total,o.response104?2:4,o.model.pts?Math.max(1,Math.floor(96000000/o.model.pts.byteLength)):4,o.fine===512||src.length>20?2:4,navigator.hardwareConcurrency||2)
  g('start').disabled=true;g('cancel').disabled=false;running=true
  function dispatch(){
  if(!inflight&&next<total)group=jobs[next].id
@@ -11351,6 +12053,7 @@ g('start').onclick=()=>{if(task98){notice98('请等待处理完成或取消后�
  }catch(err){reset(err.message)}
 }
 })()
+
 
 
 
@@ -11978,7 +12681,7 @@ matches.href='#'+key;matches.textContent=key==='review59'?'查看成像回顾 �
 Array.from(list.children).forEach((b,j)=>b.classList.toggle('on',i===j))
 let item=list.children[i];if(!item.hidden&&!panel.hidden&&!get('find34').value)list.scrollTop+=item.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight*.32
 }
-const [clips,total,step,digest,version]=[["clip-3ad9b45d0edf1cdbbfad.bin", "clip-7fefdf535d6964790764.bin", "clip-1a29b83179af6868282b.bin", "clip-db5bfca6f9d04d8ca311.bin", "clip-f1aeb5547bd5122474e4.bin", "clip-3a1619d20c0c770e752f.bin", "clip-96020f5e380750c159c5.bin", "clip-a99b063ae61126da7f0b.bin", "clip-395bcc5b0d9e4687fe8c.bin", "clip-16df08921fa8a8e298f3.bin", "clip-2ac6577b980c6564ba32.bin", "clip-74c446f93b484f905d33.bin", "clip-284c488d78d045348aa5.bin", "clip-5ac231b5c367cfb58c36.bin", "clip-d51cfd8d3eec8d916042.bin", "clip-771a7a739d073a2f8117.bin", "clip-f367d761797c6b1769bd.bin", "clip-649e3bc27ff9df42ff37.bin", "clip-4c7785dec28859979570.bin", "clip-af707a4e33d37d94088f.bin", "clip-49952d92db7b4a963c9d.bin", "clip-3942c625036f5ba7be09.bin", "clip-a8ca85a9c62cec48c559.bin", "clip-3e5e482ce720538f7ddc.bin", "clip-c4331c54a828916e9c48.bin", "clip-cd296250e8a930f2ce87.bin", "clip-500f66cfea752f5b4228.bin", "clip-c92a572b2e725e08da03.bin", "clip-3fdfcdd75914d8183b1b.bin", "clip-209908c111e1f94c8f75.bin", "clip-693d5e08d91c3cf2ceff.bin", "clip-5667554cb66f6228faf3.bin", "clip-f44706e4703831451715.bin", "clip-65da4a04067d8b2087ef.bin", "clip-55d0754be10bd8b99a76.bin", "clip-8405cbe26fbfd85e08d9.bin", "clip-f1b68181a221e652fc13.bin", "clip-104d29190fedeb052ef2.bin", "clip-b0205fb9ceffe50e94a0.bin", "clip-082e177e7c19ee25efb1.bin", "clip-e625faf4666a72b26440.bin", "clip-e791ba0009b49f33d2a1.bin", "clip-6cad3944f6d4adbe5087.bin", "clip-75af35da700cb62b76a5.bin", "clip-143701e80ccdeccab28b.bin", "clip-aac18f74b8b899862cbd.bin", "clip-62508ea69ebd49d20bfa.bin", "clip-dd0554e69db024e85ca8.bin", "clip-662e4a0aa66c18b44a57.bin", "clip-75a4b432173e78f3248c.bin", "clip-22649532d3ac248b4e42.bin", "clip-f2f8ae49af13b69ac35d.bin", "clip-4d1c21ca264949e00c4a.bin", "clip-40a3b05a296fab6afd22.bin", "clip-9314f1b947e47de5b84a.bin", "clip-100a0c0bc3e443e5703e.bin", "clip-bab00243f89ec1c26619.bin", "clip-8c394d43801d288f0d31.bin", "clip-1ced4806d2f884f58353.bin", "clip-6c6f73e8a8e30163fd57.bin", "clip-d94cd8119ee5035e4ff3.bin", "clip-a7941a6dbff1f4b81d82.bin", "clip-79dd43eea99504eb7bee.bin", "clip-55fc5f9aef8e92bf529b.bin", "clip-a08ce461149f2f0f2d67.bin", "clip-75a0aed181143341df83.bin", "clip-e0713fe28359ed52b71c.bin", "clip-43a5519066d2af2fd3a2.bin", "clip-0cdf1e95b237ecea23bf.bin", "clip-1482e23ae2627e721bf5.bin", "clip-30404a0e281087ff5acb.bin", "clip-526923cea1c1d9f4bcc7.bin", "clip-2deca5e1c6b86b027376.bin", "clip-4efb88a6b17c68a29203.bin", "clip-710a905c488d71f35ea2.bin", "clip-8736c0ba832d9020f800.bin", "clip-0bc48e1356fe2c7a7948.bin", "clip-4ca2f0c041e70fa7bab3.bin", "clip-115d29b42d7d0941f249.bin", "clip-8be4f456bd5b825ff82b.bin", "clip-67f6f15683ceda4337e6.bin", "clip-6287a8f0c51752d92e85.bin", "clip-4bc91dc3435c8a80b097.bin", "clip-1e0828b3f58dc87b01c3.bin", "clip-007b77886d8750a62027.bin", "clip-6dd7b9d8ba50789885b1.bin", "clip-f3c28a8ef7083ab58d8e.bin", "clip-2ccca6b57e8e3579f13b.bin", "clip-d0bfc9c15053c6ecbf3d.bin", "clip-ea7926d1affe009c9c88.bin", "clip-46be50a21d41eb4def4b.bin", "clip-2b6df8942ef38b4b439f.bin", "clip-7b68cb48f49ecef99b58.bin", "clip-ed8501297934dc072081.bin", "clip-a192e504bb16723d3c3d.bin", "clip-714b4ac84bc18ffda3ce.bin", "clip-d4731f4b4e33c04924af.bin", "clip-7f3adab0679e854fb542.bin", "clip-660405fd1493a4491630.bin", "clip-f67ad5d2896375c5894b.bin", "clip-da601b14fbbceafc8571.bin", "clip-a9429e69a799b26771fc.bin", "clip-4f2c64f44402fcef6c0a.bin", "clip-95dfa7715dded6b93a59.bin", "clip-63a338b69ad3b7c0ca6a.bin", "clip-f404f77dd08009bea4f6.bin", "clip-64f26397f34a08fbcc1b.bin", "clip-4a1fc57ea6fee67f0024.bin", "clip-ce7b0131c2ba95927db3.bin", "clip-2e33cd3e421653b204b6.bin", "clip-a1921760cf531e0d4275.bin", "clip-ef7bb667fc6d26356d35.bin", "clip-67c7a98ea51cfa1b6934.bin", "clip-b94bae1821861f7be40e.bin", "clip-55c9724658f1507c47a1.bin", "clip-2c2f2c0041125256b5bc.bin", "clip-d48ae065fa6983d6d1d6.bin", "clip-1f65b3c44ab9969da56c.bin"], 492580543, 4194304, "1a23a423e9d87e58d9f44052e615965811baca7b96147e9718cef7b950ee0b39", "12c905a86630a221"]
+const [clips,total,step,digest,version]=[["clip-3ad9b45d0edf1cdbbfad.bin", "clip-7fefdf535d6964790764.bin", "clip-1a29b83179af6868282b.bin", "clip-db5bfca6f9d04d8ca311.bin", "clip-f1aeb5547bd5122474e4.bin", "clip-3a1619d20c0c770e752f.bin", "clip-96020f5e380750c159c5.bin", "clip-a99b063ae61126da7f0b.bin", "clip-395bcc5b0d9e4687fe8c.bin", "clip-16df08921fa8a8e298f3.bin", "clip-2ac6577b980c6564ba32.bin", "clip-74c446f93b484f905d33.bin", "clip-284c488d78d045348aa5.bin", "clip-5ac231b5c367cfb58c36.bin", "clip-d51cfd8d3eec8d916042.bin", "clip-771a7a739d073a2f8117.bin", "clip-f367d761797c6b1769bd.bin", "clip-649e3bc27ff9df42ff37.bin", "clip-4c7785dec28859979570.bin", "clip-af707a4e33d37d94088f.bin", "clip-49952d92db7b4a963c9d.bin", "clip-3942c625036f5ba7be09.bin", "clip-a8ca85a9c62cec48c559.bin", "clip-3e5e482ce720538f7ddc.bin", "clip-c4331c54a828916e9c48.bin", "clip-cd296250e8a930f2ce87.bin", "clip-500f66cfea752f5b4228.bin", "clip-c92a572b2e725e08da03.bin", "clip-3fdfcdd75914d8183b1b.bin", "clip-209908c111e1f94c8f75.bin", "clip-693d5e08d91c3cf2ceff.bin", "clip-5667554cb66f6228faf3.bin", "clip-f44706e4703831451715.bin", "clip-65da4a04067d8b2087ef.bin", "clip-55d0754be10bd8b99a76.bin", "clip-8405cbe26fbfd85e08d9.bin", "clip-f1b68181a221e652fc13.bin", "clip-104d29190fedeb052ef2.bin", "clip-b0205fb9ceffe50e94a0.bin", "clip-082e177e7c19ee25efb1.bin", "clip-e625faf4666a72b26440.bin", "clip-e791ba0009b49f33d2a1.bin", "clip-6cad3944f6d4adbe5087.bin", "clip-75af35da700cb62b76a5.bin", "clip-143701e80ccdeccab28b.bin", "clip-aac18f74b8b899862cbd.bin", "clip-62508ea69ebd49d20bfa.bin", "clip-dd0554e69db024e85ca8.bin", "clip-662e4a0aa66c18b44a57.bin", "clip-75a4b432173e78f3248c.bin", "clip-22649532d3ac248b4e42.bin", "clip-f2f8ae49af13b69ac35d.bin", "clip-4d1c21ca264949e00c4a.bin", "clip-40a3b05a296fab6afd22.bin", "clip-9314f1b947e47de5b84a.bin", "clip-100a0c0bc3e443e5703e.bin", "clip-bab00243f89ec1c26619.bin", "clip-8c394d43801d288f0d31.bin", "clip-1ced4806d2f884f58353.bin", "clip-6c6f73e8a8e30163fd57.bin", "clip-d94cd8119ee5035e4ff3.bin", "clip-a7941a6dbff1f4b81d82.bin", "clip-79dd43eea99504eb7bee.bin", "clip-55fc5f9aef8e92bf529b.bin", "clip-a08ce461149f2f0f2d67.bin", "clip-75a0aed181143341df83.bin", "clip-e0713fe28359ed52b71c.bin", "clip-43a5519066d2af2fd3a2.bin", "clip-0cdf1e95b237ecea23bf.bin", "clip-1482e23ae2627e721bf5.bin", "clip-30404a0e281087ff5acb.bin", "clip-526923cea1c1d9f4bcc7.bin", "clip-2deca5e1c6b86b027376.bin", "clip-4efb88a6b17c68a29203.bin", "clip-710a905c488d71f35ea2.bin", "clip-8736c0ba832d9020f800.bin", "clip-0bc48e1356fe2c7a7948.bin", "clip-4ca2f0c041e70fa7bab3.bin", "clip-115d29b42d7d0941f249.bin", "clip-8be4f456bd5b825ff82b.bin", "clip-67f6f15683ceda4337e6.bin", "clip-6287a8f0c51752d92e85.bin", "clip-4bc91dc3435c8a80b097.bin", "clip-1e0828b3f58dc87b01c3.bin", "clip-007b77886d8750a62027.bin", "clip-6dd7b9d8ba50789885b1.bin", "clip-f3c28a8ef7083ab58d8e.bin", "clip-2ccca6b57e8e3579f13b.bin", "clip-d0bfc9c15053c6ecbf3d.bin", "clip-ea7926d1affe009c9c88.bin", "clip-46be50a21d41eb4def4b.bin", "clip-2b6df8942ef38b4b439f.bin", "clip-7b68cb48f49ecef99b58.bin", "clip-ed8501297934dc072081.bin", "clip-a192e504bb16723d3c3d.bin", "clip-714b4ac84bc18ffda3ce.bin", "clip-d4731f4b4e33c04924af.bin", "clip-7f3adab0679e854fb542.bin", "clip-660405fd1493a4491630.bin", "clip-f67ad5d2896375c5894b.bin", "clip-da601b14fbbceafc8571.bin", "clip-a9429e69a799b26771fc.bin", "clip-4f2c64f44402fcef6c0a.bin", "clip-95dfa7715dded6b93a59.bin", "clip-63a338b69ad3b7c0ca6a.bin", "clip-f404f77dd08009bea4f6.bin", "clip-64f26397f34a08fbcc1b.bin", "clip-4a1fc57ea6fee67f0024.bin", "clip-ce7b0131c2ba95927db3.bin", "clip-2e33cd3e421653b204b6.bin", "clip-a1921760cf531e0d4275.bin", "clip-ef7bb667fc6d26356d35.bin", "clip-67c7a98ea51cfa1b6934.bin", "clip-b94bae1821861f7be40e.bin", "clip-55c9724658f1507c47a1.bin", "clip-2c2f2c0041125256b5bc.bin", "clip-d48ae065fa6983d6d1d6.bin", "clip-1f65b3c44ab9969da56c.bin"], 492580543, 4194304, "733951af7584249a0f47a1c2413fe1675625fc22015b0cc32ba6d2574c9e0c42", "12c905a86630a221"]
 async function readPart(url){
  const r=await fetch(url)
  if(!r.ok)throw Error('下载失败，请刷新重试')
