@@ -3603,7 +3603,7 @@ w.oninput=p.oninput=draw;draw()
  <details><summary>为什么交叉反馈能减小同步误差？这个模型能代表真机吗？</summary>
  <p>以 Y 轴为例，掩模与晶圆的行程比为 4。假设晶圆台比指令多走 2 nm，掩模台多走 12 nm。换到晶圆侧，掩模像多走 3 nm，相对晶圆超前 1 nm。控制器让晶圆台向前追，同时让掩模台少走一点。两侧的误差若恰好是 2 nm 和 8 nm，同步误差为零，各自的位置环仍要工作。</p>
  <p>把两侧加速度修正写成 +u 和 −κu，代入同步误差的二阶导数，就得到 −κu/κ − u = −2u。因而本模型用一半的交叉增益乘以位置和速度误差反馈，修正方向会抵消偏差。这个推导只检查符号和尺度，不能证明带采样、延迟或限幅的系统一定稳定。</p>
- <p>公开研究讨论过交叉耦合、跟踪误差相位补偿和多次重复扫描的迭代学习。本页只实现双向交叉反馈、加速度前馈与本侧位置和速度反馈。控制频率是增益的设计参数，不等于实测闭环带宽。没有实机辨识数据，不能据此推断设备精度或直接整定真机。可将最大控制周期依次改成 50、25、12.5 μs，复核同步误差与推力对采样的敏感性。</p></details><button class="jump34" type="button" data-watch34="108">▶ 六轴指令与交叉反馈</button><div class="from106" style="margin:10px 0 14px;padding:10px 14px;background:#edf7f4;color:#184d4c;border-left:4px solid #248579;border-radius:6px;font-size:14px;line-height:1.75"><b>可以独立运行</b>　不需要先做曝光。快捷试验使用示例指令，手动试验可下发六轴轨迹。若要联动曝光，请在 12 C 选择双独立平衡台闭环后重新计算。曝光使用扫描规划轨迹，独立试验指令不会替换它。</div>
+ <p>Wang 等（2006）将晶圆台跟踪误差送给掩模台。ASML 专利 US10175587B2 图 4 和图 5 还展示了两台之间的双向补偿。这里把跨台通道简化成同步误差的比例和微分反馈，并保留每侧的加速度前馈和位置、速度反馈。两台之间没有照搬专利滤波器，也没有实现重复扫描的迭代学习。控制频率是增益的设计参数，不等于实测闭环带宽。没有实机辨识数据，不能据此推断设备精度或直接整定真机。可将最大控制周期依次改成 50、25、12.5 μs，复核同步误差与推力对采样的敏感性。</p></details><button class="jump34" type="button" data-watch34="108">▶ 六轴指令与交叉反馈</button><div class="from106" style="margin:10px 0 14px;padding:10px 14px;background:#edf7f4;color:#184d4c;border-left:4px solid #248579;border-radius:6px;font-size:14px;line-height:1.75"><b>可以独立运行</b>　不需要先做曝光。快捷试验使用示例指令，手动试验可下发六轴轨迹。若要联动曝光，请在 12 C 选择双独立平衡台闭环后重新计算。曝光使用扫描规划轨迹，独立试验指令不会替换它。</div>
 <p>两侧各有 15 个机械自由度。平衡台只沿 X、Y 平移并绕 Z 转动，宏台和微台各有 X、Y、Z、Rx、Ry、Rz 六个自由度。晶圆台 WS 和掩模台 RS 各有一块独立的反力平衡台。宏台电机向右推宏台，向左推本侧平衡台；微台电机则在微台与宏台之间施加一对反向力。两侧通过同步误差信号协调，模型不设跨台机械连接。</p>
 <style>
 #lesson105{color:#163e49;line-height:1.65}
@@ -3618,7 +3618,7 @@ w.oninput=p.oninput=draw;draw()
 #lesson105 .flow105 div{padding:9px;border:1px solid #60939d;border-radius:10px}
 #lesson105 .flow105 .line90{padding:0;border:0}
 </style>
-<details id="diagram106"><summary>展开控制结构示意图与传递函数框图</summary>
+<p><a href="#flex115" onclick="document.getElementById('flex115').open=true">跳到 EUV 晶圆台原型实验 · 六音圈与主动减振 ↓</a></p><details id="diagram106"><summary>展开控制结构示意图与传递函数框图</summary>
 <style>
 #diagram106{margin:12px 0;padding:12px;background:#edf5f6;border-radius:12px}
 #diagram106 svg{width:100%;min-width:760px;display:block;background:#fff;border-radius:9px;font:15px system-ui;fill:#143b4c}
@@ -3718,6 +3718,241 @@ w.oninput=p.oninput=draw;draw()
 <p>设连接力 L = k(y微 − y宏) + c(v微 − v宏)，宏台净驱动力 D = F宏 − c基(v宏 − v基)。三类运动方程为 m微 a微 = F微 − L，m宏 a宏 = D − F微 + L，m基 a基 = −D − k基 y基 − c地 v基。</p>
 <p>下图中橙色支路先将微台实测位置减去本侧指令，再传递跟踪误差。图中的支承受力包含宏台电机反力和连接阻尼力，不等于传到地面的力。位置跟踪误差取实际减指令，先把掩模台的误差换算到晶圆侧，再减去晶圆台的误差，得到同步误差 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><msub><mi>e</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi></mrow></msub><mi mathvariant="normal">/</mi><mi>κ</mi><mo>−</mo><msub><mi>e</mi><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">S</mi></mrow></msub></mrow></semantics></math>。设缩小倍率为 M，按本模型的坐标约定，X、Y、Z、Rx、Ry、Rz 六轴的换算系数 κ 依次为 M、M、−M²、−M、−M、1。两台微台使用加速度前馈和位置、速度反馈。交叉控制将 e 及其变化率反馈到两台，若 WS 的修正加速度为 u，则 RS 的修正加速度为 −κu。增益为 0 时关闭交叉反馈。宏台反馈同时追踪指令和微台。反馈力按对应运动质量折算。交叉项用 WS 微台频率，两台微台可设不同带宽。频率 f 对应 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi></mrow></semantics></math>，位置和速度反馈系数为 ω² 与 2ζω。</p>
 <p>首场假定已进入匀速，后续转场保留全部状态。用采样保持力和分步积分计算六轴轨迹跟踪误差，曝光时按时间插值。闭环曝光时，台面补偿和伺服指令均用五次多项式连接扫描节点，节点加速度取零。跟踪残差按控制采样时刻线性插值。每段等分为整数步，实际控制周期不超过设定值。转场按场端位置和速度重建，不能用名义转场约束代替对最终执行轨迹的校验。规划器不预知闭环残差，避免按未来误差提前抵消。六轴按主惯性轴分别积分，计入规划修正量。角度按小转角线性化，忽略陀螺项、偏心力矩和轴间柔性耦合。独立试验从首个指令位置静止启动。曲线与 CSV 最多约 12000 个显示样本，RMS 用全部控制采样。振幅扰动为加在微台上的等效外力除以质量，用对应带宽的平方乘给定振幅计算。无结构柔性模态、传感器噪声与电流环，不能用于实机稳定性认证。</p></details></details>
+<details id="flex115"><summary>EUV 晶圆台原型实验 · 六个音圈怎样兼顾定位和减振？</summary>
+<style>
+#flex115{scroll-margin-top:110px;line-height:1.75;color:#143c49}
+#flex115 .pair115{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:center}
+#flex115 .grid115{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:12px}
+#flex115 .panel115{background:#edf6f3;padding:14px;border-radius:12px;margin-block:14px;min-width:0}
+#flex115 .grid115 label{display:block;font-size:14px}
+#flex115 output{float:right;font-weight:700;color:#096f61}
+#flex115 input[type=range]{width:100%;accent-color:#087769;padding:0}
+#flex115 .plot115{display:block;width:100%;height:auto;background:#102d40;border-radius:10px}
+#flex115 .eq115{overflow-x:auto;padding:6px 0;font:normal 18px/2 STIX109,"Cambria Math",serif;color:#0a514c;overflow-wrap:anywhere}
+#flex115 .flow115{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;margin:10px 0}
+#flex115 .flow115 b{border:1px solid #a3cfc6;padding:5px 9px;border-radius:7px;background:#f5fbfa}
+#flex115 .stats115{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#flex115 .stats115 span{padding:6px 10px;background:#e0f1ee;border-radius:8px}
+#flex115 #view115{overflow:auto}
+#flex115 .paper115{border-left:4px solid #d49a39;background:#fff6e4;padding:12px}
+@media(max-width:1080px){#flex115 .pair115{grid-template-columns:1fr}}
+</style>
+<p><b>先把一把钢尺平放在手上，迅速平移再停下。</b> 手已经停稳，尺尖还会颤动。运动台也有类似的问题。即便质心到达了指令位置，正被曝光的那一小块表面仍可能在动。下面把这个局部振动单独拿出来算。</p>
+<div class="pair115"><div id="view115"><svg xmlns="http://www.w3.org/2000/svg" id="p115stage" width="720" height="424" viewBox="0 0 720 424" role="img" aria-labelledby="p115title p115desc" style="display:block;width:100%;max-width:720px;height:auto;background:#f7fafc;border-radius:14px">
+<title id="p115title">晶圆台的长行程定位与短行程微调</title>
+<desc id="p115desc">左侧为原理剖面。长行程动圈在磁板上方悬浮，承载短行程台与晶圆。干涉仪测量光往返于测量头和短行程台反射面之间。右侧以六个音圈符号表示六自由度协同驱动，不表示实际安装位置。</desc>
+<defs>
+ <linearGradient id="p115steel" x2="0" y2="1"><stop stop-color="#e7eff6"/><stop offset=".22" stop-color="#c7d9e7"/><stop offset="1" stop-color="#92b0c8"/></linearGradient>
+ <linearGradient id="p115jade" x2="0" y2="1"><stop stop-color="#a3eee1"/><stop offset="1" stop-color="#41b6a9"/></linearGradient>
+ <linearGradient id="p115silicon"><stop stop-color="#30416a"/><stop offset=".42" stop-color="#8590cc"/><stop offset=".53" stop-color="#bbc4f4"/><stop offset=".68" stop-color="#636fa7"/><stop offset="1" stop-color="#334771"/></linearGradient>
+ <pattern id="p115hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#456787" opacity=".24"/></pattern>
+ <pattern id="p115poles" width="76" height="24" patternUnits="userSpaceOnUse" x="144" y="304">
+  <rect width="37" height="24" fill="#4777ac"/><rect x="38" width="37" height="24" fill="#bb5960"/>
+  <path d="M18 18V6m-5 5 5-5 5 5M56 6V18m-5-5 5 5 5-5" fill="none" stroke="white" stroke-width="1.7"/>
+ </pattern>
+ <marker id="p115arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#13796f"/></marker>
+ <g id="p115winding" stroke="#a95320" stroke-width="1.2">
+  <rect width="43" height="18" rx="5" fill="#f3ae65"/>
+  <path d="M5 2V16M10 1V17M15 1V17M20 1V17M25 1V17M30 1V17M35 1V17M40 3V15"/>
+ </g>
+ <g id="p115motor">
+  <path d="M-24 0V-30H-13V-10H13V-30H24V0Z" fill="url(#p115steel)" stroke="#54728c"/>
+  <path d="M-7-49V-16H7V-49" fill="#d4e2ed" stroke="#54728c"/>
+  <path d="M-12-34H12V-15H-12Z" fill="#ffd19a" stroke="#ac6026"/>
+  <path d="M-12-31H12M-12-27H12M-12-23H12M-12-19H12" stroke="#b85a20" stroke-width="2"/>
+ </g>
+ <g id="p115coil">
+  <ellipse rx="18" ry="7" cy="8" fill="#ffe5bf" stroke="#af5a24" stroke-width="2"/>
+  <path d="M-18-7V8M18-7V8" stroke="#af5a24" stroke-width="2"/>
+  <g stroke="#b66027" fill="#ffcf8e" stroke-width="1.6"><ellipse rx="18" ry="7" cy="3"/><ellipse rx="18" ry="7" cy="-2"/><ellipse rx="18" ry="7" cy="-7"/></g>
+  <ellipse rx="12" ry="3.7" cy="-7" fill="#fff9ed" stroke="#bd743a"/>
+ </g>
+</defs>
+<rect width="720" height="424" rx="14" fill="#f7fafc"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" fill="#173b50">
+ <text x="18" y="29" font-weight="700" font-size="17">晶圆台 · 双行程结构</text>
+ <text x="483" y="28" text-anchor="end" fill="#526e80" font-size="13">原理剖面</text>
+ <path d="M18 42H483" stroke="#d1e0e8"/>
+ <!-- Wafer, chuck and the short-stroke carriage -->
+ <rect x="187" y="101" width="223" height="7" rx="3" fill="url(#p115silicon)" stroke="#3d517d"/>
+ <path d="M176 109H421V118H176Z" fill="#46647c"/>
+ <path d="M161 118H436V149H409V158H188V149H161Z" fill="url(#p115jade)" stroke="#177d75" stroke-width="1.4"/>
+ <path d="M170 121H427M177 145H420" stroke="#dbfff8" stroke-width="2"/>
+ <rect x="157" y="119" width="5" height="28" fill="#a2c5df" stroke="#516e8e"/>
+ <text x="298" y="139" text-anchor="middle" font-weight="700" fill="#103f42">短行程台　WS-SS</text>
+ <!-- Measurement beam, shown separated for readability -->
+ <rect x="17" y="115" width="78" height="37" rx="6" fill="#e7edf9" stroke="#627da1"/>
+ <rect x="95" y="122" width="7" height="23" rx="2" fill="#6782a6"/>
+ <text x="56" y="138" text-anchor="middle">干涉仪</text>
+ <path d="M102 128H157M102 139H157" stroke="#b94765" stroke-width="2"/>
+ <path d="M136 128L126 124V132ZM121 139L131 135V143Z" fill="#b94765"/>
+ <text x="18" y="172" fill="#a33654" font-size="13">测量光往返</text>
+ <path d="M88 167H108L121 145" fill="none" stroke="#b94765"/>
+ <text x="18" y="74" font-weight="700">台侧反射面</text>
+ <path d="M98 70H137L159 115" stroke="#58778b" fill="none"/>
+ <text x="313" y="73" font-weight="700">晶圆</text>
+ <path d="M306 69H278L257 101" fill="none" stroke="#58778b"/>
+ <path d="M218 89H243" stroke="#13796f" stroke-width="2" marker-start="url(#p115arr)" marker-end="url(#p115arr)"/>
+ <text x="230" y="74" text-anchor="middle" fill="#13796f" font-size="13">微调</text>
+ <!-- Actuators in the section are illustrative -->
+ <use href="#p115motor" x="219" y="207"/><use href="#p115motor" x="378" y="207"/>
+ <text x="298" y="187" text-anchor="middle" fill="#98501d" font-weight="700">音圈驱动</text>
+ <path d="M245 182H263M333 182H352" stroke="#b66126"/>
+ <path d="M405 181H503" stroke="#ba7535" stroke-dasharray="4 4"/>
+ <rect x="156" y="207" width="285" height="40" rx="4" fill="url(#p115steel)" stroke="#4d718f" stroke-width="1.5"/>
+ <path d="M161 211H436V220H161Z" fill="url(#p115hatch)"/>
+ <text x="298" y="234" text-anchor="middle" font-weight="700">长行程台　WS-LS</text>
+ <rect x="172" y="247" width="253" height="5" fill="#516f87"/>
+ <use href="#p115winding" x="177" y="252"/><use href="#p115winding" x="227" y="252"/><use href="#p115winding" x="277" y="252"/><use href="#p115winding" x="327" y="252"/><use href="#p115winding" x="377" y="252"/>
+ <text x="18" y="231" font-weight="700">磁悬浮动圈</text>
+ <text x="18" y="251" font-size="13" fill="#516e80">随长行程台移动</text>
+ <path d="M118 246L143 261H176" fill="none" stroke="#a45c26"/>
+ <text x="18" y="292">悬浮间隙</text>
+ <path d="M87 287H159M159 273V301M154 273H164M154 301H164" fill="none" stroke="#66879a"/>
+ <path d="M192 286H243M354 286H405" stroke="#13796f" stroke-width="2" marker-start="url(#p115arr)" marker-end="url(#p115arr)"/>
+ <text x="299" y="291" text-anchor="middle" fill="#13796f">长行程移动</text>
+ <rect x="106" y="304" width="380" height="24" fill="url(#p115poles)"/>
+ <path d="M102 328H490V340H102Z" fill="url(#p115steel)" stroke="#65849a"/>
+ <text x="18" y="324" font-weight="700">磁板</text>
+ <path d="M56 319H100" stroke="#66879a"/>
+ <text x="296" y="361" text-anchor="middle" font-size="13" fill="#4f6a7b">动圈通电后在磁场中受力，实现悬浮与移动。</text>
+ <!-- Functional grouping, not a layout drawing -->
+ <rect x="503" y="14" width="203" height="355" rx="12" fill="#fff" stroke="#cfdee6"/>
+ <g text-anchor="middle">
+  <text x="605" y="43" font-size="16" font-weight="700">短行程台怎样微调？</text>
+  <text x="605" y="68" fill="#98501d">六个音圈协同出力</text>
+  <use href="#p115coil" x="548" y="100"/><use href="#p115coil" x="605" y="100"/><use href="#p115coil" x="662" y="100"/>
+  <use href="#p115coil" x="548" y="142"/><use href="#p115coil" x="605" y="142"/><use href="#p115coil" x="662" y="142"/>
+  <path d="M605 167V185" stroke="#13796f" stroke-width="2" marker-end="url(#p115arr)"/>
+  <rect x="518" y="192" width="173" height="40" rx="7" fill="#def4ee"/>
+  <text x="604" y="217" fill="#11655d" font-weight="700">合成力与力矩</text>
+  <path d="M604 232V244M559 258V244H650V258" stroke="#13796f" stroke-width="1.5" fill="none"/>
+  <text x="559" y="277" font-weight="700">平移</text><text x="650" y="277" font-weight="700">转动</text>
+  <text x="559" y="300">X　Y　Z</text><text x="650" y="300">Rx　Ry　Rz</text>
+  <path d="M520 316H689" stroke="#d9e5eb"/>
+  <text x="605" y="338" font-size="13" fill="#526e80">音圈符号仅表示数量</text>
+  <text x="605" y="356" font-size="13" fill="#526e80">安装位置与方向未展开</text>
+ </g>
+ <path d="M18 381H702" stroke="#d1e0e8"/>
+ <text x="18" y="406" font-size="13" fill="#445f72">干涉仪测量相对位置。图中分开绘出往返光束，省略平衡质量与支承结构，各部件未按比例绘制。</text>
+</g>
+</svg></div>
+<div><b>图中哪些结构有公开依据？</b>
+<p>Broens、Butler 等人在 EUV 晶圆台实验原型上使用双行程机构。长行程动圈在磁场中悬浮并移动，负责把晶圆送到附近；短行程台通过六个音圈做精细定位。平衡质量承接运动反力。干涉仪测量相对位移，测量点与曝光点之间的关系会随台面位置变化。</p>
+<p>六个音圈并非各管一个坐标。一个偏离质心的推力既能移动台面，又能使它转动。控制器把六路推力组合成三个方向的力和绕三个轴的力矩。若还想抑制台面弯曲，就要让同一组音圈在共振附近额外出力。</p>
+<a href="#refs115" onclick="document.getElementById('refs76').open=true">查原论文图 3、式（6）和式（12）至（14） ↓</a></div></div>
+<div class="flow115"><b>干涉仪测位置</b> → <b>观测器估计台面振动</b> → <b>两级带通筛出第一模态</b> → <b>反向施力，增加阻尼</b> → <b>六音圈与刚体环共用</b> ↺</div>
+<div class="panel115"><b>动手试验 · 给正在定位的短行程台一个短促的力脉冲</b>
+<p>先看青线与金线谁先平息。然后把曝光窗口往右移，看同一段运动在不同曝光时刻产生的误差。切换激励轴，比较哪几个音圈在配合出力。</p>
+<div class="grid115" id="ctrl115"><label>激励轴<select id="axis115"><option>X</option><option>Y</option><option>Z</option><option>Rx</option><option>Ry</option><option>Rz</option></select></label>
+<label>柔性反馈<select id="mode115"><option value="band">观测器＋两级带通</option><option value="plain">观测器直接反馈</option><option value="off">关闭主动阻尼</option></select></label></div>
+<div style="margin-top:10px"><button type="button" id="reset115">恢复示例</button><button type="button" id="csv115">导出两组响应 CSV</button></div></div>
+<div class="stats115" id="nums115" role="status"></div>
+<div class="pair115" style="grid-template-columns:repeat(auto-fit,minmax(min(415px,100%),1fr))">
+<div><b>曝光点 Z 向误差 · nm</b><svg class="plot115" viewBox="0 0 460 245" id="zplot115" role="img" aria-label="曝光点高度误差，金色基线，青色当前反馈"></svg></div>
+<div><b>第一弯曲模态位移 · nm</b><svg class="plot115" viewBox="0 0 460 245" id="qplot115" role="img" aria-label="台面弯曲振动随时间变化"></svg></div></div>
+<p>金线是仅刚体控制，青线是当前设置，浅色区为曝光窗口。两条线重合时只看得到青色。MA 是窗口内的平均偏差，MSD 是扣掉这个平均值后的标准差。想象整条线平移与边缘来回晃动，两者要分开看。</p>
+<div class="pair115"><div><b>六个音圈如何分担推力？</b>
+<label>观察时刻 <output id="at115"></output><input id="time115" type="range" min="0" max="29.95" step=".05" value="2.35"></label>
+<svg class="plot115" id="force115" viewBox="0 0 460 237" role="img" aria-label="六个音圈的刚体分量和主动阻尼分量"></svg></div>
+<div><b>算例中的六音圈布置</b><p>想象三组驱动器分别放在相隔 120° 的三个位置，每组一个沿切向推，一个沿竖直方向推。切向力的合力及力矩控制 X、Y、Rz，竖直力的组合控制 Z、Rx、Ry。调到 Z 轴时，三路竖直力会一起响应。</p>
+<p>横条表示当前时刻的有符号推力，向右为正。金色表示位置环出力，青色表示减振支路额外出力，两者相加才是电机指令。这里画的是假设的作用方向，原型的实际安装坐标和力常数未用于计算。</p></div></div>
+<details><summary>从刚体力矩平衡到柔性反馈方程 · 逐步对照计算</summary>
+<p><b>第一步，分配推力。</b> 第 i 个音圈沿单位向量 dᵢ 施力，作用点到质心的向量为 rᵢ。把每牛顿对应的力和力矩上下排成一列，六列组成矩阵 G。给定刚体控制需要的合力与力矩，就能反算每个音圈出多少力。</p>
+<div class="eq115"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>i</mi></msub><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>d</mi><mi>i</mi></msub></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>×</mo><msub><mi>d</mi><mi>i</mi></msub></mrow></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow></semantics></math>　 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>r</mi></msub><mo>=</mo><msup><mi>G</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>w</mi><mi>r</mi></msub></mrow></semantics></math>　 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mover accent="true"><mi>x</mi><mo>¨</mo></mover><mo>=</mo><mi>G</mi><mo stretchy="false">(</mo><msub><mi>f</mi><mi>r</mi></msub><mo>+</mo><msub><mi>f</mi><mi>m</mi></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>w</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">t</mi></mrow></msub></mrow></semantics></math></div>
+<p>这里 x 是六轴小位移，M 是质量与转动惯量构成的对角矩阵。算例取质量 8 kg，惯量分别为 0.06、0.06、0.10 kg·m²，驱动半径 0.15 m。位置环采用 150 Hz、阻尼比 0.8 的比例微分控制。2 至 2.5 ms 施加外扰，平移轴为 0.08 N，转动轴为 0.012 N·m。</p>
+<p><b>第二步，把弯曲单独写出来。</b> q 是第一模态的位移。把弹簧、阻尼器与质量块的方程除以模态质量，就得到下面的形式。行向量 b 表示六个音圈各出一牛顿时，能给这阶弯曲带来多少加速度。</p>
+<div class="eq115"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>q</mi><mo>¨</mo></mover><mo>+</mo><mn>2</mn><mi>ζ</mi><mi>ω</mi><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mo>+</mo><msup><mi>ω</mi><mn>2</mn></msup><mi>q</mi><mo>=</mo><mi>b</mi><mo stretchy="false">(</mo><msub><mi>f</mi><mi>r</mi></msub><mo>+</mo><msub><mi>f</mi><mi>m</mi></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>a</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">t</mi></mrow></msub></mrow></semantics></math>　 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>0</mn></msub></mrow></semantics></math></div>
+<p>算例采用 b = [0.16, −0.10, 0.07, 0.48, −0.28, 0.20] kg⁻¹。力脉冲通过相应轴的音圈分配同时激励刚体与弯曲。曝光点在台面坐标 (xₚ, 0)，读数包含升降、俯仰与局部形变。</p>
+<div class="eq115"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>z</mi></msub><mo>=</mo><mi>z</mi><mo>−</mo><msub><mi>x</mi><mi>p</mi></msub><msub><mi>R</mi><mi>y</mi></msub><mo>+</mo><mi>φ</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>p</mi></msub><mo stretchy="false">)</mo><mi>q</mi></mrow></semantics></math>　 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>p</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mn>1.6</mn><mo stretchy="false">(</mo><msub><mi>x</mi><mi>p</mi></msub><mi mathvariant="normal">/</mi><mn>0.15</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></semantics></math></div>
+<p><b>第三步，估计不可直接测量的振动。</b> 对照论文式（6），先预测下一时刻，再用测量残差修正。帽号表示估计值，L 是观测器增益，p 是台面位置。</p>
+<div class="eq115"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>A</mi><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>k</mi></msub><mo>+</mo><mi>B</mi><msub><mi>u</mi><mi>k</mi></msub><mo>+</mo><mi>L</mi><mo stretchy="false">(</mo><msub><mi>p</mi><mi>k</mi></msub><mo stretchy="false">)</mo><mrow><mo fence="true">[</mo><msub><mi>y</mi><mi>k</mi></msub><mo>−</mo><mi>C</mi><mo stretchy="false">(</mo><msub><mi>p</mi><mi>k</mi></msub><mo stretchy="false">)</mo><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>k</mi></msub><mo>−</mo><mi>D</mi><mo stretchy="false">(</mo><msub><mi>p</mi><mi>k</mi></msub><mo stretchy="false">)</mo><msub><mi>u</mi><mi>k</mi></msub><mo fence="true">]</mo></mrow></mrow></semantics></math></div>
+<p>论文通过多个局部观测器处理位置变化。上式的状态包含位置与速度，算例只估计第第一阶弯曲。这里把位置固定在滑块指定处，假设已从测量值中扣除刚体运动，剩下 φq。用二阶观测器预测位移和速度，按 φ 修正测量残差，忽略截断模态引起的直接通道 D。未向观测器提供外扰。为方便复算，两项增益取 0.32g 和 0.025g/Δt，其中 g = φ/(φ² + 0.025)，Δt 为采样间隔。</p>
+<p><b>第四步，施加和振动速度相反的力。</b> 论文式（14）还能调刚度。这里沿用实验的主动阻尼思路，不改目标固有频率。ζ* 表示目标阻尼比。b 的伪逆将单个模态需要的加速度分配给六个音圈，选择平方和最小的一组推力。</p>
+<div class="eq115"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mo>+</mo></msup><mo>=</mo><mfrac><msup><mi>b</mi><mi mathvariant="sans-serif">T</mi></msup><mrow><mi>b</mi><msup><mi>b</mi><mi mathvariant="sans-serif">T</mi></msup></mrow></mfrac></mrow></semantics></math>　 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>d</mi></msub><mo>=</mo><mo>−</mo><mn>2</mn><mo stretchy="false">(</mo><msub><mi>ζ</mi><mo>∗</mo></msub><mo>−</mo><mi>ζ</mi><mo stretchy="false">)</mo><mi>ω</mi><msup><mi>b</mi><mo>+</mo></msup></mrow></semantics></math>　 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>m</mi></msub><mo>=</mo><msub><mi>K</mi><mi>d</mi></msub><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mover accent="true"><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mo stretchy="true">^</mo></mover></mrow></semantics></math></div>
+<div class="eq115"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mrow><mo fence="true">[</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>ω</mi><mi mathvariant="normal">/</mi><mi>Q</mi><mo stretchy="false">)</mo><mi>s</mi></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi>ω</mi><mi mathvariant="normal">/</mi><mi>Q</mi><mo stretchy="false">)</mo><mi>s</mi><mo>+</mo><msup><mi>ω</mi><mn>2</mn></msup></mrow></mfrac><mo fence="true">]</mo></mrow><mn>2</mn></msup></mrow></semantics></math></div>
+<p>外面的平方表示串联两个相同的二阶带通。Q 越大，通带越窄。滤波器和观测器都会改变相位，因此目标阻尼比不能直接当成实际闭环阻尼比。这里以 20 kHz 采样，控制力在采样间保持，用四阶龙格–库塔法推进机械状态，带通用中心频率预畸变的双线性变换离散化。每条曲线均从静止开始重算。</p></details>
+<div class="paper115"><b>原论文实测对照 · 与上方示例分开读</b><p>论文图 4 报告第一共振峰约降低 18 dB。表 1 中，曝光窗口内 X、Y、Z 的 MSD 分别由 2.32、0.86、6.77 nm 降至 1.51、0.71、2.25 nm，Rx、Ry、Rz 由 14.89、52.88、65.39 nrad 降至 6.64、16.83、33.10 nrad。频域峰值和时域波动是两种指标。</p>
+本实验独立于上面的双台跟踪仿真，模拟短行程台在固定工作点附近的六轴刚体运动和第一阶弯曲。几何、质量、模态、增益与外扰为教学假设，未辨识特定机型，也未把算例输出回写到 12 C。</div>
+</details>
+<script>
+(()=>{
+const $=k=>document.getElementById(k+'115'),spec=[['freq','第一模态频率 / Hz',300,1000,10,650],['damp','固有阻尼比 / %',.5,3,.5,1],['target','目标阻尼比 / %',3,10,.5,6],['Q','带通品质因数 Q',1,5,.5,2],['xp','曝光点 X / mm',-150,150,5,60],['start','窗口起点 / ms',0,20,.25,3],['len','曝光时间 / ms',1,10,.25,5]]
+for(const [k,t,a,b,h,v] of spec)$('ctrl').insertAdjacentHTML('beforeend','<label>'+t+'<output id="'+k+'Out115"></output><input id="'+k+'115" type="range" min="'+a+'" max="'+b+'" step="'+h+'" value="'+v+'"></label>')
+const b=[.16,-.10,.07,.48,-.28,.20],m=[8,8,8,.06,.06,.10],R=.15,dt=.00005,wr=300*Math.PI
+const dot=(a,c)=>a.reduce((s,x,i)=>s+x*c[i],0),vec=f=>b.map((_,i)=>f(i)),cs=vec(i=>Math.cos(2*Math.PI*i/3)),sn=vec(i=>Math.sin(2*Math.PI*i/3))
+const alloc=w=>vec(i=>i<3?(-2*sn[i]*w[0]+2*cs[i]*w[1]+w[5]/R)/3:(w[2]+2*(sn[i]*w[3]-cs[i]*w[4])/R)/3)
+const G=vec(j=>vec(i=>i<3?[-sn[i],cs[i],0,0,0,R][j]:[0,0,1,R*sn[i],-R*cs[i],0][j]))
+let result
+function run(mode){
+ const w=2*Math.PI*+$('freq').value,z=+$('damp').value/100,kd=-2*w*(+$('target').value/100-z)/dot(b,b),axis=$('axis').selectedIndex
+ const xp=+$('xp').value/1000,phi=1-1.6*(xp/R)**2
+ const h=Math.tan(w*dt/2),d=h/+$('Q').value,A=1+d+h*h
+ function band(){let x1=0,x2=0,y1=0,y2=0;return x=>{const y=(d*(x-x2)-2*(h*h-1)*y1-(1-d+h*h)*y2)/A;x2=x1;x1=x;y2=y1;y1=y;return y}}
+ const bp=band(),bp2=band()
+ function step(q,v,u){
+ const acc=(a,c)=>u-w*w*a-2*z*w*c
+ const a=acc(q,v),v2=v+dt*a/2,a2=acc(q+dt*v/2,v2),v3=v+dt*a2/2,a3=acc(q+dt*v2/2,v3),v4=v+dt*a3,a4=acc(q+dt*v3,v4)
+ return [q+dt*(v+2*v2+2*v3+v4)/6,v+dt*(a+2*a2+2*a3+a4)/6]
+ }
+ let q=0,v=0,qe=0,ve=0,x=vec(()=>0),dx=x.slice(),rows=[]
+ for(let k=0;k<600;k++){
+ const ext=vec(i=>i===axis&&k>=40&&k<50?(i<3?.08:.012):0)
+ const fr=alloc(vec(i=>-m[i]*(wr*wr*x[i]+1.6*wr*dx[i])))
+ const vel=mode==='off'?0:mode==='band'?bp2(bp(ve)):ve
+ const fm=vec(i=>kd*b[i]*vel),f=vec(i=>fr[i]+fm[i])
+ const err=(x[2]-xp*x[4]+phi*q)*1e9
+ if(!Number.isFinite(err)||Math.abs(err)>1e6)throw Error('响应发散，请减小目标阻尼或调整带通参数。')
+ rows.push({ms:k/20,e:err,q:q*1e9,fr,fm})
+ const innov=phi*(q-qe),gain=phi/(phi*phi+.025)
+ const [p,s]=step(qe,ve,dot(b,f));qe=p+.32*gain*innov;ve=s+.025*gain*innov/dt
+ ;[q,v]=step(q,v,dot(b,f)+dot(b,alloc(ext)))
+ for(let i=0;i<6;i++){const a=(dot(G[i],f)+ext[i])/m[i];x[i]+=dt*(dx[i]+.5*dt*a);dx[i]+=dt*a}
+ }
+ return rows
+}
+function plot(id,key,a,c,start,end){
+ const max=Math.max(.001,...a.concat(c).map(r=>Math.abs(r[key])))*1.08
+ const X=t=>56+386*t/30,Y=v=>111-87*v/max
+ let html='<rect x="'+X(start)+'" y="23" width="'+(X(end)-X(start))+'" height="176" fill="#386071"/>'
+ for(const n of [-1,0,1])html+='<path stroke="#567181" d="M56 '+Y(n*max)+'H442"/><text x="51" y="'+(Y(n*max)+5)+'" text-anchor="end" fill="white" font-size="12">'+Number((n*max).toPrecision(3))+'</text>'
+ for(let n=0;n<=30;n+=5)html+='<text x="'+X(n)+'" y="218" text-anchor="middle" fill="white" font-size="13">'+n+'</text>'
+ for(const rows of [a,c])html+='<polyline fill="none" stroke="'+(rows===a?'#ffd16e':'#6debd6')+'" stroke-width="1.7" points="'+rows.map(r=>X(r.ms).toFixed(2)+','+Y(r[key]).toFixed(2)).join(' ')+'"/>'
+ $(id).innerHTML=html+'<text x="245" y="238" fill="white" text-anchor="middle" font-size="13">时间 / ms</text>'
+}
+function forces(){
+ if(!result)return
+ const row=result[1][Math.round(+$('time').value*20)]
+ $('at').value=row.ms.toFixed(2)+' ms'
+ const max=Math.max(1e-12,...row.fr.concat(row.fm).map(Math.abs))
+ let html='<path d="M216 12V198" stroke="#84a2b3"/>'
+ for(let i=0;i<6;i++){
+ const y=24+i*31
+ html+='<text x="12" y="'+(y+6)+'" fill="white" font-size="14">'+(i<3?'切向':'竖直')+(i%3+1)+'</text>'
+ for(let j=0;j<2;j++){
+ const f=(j?row.fm:row.fr)[i],w=139*f/max,k=j?'#6debd6':'#ffd16e'
+ html+='<rect x="'+(216+Math.min(w,0))+'" y="'+(y-8+j*10)+'" height="8" width="'+Math.abs(w)+'" fill="'+k+'"/><text x="366" y="'+(y+j*13)+'" fill="'+k+'" font-size="12">'+Number((f*1000).toPrecision(4))+'</text>'
+ }}
+ $('force').innerHTML=html+'<text x="18" y="222" font-size="13" fill="white">金色 · 刚体　青色 · 减振　单位 mN　按当前帧缩放</text>'
+}
+function update(){
+ for(const [k] of spec)$(k+'Out').value=$(k).value
+ try{
+ const a=run('off'),c=run($('mode').value),l=+$('start').value,r=l+ +$('len').value
+ result=[a,c]
+ const metrics=rows=>{const v=rows.filter(p=>p.ms>=l&&p.ms<r),m=v.reduce((s,p)=>s+p.e,0)/v.length;return [m,Math.sqrt(v.reduce((s,p)=>s+(p.e-m)**2,0)/v.length)]}
+ const [m1,s1]=metrics(a),[m2,s2]=metrics(c),fmt=x=>Number(x.toPrecision(4))
+ $('nums').innerHTML='<span>MA　'+fmt(m1)+' → '+fmt(m2)+' nm</span><span>MSD　'+fmt(s1)+' → '+fmt(s2)+' nm</span><span>窗口 '+l+'–'+r+' ms</span>'
+ plot('zplot','e',a,c,l,r);plot('qplot','q',a,c,l,r);forces()
+ }catch(e){result=null;$('nums').textContent=e.message;for(let id of ['zplot','qplot','force'])$(id).replaceChildren()}
+}
+$('ctrl').oninput=update;$('time').oninput=forces
+$('reset').onclick=()=>{for(const [k,,,,,v] of spec)$(k).value=v;$('axis').selectedIndex=$('mode').selectedIndex=0;$('time').value=2.35;update()}
+$('csv').onclick=()=>{if(!result)return;const a=document.createElement('a'),csv=['time_ms,Z_base_nm,Z_current_nm,q_base_nm,q_current_nm,'+vec(i=>'rigid'+(i+1)+'_N').concat(vec(i=>'modal'+(i+1)+'_N')).join(',')];result[1].forEach((r,i)=>csv.push([r.ms,result[0][i].e,r.e,result[0][i].q,r.q,...r.fr,...r.fm].join(',')));a.href=URL.createObjectURL(new Blob([csv.join('\n')],{type:'text/csv'}));a.download='WS-flex-'+$('axis').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+update()
+})()
+
+</script>
 </section>
 </section>
 <section id="guide69" lang="zh-CN" aria-labelledby="guide69-title">
@@ -3859,7 +4094,11 @@ w.oninput=p.oninput=draw;draw()
 <p>对于 H/V 阵列，先比较加密前后的参考线宽和连续合格焦段。加密复核会把焦面步距减半、每侧点数翻倍，并尝试增加照明采样。轴上单点照明仍然只有一个方向。若同时改变了几项设置，结果有变化时还需逐项复查。</p>
 <p>对于自绘图案，程序先把弧线和斜边切成窄条，在带留白的周期区域内计算成像，再对中心整幅版图评分。以 1024 nm 版图为例，默认计算周期为 1536 nm。细化网格主要改善边缘取样，扩大计算区域则能检查周围重复图形对结果的影响。两种测试回答的问题不同。</p>
 </details>
-<details id="refs76"><summary>10　资料来源与模型取舍</summary><p><b>双台同步控制 · 公开研究与本页实现的区别</b>　<a target="_blank" rel="noopener" href="https://doi.org/10.1049/cp:20060938">Wang 等（2006），实验双台交叉耦合</a>；<a target="_blank" rel="noopener" href="https://doi.org/10.1109/ACC.2008.4587103">Mishra 等（2008），主从同步与迭代学习</a>；<a target="_blank" rel="noopener" href="https://doi.org/10.1117/12.2585207">Li 等（2020），跟踪误差相位补偿</a>。按公开摘要比较控制思路，网页中的六轴倍率、质量、频率与控制增益为示例设置。</p><p>引言 · <a href="https://www.asml.com/en/products/euv-lithography-systems" target="_blank" rel="noopener">ASML｜EUV 光刻系统</a>。光源、真空环境及 NXE 系统介绍。另见 <a href="https://www.asml.com/en/technology/lithography-principles" target="_blank" rel="noopener">ASML｜光刻原理与图案转移</a>。洁净室装配照片与 NXE:3400 剖视模型 © ASML，图片不属于本项目的开源代码许可范围。光路与显影示意图为本站绘制。</p><p>数学排版采用 KaTeX 生成的 MathML 和 STIX Two Math 字体（SIL OFL 1.1，许可随网页内嵌）。</p><div id="patents91" style="scroll-margin-top:112px">
+<details id="refs76"><summary>10　资料来源与模型取舍</summary>
+ <div id="refs115" style="scroll-margin-top:110px"><b>12 D · 从公开实验和专利追溯晶圆台控制模型</b>
+ <p><a href="https://arxiv.org/pdf/2408.03642" target="_blank" rel="noopener">Broens、Butler、Kamidi、Verkerk、Weiland（2024） · Active Compensation of Position Dependent Flexible Dynamics in High-Precision Mechatronics</a>。图 3 与 4.1 节介绍原型；式（6）是模态观测器，式（12）到（14）给出反馈和增益。4.2 节讨论带通与实验，图 4 和表 1 给出共振峰与 MSD。网页另建固定位置、单模态算例，论文采用九个局部观测器。<a href="#flex115" onclick="document.getElementById('flex115').open=true">返回原型实验</a></p>
+ <p><a href="https://patents.google.com/patent/WO2015090841A1/en" target="_blank" rel="noopener">ASML Netherlands B.V. · WO2015090841A1</a>，同族 <a href="https://patents.google.com/patent/NL2013842A/en" target="_blank" rel="noopener">NL2013842A</a>、<a href="https://patentimages.storage.googleapis.com/f7/5c/79/904be5c8156206/US10175587.pdf#page=6" target="_blank" rel="noopener">US10175587B2 图 4、5</a>。两台的跟踪误差可跨台形成附加驱动量。专利公开了可选结构，不能据此确认哪一款量产机采用了哪组参数。</p>
+ <p><a href="https://pure.tue.nl/ws/portalfiles/portal/166641021/20210107_Evers.pdf" target="_blank" rel="noopener">Evers（2021） · Identification and active thermomechanical control in precision mechatronics</a>，第 6 章，特别是图 6.2 和第 6.3.3 节。说明单台解耦控制和相对误差目标的区别，案例采用工业晶圆扫描器仿真。</p></div><p><b>双台同步控制 · 公开研究与本页实现的区别</b>　<a target="_blank" rel="noopener" href="https://doi.org/10.1049/cp:20060938">Wang 等（2006），实验双台交叉耦合</a>；<a target="_blank" rel="noopener" href="https://doi.org/10.1109/ACC.2008.4587103">Mishra 等（2008），主从同步与迭代学习</a>；<a target="_blank" rel="noopener" href="https://doi.org/10.1117/12.2585207">Li 等（2020），跟踪误差相位补偿</a>。按公开摘要比较控制思路，网页中的六轴倍率、质量、频率与控制增益为示例设置。</p><p>引言 · <a href="https://www.asml.com/en/products/euv-lithography-systems" target="_blank" rel="noopener">ASML｜EUV 光刻系统</a>。光源、真空环境及 NXE 系统介绍。另见 <a href="https://www.asml.com/en/technology/lithography-principles" target="_blank" rel="noopener">ASML｜光刻原理与图案转移</a>。洁净室装配照片与 NXE:3400 剖视模型 © ASML，图片不属于本项目的开源代码许可范围。光路与显影示意图为本站绘制。</p><p>数学排版采用 KaTeX 生成的 MathML 和 STIX Two Math 字体（SIL OFL 1.1，许可随网页内嵌）。</p><div id="patents91" style="scroll-margin-top:112px">
   <h3>ASML 公开专利文献与支撑范围</h3>
   <ol>
     <li><strong>EUV 物方非远心</strong> · <a target="_blank" rel="noopener" href="https://patents.google.com/patent/US6853440B1/en">US6853440B1</a>
@@ -5175,7 +5414,7 @@ function simple75(root, key) {
 }
 const by72=id=>document.getElementById(id)
 const reload82=performance.getEntriesByType('navigation')[0]?.type==='reload'
-function refs76(){if(['#refs76','#refs88','#refs90','#patents91'].includes(location.hash)){by72('refs76').open=true;requestAnimationFrame(()=>by72(location.hash.slice(1))?.scrollIntoView())}}
+function refs76(){if(['#refs115','#refs76','#refs88','#refs90','#patents91'].includes(location.hash)){by72('refs76').open=true;requestAnimationFrame(()=>by72(location.hash.slice(1))?.scrollIntoView())}}
 window.addEventListener('hashchange',refs76);if(!reload82)refs76()
 const area76=by72('atlas05'),edit76=area76.querySelector('textarea')
 const [ord76,unit76,raw76,merge76]=area76.querySelectorAll('select,input')
@@ -12918,7 +13157,7 @@ toggle.id='toggle79';toggle.type='button';toggle.setAttribute('aria-controls',to
 toggle.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="1.5" y="2.5" width="17" height="15" rx="2"/><path d="M7 3v14m3-10h6m-6 4h6"/></svg><span>目录</span>'
 guide.append(toggle);guide.after(toc)
 const [close,here,all,none]=toc.querySelectorAll('button'),search=toc.querySelector('input'),list=id('list79')
-const extras={hero13:'首页 · 内容简介',rand14:'随机混合波像差',bench:'波像差与几何点列',atlas:'Z1–Z64 波像差图谱',atlas05:'所选视场的系数与图谱',panel26:'六镜模型与初始误差',tools72:'实验配置 · 导入与下载',modules78:'物理效应开关',dose78:'选焦与最佳剂量搜索',custom73:'12 B　自绘版图与 SMO / OPC / SRAF',cad73:'绘制目标版图',fly73:'照明瞳与光源权重',facet77:'弧形场分面镜与照明通道',sraf88:'SMO / OPC / SRAF 联合优化',scan90:'12 C　扫描、补偿与晶圆地图',lesson94:'　动态焦面与 ETC 补偿',lesson105:'12 D　双台控制试验',opts78:'角点补偿与跨工况优化',opts73:'求解参数与运行',controls77:'教学与计算光刻分析模式',status73:'校正结果与分析',title18:'选中视场的波像差对比'}
+const extras={hero13:'首页 · 内容简介',rand14:'随机混合波像差',bench:'波像差与几何点列',atlas:'Z1–Z64 波像差图谱',atlas05:'所选视场的系数与图谱',panel26:'六镜模型与初始误差',tools72:'实验配置 · 导入与下载',modules78:'物理效应开关',dose78:'选焦与最佳剂量搜索',custom73:'12 B　自绘版图与 SMO / OPC / SRAF',cad73:'绘制目标版图',fly73:'照明瞳与光源权重',facet77:'弧形场分面镜与照明通道',sraf88:'SMO / OPC / SRAF 联合优化',scan90:'12 C　扫描、补偿与晶圆地图',lesson94:'　动态焦面与 ETC 补偿',lesson105:'12 D　双台控制试验',flex115:'六音圈与柔性模态反馈',opts78:'角点补偿与跨工况优化',opts73:'求解参数与运行',controls77:'教学与计算光刻分析模式',status73:'校正结果与分析',title18:'选中视场的波像差对比'}
 const chapters=[...guide.querySelectorAll('a')],sections=[],entries=[],byHash=new Map()
 function link(node,title,box){
  const a=document.createElement('a');a.textContent=title.trim().replace(/\s+/g,' ');a.href='#'+node.id;box.append(a)
@@ -12969,7 +13208,7 @@ const focus81=[
  {1:'切趾怎样改变点像',4:'横线与竖线的对比',6:'切趾与扫描曝光'},
  {1:'杂散光 Flare',oob68:'带外光 OOB',try69:'比较暗区曝光量'},
  {1:'圆镜面形与系数',3:'沿圆周观察形状',4:'从测点拟合面形',5:'用执行器校正面形',6:'面形误差如何影响成像'},
- {audit77:'模型用途与局限',tools72:'12 A　扫描曝光与工艺窗口',dose78:'扫焦与剂量搜索',30:'焦深与工艺窗口',custom73:'12 B　版图与联合优化',sraf88:'SMO / OPC / SRAF 联合优化',scan90:'12 C　扫描、补偿与晶圆地图',lesson94:'　动态焦面与 ETC 补偿',lesson105:'12 D　双台控制试验','guide69-title':'操作指南与计算原理',refs76:'资料来源'}
+ {audit77:'模型用途与局限',tools72:'12 A　扫描曝光与工艺窗口',dose78:'扫焦与剂量搜索',30:'焦深与工艺窗口',custom73:'12 B　版图与联合优化',sraf88:'SMO / OPC / SRAF 联合优化',scan90:'12 C　扫描、补偿与晶圆地图',lesson94:'　动态焦面与 ETC 补偿',lesson105:'12 D　双台控制试验',flex115:'六音圈与柔性模态反馈','guide69-title':'操作指南与计算原理',refs76:'资料来源'}
 ]
 const aliases81={atlas:'波像差 Z1 Z64 系数',dose78:'最佳焦面 H V',custom73:'CAD 光源 弧形小镜',sraf88:'SMO OPC SARF 辅助条 光源掩模联合优化 邻近效应 角点',tools72:'仿真配置 开关 NA 波长',audit77:'工业计算光刻 差距'}
 for(const s of sections){
