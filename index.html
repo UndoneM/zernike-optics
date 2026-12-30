@@ -848,7 +848,7 @@ body:not(.open79) :is(#old,#block68,#guide69){max-width:1580px!important}
 <p id="stat10" class="read"></p>
 <div id="tune10"></div><p id="help15">单透镜与第 03 节共用一组波前误差系数（μm）。在 03 A 用 μm 输入 Z5=0.10，取消合并和自动换算后应用。回到这里选单透镜和 H + V，先把 z 调到 +49 μm，比较横线和竖线的宽度。再调到 −49 μm，看看更窄的是哪一条线。横线的宽度沿 Y 量，竖线的宽度沿 X 量，两者最清楚的位置可能不同。金色虚线表示理想轮廓，每张图都把自身最亮处显示为最高亮度，显示范围也会自动调整。比较时请看宽度读数，不能直接比较屏幕上的像素数。</p>
 <details><summary>怎样从一个点推到两条线？</summary>在选中视场附近取很小的物面区域，假定两条线共用相同的波前误差。沿每条线的长度和宽度取样。先以图中原点为基准，把每个采样点的 X、Y 坐标分别乘以所选倍率，保留倍率的正负号。比如选 −1× 时，两个坐标都反号，就得到了理想像点的位置。再从这个物点追踪穿过光瞳不同位置的 4608 条光线。在理想像点坐标上加上每条光线的横向误差和主光线的漂移量，就得到实际落点。把落入同一像素的贡献相加，就形成右图。六镜模型假设像方远心，主光线平行于光轴，移动像面时不会产生这部分漂移。这里用落点在线宽方向上的标准差衡量分布有多宽。它与图形两条边之间的距离含义不同。即使成像完全理想，宽度为 D 的均匀亮条也有 D/√12 的标准差。这里忽略小区域内放大率随 z 的变化。此处是几何成像实验，未计算掩模衍射、部分相干或光刻胶曝光。</details></section><section id="scan16"><h3>05 B　多视场曝光积分与焦深</h3><button class="jump34" data-watch34="35">▶ 扫描曝光与光强积分</button>
-<p>光刻机把掩模上的图案投到晶圆上。曝光区域像一条弯曲的窄缝，叫作弧形狭缝。在弧缝上固定横向坐标 X，沿扫描方向 Y 取一列采样点。每一点代表一个视场，默认取五个位置，也可改为 2～9 点。</p><p>改变点数时按位置线性插值现有波像差系数，不会重新随机生成。可以把下面的缩略图看成同一个图形在不同时刻的成像记录。掩模和晶圆按投影倍率配合移动。一个图形依次经过狭缝的不同位置，理想像始终落在同一晶圆坐标。</p><p>实际光斑会偏移、变形。计算时始终对准晶圆上的同一坐标，把各次曝光在这里的光强按权重求平均。即使某次光斑偏向一侧，也不把它移回中心。因此，单次成像都很清楚，叠加后仍可能变宽。总曝光时间固定时，可用这个平均值比较剂量。</p>
+<p>光刻机把掩模上的图案投到晶圆上。曝光区域像一条弯曲的窄缝，叫作弧形狭缝。在弧缝上固定横向坐标 X，沿扫描方向 Y 取一列采样点。将 2.5 mm 宽的狭缝等分为 n 段，每段取中心作为一个视场。默认五点间距 0.5 mm，可选 2～9 点。各段停留时间相同，积分权重按相对光强归一化。</p><p>改变点数时按位置线性插值现有波像差系数，不会重新随机生成。可以把下面的缩略图看成同一个图形在不同时刻的成像记录。掩模和晶圆按投影倍率配合移动。一个图形依次经过狭缝的不同位置，理想像始终落在同一晶圆坐标。</p><p>实际光斑会偏移、变形。计算时始终对准晶圆上的同一坐标，把各次曝光在这里的光强按权重求平均。即使某次光斑偏向一侧，也不把它移回中心。因此，单次成像都很清楚，叠加后仍可能变宽。总曝光时间固定时，可用这个平均值比较剂量。</p>
 <details class="read" id="panel20"><summary style="padding:6px">从 07 读取单列 · 固定 X，沿 +Y 扫描</summary>
 <div class="tools16"><select id="col20" aria-label="弧缝横向列"></select><select id="state20" aria-label="弧缝位姿"><option value="now">当前位姿（含优化）</option><option value="raw">初始零位</option></select><button id="load20" class="active">调用该列并积分</button><button id="follow20">读取 07 当前选列</button><a href="#arc18">调整五镜位姿 ↓</a></div>
 <svg id="mini20" viewBox="0 0 780 168" style="background:#102931;border-radius:12px;max-width:780px;cursor:pointer"></svg>
@@ -856,7 +856,7 @@ body:not(.open79) :is(#old,#block68,#guide69){max-width:1580px!important}
 <small>先在弧缝图上找到要研究的列，再点击这一列中的任意一个点。系统会一次读入整列五个视场的光程差系数（每个视场有 Z1–Z64，单位 nm）。五个视场按 Y 从小到大排列。H 表示相对弧缝中心线的位置，经过归一化，没有长度单位。这里的 H 用来标记视场，图形选项中的 H 则表示横线。切换列或位姿时保留目标、光强分布和焦面。手动修改某个视场的系数后，这组数据会成为独立副本，之后第 07 节的调整不会再自动传到这里。</small></details><div class="tools16"><label style="display:inline-flex;align-items:center"><input style="width:auto" type="checkbox" id="toggleB21">启用 08 的物方 3D 遮挡</label><b id="mode21"></b><a href="#mask21">对比平面和立体掩模 ↓</a></div>
 <div class="tools16">积分点数 <select id="num16" aria-label="积分点数"><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select><button id="mix16">生成不同像差</button><button id="clean16">理想对照</button><button id="copy16">读取当前六镜的波前误差并扫描</button></div>
 <p class="mut16"><b>CD 是图纸上指定的关键尺寸。</b>选 H 时量上下两边的距离，选 V 时量左右两边的距离。晶圆侧设计 20 nm，对应掩模上 80 nm。下方沿用 12 A 的默认波长、数值孔径和缩小倍率，不随 12 A 的临时配置变化。这里按非相干强度叠加，未套用 12 A 的照明与光刻胶模型。</p>
-<div class="tools16">晶圆面目标 <select id="target17"><option value="dot">● 圆点</option><option value="V">V 竖线</option><option value="H">H 横线</option></select> 光强分布 <select id="dist17"><option value="flat">匀强</option><option value="trap">梯形</option><option value="gauss">高斯</option><option value="custom">自定义</option></select></div>
+<div class="tools16">晶圆面目标 <select id="target17"><option value="dot">● 圆点</option><option value="V">V 竖线</option><option value="H">H 横线</option></select> 光强分布 <select id="dist17"><option value="flat">匀强</option><option value="trap">梯形</option><option value="gauss" selected>高斯</option><option value="custom">自定义</option></select></div>
 <div class="pair"><label><span id="dim17">直径 nm</span><input id="wide17" type="range" min="4" max="100" step="0.1" value="20"><output></output></label><label>线长 nm<input id="long17" type="range" min="56" max="180" value="180"><output></output></label></div>
 <div id="weights17"></div><p class="read" id="hint17"></p>
 <p id="source18"></p><svg id="flow16" viewBox="0 0 900 172" style="background:#102931;border-radius:12px"></svg>
@@ -921,7 +921,7 @@ body:not(.open79) :is(#old,#block68,#guide69){max-width:1580px!important}
 <p>在原始教学模型中，初始误差主要由各调节轴产生的误差按比例叠加而成。每根轴的影响对应调节矩阵的一列，所以反向调这些轴就能抵消大部分误差。失调模型还在六块镜子上各叠加四组正弦起伏，方向和周期各不相同，单个起伏的峰值高度 0.19 nm。</p><p>反射时，光程差近似等于镜面沿法线方向的高度误差的 2 倍。不同视场的光束照在镜面上的区域叫作光束足迹。模型按各自的足迹取样，再把得到的光程差分布在圆形光瞳上分解为 Z1–Z64 各项。同一处起伏在一个足迹里可能靠近中心，在另一个里却靠近边缘。只靠平移和转动五块镜子，很难同时抵消这些影响。</p>
 <p>把调整后剩下的波前系数排成一列，记为 a。模型写成 a = b + αSδ + Sq。先看未调镜时的两部分误差。b 包含面形起伏和第 06 节各视场共有的误差。δ 表示初始装调偏差的方向，模型反复调整幅度 α，使初始 RMS 达到设定值。</p><p>灵敏度矩阵 S 把各轴的动作换算成波前系数的变化，因此 αSδ 是装调偏差的影响，Sq 是调镜动作 q 带来的变化。每组初始装调状态会带来微小的足迹偏心，偏移量约为 α × 1.2% × 镜面半径。</p><p>求解这一组误差时，足迹保持不变，只在初始位置附近用线性关系估算调镜的效果。失调模型把各轴的响应放大，并计入平移与倾斜的相互影响。这些响应在求解中保持固定，大小按教学需要设定。</p><p>原有 30 轴行程、正则化、迭代停止条件和求解器保持不变。残余由计算得到，没有设置 1 nm 下限。切换模型会将位姿归零。</p>
 <p><a href="#rms83">波像差 RMS 的公式与物理意义 ↑</a>　Z5+ 只统计 Fringe Z5–Z64。联合优化仍最小化 Z2–Z64 的全场均方误差与行程代价之和。设置初始值时，先将 65 个视场各自的 Z5+ RMS 平方，取平均后再开平方。因此单个视场的读数可以高于设定值。极端失调只用来检验线性模型在大偏差下的表现，不能据此判断实机可调范围。像差很大时，第 05 B 节的离散衍射计算可能因采样不够密而出现混叠，建议先校正，再做曝光积分。</p></details><div class="tools16"><span id="configTop27"></span><button id="one18">只优化选中点</button><button class="active" id="all18">联合优化 65 点</button><button id="undo18">撤销上次优化</button><button id="reset18">位姿归零</button><button id="new18">换一组初始误差</button></div>
-<details open><summary>晶圆上的弧形狭缝 · X、Y 等比例</summary><svg id="real18" viewBox="0 0 780 168" style="background:#102931;border-radius:12px"></svg><p class="mut16">原点 O 位于弧缝中心，+X 向右，+Y 向上。中心线 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>32</mn><mo>−</mo><msqrt><mrow><msup><mn>32</mn><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mrow></semantics></math> mm，范围 −13 ≤ x ≤ 13 mm。第 7 列在 X = 0，13 列从 −12 到 +12 mm，间距 2 mm。在每个横坐标 x 处，以中心线为基准，沿扫描方向分别偏移 −1.25、−0.625、0、0.625、1.25 mm，得到五行采样点。金色一列可整体送入 05 B，模拟同一图形扫过狭缝。下方两张误差图将纵向再放大 1.75 倍。</p></details><div class="metrics18" id="metrics18"></div>
+<details open><summary>晶圆上的弧形狭缝 · X、Y 等比例</summary><svg id="real18" viewBox="0 0 780 168" style="background:#102931;border-radius:12px"></svg><p class="mut16">原点 O 位于弧缝中心，+X 向右，+Y 向上。中心线 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>32</mn><mo>−</mo><msqrt><mrow><msup><mn>32</mn><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mrow></semantics></math> mm，范围 −13 ≤ x ≤ 13 mm。第 7 列在 X = 0，13 列从 −12 到 +12 mm，间距 2 mm。每列沿 +Y 将 2.5 mm 宽的狭缝等分成 5 个宽 0.5 mm 的区间，取各区间中心。五点相对中心线的偏移依次为 −1、−0.5、0、+0.5、+1 mm，第三行就在中心线上。金色一列可整体送入 05 B，模拟同一图形扫过狭缝。下方两张误差图将纵向再放大 1.75 倍。</p></details><div class="metrics18" id="metrics18"></div>
 <div class="tools16">着色指标 <select id="map18"><option>波前 RMS · Z2–64</option><option>高阶 RMS · n ≥ 4</option><option>像点横移量</option><option>焦移绝对值</option><option>Z5+ RMS · Z5–64</option></select> <span id="legend18"></span></div>
 <div class="duo18"><aside>初始 · 五镜在零位<svg id="before18" viewBox="0 0 580 226"></svg></aside><aside>当前 · 同一组位姿作用于全场<svg id="after18" viewBox="0 0 580 226"></svg></aside></div>
 <div id="msg18" class="read" role="status"></div>
@@ -1923,7 +1923,7 @@ s.flatCurve=curve;s.thickCurve=thick;s.curve=maskOn21?thick:curve}
 function profile17(){
 let type=el('dist17').value,n=sets16.length
 for(let [i,s] of sets16.entries()){let x=Math.abs(s.H)
-s.w=type==='custom'?(saved17[n]?.[i]??1):type==='flat'?1:type==='trap'?(n===2?1:Math.min(1,2-2*x)):+Math.exp(-.5*(x/.45)**2).toFixed(5)}
+s.w=type==='custom'?(saved17[n]?.[i]??1):type==='flat'?1:type==='trap'?(n===2?1:Math.min(1,2-2*x)):+Math.exp(-2*x*x).toFixed(6)}
 if(type==='custom'&&!saved17[n])saved17[n]=sets16.map(s=>s.w)
 }
 function chart17(){
@@ -1931,7 +1931,7 @@ let vmax=Math.max(...sets16.map(s=>s.w)),W=sets16.reduce((t,s)=>t+s.w,0)
 el('weights17').innerHTML=sets16.map((s,i)=>'<label>场 '+(i+1)+'<div style="height:44px;display:flex;align-items:end"><div style="background:#138e80;width:100%;height:'+44*s.w/vmax+'px"></div></div><input aria-label="场 '+(i+1)+' 相对光强" type="number" step="any" min="0" max="100" value="'+s.w+'"></label>').join('')
 Array.from(el('weights17').querySelectorAll('input')).forEach((c,i)=>c.onchange=()=>change17(i,c))
 el('weight16').value=sets16[selected16].w
-el('hint17').textContent=({flat:'每个视场光强相同。',trap:sets16.length===2?'两点不足以表示梯形，按两端等权近似。':'中心半宽内为平台，两侧线性降到零。',gauss:'以 H = 0 为中心，σ = 0.45。',custom:'各场可独立设置。'})[el('dist17').value]+' 相对强度之和 '+W.toFixed(3)+'，按总量归一化。'}
+el('hint17').textContent=({flat:'每个视场光强相同。',trap:sets16.length===2?'两点不足以表示梯形，按两端等权近似。':'中心半宽内为平台，两侧线性降到零。',gauss:'中心弧线最亮，σ 为缝宽的 1/4，2.5 mm 宽时为 0.625 mm。',custom:'各场可独立设置。'})[el('dist17').value]+' 相对强度之和 '+W.toFixed(3)+'，按总量归一化。'}
 function change17(i,c){
 let v=c.valueAsNumber
 if(!Number.isFinite(v)||v<0||v>100||(!v&&!sets16.some((s,j)=>i!==j&&s.w>0))){c.value=sets16[i].w;el('hint17').textContent='每场强度为 0 到 100，至少保留一个非零视场。';return}
@@ -2187,23 +2187,25 @@ function heat16(canvas,v,max,crop){if(v.fine71)canvas.fine71=v.fine71;canvas.map
 let g=canvas.getContext('2d'),n=canvas.width,I=g.createImageData(n,n),w=sq(v.length)
 for(let i=0;i<n*n;i++){let x=Math.floor((i%n-n/2)*crop/n+w/2),y=Math.floor((Math.floor(i/n)-n/2)*crop/n+w/2),p=Math.min(1,sq(v[y*w+x]/(max||1)));I.data.set([8+247*p,27+210*p,39+155*p,255],i*4)}
 g.putImageData(I,0,0);g.fillStyle='#ffffff55';g.fillRect(n/2,0,1,n);g.fillRect(0,n/2,n,1)}
-window.sample80=function(rows,i,n){
- const q=i*(rows.length-1)/(n-1),j=Math.floor(q),t=q-j
+window.scanMid80=(i,n)=>(2*i+1-n)/n
+window.sample80=function(rows,i,n,endpoints=false){
+ const q=endpoints?i*(rows.length-1)/(n-1):Math.max(0,Math.min(rows.length-1,(i+.5)*rows.length/n-.5)),j=Math.floor(q),t=q-j
  const a=rows[j],b=rows[Math.min(j+1,rows.length-1)]
  if(Array.isArray(a)||ArrayBuffer.isView(a))return Array.from(a,(v,k)=>v+(b[k]-v)*t)
  return a+(b-a)*t
 }
 let weightBasis80=null,original80=null,linked20=false,timer20
+function columnY20(col,H){return fields18[col+26].Y+1.25*H}
 function mini20(){
 let col=+el('col20').value
 el('mini20').innerHTML=axes19(true)+fields18.map((f,i)=>'<circle data-col="'+(i%13)+'" cx="'+(390+24*f.X)+'" cy="'+(124-24*f.Y)+'" r="'+(i%13===col?5.4:4)+'" fill="'+(i%13===col?'#ffc66d':'#6bd5c4')+'" stroke="'+(false?'white':'none')+'" stroke-width="2"><title>第 '+(i%13+1)+' 列 · 场 '+(i+1)+'</title></circle>').join('')+'<text x="7" y="74" fill="white" font-size="14">↑ 扫描</text>'
 if(!linked20)return
 const pos=sets16[selected16].H
-el('mini20').insertAdjacentHTML('beforeend','<circle pointer-events="none" fill="none" stroke="white" stroke-width="2" r="6.5" cx="'+(390+24*fields18[col].X)+'" cy="'+(124-24*(fields18[col].Y+pos+1))+'"/>')
+el('mini20').insertAdjacentHTML('beforeend','<circle pointer-events="none" fill="none" stroke="white" stroke-width="2" r="6.5" cx="'+(390+24*fields18[col].X)+'" cy="'+(124-24*columnY20(col,pos))+'"/>')
 let key=el('state20').value
 el('msg20').textContent='已联动第 '+(col+1)+' 列，X = '+fields18[col].X.toFixed(3)+' mm · '+(key==='now'?'当前位姿':'初始零位')
-el('source18').textContent=el('msg20').textContent+' · 沿 Y 积分 '+sets16.length+' 点，原始数据为 5 行，非原始位置按系数线性插值'
-el('detail20').innerHTML='<table><tr><th>场号</th><th>Y / mm</th><th>H</th><th>去活塞 RMS / nm</th><th>曝光占比</th></tr>'+sets16.map((s,i)=>{let q=4*i/(sets16.length-1),j=col+13*q;return '<tr style="background:'+(i===selected16?'#c9ebe4':'transparent')+'"><td>'+(Number.isInteger(q)?j+1:'插值')+'</td><td>'+(fields18[col].Y+q/2).toFixed(3)+'</td><td>'+s.H.toFixed(2)+'</td><td>'+hyp(...s.a.slice(1)).toFixed(4)+'</td><td>'+(100*s.w/sets16.reduce((t,d)=>t+d.w,0)).toFixed(1)+'%</td></tr>'}).join('')+'</table>'}
+el('source18').textContent=el('msg20').textContent+' · 沿 Y 积分 '+sets16.length+' 点，原始数据为 5 行，行间线性插值，超出原始行范围取最近行'
+el('detail20').innerHTML='<table><tr><th>场号</th><th>Y / mm</th><th>H</th><th>去活塞 RMS / nm</th><th>曝光占比</th></tr>'+sets16.map((s,i)=>{let q=(i+.5)*5/sets16.length-.5,j=col+13*q;return '<tr style="background:'+(i===selected16?'#c9ebe4':'transparent')+'"><td>'+(Number.isInteger(q)?j+1:q<0||q>4?'近端取值':'插值')+'</td><td>'+columnY20(col,s.H).toFixed(3)+'</td><td>'+s.H.toFixed(2)+'</td><td>'+hyp(...s.a.slice(1)).toFixed(4)+'</td><td>'+(100*s.w/sets16.reduce((t,d)=>t+d.w,0)).toFixed(1)+'%</td></tr>'}).join('')+'</table>'}
 function detach20(){original80=null;clearTimeout(timer20);linked20=false;el('msg20').textContent='当前为独立扫描组。点击弧缝或调用按钮替换这组数据。';el('detail20').replaceChildren();el('source18').textContent='独立扫描组';if(el('col20').options.length)mini20()}
 function load20(){clearTimeout(timer20);init16(3)}
 function select16(i){selected16=i;el('which16').textContent='第 '+(i+1)+' 场 · H = '+sets16[i].H.toFixed(2);el('weight16').value=sets16[i].w
@@ -2212,14 +2214,14 @@ function init16(type){let keep=linked20&&type===3;if(type!==3&&type!==4)detach20
 let n=+el('num16').value
 const old=sets16,prev=old[selected16]?.H||0
 if(type===4&&!original80)original80=old.map(f=>f.a.slice());const rows=type===3?Array.from({length:5},(_,i)=>fields18[+el('col20').value+13*i][el('state20').value]):original80||old.map(f=>f.a)
-selected16=keep||type===4?Math.round((prev+1)*(n-1)/2):Math.floor(n/2)
+selected16=keep||type===4?Math.min(n-1,Math.floor((prev+1)*n/2)):Math.floor(n/2)
 if(old.length&&n!==old.length&&el('dist17').value==='custom'){
  const vals=weightBasis80||(weightBasis80=old.map(f=>f.w)),next=Array.from({length:n},(_,i)=>window.sample80(vals,i,n))
  saved17[n]=next.some(x=>x>0)?next:next.fill(1)
 }
-sets16=Array.from({length:n},(_,i)=>{let H=2*i/(n-1)-1,a=type===3||type===4?window.sample80(rows,i,n):type===0?blank16():type===2?field16(H):random16(.38+.3*Math.abs(H))
+sets16=Array.from({length:n},(_,i)=>{let H=window.scanMid80(i,n),a=type===3||type===4?window.sample80(rows,i,n):type===0?blank16():type===2?field16(H):random16(.38+.3*Math.abs(H))
 if(type===1){a[3]+=.4*H;a[6]+=.25*H}
-let s={H,a,w:type===1?+(1-.55*H*H+.08*H).toFixed(3):1};prepare16(s);return s})
+let s={H,pos:H,a,w:type===1?+(1-.55*H*H+.08*H).toFixed(3):1};prepare16(s);return s})
 el('row16').replaceChildren();sets16.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML='H '+s.H.toFixed(2)+'<canvas width="96" height="96"></canvas><span></span>';b.onclick=()=>select16(i);el('row16').append(b)})
 profile17();chart17();if(type!==3&&type!==4)el('plane16').value=0;select16(selected16)}
 function render16(){if(linked20)mini20();
@@ -2228,7 +2230,7 @@ el('plane16').nextElementSibling.value=z
 let P21=new Float64Array(16384);let flow='<g fill="white" text-anchor="middle" font-size="15"><text x="86" y="55">同一图形</text><circle cx="86" cy="91" r="8" fill="#ffbe72"/><text x="810" y="55">晶圆叠加</text><circle cx="810" cy="91" r="8" fill="#76ecda"/>'
 curve16=Array(601).fill(0)
 sets16.forEach((s,i)=>{
-let w=s.w/W,ps=psf16(s,z),p=image17(ps),b=el('row16').children[i],y=18+136*i/(n-1)
+let w=s.w/W,ps=psf16(s,z),p=image17(ps),b=el('row16').children[i],y=18+136*(i+.5)/n
 flow+='<path d="M96 91 L400 '+y+'H500L800 91" stroke="'+(i===selected16?'#ffbc6a':'#69d6c9')+'" stroke-width="'+(1+8*w)+'" opacity="'+(w?1:.18)+'" fill="none"/><rect x="403" y="'+(y-8)+'" width="94" height="16" fill="#102931"/><text x="450" y="'+(y+5)+'">场 '+(i+1)+' · '+s.w.toFixed(2)+'</text>'
 b.classList.toggle('active',selected16===i);b.lastChild.textContent='权重 '+(100*w).toFixed(1)+'%';heat16(b.querySelector('canvas'),p,Math.max(...sets16.map(d=>d.w))/(s.w||1e-18),24)
 if(i===selected16){el('one16').fine71=()=>fine71(ps,offsets17,norm17);heat16(el('one16'),p,1,32)}
@@ -2301,7 +2303,7 @@ const mirrors18=[1,2,3,4,6],units18=['Tx','Ty','Tz','Rx','Ry','Rz'],limits18=[10
 let pick18=0,idx18=32,prev18=null,seed18=18,ready18=false
 const rnd18=()=>2*(seed18=seed18*16807%2147483647)/2147483647-1
 const fields18=Array.from({length:65},(_,i)=>{
-let x=(i%13-6)*2/13,y=Math.floor(i/13)/2-1,X=13*x,Y=32-sq(1024-X*X)+1.25*y
+const X=(i%13-6)*2,x=X/13,dy=(Math.floor(i/13)-2)*0.5,y=dy/1.25,Y=32-sq(1024-X*X)+dy
 return {x,y,X,Y,phi:[1,x,y,x*y,x*x-.4,y*y-.5,x*x*y,x*y*y],S:[],base:blank16(),raw:blank16(),now:blank16()}})
 let degraded26=false,case26=0,floor26=0,ratio26=0,oldSeed26=18
 let scaleRef26=0
@@ -2486,7 +2488,7 @@ for(let [id,key] of [['before18','b'],['after18','c']]){
 let path=(d)=>Array.from({length:101},(_,i)=>{let x=26*(i/100-.5);return (290+20*x)+','+(165-35*(32-sq(1024-x*x)+d))})
 el(id).innerHTML='<polygon points="'+path(1.25).concat(path(-1.25).reverse()).join(' ')+'" fill="#24515a"/>'+axes19(false)+fields18.map((f,i)=>{
 let t=f[key][m]/v,j=t<.5?0:1,r=2*t-j,colors=[[57,205,179],[248,219,125],[255,103,72]],color=colors[j].map((a,k)=>Math.round(a*(1-r)+r*colors[j+1][k]))
-return '<circle data-i="'+i+'" cx="'+(290+20*f.X)+'" cy="'+(165-35*f.Y)+'" r="'+(i===idx18?10:7.6)+'" fill="rgb('+color.join(',')+')" stroke="'+(i===idx18?'white':'#102931')+'" stroke-width="'+(i===idx18?3:1)+'"><title>场 '+(i+1)+' · '+f[key][m].toFixed(4)+' nm</title></circle>'}).join('')+'<text x="290" y="219" text-anchor="middle" fill="white" font-size="14">−13 mm　　　　　　　 横向 X　　　　　　　 +13 mm</text>'}
+return '<circle data-i="'+i+'" cx="'+(290+20*f.X)+'" cy="'+(165-35*f.Y)+'" r="'+(i===idx18?8.5:6.8)+'" fill="rgb('+color.join(',')+')" stroke="'+(i===idx18?'white':'#102931')+'" stroke-width="'+(i===idx18?3:1)+'"><title>场 '+(i+1)+' · '+f[key][m].toFixed(4)+' nm</title></circle>'}).join('')+'<text x="290" y="219" text-anchor="middle" fill="white" font-size="14">−13 mm　　　　　　　 横向 X　　　　　　　 +13 mm</text>'}
 if(msg)el('msg18').dataset.action=msg
 el('msg18').textContent=(el('msg18').dataset.action||'')+'　｜　全场 RMS 降低 '+(100*(1-avg('c',0)/avg('b',0))).toFixed(1)+'%，'+fields18.filter(f=>f.c[0]>f.b[0]+1e-8).length+' 个点高于零位。'
 let f=fields18[idx18],max=0
@@ -3585,7 +3587,7 @@ w.oninput=p.oninput=draw;draw()
 </details>
 <label>曝光时采用的跟踪模型<select id="loop10490"><option value="simple">原模型 · 正弦跟踪误差</option><option value="servo" selected>双独立平衡台 + 六轴宏微台闭环</option></select></label><a href="#lesson105">进入 12 D · 双台控制试验与响应曲线 ↓</a><details open><summary>弧缝沿 Y 的相对光强 · 12 C</summary>
 <div class="line90"><label>光强分布<select id="light10490"><option value="inherit">跟随 12 A</option><option value="uniform">均匀</option><option value="trap">梯形</option><option value="gauss">高斯</option><option value="manual">手动各点</option><option value="scan">05 扫描权重</option></select></label>
-<label>手动权重 · 点数与 12 A 一致<input id="weights10490" type="text" value="0.5 1 1 1 0.5"></label></div><div id="bars104"></div>
+<label>手动权重 · 点数与 12 A 一致<input id="weights10490" type="text" value="0.278037 0.726149 1 0.726149 0.278037"></label></div><div id="bars104"></div>
 <p>12 A 和 12 C 可以各自选择。12 C 按与 12 A 相同的节点顺序读取，再按时间子采样细分。所有权重同时放大不改变总剂量。实际曝光还乘挡板透光率和光强扰动。关闭扫描积分时仅使用一个瞬时位置。</p></details><details><summary>物方掩模台与像方晶圆台 · 扫描速度、同步误差、转场和调焦</summary>
 <div class="line90">
 <label>晶圆台速度 / mm·s⁻¹<input id="speed90" type="number" value="500" min="10" max="2000"></label>
@@ -3599,7 +3601,7 @@ w.oninput=p.oninput=draw;draw()
 <label>残振衰减时间 / ms<input id="tau90" type="number" value="9" min=".1" max="100" step="any"></label>
 <label>转场横向初始残振 / nm<input id="shake90" type="number" value="4" min="0" max="30" step="any"></label>
 <label>转场调焦初始残差 / nm<input id="z90" type="number" value="35" min="0" max="300" step="any"></label>
-<label>狭缝时间子采样<select id="sub90"><option value="1">沿用原积分节点</option><option value="3">每个区间细分 3 份</option><option value="6">每个区间细分 6 份</option></select></label>
+<label>狭缝时间子采样<select id="sub90"><option value="1">沿用 12 A 等分中心点</option><option value="3">每个区间细分 3 份</option><option value="6">每个区间细分 6 份</option></select><small>默认 5 点，子采样为 1 时不加密。高频扰动或快速刀片运动需手动加密并复核结果。</small></label>
 </div>
 <p>两台沿统一坐标同向扫描，物方速度为像方速度乘缩小倍率 M。将掩模位移除以 M，再减去晶圆位移，就得到光斑相对晶圆的偏移。试把 M 设为 4、振幅设为 8 和 2 nm、相位差设为 0°，两项会抵消。转场后还有逐渐衰减的横向和调焦残振。加长等待可以减轻场首的残振。</p>
 <p>这里的速度决定采样时刻，剂量仍按 12 A 的功率和速度比归一，等效于调节光功率保持剂量。双台单独建模，替代 12 A 的运动偏差。理想双台仍保留晶圆形貌和静态焦偏。频率高或扫描慢时应增加时间采样并对比结果。</p>
@@ -3796,11 +3798,11 @@ w.oninput=p.oninput=draw;draw()
 <textarea rows="2" id="zones90" placeholder="-13,0,-16.5,16.5,20,160"></textarea>
 
 </details>
-<div class="tools73"><button id="start90">▶ 计算扫描地图</button><button type="button" id="quick128">快速计算规划 NCEz MA / MSD</button><button id="cancel90" disabled>停止</button><button id="save90" disabled>下载全部采样 CSV</button><button id="traj90" disabled>导出局部六轴补偿</button><button id="exportPath90" disabled>导出扫描与换场路径（场坐标）</button><button id="json90">保存 12 C 设置</button><button id="load90">导入 12 C 设置</button><input hidden type="file" id="file90" accept=".json"></div>
+<div class="tools73"><button id="start90">▶ 计算扫描地图</button><button type="button" id="quick128">快速计算规划 NCEz MA / MSD</button><a href="#graphs93">查看双台规划与反馈轨迹 ↓</a><button id="cancel90" disabled>停止</button><button id="save90" disabled>下载全部采样 CSV</button><button id="traj90" disabled>导出局部六轴补偿</button><button id="exportPath90" disabled>导出扫描与换场路径（场坐标）</button><button id="json90">保存 12 C 设置</button><button id="load90">导入 12 C 设置</button><input hidden type="file" id="file90" accept=".json"></div>
 <small id="cost90"></small><progress style="width:100%" id="progress90" max="1" value="0"></progress><div role="status" id="state90"></div></div>
 <details><summary>NCEz 的 MA 和 MSD · 同一个点在曝光期间经历了什么？</summary>
-<p>规划 NCEz 按双台规划指令计算，反馈 NCEz 按闭环模拟反馈计算。未启用闭环时只提供规划值。快速模式只算拟合后指令对应的 MA 和 MSD，跳过闭环与衍射显影，不进行成像或 CD 测量。单场可直接点击地图上方的指标切换。</p>
-<p>本场 CSV 中 planMA、planMSD 对应规划，nceMA、nceMSD 对应反馈，单位均为 nm。</p>
+<p>规划 NCEz 只用拟合后下发的指令。切换残振、改变振动频率或闭环参数不会改变规划轨迹。反馈 NCEz 按闭环模拟反馈计算。未启用闭环时只提供规划值。快速模式只算拟合后指令对应的 MA 和 MSD，跳过闭环与衍射显影，不进行成像或 CD 测量。单场可直接点击地图上方的指标切换。</p>
+<p>全部采样 CSV 中 plan_NCEz 对应规划，feedback_NCEz 对应反馈，单位均为 nm。</p>
 <p>想象晶圆上的一个点穿过亮缝。即使台面始终追着晶圆起伏运动，整条狭缝也只能共用一组台面姿态。本页将给定轨迹执行后仍剩下的几何高度差记为 NCEz。它随轨迹和约束变化，不代表所有可能轨迹的误差下限。</p>
 <p><b>几何残差</b>（固定按晶圆向上为正） eᵢ = 晶圆高度 − 初始对焦基准 + 晶圆台 Z 与倾斜贡献 + 折算到像方的掩模台 Z 与倾斜贡献。每个时刻按当前点在狭缝内的力臂计算倾斜。NCEz 不直接计入物镜焦移、装调偏差或未建模扰动。想看这些项叠加后的结果，请切换到离焦或总离焦 MSD。</p>
 <p><b>曝光权重</b> wᵢ ∝ Iᵢ Δtᵢ。按狭缝光强、积分区间、挡板透光率、强度变化和剂量指令计算，再除以该点总权重。匀速扫描时区间宽度正比于停留时间。无光点留空。只有一个有效时刻时不报 MSD。</p>
@@ -3819,7 +3821,7 @@ w.oninput=p.oninput=draw;draw()
 <div class="tools73"><b>光强加权 NCEz · 规划与反馈</b><select id="region129" aria-label="NCEz 地图范围" style="width:auto"><option>整片逐点</option><option>当前场</option></select></div>
 <p id="desc129"></p><div id="maps129" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px"></div>
 </section><div id="graphs93" hidden><div class="tools73"><b>双台六自由度 · ETC 规划与闭环跟踪</b><button id="csv93">下载规划指令 CSV</button><button id="paired126" hidden>下载规划与反馈 CSV</button></div>
-<p>三维轨迹画的是 (xₛ, yₛ, −zₛ)，即 RZCS 原点在 RSCS、WZCS 原点在 WSCS 中的运动。左上角标出随视角旋转的台坐标轴，+X × +Y = +Z。两台零姿态时 +Z 均向上。−zₛ 是原点沿台 +Z 轴的坐标值，负号来自台读数定义。轨迹包含扫描、缓冲和转场的设定量，未叠加初始装调偏差及随机跟踪误差。沿机架 +Y 运动时，零转角下 yₛ 递减。三维图按各轴范围缩放，独立 −zₛ 曲线用 nm。CSV 保留台指令 xₛ、yₛ、zₛ（mm），第三列平移量与图中高度反号。<a href="#pose125">查看双台定义与推导</a></p>
+<p>三维轨迹画的是 (xₛ, yₛ, −zₛ)，即 RZCS 原点在 RSCS、WZCS 原点在 WSCS 中的运动。左上角标出随视角旋转的台坐标轴，+X × +Y = +Z。两台零姿态时 +Z 均向上。−zₛ 是原点沿台 +Z 轴的坐标值，负号来自台读数定义。指令包含扫描、缓冲和转场。模拟反馈在控制响应上叠加晶圆侧残振，规划不提前使用执行误差。沿机架 +Y 运动时，零转角下 yₛ 递减。三维图按各轴范围缩放，独立 −zₛ 曲线用 nm。CSV 保留台指令 xₛ、yₛ、zₛ（mm），第三列平移量与图中高度反号。<a href="#pose125">查看双台定义与推导</a></p>
 <details><summary>规划轨迹为什么要看导数连续性？扫描 C⁵，转场 C⁴</summary>
 <p>位置连续只能保证台不会瞬移。如果接缝两侧速度不同，就需要瞬间加速。加速度决定惯性力，三阶导数决定惯性力变化有多快。高阶连续可减少指令在接缝处的突变，但仍要检查段内峰值和实际跟踪误差。</p>
 <p><b>扫描段用六次截断幂样条拟合。</b>把整场扫描时间缩放为 u ∈ [0,1]，每轴的补偿指令写成 q(u) = Σ₀⁶ aᵢuⁱ + Σⱼ bⱼ max(0,u − κⱼ)⁶。经过节点 κⱼ 后才加入对应项。它刚出现时，函数值及前五阶导数均为零，第六阶导数允许跳变。</p>
@@ -3827,7 +3829,7 @@ w.oninput=p.oninput=draw;draw()
 <p>转场用九次 Bézier 曲线连接前后两场。两端各五个控制点按端点速度等间距排列，端点二至四阶导数为零。</p>
 <p>因此场内位置至五阶导数连续，涉及转场的接缝保证至四阶。该条件适用于连续时间规划指令。CSV 和折线图是离散采样，闭环反馈还受采样、外扰和执行器限制。</p></details><p id="legend126"></p><div id="pose93"></div><b>晶圆面形 · 直径 300 mm</b><div id="focusInfo100" style="font-weight:bold;color:#12675c"></div><div id="datumInfo100"></div><div id="fit93info"></div><div id="height93plot"></div><details><summary>拟合系数、采样范围与残差</summary><div id="equation93"></div></details></div><div id="slitPlot90"></div><details><summary>场序与路径图 · 青色为扫描，金色为换场</summary><div id="path90"></div></details><div id="trajectory90"></div><details><summary>计算路径、场间运动、地图读法与局限</summary>
 <p>沿狭缝取 13 列，第 7 列位于场中心 X = 0。相邻列间距 2 mm，最外列距场边各 1 mm。默认上下弧沿 Y 相距 2.5 mm，即中心线两侧各 1.25 mm。整版按 26 × 33 mm 像场抽样，4 倍缩小时对应掩模有效区 104 × 132 mm。横向坐标决定第 07 节的弧缝列，纵向坐标决定经过狭缝的时刻。12 A 选择实时弧场波像差时各列联动，单列快照和固定波前的初始系数沿列复用。五镜补偿后各列的灵敏度不同，波像差仍可能不同。默认沿用 12 A 的扫描权重，也可在 12 C 独立选择。光学设置、剂量和胶阈值来自 12 A。关闭扫描积分时只用一个瞬时位置。关闭扩展光源时，照明改为轴上单点。</p>
-<p>默认逐行折返，也可选论文最近邻法。用指数衰减正弦近似转场后的横向振动，用衰减余弦模拟调焦残差，晶圆高度残差采用随半径平方变化的碗形。它们都是可改的示例参数，未拟合实机伺服数据。</p>
+<p>默认逐行折返，也可选论文最近邻法。Y 向按从下到上编号，正向扫描时晶圆上的同一个点先经过上侧行，反扫时顺序相反。默认五点相对中心弧为 −1、−0.5、0、+0.5、+1 mm。默认高斯光强的标准差取缝宽的四分之一。用指数衰减正弦近似转场后的横向振动，用衰减余弦模拟调焦残差。这两项视为晶圆侧执行后的附加位移，进入反馈与成像，不输入 ETC 或控制器。晶圆高度残差采用随半径平方变化的碗形。它们都是可改的示例参数，未拟合实机伺服数据。</p>
 <p>每个时刻把位移换算为频谱相位，把高度误差加到焦偏，再按扫描权重对各时刻的二维光强求和，最后用胶阈值求边缘。ΔX、ΔY 是平均同步偏差，虚化为偏差相对均值的二维均方根，离焦为计入 Z4 的近轴等效焦偏加权平均。ΔX、ΔY 包含栅格和非远心等横移项，未包含波像差自身引起的像移。零平均离焦也可能伴随成像退化。首场从匀速稳定段开始，未计入首场转场残振。轨迹图的修正前后是同一物镜状态下双台前馈前后的预测值。色块只表示该点，灰色可能是晶圆外、尚未计算或线条无法测量。不同场内地图独立定标，请按数值比较。</p>
 <p>这是重复局部图案或分区测试版的整场采样。未读取全芯片 GDS/OASIS，也没有模拟相距数毫米图案间的长程杂散光。部分边缘场只统计圆内点。LER 和 LWR 是确定性轮廓的 3σ 起伏，包含线端、成像和网格效应，不等于量产胶的随机粗糙度。<a href="#patents91">查看资料与假设</a></p>
 
@@ -4487,7 +4489,7 @@ update()
 <p><b>孔径与照明。</b>NA = n sin θ，θ 是晶圆侧光锥的半角，即最外侧光线与光轴的夹角，n 是该侧介质的折射率。介质相同时，NA 越大，物镜能接收的角度范围越大。NA、照明内外 σ 和极点位置都是无量纲数。注意同一个 σ 有两种用法。照明 σ 描述入射方向的范围。散射、带外模糊和胶扩散中的 σ 则是高斯分布的标准差，表示光或胶的响应向周围铺开的距离尺度，单位为 nm。边缘振幅填 50% 时，该处光强比例为 0.5² = 25%。</p>
 <p><b>曝光。</b>剂量是单位面积收到的能量。扫描越快，同一点停留越短。计算基准剂量时，假定掩模全开，工作波段内的光均匀照射，尚未计入切趾（对光瞳不同位置的光波振幅施加不同权重）。功率和速度都取相对于基准工况的比例。</p>
 <p class="eq69">E = 基准剂量 × 功率比例 ÷ 速度比例。46 mJ/cm²、功率 100%、速度 125% 时，E = 36.8 mJ/cm²。要算晶圆上某一点的有效剂量，还要把 E 乘以该点相对于基准平场的响应。</p>
-<p>在弧形狭缝的同一列中，沿 +Y 方向取 2～9 个采样点，默认五点。每个点代表扫描中经过的一个视场位置。先把各点的相对光强乘以光在该处停留的时间，再把每个乘积除以所有乘积之和，就得到各点对总曝光的贡献比例。</p><p>梯形权重 0.5、1、1、1、0.5 对应 12.5%、25%、25%、25%、12.5%。所有权重同时翻倍，各点所占的份额仍然不变。扫描漂移半程填 3 nm 对应从 −3 到 +3 nm，全程差 6 nm。</p>
+<p>在弧形狭缝的同一列中，沿 +Y 方向取 2～9 个采样点，默认五点。每个点代表扫描中经过的一个视场位置。先把各点的相对光强乘以光在该处停留的时间，再把每个乘积除以所有乘积之和，就得到各点对总曝光的贡献比例。</p><p>梯形权重 0.5、1、1、1、0.5 对应 12.5%、25%、25%、25%、12.5%。所有权重同时翻倍，各点所占的份额仍然不变。扫描漂移半程填 3 nm 时，两边界为 ±3 nm，五个等分区间中心的漂移依次为 −2.4、−1.2、0、1.2、2.4 nm。</p>
 </details>
 <details><summary>04　衍射 · 主模型、无限周期参照和有限阵列过滤怎么选？</summary>
 <p>想象用测头横扫一排槽，把读到的矩形轮廓分解成许多正弦波。测头沿工件走 1 mm，数一数某个正弦波重复了几个周期，这就是它的空间频率。例如每隔 0.2 mm 重复一次，就是每毫米 5 个周期。本页的长度更小，改用每纳米的周期数，单位为 nm⁻¹。变化越细，所需频率越高。物镜只能接收一定角度的光，因而会截掉部分频率。</p>
@@ -4659,8 +4661,8 @@ const groups=[
  ['apo','光瞳振幅衰减方向',{radial:'径向',x:'左右',y:'上下'}],['edge','边缘振幅占中心的比例 / %',96,0,100]]],
 ['03　弧缝扫描与波前误差',[
  ['wave','基础波前误差来源',{now:'07 当前位姿',raw:'07 初始位姿',ref74:'仿现实 · 五点基准插值',ideal:'基础光程差为零',scan:'05 多视场点扫描',single:'03 单场系数 · μm 转 nm'}],
- ['points80','扫描积分点数（沿扫描方向取样）',{'p5':'5 点','p2':'2 点','p3':'3 点','p4':'4 点','p6':'6 点','p7':'7 点','p8':'8 点','p9':'9 点'}],['col','弧缝列号（1～13）',7,1,13],['profile','曝光权重分布',{trap:'梯形',uniform:'均匀',gauss:'高斯',manual:'手动各场',scan:'05 扫描权重'}],
- ['scale','基础光程差放大倍数',1,0,10],['weights','手动输入各场权重（光强 × 驻留时间，沿 +Y 依次填写，用空格分隔）','0.5 1 1 1 0.5'],
+ ['points80','扫描积分点数（沿扫描方向取样）',{'p5':'5 点','p2':'2 点','p3':'3 点','p4':'4 点','p6':'6 点','p7':'7 点','p8':'8 点','p9':'9 点'}],['col','弧缝列号（1～13）',7,1,13],['profile','曝光权重分布',{gauss:'高斯',trap:'梯形',uniform:'均匀',manual:'手动各场',scan:'05 扫描权重'}],
+ ['scale','基础光程差放大倍数',1,0,10],['weights','手动输入各场权重（光强 × 驻留时间，沿 +Y 依次填写，用空格分隔）','0.278037 0.726149 1 0.726149 0.278037'],
  ['jx','晶圆台 X 向抖动均方根 / nm',0,0,50],['jy','晶圆台 Y 向抖动均方根 / nm',0,0,50],['tilt','光轴 Z₀ 半程值（带符号）/ nm',0,-300,300],['driftX','X 漂移半程值（带符号）/ nm',0,-100,100],['driftY','Y 漂移半程值（带符号）/ nm',0,-100,100],
  ['coeff','各场共用的附加 Fringe 系数 Z1～Z64 / nm，按「项号:系数」填写，如 5:0.2 7:-0.4','']]],
 ['04　掩模 3D 阴影',[
@@ -4676,8 +4678,8 @@ form.innerHTML=groups.map(([name,rows],i)=>'<details '+(i===0?'open':'')+'><summ
 let result,cfg,worker,focusIndex,doseIndex=15,stamp=0
 const status=t=>{anim74.progress(t);$('status').textContent=$('progress').textContent=t}
 const count80=()=>Number(el('points80').value.slice(1))
-const pos80=(i,n)=>2*i/(n-1)-1
-const series80=(a,n)=>Array.from({length:n},(_,i)=>window.sample80(a,i,n))
+const pos80=window.scanMid80
+const series80=(a,n,endpoints=false)=>Array.from({length:n},(_,i)=>window.sample80(a,i,n,endpoints))
 function params(column90,profile104){
  let c={}
  for(let x of form.querySelectorAll('select,input')){
@@ -4696,10 +4698,10 @@ function params(column90,profile104){
  const data=data72(column90??(c.col-1))
  c.modes=data.modes
  const n=count80(),positions=Array.from({length:n},(_,i)=>pos80(i,n))
- let weights=frozen72?frozen72.fields.map(s=>s.w):{trap:positions.map((_,i)=>i===0||i===n-1 ? 0.5 : 1),uniform:positions.map(()=>1),gauss:positions.map(x=>+Math.exp(-2*x*x).toFixed(6)),manual:c.weights.split(/[\s,，]+/).map(Number),scan:data.scan.map(s=>s.w)}[c.profile]
+ let weights=frozen72?frozen72.fields.map(s=>s.w):{trap:positions.map(x=>Math.min(1,2-2*Math.abs(x))),uniform:positions.map(()=>1),gauss:positions.map(x=>+Math.exp(-2*x*x).toFixed(6)),manual:c.weights.split(/[\s,，]+/).map(Number),scan:data.scan.map(s=>s.w)}[c.profile]
  if(profile104&&profile104.light104!=='inherit'){
  const preset=profile104.light104
- weights=preset==='scan'?data.scan.map(s=>s.w):preset==='manual'?profile104.weights104.trim().split(/[，,\s]+/).map(Number):positions.map((x,i)=>preset==='uniform'?1:preset==='trap'?(i===0||i===n-1?.5:1):+Math.exp(-2*x*x).toFixed(6))
+ weights=preset==='scan'?data.scan.map(s=>s.w):preset==='manual'?profile104.weights104.trim().split(/[，,\s]+/).map(Number):positions.map((x,i)=>preset==='uniform'?1:preset==='trap'?Math.min(1,2-2*Math.abs(x)):+Math.exp(-2*x*x).toFixed(6))
  }
  if(weights.length!==n||!weights.every(x=>Number.isFinite(x)&&x>=0&&x<1e6)||!weights.some(x=>x>0))throw Error('请填写 '+n+' 个非负权重，至少一项大于零。')
  const extra=Array(64).fill(0)
@@ -5992,12 +5994,12 @@ const file72=document.createElement('input')
 file72.type='file';file72.accept='.json,application/json'
 const inputs72=()=>Array.from(form.querySelectorAll('input,select'))
 const rough72=()=>Array.from(document.querySelectorAll('#rough69 input'))
-function data72(col){
+function data72(col,endpoints=false){
  if(!frozen72){
  const live=window.fields68(col),n=count80()
- const now=series80(live.arc.map(f=>f.now),n),raw=series80(live.arc.map(f=>f.raw),n),ref=series80(live.arc.map((f,i)=>reference74(live.modes,i)),n)
- const a=series80(live.scan.map(f=>f.a),n),w=series80(live.scan.map(f=>f.w),n)
- if(n===2&&!w.some(v=>v>0))w.fill(1)
+ const now=series80(live.arc.map(f=>f.now),n,endpoints),raw=series80(live.arc.map(f=>f.raw),n,endpoints),ref=series80(live.arc.map((f,i)=>reference74(live.modes,i)),n,endpoints)
+ const a=series80(live.scan.map(f=>f.a),n,endpoints),w=series80(live.scan.map(f=>f.w),n,endpoints)
+ if((!endpoints||n===2)&&!w.some(v=>v>0))w.fill(1)
  return {...live,scan:a.map((v,i)=>({a:v,w:w[i]})),arc:now.map((v,i)=>({now:v,raw:raw[i],ref74:ref[i]}))}
  }
  const f=frozen72.fields
@@ -6016,7 +6018,7 @@ function save72(){
  }catch(e){mode72(e.message)}
 }
 function validate72(d){if(d?.inputs&&d.inputs.points80===undefined&&Array.isArray(d.fields))d.inputs.points80='p'+d.fields.length;
- if(Array.isArray(d?.fields)&&d.fields.some((v,i)=>v?.pos!==undefined&&(!Number.isFinite(v.pos)||Math.abs(v.pos-pos80(i,d.fields.length))>1e-8)))throw Error('场坐标须按 −1 到 +1 等距排列，请检查 pos。');validate78(d?.setup78);validate73(d?.custom);
+ if(Array.isArray(d?.fields)&&d.fields.some((v,i)=>v?.pos!==undefined&&(!Number.isFinite(v.pos)||Math.abs(v.pos-pos80(i,d.fields.length))>1e-8)))throw Error('场坐标须取 −1 到 +1 各等分区间的中心，请检查 pos。');validate78(d?.setup78);validate73(d?.custom);
  if(d?.format!=='Zernike-Exposure-1'||!Array.isArray(d.fields)||d.fields.length<2||d.fields.length>9||d.inputs?.points80!=='p'+d.fields.length||!d.fields.every(v=>Number.isFinite(v.w)&&v.w>=0&&v.w<1e6&&Array.isArray(v.a)&&v.a.length===64&&v.a.every(x=>Number.isFinite(x)&&Math.abs(x)<1e7))||!Array.isArray(d.rough)||d.rough.length!==rough72().length)throw Error('请选择本节下载的完整 JSON 配置。')
  for(const [i,e] of [...inputs72(),...rough72()].entries()){
  const val=e.name?d.inputs?.[e.name]:d.rough[i-inputs72().length],test=e.cloneNode(true)
@@ -6181,7 +6183,7 @@ function preset74(level){
  const fields=Array.from(form.elements).filter(e=>e.name)
  if(!saved70)saved70={setup78:current78(),snapshot:frozen72,fields:fields.map(e=>[e,e.value]),view:[focusIndex,doseIndex]}
  fx78.set(all78);by72('joint78').checked=false;by72('range78').hidden=true;frozen72=null;mode72();restore70.disabled=false
- const settings={lambda:13.5,na:.33,mag:4,wave:'ref74',col:7,coeff:'',scale:level===0?1:level/Math.sqrt((.35**2+.32**2+.30**2+.33**2+.35**2)/5),orders:'all',stage:'both',height:60,alpha:6,beta:6,axis:'x',edge:96,apo:'radial',flare:3.5,halo:65,wing:0,halo2:400,oob:0,sens:1,ghost:30,blur:22,jx:.6,jy:.6,driftX:0,driftY:1,tilt:3,profile:'trap',focus:0,source:'ring',outer:.9,inner:.2,pole:.7,radius:.14,pol:'unpol',dose:15,threshold:4.5,power:100,speed:100,diff:2}
+ const settings={lambda:13.5,na:.33,mag:4,wave:'ref74',col:7,coeff:'',scale:level===0?1:level/Math.sqrt((.35**2+.32**2+.30**2+.33**2+.35**2)/5),orders:'all',stage:'both',height:60,alpha:6,beta:6,axis:'x',edge:96,apo:'radial',flare:3.5,halo:65,wing:0,halo2:400,oob:0,sens:1,ghost:30,blur:22,jx:.6,jy:.6,driftX:0,driftY:1,tilt:3,profile:'gauss',focus:0,source:'ring',outer:.9,inner:.2,pole:.7,radius:.14,pol:'unpol',dose:15,threshold:4.5,power:100,speed:100,diff:2}
  for(const [k,v] of Object.entries(settings))el(k).value=v
  $('state').textContent='已载入合成基准 · 原始五点等权 RMS 约 '+(level||0.33)+' nm，flare 3.5%。可继续调参。'
  run()
@@ -9560,7 +9562,7 @@ function sync80(resize=false){
  if(resize&&a.length!==n&&a.length>=2&&a.length<=9&&a.every(Number.isFinite)){
   const b=series80(a,n);el('weights').value=(b.some(v=>v>0)?b:b.fill(1)).map(x=>+x.toFixed(8)).join(' ')
  }
- desc80.textContent=n+' 个位置，沿 +Y 等距采样。第 07 节每列有 5 个原始视场。其他位置的波前用相邻两场的泽尼克系数逐项做线性插值，增加积分点不会增加实测数据。05 B 也按位置重采样。手动权重依次填 '+n+' 个数，曝光前按总和归一化。'
+ desc80.textContent=n+' 个位置，沿 +Y 等分 2.5 mm 并取每段中心，间距 '+(2.5/n).toFixed(3)+' mm。第 07 节每列有 5 个原始视场。其他位置的波前用相邻两场的泽尼克系数逐项做线性插值，超出原始行范围取最近行，增加积分点不会增加实测数据。05 B 也按位置重采样。手动权重依次填 '+n+' 个数，曝光前按总和归一化。'
 }
 el('points80').addEventListener('input',()=>sync80(true));sync80()
 const fx78=modules78(panel78,()=>change()),all78=fx78.get()
@@ -9806,7 +9808,7 @@ id73('opts').oninput=invalidate73;by72('head114').onchange=invalidate73
 id73('stop').onclick=()=>{if(worker73){invalidate73();st73.textContent='已停止。'}}
 id73('back').onclick=()=>tools72.scrollIntoView({block:'center'})
 bar72.append(btn72('自绘版图 · SMO / OPC / SRAF ↓',()=>id73('custom').scrollIntoView()))
-const lesson86={"inputs": {"width": "20", "space": "24", "length": "180", "layout": "count", "count": "5", "span": "200", "tol": "10", "margin": "2", "epeMax": "0", "pad": "1", "quality": "std", "lambda": "13.5", "na": "0.33", "orders": "all", "source": "disk", "pol": "scalar", "outer": "0.6", "inner": "0.4", "pole": "0.7", "radius": "0.14", "apo": "radial", "edge": "96", "wave": "ideal", "points80": "p5", "col": "7", "profile": "trap", "scale": "1", "weights": "0.5 1 1 1 0.5", "jx": "0", "jy": "0", "tilt": "0", "driftX": "0", "driftY": "0", "coeff": "", "height": "24", "mag": "4", "alpha": "6", "beta": "6", "axis": "x", "stage": "both", "flare": "4", "halo": "65", "wing": "0", "halo2": "400", "oob": "3", "sens": "1", "ghost": "30", "blur": "22", "dose": "46", "power": "100", "speed": "100", "threshold": "14", "diff": "2", "focus": "0", "dz": "5", "steps": "16"}, "setup78": {"aim": "HV", "effects": {"aberration": true, "illumination": true, "apo": true, "mask": true, "flare": true, "oob": true, "motion": true, "scan": true, "polarization": true, "resist": true, "facets": true}, "values": [true, "30", "60", "1", true, "8", "56", false, "20", "5"]}}
+const lesson86={"inputs": {"width": "20", "space": "24", "length": "180", "layout": "count", "count": "5", "span": "200", "tol": "10", "margin": "2", "epeMax": "0", "pad": "1", "quality": "std", "lambda": "13.5", "na": "0.33", "orders": "all", "source": "disk", "pol": "scalar", "outer": "0.6", "inner": "0.4", "pole": "0.7", "radius": "0.14", "apo": "radial", "edge": "96", "wave": "ideal", "points80": "p5", "col": "7", "profile": "gauss", "scale": "1", "weights": "0.278037 0.726149 1 0.726149 0.278037", "jx": "0", "jy": "0", "tilt": "0", "driftX": "0", "driftY": "0", "coeff": "", "height": "24", "mag": "4", "alpha": "6", "beta": "6", "axis": "x", "stage": "both", "flare": "4", "halo": "65", "wing": "0", "halo2": "400", "oob": "3", "sens": "1", "ghost": "30", "blur": "22", "dose": "46", "power": "100", "speed": "100", "threshold": "14", "diff": "2", "focus": "0", "dz": "5", "steps": "16"}, "setup78": {"aim": "HV", "effects": {"aberration": true, "illumination": true, "apo": true, "mask": true, "flare": true, "oob": true, "motion": true, "scan": true, "polarization": true, "resist": true, "facets": true}, "values": [true, "30", "60", "1", true, "8", "56", false, "20", "5"]}}
 function lessonRun87(inject){
  if(!saved70)saved70={setup78:current78(),snapshot:frozen72,fields:inputs72().map(e=>[e,e.value]),view:[focusIndex,doseIndex]}
  restore70.disabled=false;frozen72=null;mode72()
@@ -10680,7 +10682,7 @@ function lens91(columns,gain) {
       if (!Number.isFinite(pos) || Math.abs(pos) > 1 ||
           !Number.isFinite(w) || w < 0 || a.length !== 64)
         throw new RangeError("Invalid field in column " + i);
-      const x = (pos + 1) * 2;
+      const x = Math.max(0, Math.min(4, 2 + 2.5 * pos));
       const j = Math.min(3, Math.floor(x)), t = x - j;
       weight += w;
       for (let k = 1; k < 64; k++) {
@@ -10956,7 +10958,7 @@ function plot93(root, rows) {
   const paired=!!rows[0].maskFB
   const source=rows.map(r=>({...r,mask:originPath(r.mask),wafer:originPath(r.wafer),...(paired?{maskFB:originPath(r.maskFB),waferFB:originPath(r.waferFB)}:{})}))
   rows=source
-  let overlay=paired
+  let overlay=false,split=paired
   const box = document.createElement('div')
   box.className = 'p93'
   box.innerHTML = `
@@ -10965,8 +10967,8 @@ function plot93(root, rows) {
       .p93 header,.p93 footer,.p93 section{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
       .p93 :is(button,select){font:inherit;background:white;color:inherit;border:1px solid #cbd8e2;border-radius:6px;padding:5px 9px;cursor:pointer;max-width:100%}
       .p93 button:first-child{background:#125d83;color:white}
-      .p93 article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:10px;margin:10px 0}
-      .p93 section{background:white;border-radius:9px;padding:10px;min-width:0;display:block}
+      .p93 section[hidden]{display:none!important}.p93 article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+      @media(max-width:850px){.p93 article{grid-template-columns:1fr}} .p93 section{background:white;border-radius:9px;padding:10px;min-width:0;display:block}
       .p93 canvas{display:block;width:100%;height:345px;touch-action:none;cursor:grab}
       .p93 canvas.curve{height:165px;cursor:crosshair}
       .p93 small{display:block;font-size:12px;color:#486073;overflow-wrap:anywhere}
@@ -10993,11 +10995,13 @@ function plot93(root, rows) {
   if(paired){
     const mode=document.createElement('select')
     mode.setAttribute('aria-label','轨迹对照')
-    for(const title of ['规划与反馈叠加','仅 ETC / 名义规划','仅闭环模拟反馈'])mode.add(new Option(title))
+    for(const title of ['规划与反馈分图','规划与反馈叠加','仅规划指令','仅模拟反馈'])mode.add(new Option(title))
     const label=document.createElement('label');label.append('轨迹显示 ',mode);scope.after(label)
     mode.onchange=()=>{
-      overlay=mode.selectedIndex===0
-      rows=mode.selectedIndex===2?source.map(r=>({...r,mask:r.maskFB,wafer:r.waferFB})):source
+      split=mode.selectedIndex===0
+      overlay=mode.selectedIndex===1
+      for(const v of views)v.card.hidden=!split&&(mode.selectedIndex===3?!v.feedback:v.feedback)
+      for(const v of views)if(!v.feedback)v.card.querySelector('strong').textContent=(v.key==='mask'?'掩模台 RS':'晶圆台 WS')+(overlay?' · 规划与反馈':' · 规划指令')
       fit()
     }
   }
@@ -11031,9 +11035,10 @@ function plot93(root, rows) {
   const exposed = r => /^(scan|expos(e|ure|ing)?|曝光|1)$/i.test(r.segment)
   const fmt = x => String(+x.toPrecision(7))
   const clamp = (x,a,b)=>Math.max(a,Math.min(b,x))
-  const views = ['mask','wafer'].map((key,i)=>{
+  const views = (paired?['mask','wafer','maskFB','waferFB']:['mask','wafer']).map((key,i)=>{
+    const feedback=i>=2
     const card = document.createElement('section')
-    card.innerHTML = `<strong>${i?'晶圆台 · Wafer':'掩模台 · Mask'}</strong>
+    card.innerHTML = `<strong>${i%2?'晶圆台 WS':'掩模台 RS'} · ${feedback?'闭环模拟反馈':'规划指令'}</strong>
       <small></small><canvas></canvas><small></small>
       <b style="color:#058260">基准原点坐标 −zₛ (nm)</b><canvas class="curve"></canvas>
       <b>角度 (μrad)</b> ${colors.map((c,j)=>'<span style="color:'+c+'">━ '+['P(X)','R(Y)','Yaw(Z)'][j]+'</span>').join(' ')}
@@ -11041,12 +11046,12 @@ function plot93(root, rows) {
     box.querySelector('article').append(card)
     const [space,height,chart] = card.querySelectorAll('canvas')
     const [scale,values] = card.querySelectorAll('small')
-    if(i){
+    if(i%2){
      const line=document.createElement('small')
      line.innerHTML='晶圆台轴向位置（显示值） <b data-wafer124="0"></b> · 图中 −zₛ 为 WZCS 原点在 WSCS 的高度'
      values.after(line)
     }
-    return {key,space,height,chart,scale,values,rot:orientation(),zoom:1,panX:0,panY:0}
+    return {key,feedback,card,space,height,chart,scale,values,rot:orientation(),zoom:1,panX:0,panY:0}
   })
   let lo,hi,start,end,t,frame,last,active=false
   // Cache the paths so playback only redraws the cursor and current pose.
@@ -11177,6 +11182,7 @@ function plot93(root, rows) {
   function rebuild(){
     if(!box.isConnected||!box.clientWidth)return
     for(const v of views){
+      if(v.card.hidden)continue
       trajectory(v)
       function curve(canvas,indices,low,high){
         return layer(canvas,(c,w,h)=>{
@@ -11230,11 +11236,12 @@ function plot93(root, rows) {
     const f=(t-r.time)/(next.time-r.time||1)
     status.textContent=fmt(t)+' / '+fmt(end)+' ms  ·  ID '+(r.id??'—')+'  ·  '+(exposed(r)?'曝光':'转场')+' '+(r.segment??'')
     for(const v of views){
+      if(v.card.hidden)continue
       const p=Array.from(r[v.key],(x,j)=>x+(next[v.key][j]-x)*f)
       v.pose(p)
       v.angle(p)
       v.vertical(p)
-      if(v.key==='wafer'){
+      if(v.key.startsWith('wafer')){
        const val=v.values.nextElementSibling.querySelector('[data-wafer124]')
        val.dataset.wafer124=p[2]*1e6;val.textContent=sign121.fmt(sign121.z(p[2]*1e6))+' nm'
       }
@@ -11269,10 +11276,11 @@ function plot93(root, rows) {
   slider.oninput=()=>{stop();show(+slider.value)}
   function fit(){
     for(const v of views){
+      if(v.card.hidden)continue
       const min=[Infinity,Infinity,Infinity],max=min.map(x=>-x)
       let low=Infinity,high=-Infinity
       for(let i=lo;i<=hi;i++){
-        for(const p of overlay?[rows[i][v.key],rows[i][v.key+'FB']]:[rows[i][v.key]])
+        for(const p of paired&&(split||overlay)?[rows[i][v.key.replace('FB','')],rows[i][v.key.replace('FB','')+'FB']]:[rows[i][v.key]])
         for(let j=0;j<3;j++){
           min[j]=Math.min(min[j],p[j])
           max[j]=Math.max(max[j],p[j])
@@ -11561,7 +11569,7 @@ function view92(root,R,active,choose){
 
 function blade92(o,M,sign,t,x,u,entry,exit){
  const h=o.slit/2,v=o.speed/1000,L=16.5+o.sag+h
- const s=(t-o.wait)*v+(entry==null?-L:sign*entry), z=o.sag*x*x-u*h
+ const s=(t-o.wait)*v+(entry==null?-L:sign*entry), z=o.sag*x*x+u*h
  const pad=o.guard/M/1000,w=o.pen/M/1000
  const A=-16.5-pad+v*o.openDelay/1000-s,B=16.5+pad+v*o.closeDelay/1000-s
  const R=h*o.openPct/100
@@ -11655,26 +11663,17 @@ function bladeCurves106(root,all,shot){
 }
 
 function refine92(columns,o){
+ const m=o.sub
+ if(m===1)return
  for(const c of columns){
- if(!c.effects.scan)continue
- const base=c.fields,n=base.length-1,h=o.slit/2
- const freq=o.drive?Math.max(120,o.freq):0
- const m=Math.max(o.sub,o.blade==="1"&&o.xTravel106>0?Math.min(32,Math.ceil(4*o.slit*1000/(o.speed*n*o.xRamp106))):1,Math.ceil(8*freq*o.slit/(o.speed*n)))
- if(m>32)throw Error('当前频率与速度组合需要更多积分点。请增加 12 A 积分点或提高扫描速度。')
- if(m===1&&o.blade!=='1')continue
- const cuts=new Set(Array.from({length:n*m+1},(_,i)=>2*i/(n*m)-1))
- if(o.blade==='1'){
- const p=o.openPct/100,w=o.pen/(c.mag*2000*h)
- for(const z of [-p,p])for(const d of [-w,0,w])if(Math.abs(z+d)<1)cuts.add(z+d)
- }
- const edges=[...cuts].sort((a,b)=>a-b)
- c.fields=[]
- for(let i=1;i<edges.length;i++){
- const left=edges[i-1],right=edges[i],pos=(left+right)/2
- if(right-left<1e-10)continue
- const t=(pos+1)*n/2,j=Math.min(n-1,Math.floor(t)),f=t-j,A=base[j],B=base[j+1]
- c.fields.push({pos,a:A.a.map((a,k)=>a+(B.a[k]-a)*f),w:((1-f)*A.w+f*B.w)*(right-left)})
- }
+  if(!c.effects.scan)continue
+  const base=c.fields,n=base.length*m,waves=base.map(f=>f.a)
+  // 每个原分区平分自身曝光权重，波前按中心位置插值。
+  c.fields=Array.from({length:n},(_,i)=>({
+   pos:window.scanMid80(i,n),
+   a:window.sample80(waves,i,n),
+   w:base[Math.floor(i/m)].w/m
+  }))
  }
 }
 
@@ -12025,7 +12024,7 @@ function sensitivity94(columns,o){
  for(const [i,c] of columns.entries()){
   const {arc}=window.fields68(i)
   for(const f of c.fields){
-   const pos=2*(1+f.pos),k=Math.min(3,Math.floor(pos)),r=pos-k
+   const pos=Math.max(0,Math.min(4,2+2.5*f.pos)),k=Math.min(3,Math.floor(pos)),r=pos-k
    f.g94=Array.from({length:64},(_,l)=>l?Float64Array.from(arc[k].S[l],(v,j)=>v*(1-r)+r*arc[k+1].S[l][j]):null)
    const x=(i-6)*2/13,y=f.pos,g=[...f.g94[3]]
    for(let m=0;m<16;m++){
@@ -12322,14 +12321,15 @@ function prepare91(env,job){
  const g=enabled('gridOn')?o.retGrid/M:0,h=enabled('gridOn')?o.wafGrid:0
  const hx=13*x,hy=16.5*y-(entry+sign*(t-o.wait)*o.speed/1000)
  const yaw=o.yawM-o.yawW
- const dx=-yaw*hy+g*x-h*X/150+(o.drive?o.shake*b*Math.sin(a)*turn:0)
- const dy=yaw*hx+g*y-h*Y/150+nt+(o.drive?o.response104?0:o.ret*Math.sin(p+o.phase*P/180)/M-o.stage*Math.sin(p):0)
+ const simple=exposing&&o.drive&&!o.response104
+ const dx=-yaw*hy+g*x-h*X/150+(simple?o.shake*b*Math.sin(a)*turn:0)
+ const dy=yaw*hx+g*y-h*Y/150+nt+(simple?o.ret*Math.sin(p+o.phase*P/180)/M-o.stage*Math.sin(p):0)
  const surface=-height(X,Y) // WCS height is positive up, internal optical dz is positive down.
- const dz=surface-o.zBias-o.pitchW*hy+o.rollW*hx+(o.zMask+M*(o.pitchM*hy-o.rollM*hx))/(M*M)+(o.drive?o.z*b*Math.cos(a):0)
+ const dz=surface-o.zBias-o.pitchW*hy+o.rollW*hx+(o.zMask+M*(o.pitchM*hy-o.rollM*hx))/(M*M)+(simple?o.z*b*Math.cos(a):0)
  const I=enabled('intOn')?1+.01*o.intAmp*(.55*x+.45*Math.sin(2*P*y)):1
  return {dx,dy,dz,I,surface}
  }
- const series=[],N=Math.max(64,Math.ceil(T*(o.drive?Math.max(120,o.freq):0)*.008))
+ const series=[],N=Math.max(64,Math.ceil(T*.96)) // Fixed ETC grid independent of execution errors
  for(let j=0;j<=N;j++){
  const samples=[];groups.push(samples);const t=o.wait+j*T/N
  let W=0,X=0,Y=0,Z=0,B=0,D=0,U=0,V=0,UU=0,VV=0,UV=0,UZ=0,VZ=0,spin=0
@@ -12337,7 +12337,7 @@ function prepare91(env,job){
  const x=(k-6)*2/13,fields=columns[k].fields,total=fields.reduce((a,b)=>a+b.w,0)
  for(const f of fields){
  if(!f.w)continue
- const y=((entry+sign*(t-o.wait)*o.speed/1000)+o.sag*x*x-f.pos*o.slit/2)/16.5
+ const y=((entry+sign*(t-o.wait)*o.speed/1000)+o.sag*x*x+f.pos*o.slit/2)/16.5
  if(Math.abs(y)>1||Math.hypot(fieldX+13*x,fieldY+16.5*y)>150)continue
  const r=raw(t,x,y),w=f.w/total*r.I*blade92(o,M,sign,t,x,f.pos,entry,sign>0?job.hi:job.lo).value
  let xx=0,yy=0,zz=0
@@ -12347,7 +12347,7 @@ function prepare91(env,job){
  if(n===1&&m===-1)yy+=2*f.a[l]/c.na
  if(n===2&&m===0)zz-=4*Math.sqrt(3)*f.a[l]/c.na**2
  }
- const ax=13*x,ay=o.sag*x*x-f.pos*o.slit/2,az=c.focus+r.dz+zz
+ const ax=13*x,ay=o.sag*x*x+f.pos*o.slit/2,az=c.focus+r.dz+zz
  if(w>0)samples.push({x,y:f.pos,X:ax,Y:ay,h:az,w,dx:r.dx+xx,dy:r.dy+yy,f})
  spin+=w*(ax*(r.dy+yy)-ay*(r.dx+xx));U+=w*ax;V+=w*ay;UU+=w*ax*ax;VV+=w*ay*ay;UV+=w*ax*ay;UZ+=w*ax*az;VZ+=w*ay*az
  W+=w;X+=(r.dx+xx)*w;Y+=(r.dy+yy)*w;Z+=(c.focus+r.dz+zz)*w;B+=f.w/total;D+=w
@@ -12777,8 +12777,8 @@ function local91(env,job){
  const orig=fs.reduce((a,b)=>a+b.w,0)
  let dx=0,dy=0,focus=0,ms=0,nceMA=0,planMA=0
  for(const f of fs){
-  const r=plan.sample(t0+sign*f.pos*o.slit*500/o.speed,x,y,f)
-  f.planNCE=r.planNCE;f.nce=r.nce;f.dx90=r.dx;f.dy90=r.dy;f.z90=r.dz;f.w*=r.I*blade92(o,c.mag,sign,t0+sign*f.pos*o.slit*500/o.speed,x,f.pos,entry,sign>0?job.hi:job.lo).value
+  const r=plan.sample(t0-sign*f.pos*o.slit*500/o.speed,x,y,f)
+  f.planNCE=r.planNCE;f.nce=r.nce;f.dx90=r.dx;f.dy90=r.dy;f.z90=r.dz;f.w*=r.I*blade92(o,c.mag,sign,t0-sign*f.pos*o.slit*500/o.speed,x,f.pos,entry,sign>0?job.hi:job.lo).value
  }
  const W=fs.reduce((a,b)=>a+b.w,0)
  if(W<1e-10)return {...job,reason:"blocked",dose:0}
@@ -12976,7 +12976,7 @@ function render93(){
  q93('paired126').hidden=!paired126.length
  const name=commandName126()
  function commandName126(){return current94().o.comp==='off'||current94().o.servo!=='1'?'名义轨迹（无台补偿）':'ETC 规划'}
- q93('legend126').textContent=paired126.length?name+'用原色线，紫色虚线为微台闭环模拟反馈。两者按同一控制时刻采样，重合时可查看下方差值。反馈来自动力学仿真，未经实机测量。':name+'。当前没有独立六轴反馈。将场间运动设为同步扫描，跟踪模型选六轴宏微台闭环，再运行即可对照。'
+ q93('legend126').textContent=paired126.length?name+'与模拟反馈默认分四图展示，共用时间轴。切换到叠加模式后，紫色虚线为反馈，下方显示跟踪差值。反馈含转场残振，未经实机测量。':name+'。当前没有独立六轴反馈。将场间运动设为同步扫描，跟踪模型选六轴宏微台闭环，再运行即可对照。'
  plot93(q93('pose93'),paired126.length?paired126:poseRows)
  const menu=q93('pose93').querySelector('select')
  menu.addEventListener('change',()=>{if(menu.selectedIndex&&menu.selectedIndex!==active)show(menu.selectedIndex)})
@@ -13134,6 +13134,24 @@ function manual106(o){
  return {end:s.end,ws:s.ws.map(v=>v*factor*signWS),rs:s.rs.map(v=>v*factor*signRS*(o.input104==='step'?ratios125(o.ratio104)[i]/o.ratio104:1))}
  })
  })
+}
+// Residual motion at the wafer surface, downstream of the servo loop.
+function addRing131(bundle,route,o){
+ for(const axis of [0,2]){
+  const r=bundle[axis]
+  let i=0
+  function delta(t){
+   while(i+1<route.fields.length&&route.fields[i+1].start<=t)i++
+   const f=route.fields[i],u=t-f.start,a=2*Math.PI*.12*u
+   return f.step*Math.exp(-u/o.tau)*(axis===2?o.z*Math.cos(a):-o.shake*f.turn*Math.sin(a))
+  }
+  for(let j=0;j<r.times.length;j++)r.sync[j]-=delta(r.times[j])
+  i=0
+  for(const row of r.traces){
+   const dz=delta(row[0])
+   row[3]+=dz*1e-6;row[8]+=dz*.001;row[10]+=dz;row[12]-=dz
+  }
+ }
 }
 function exposure106(o,M,route,rows){
  const points=rows.filter(r=>r.segment!=='transfer')
@@ -13665,7 +13683,7 @@ function start128(quick128){if(task98){notice98('请等待处理完成或取消�
  const o=settings()
  o.quick128=quick128
  if(['mask','slit'].includes(o.extent))o.noise99='0'
- if(!o.quick128&&o.loop104==='servo'&&o.drive==='0')throw Error('请把场间运动设为同步扫描，或关闭闭环。')
+ // Ideal motion bypasses feedback even if the closed-loop option is retained.
  o.limitXY*=1e6;o.limitY103*=1e6;o.limitZ*=1e7
  o.angleLimit*=1000;o.angleY103*=1000;o.angleZ103*=1000
  for(const k of ['sub','drive','fine','mesh'])o[k]=+o[k]
@@ -13738,6 +13756,7 @@ function start128(quick128){if(task98){notice98('请等待处理完成或取消�
  pass.o.response104=true
  const rows=stage93(pathData,shots.map(s=>prepare91(pass,s.rows[0]).series),c.mag)
  const bundle=exposure106(pass.o,c.mag,pathData,rows)
+ addRing131(bundle,pathData,pass.o)
  runs[id]={times:bundle[0].times,axes:bundle.map(r=>r.sync)}
  if(id===ids.at(-1))display106(bundle,'曝光轨迹 · '+(o.comp==='five'?'方案⑤ · ':o.comp==='compare'?'补偿后 · ':'')+'M = '+c.mag)
  runs126[id]=pair126(id===ids.at(-1)?bundle106:feedback125(bundle),rows)
