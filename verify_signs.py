@@ -9,6 +9,7 @@ with sync_playwright() as playwright:
  p.goto(Path(__file__).with_name('index.html').resolve().as_uri(),wait_until='domcontentloaded')
  p.wait_for_timeout(950)
  ev=p.evaluate
+ assert ev("sign121.D(-10)===10 && sign121.z(-10)===10")
  for w in [320,360,390,480,510,600,720,900,1100,1280,1440]:
   p.set_viewport_size(dict(width=w,height=900));p.wait_for_timeout(180)
   bounds=ev("""()=>[toggle79,document.querySelector('#guide>a'),sign121===window.sign121?document.querySelector('#sign121'):null].map(e=>[Math.round(e.getBoundingClientRect().x),Math.round(e.getBoundingClientRect().right)])""")
@@ -47,8 +48,9 @@ with sync_playwright() as playwright:
 
  for id in ['def121','pos121','def121','pos121']:
   ev(id+'.click()');p.wait_for_timeout(200)
+  assert ev("wafer124.textContent===sign121.fmt(sign121.z(+wafer124.dataset.wafer124))+' nm'")
   print(ev("[read121_browse119.innerText,read121_three.innerText,document.querySelector('.values90').innerText.match(/离焦.{0,12}/s)?.[0]]"))
-  assert cell()==ev("sign121.D("+str(value)+")")
+  assert cell()==ev("sign121.D("+str(-value)+")")
   other=outputs()
   print('invariant', [v==w for v,w in zip(a,other)])
   assert a==other
