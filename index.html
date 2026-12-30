@@ -3829,11 +3829,17 @@ w.oninput=p.oninput=draw;draw()
 <article id="chain122" style="scroll-margin-top:110px">
 <style>
 #chain122{display:block;margin:14px 0 22px;padding:clamp(10px,2vw,24px);border:1px solid #bddcd7;border-radius:15px;background:#fff;color:#193f44;line-height:1.75;container-type:inline-size}
+#chain122 .cs123,#chain122 .pt123{display:inline-block;white-space:nowrap;font:italic 1.08em STIX109,"Cambria Math",serif;margin:0 .08em}
+#chain122 .cs123>span{display:inline-grid;vertical-align:middle;gap:2px;margin-left:2px}
+#chain122 .cs123 :is(sup,sub),#chain122 .pt123 sub{position:static;font:normal 600 .66em/1.05 system-ui;color:#204d55;letter-spacing:.01em}
+#chain122 .cs123 sup{color:#036958}
+#chain122 .pt123 sub{vertical-align:sub}
+#chain122 .eq122{overflow-wrap:normal}
 #chain122 h4{font-size:1.22em;line-height:1.5;color:#105d54;margin:0 0 8px}
 #chain122 .panels122{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 #chain122 .pad122{background:#edf7f4;border-radius:10px;padding:12px;min-width:0}
 #chain122 .ctrl122{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
-#chain122 label{display:block;font-size:14px;color:#193f44;margin:0}
+#chain122 select{max-width:100%}#chain122 label{display:block;font-size:14px;color:#193f44;margin:0}
 #chain122 input{width:100%;margin:0;accent-color:#007468}
 #chain122 output{float:right;color:#085f56;font-weight:700}
 #chain122 svg{display:block;width:100%;height:auto;background:#102c36;border-radius:10px}
@@ -3863,7 +3869,7 @@ w.oninput=p.oninput=draw;draw()
 <defs><marker id="arr122" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#8de3d3" d="M0 0L10 5L0 10Z"/></marker></defs>
 <g stroke="#8de3d3" stroke-width="2" marker-end="url(#arr122)" fill="none"><path d="M117 48H163"/><path d="M284 48H330"/><path d="M390 78V117"/><path d="M390 177V232"/><path d="M330 265H284"/><path d="M163 265H117"/></g>
 <g fill="#1f4952" stroke="#63bbaf"><rect x="10" y="18" width="107" height="60" rx="9"/><rect x="165" y="18" width="119" height="60" rx="9"/><rect x="332" y="18" width="116" height="60" rx="9"/><rect x="332" y="119" width="116" height="58" rx="9"/><rect x="332" y="234" width="116" height="60" rx="9"/><rect x="165" y="234" width="119" height="60" rx="9"/><rect x="10" y="234" width="107" height="60" rx="9"/></g>
-<g text-anchor="middle" fill="#fff" font-size="15"><text x="64" y="42">掩模点</text><text x="225" y="42">掩模台</text><text x="390" y="42">物方基准</text><text x="390" y="143">最佳物面</text><text x="390" y="258">像方基准</text><text x="225" y="258">晶圆台</text><text x="64" y="258">晶圆落点</text>
+<g text-anchor="middle" fill="#fff" font-size="15"><text x="64" y="42">掩模点</text><text x="225" y="42">掩模台</text><text x="390" y="42">物方基准</text><text x="390" y="143">最佳物面</text><text x="390" y="258">像面已标定</text><text x="225" y="258">晶圆台</text><text x="64" y="258">晶圆落点</text>
 <g fill="#93eddb"><text x="64" y="65">RCS</text><text x="225" y="65">RSCS</text><text x="390" y="65">RZCS</text><text x="390" y="165">OPCS</text><text x="390" y="282">WZCS</text><text x="225" y="282">WSCS</text><text x="64" y="282">WCS</text></g>
 <g fill="#ffd08a" font-size="14"><text x="140" y="36">装夹</text><text x="308" y="36">位姿</text><text x="351" y="103">换基</text><text x="327" y="210">投影 ¼</text><text x="308" y="250">逆变换</text><text x="140" y="250">逆变换</text></g></g>
 <g font-size="15" fill="#d6ecee"><text x="18" y="115">上排　跟着图案走到物镜前</text><text x="18" y="148">右侧　跨过物镜，得到理想像点</text><text x="18" y="181">下排　倒着查晶圆的装夹关系</text><text x="18" y="321" fill="#ffc779">从左上读到左下，箭头表示计算顺序。</text></g></svg>
@@ -3880,32 +3886,47 @@ w.oninput=p.oninput=draw;draw()
 <div><svg id="plot122" viewBox="0 0 460 278" role="img" aria-label="晶圆俯视落点偏差和侧视离焦"></svg><div id="answer122"></div><div id="signhost122"></div></div></div>
 <small>左图以目标为原点，自动放大平面偏差。右图从侧面观察高度差，横向与轴向使用独立标尺。橙色是光学像点，青色是晶圆或其目标。</small>
 <details open><summary>① 为什么要对晶圆台做逆变换？两种写法逐步对照</summary>
-<p>把一个点的三个坐标竖着排成列向量。下标 B←A 表示拿到 A 系读数，求同一点的 B 系读数。R 的三列是 A 的三个单位轴在 B 中的方向，t 是 A 原点在 B 中的位置。</p>
-<div class="panels122"><div><b>旋转矩阵与平移向量</b><div class="eq122">p<sub>B</sub> = R<sub>B←A</sub> p<sub>A</sub> + t<sub>B←A</sub><br>p<sub>A</sub> = R<sub>B←A</sub>ᵀ (p<sub>B</sub> − t<sub>B←A</sub>)</div>先把已经移动的原点减掉，再把坐标轴转回去。只把平移取负，会漏掉对平移向量的旋转。</div>
-<div><b>齐次变换矩阵</b><div class="eq122" id="hom122"></div>在点坐标末尾添 1，矩阵最右一列便会加到结果中。若表示方向，末尾添 0，平移不会影响方向。</div></div>
-<p>两次变换合并时，先发生的那一步写在右边。若先经过 (R₁, t₁)，再经过 (R₂, t₂)，合成旋转为 R₂R₁，合成平移为 R₂t₁ + t₂。上一步的平移也要换到新坐标系。</p>
-<div class="eq122">H<sub>C←A</sub> = H<sub>C←B</sub> H<sub>B←A</sub>　　H⁻¹ = <span id="inv122"></span></div>
-<small>Rᵀ = R⁻¹ 只适用于正交旋转。含倍率、热胀或非正交修正的矩阵要用实际逆矩阵。</small>
+<p><b>点看下标，变换从下往上读。</b>以安装晶圆为例，<span class="pt123">p<sub>WCS</sub></span> 是点在晶圆坐标系中的坐标，<span class="pt123">p<sub>WSCS</sub></span> 是同一点在晶圆台坐标系中的坐标。<span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span> 和 <span class="cs123">H<span><sup>WSCS</sup><sub>WCS</sub></span></span> 的下标 WCS 与右侧输入点的下标相同，上标 WSCS 与等号左侧输出点的下标相同。</p>
+<div class="panels122"><div><b>旋转矩阵与平移向量</b>
+<div class="eq122"><span class="pt123">p<sub>WSCS</sub></span> = <span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span> <span class="pt123">p<sub>WCS</sub></span> + <span class="cs123">t<span><sup>WSCS</sup><sub>WCS</sub></span></span></div>
+<p><span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span> 的三列依次是晶圆 X、Y、Z 三个单位轴在晶圆台坐标系中的分量。<span class="cs123">t<span><sup>WSCS</sup><sub>WCS</sub></span></span> 是<b>晶圆坐标系原点在晶圆台坐标系中的坐标</b>。</p>
+<div class="eq122"><span class="pt123">p<sub>WCS</sub></span> = 0　⇒　<span class="pt123">p<sub>WSCS</sub></span> = <span class="cs123">t<span><sup>WSCS</sup><sub>WCS</sub></span></span></div></div>
+<div><b>齐次变换矩阵</b><div class="eq122" id="hom122"></div>
+<p>点的列向量末尾添 1，最右列的平移就会加到结果中。方向向量末尾添 0，因此只旋转，不平移。</p></div></div>
+<p><b>反过来怎么算？</b>先减去晶圆原点在台面上的坐标，再把三个分量转回晶圆坐标系。上下标互换时，平移向量也要旋转。</p>
+<div class="eq122"><span class="pt123">p<sub>WCS</sub></span> = <span class="cs123">R<span><sup>WCS</sup><sub>WSCS</sub></span></span> <span class="pt123">p<sub>WSCS</sub></span> + <span class="cs123">t<span><sup>WCS</sup><sub>WSCS</sub></span></span><br>　　　 = (<span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span>)ᵀ (<span class="pt123">p<sub>WSCS</sub></span> − <span class="cs123">t<span><sup>WSCS</sup><sub>WCS</sub></span></span>)<br><span class="cs123">R<span><sup>WCS</sup><sub>WSCS</sub></span></span> = (<span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span>)ᵀ　　<span class="cs123">t<span><sup>WCS</sup><sub>WSCS</sub></span></span> = −(<span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span>)ᵀ <span class="cs123">t<span><sup>WSCS</sup><sub>WCS</sub></span></span><br><span class="cs123">H<span><sup>WCS</sup><sub>WSCS</sub></span></span> = (<span class="cs123">H<span><sup>WSCS</sup><sub>WCS</sub></span></span>)⁻¹ = <span id="inv122"></span></div>
+<p><b>串联两次变换。</b>先把晶圆上的点换到晶圆台，再换到晶圆侧计量基准。检查相邻两项时，右边矩阵的上标 WSCS 必须等于左边矩阵的下标 WSCS。</p>
+<div class="eq122"><span class="cs123">H<span><sup>WZCS</sup><sub>WCS</sub></span></span> = <span class="cs123">H<span><sup>WZCS</sup><sub>WSCS</sub></span></span> <span class="cs123">H<span><sup>WSCS</sup><sub>WCS</sub></span></span><br><span class="cs123">R<span><sup>WZCS</sup><sub>WCS</sub></span></span> = <span class="cs123">R<span><sup>WZCS</sup><sub>WSCS</sub></span></span> <span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span><br><span class="cs123">t<span><sup>WZCS</sup><sub>WCS</sub></span></span> = <span class="cs123">R<span><sup>WZCS</sup><sub>WSCS</sub></span></span> <span class="cs123">t<span><sup>WSCS</sup><sub>WCS</sub></span></span> + <span class="cs123">t<span><sup>WZCS</sup><sub>WSCS</sub></span></span></div>
+<small>最后一行求晶圆原点在计量基准中的位置。只有纯旋转能直接用转置求逆。含尺度或非正交修正时，应对整个可逆线性部分求逆。</small>
 <div id="rot122" class="eq122"></div>
-<p>本例使用右手坐标和列向量，按固定轴先转 X，再转 Y，最后转 Z。通式 R = R<sub>z</sub>(γ) R<sub>y</sub>(β) R<sub>x</sub>(α)。矩阵中 c、s 分别表示该轴角度的余弦和正弦。角度很小时，位于 (x,y) 的点绕 Z 转 γ 后，位移约为 (−γy, γx)。试把掩模点从中心移到边缘，再调晶圆装夹角。</p>
+<p>本例使用右手坐标和列向量，按固定轴先转 X，再转 Y，最后转 Z。以晶圆台为例，<span class="cs123">R<span><sup>WZCS</sup><sub>WSCS</sub></span></span> = R𝓏(γ) Rᵧ(β) Rₓ(α)。这里的 Rₓ、Rᵧ、R𝓏 是构造旋转的基本算子，轴名只表示绕哪根轴转。矩阵中 c、s 分别表示该轴角度的余弦和正弦。角度很小时，位于 (x,y) 的点绕 Z 转 γ 后，位移约为 (−γy, γx)。试把掩模点从中心移到边缘，再调晶圆装夹角。</p>
 </details>
 <details><summary>② 掩模点怎样进入最佳物面？对照 ASML 掩模调平专利</summary>
-<p>用 R、S、F、O 依次简记 RCS、RSCS、RZCS、OPCS。RCS 固连掩模，RSCS 固连掩模台，RZCS 是掩模侧计量基准，OPCS 是物镜希望掩模图案所在的物面坐标系。下列关系按 US7894038B2 的记号整理，方括号表示随位置变化。</p>
-<div class="eq122">p<sub>S</sub> = M R[y] p<sub>R</sub> + C<sub>r</sub> + YTZ[y] e<sub>z</sub><br>p<sub>F</sub> = T<sub>e</sub> T (p<sub>S</sub> − M<sub>t</sub> t + e<sub>rs</sub>)<br>p<sub>O</sub> = R<sub>o</sub>ᵀ (p<sub>F</sub> − C<sub>o</sub>)</div>
-<p>第一行把掩模装到台上。M 修正尺度，C<sub>r</sub> 给装夹偏置，YTZ[y] 表示沿扫描位置变化的高度。第二行纳入干涉仪尺度 M<sub>t</sub>、调零偏置 e<sub>rs</sub> 和调零旋转 T<sub>e</sub>。专利中的设定量 t 按其参考点定义出现在减号后面。上面的滑块直接输入台的物理位移，已经换过符号。第三行把专利给出的 p<sub>F</sub> = R<sub>o</sub>p<sub>O</sub> + C<sub>o</sub> 反解回物面。</p>
-<div class="eq122">H<sub>S←R</sub>(y) = H(M R[y], C<sub>r</sub> + YTZ[y] e<sub>z</sub>)<br>H<sub>F←S</sub> = H(T<sub>e</sub>T, T<sub>e</sub>T(e<sub>rs</sub> − M<sub>t</sub>t))<br>p̃<sub>O</sub> = H<sub>F←O</sub>⁻¹ H<sub>F←S</sub> H<sub>S←R</sub>(y) p̃<sub>R</sub></div>
+<p>RCS 固连掩模，RSCS 固连掩模台，RZCS 是掩模侧计量基准，OPCS 是最佳物面坐标系。以下把专利 US7894038B2 的关系改写为本页统一记法。先看刚体部分，再加入标定修正。</p>
+<div class="eq122"><span class="pt123">p<sub>RSCS</sub></span> = <span class="cs123">R<span><sup>RSCS</sup><sub>RCS</sub></span></span> <span class="pt123">p<sub>RCS</sub></span> + <span class="cs123">t<span><sup>RSCS</sup><sub>RCS</sub></span></span><br><span class="pt123">p<sub>RZCS</sub></span> = <span class="cs123">R<span><sup>RZCS</sup><sub>RSCS</sub></span></span> <span class="pt123">p<sub>RSCS</sub></span> + <span class="cs123">t<span><sup>RZCS</sup><sub>RSCS</sub></span></span><br><span class="pt123">p<sub>OPCS</sub></span> = <span class="cs123">R<span><sup>OPCS</sup><sub>RZCS</sub></span></span> <span class="pt123">p<sub>RZCS</sub></span> + <span class="cs123">t<span><sup>OPCS</sup><sub>RZCS</sub></span></span><br>　　　 = (<span class="cs123">R<span><sup>RZCS</sup><sub>OPCS</sub></span></span>)ᵀ (<span class="pt123">p<sub>RZCS</sub></span> − <span class="cs123">t<span><sup>RZCS</sup><sub>OPCS</sub></span></span>)</div>
+<p>第三行用的是最佳物面在计量基准中的标定位姿。已知掩模点在 RZCS 中的坐标，要把它换回 OPCS，因此取逆。</p>
+<div class="eq122"><span class="cs123">H<span><sup>OPCS</sup><sub>RZCS</sub></span></span> = (<span class="cs123">H<span><sup>RZCS</sup><sub>OPCS</sub></span></span>)⁻¹<br><span class="pt123">p̃<sub>OPCS</sub></span> = <span class="cs123">H<span><sup>OPCS</sup><sub>RZCS</sub></span></span> <span class="cs123">H<span><sup>RZCS</sup><sub>RSCS</sub></span></span> <span class="cs123">H<span><sup>RSCS</sup><sub>RCS</sub></span></span> <span class="pt123">p̃<sub>RCS</sub></span></div>
+<p><b>对应专利中的修正项。</b>设 M 为尺度修正，Cᵣ 为装夹偏置，YTZ[y] 为随扫描位置变化的高度。将装夹原点与局部形变分开写，避免把面形起伏当成原点平移。</p>
+<div class="eq122"><span class="pt123">p<sub>RSCS</sub></span> = M <span class="cs123">R<span><sup>RSCS</sup><sub>RCS</sub></span></span> (y) <span class="pt123">p<sub>RCS</sub></span> + <span class="cs123">t<span><sup>RSCS</sup><sub>RCS</sub></span></span> + YTZ[y] <span class="pt123">e<sub>RSCS</sub></span> (Z)<br><span class="cs123">t<span><sup>RSCS</sup><sub>RCS</sub></span></span> = Cᵣ<br><span class="cs123">R<span><sup>RZCS</sup><sub>RSCS</sub></span></span> = Tₑ T　　<span class="cs123">t<span><sup>RZCS</sup><sub>RSCS</sub></span></span> = <span class="cs123">R<span><sup>RZCS</sup><sub>RSCS</sub></span></span> (eᵣₛ − Mₜ t<sub>设定</sub>)<br><span class="cs123">R<span><sup>RZCS</sup><sub>OPCS</sub></span></span> = Rₒ　　<span class="cs123">t<span><sup>RZCS</sup><sub>OPCS</sub></span></span> = Cₒ</div>
+<p>这里 <span class="pt123">e<sub>RSCS</sub></span> (Z) 是掩模台 Z 轴单位向量。Mₜ、eᵣₛ、Tₑ 分别修正干涉仪尺度、调零偏置和调零旋转。T 是专利里的台姿态旋转。t<sub>设定</sub> 是专利定义的指令量，上方滑块直接输入台的物理位移。若 M 不等于单位阵，齐次矩阵的左上块要改用 M <span class="cs123">R<span><sup>RSCS</sup><sub>RCS</sub></span></span> (y)，局部高度另行叠加。</p>
 <p>专利把绕 Y 的局部角写成 R<sub>y</sub> + y<sub>r</sub> R<sub>yy</sub> + YRY[y]。其中 y<sub>r</sub> 是狭缝中心在掩模上的扫描位置，R<sub>yy</sub> 是角度随 y 的线性变化率，YRY 是局部角度修正。它们描述这里的掩模面，不能直接当成晶圆面形的拟合系数。位置相关的变换要在每个采样点分别求值。</p></details>
 <details><summary>③ 跨过物镜，再用晶圆网格找到实际落点</summary>
-<p>设 I 为像面系，B、T、W 分别为 WZCS、WSCS、WCS。先做物镜横向投影，再用像面标定把像点放进 B。机械 Z 向上，沿末段光线向下的光轴坐标 Z₀ 与它反向。</p>
-<div class="eq122">p<sub>I</sub> = P p<sub>O</sub> + b，　P = diag(¼, ¼, 0)，　b = (δx, δy, −Z₀<sub>焦</sub>)ᵀ<br>p<sub>B</sub> = R<sub>B←I</sub> p<sub>I</sub> + t<sub>B←I</sub><br>p<sub>T</sub> = R<sub>B←T</sub>ᵀ (p<sub>B</sub> − t<sub>B←T</sub>)<br>p<sub>W</sub> = R<sub>T←W</sub>ᵀ (p<sub>T</sub> − t<sub>T←W</sub>)</div>
-<p>这里的 p<sub>W</sub> 是最佳像点在晶圆系中的三维坐标。P 的第三行清零，因为这里只投影物面内的位置。最佳焦面高度另由 b 给出，δx、δy 可放入标定畸变。本例忽略物方高度引起的非远心偏移，取 δx = δy = 0。P 不可逆，也不能把掩模高度直接除以 4。</p>
-<div class="eq122">p̃<sub>W</sub> = H<sub>T←W</sub>⁻¹ H<sub>B←T</sub>⁻¹ H<sub>B←I</sub> H(P,b) H<sub>F←O</sub>⁻¹ H<sub>F←S</sub> H<sub>S←R</sub> p̃<sub>R</sub></div>
-<p><b>晶圆倾斜时还差一步。</b>沿像方主光线求它与胶面的交点。取远心近似，在 B 中主光线沿 −Z。把方向换到晶圆系得到 u<sub>W</sub> = R<sub>T←W</sub>ᵀ R<sub>B←T</sub>ᵀ (0,0,−1)ᵀ。晶圆局部平面为 z = 0，沿光线的有符号距离 ℓ = −p<sub>W,z</sub> / u<sub>W,z</sub>。实际几何落点 q<sub>W</sub> = p<sub>W</sub> + ℓu<sub>W</sub>。有面形时改求 q<sub>W,z</sub> = h(q<sub>W,x</sub>,q<sub>W,y</sub>)。</p>
-<p><b>实际晶圆网格。</b>ASML 专利 NL2025260A 第 63–66 段说明了如何测量晶圆相对台的位置并拟合晶圆网格。设片上第 j 个标记的设计坐标为 wⱼ，测得的台面坐标为 tⱼ。四参数模型含 X、Y 平移、面内转角和统一缩放。用多个标记做最小二乘拟合，求出这四个参数。</p><div class="eq122">tⱼ ≈ k R₂(γ) wⱼ + c　　wⱼ ≈ R₂(γ)ᵀ (tⱼ − c) / k</div><p>这里 R₂ 是二维旋转，k 是晶圆网格尺度，c 是装片偏移。这个 k 与物镜的缩小倍率是两个独立的量。扩展时还可分别估计两个方向的尺度及非正交项。本例把尺度设为 1，选一个曝光场作为局部原点，省去场中心的整段平移。</p></details>
+<p>本页用 <b>IPCS</b> 表示像面坐标系（Image Plane Coordinate System）。这是为了单独写出像面标定而引入的名称。WZCS 是晶圆侧计量基准，WSCS 固连晶圆台，WCS 固连晶圆。下式取机械 Z 向上，原始光轴位置 Z₀ 向下。</p>
+<div class="eq122"><span class="pt123">p<sub>IPCS</sub></span> = <span class="cs123">P<span><sup>IPCS</sup><sub>OPCS</sub></span></span> <span class="pt123">p<sub>OPCS</sub></span> + <span class="cs123">b<span><sup>IPCS</sup><sub>OPCS</sub></span></span><br><span class="cs123">P<span><sup>IPCS</sup><sub>OPCS</sub></span></span> = diag(¼, ¼, 0)　　<span class="cs123">b<span><sup>IPCS</sup><sub>OPCS</sub></span></span> = (δx, δy, −Z₀<sub>焦</sub>)ᵀ<br><span class="pt123">p<sub>WZCS</sub></span> = <span class="cs123">R<span><sup>WZCS</sup><sub>IPCS</sub></span></span> <span class="pt123">p<sub>IPCS</sub></span> + <span class="cs123">t<span><sup>WZCS</sup><sub>IPCS</sub></span></span><br><span class="pt123">p<sub>WSCS</sub></span> = <span class="cs123">R<span><sup>WSCS</sup><sub>WZCS</sub></span></span> <span class="pt123">p<sub>WZCS</sub></span> + <span class="cs123">t<span><sup>WSCS</sup><sub>WZCS</sub></span></span><br>　　　 = (<span class="cs123">R<span><sup>WZCS</sup><sub>WSCS</sub></span></span>)ᵀ (<span class="pt123">p<sub>WZCS</sub></span> − <span class="cs123">t<span><sup>WZCS</sup><sub>WSCS</sub></span></span>)<br><span class="pt123">p<sub>WCS</sub></span> = <span class="cs123">R<span><sup>WCS</sup><sub>WSCS</sub></span></span> <span class="pt123">p<sub>WSCS</sub></span> + <span class="cs123">t<span><sup>WCS</sup><sub>WSCS</sub></span></span><br>　　　 = (<span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span>)ᵀ (<span class="pt123">p<sub>WSCS</sub></span> − <span class="cs123">t<span><sup>WSCS</sup><sub>WCS</sub></span></span>)</div>
+<p>物镜把物点映射成另一个点。<span class="cs123">b<span><sup>IPCS</sup><sub>OPCS</sub></span></span> 是物面原点的<b>像</b>在 IPCS 中的坐标，不能当作物面原点本身的机械坐标。δx、δy 表示横向偏移，本例设为零。投影矩阵第三行清零，最佳焦面高度单独指定。此近似忽略物方非远心效应，不把掩模高度直接除以 4。</p>
+<p><b>整条齐次变换链，从右向左读。</b>用 Π 专门标出不可逆的光学投影，其余 H 表示坐标变换。</p>
+<div class="eq122" id="projection123"></div>
+<div class="eq122"><span class="cs123">H<span><sup>WSCS</sup><sub>WZCS</sub></span></span> = (<span class="cs123">H<span><sup>WZCS</sup><sub>WSCS</sub></span></span>)⁻¹<br><span class="pt123">p̃<sub>WCS</sub></span> = <span class="cs123">H<span><sup>WCS</sup><sub>WSCS</sub></span></span> <span class="cs123">H<span><sup>WSCS</sup><sub>WZCS</sub></span></span> <span class="cs123">H<span><sup>WZCS</sup><sub>IPCS</sub></span></span> <span class="cs123">Π<span><sup>IPCS</sup><sub>OPCS</sub></span></span> <span class="cs123">H<span><sup>OPCS</sup><sub>RZCS</sub></span></span> <span class="cs123">H<span><sup>RZCS</sup><sub>RSCS</sub></span></span> <span class="cs123">H<span><sup>RSCS</sup><sub>RCS</sub></span></span> <span class="pt123">p̃<sub>RCS</sub></span></div>
+<p><b>晶圆倾斜时还差一步。</b>上式给出最佳像点在 WCS 下的坐标。取像方远心近似，沿主光线求它与胶面的交点。方向向量只受旋转影响。</p>
+<div class="eq122"><span class="pt123">u<sub>WZCS</sub></span> = (0, 0, −1)ᵀ<br><span class="pt123">u<sub>WCS</sub></span> = <span class="cs123">R<span><sup>WCS</sup><sub>WSCS</sub></span></span> <span class="cs123">R<span><sup>WSCS</sup><sub>WZCS</sub></span></span> <span class="pt123">u<sub>WZCS</sub></span><br>ℓ = −(<span class="pt123">p<sub>WCS</sub></span>)𝓏 / (<span class="pt123">u<sub>WCS</sub></span>)𝓏　　<span class="pt123">q<sub>WCS</sub></span> = <span class="pt123">p<sub>WCS</sub></span> + ℓ <span class="pt123">u<sub>WCS</sub></span></div>
+<p>ℓ 是沿光线到局部平面 z = 0 的有符号距离。<span class="pt123">q<sub>WCS</sub></span> 是落点。若考虑实际面形，则沿光线求解 (<span class="pt123">q<sub>WCS</sub></span>)𝓏 = h((<span class="pt123">q<sub>WCS</sub></span>)ₓ, (<span class="pt123">q<sub>WCS</sub></span>)ᵧ)。</p>
+<p><b>实际晶圆网格。</b>ASML 专利 NL2025260A 第 63–66 段说明了怎样测量晶圆相对台的位置。对第 j 个标记，比较设计坐标与测得的台面坐标，用多个标记做最小二乘拟合，求平移、面内转角和统一尺度。</p>
+<div class="eq122"><span class="pt123">p<sub>WSCS</sub></span> (j) ≈ k <span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span> <span class="pt123">p<sub>WCS</sub></span> (j) + <span class="cs123">t<span><sup>WSCS</sup><sub>WCS</sub></span></span><br><span class="pt123">p<sub>WCS</sub></span> (j) ≈ (<span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span>)ᵀ (<span class="pt123">p<sub>WSCS</sub></span> (j) − <span class="cs123">t<span><sup>WSCS</sup><sub>WCS</sub></span></span>) / k</div>
+<p>此处只取面内两个分量，k 为晶圆网格尺度，与物镜缩小倍率独立。扩展模型还可以包括两轴不同的尺度和非正交项。本例取 k = 1，以曝光场中心为局部原点。</p></details>
 <details><summary>④ 展开当前算例的逐站坐标与数值矩阵</summary>
 <p>点坐标统一用 mm，1 mm = 10⁶ nm。算例把掩模装夹、物面标定和像面标定设为单位变换。掩模台可绕 Z 转动，晶圆台可绕 X、Y 倾斜，晶圆相对台面还可绕 Z 转动。旋转中心取各自原点。</p>
 <div class="scroll122"><table><thead><tr><th>坐标系</th><th>X / mm</th><th>Y / mm</th><th>Z / mm</th></tr></thead><tbody id="stations122"></tbody></table></div>
-<label>查看哪一步的矩阵　<select id="mat122"><option>掩模台 → 物方基准</option><option>物面 → 像面</option><option>像方基准 → 晶圆台</option><option>晶圆台 → 晶圆</option><option>整条链 · 掩模 → 最佳像点</option></select></label>
+<label>查看哪一步的矩阵　<select id="mat122"><option>RSCS → RZCS · 掩模台 → 物方基准</option><option>OPCS → IPCS · 物面 → 像面</option><option>WZCS → WSCS · 像方基准 → 晶圆台</option><option>WSCS → WCS · 晶圆台 → 晶圆</option><option>RCS → WCS · 整条链 · 掩模 → 最佳像点</option></select></label>
 <div id="numbers122" class="eq122"></div><small id="verify122"></small></details>
 <details><summary>⑤ 同一个落点，为什么换符号后仍然对焦或失焦？</summary>
 <p>像面位置看晶圆相对名义像面在哪里。离焦看它相对最佳像面差多远。沿出射光方向，用 Z₀ 表示胶面位置，用 Z₀<sub>焦</sub> 表示最佳焦面位置。上一步求出的 ℓ 就是 Z₀ − Z₀<sub>焦</sub>。</p>
@@ -3918,8 +3939,9 @@ w.oninput=p.oninput=draw;draw()
 (()=>{
 const $=id=>document.getElementById(id+'122')
 const matrix=rows=>'<span class="mx122" style="grid-template-columns:repeat('+rows[0].length+',auto)">'+rows.flat().map(x=>'<span>'+x+'</span>').join('')+'</span>'
-$('hom').innerHTML='p̃<sub>B</sub> = H<sub>B←A</sub> p̃<sub>A</sub><br>H(R,t) = '+matrix([['R','t'],['0ᵀ','1']])+'　p̃ = '+matrix([['p'],['1']])
-$('inv').innerHTML=matrix([['Rᵀ','−Rᵀt'],['0ᵀ','1']])
+$('hom').innerHTML='<span class="pt123">p̃<sub>WSCS</sub></span> = <span class="cs123">H<span><sup>WSCS</sup><sub>WCS</sub></span></span> <span class="pt123">p̃<sub>WCS</sub></span><br><span class="cs123">H<span><sup>WSCS</sup><sub>WCS</sub></span></span> = '+matrix([['<span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span>','<span class="cs123">t<span><sup>WSCS</sup><sub>WCS</sub></span></span>'],['0ᵀ','1']])+'<br><span class="pt123">p̃<sub>WCS</sub></span> = '+matrix([['<span class="pt123">p<sub>WCS</sub></span>'],['1']])
+$('inv').innerHTML=matrix([['(<span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span>)ᵀ','−(<span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span>)ᵀ <span class="cs123">t<span><sup>WSCS</sup><sub>WCS</sub></span></span>'],['0ᵀ','1']])
+document.getElementById('projection123').innerHTML='<span class="cs123">Π<span><sup>IPCS</sup><sub>OPCS</sub></span></span> = '+matrix([['<span class="cs123">P<span><sup>IPCS</sup><sub>OPCS</sub></span></span>','<span class="cs123">b<span><sup>IPCS</sup><sub>OPCS</sub></span></span>'],['0ᵀ','1']])
 $('rot').innerHTML='Rₓ = '+matrix([[1,0,0],[0,'c','−s'],[0,'s','c']])+'　Rᵧ = '+matrix([['c',0,'s'],[0,1,0],['−s',0,'c']])+'　R𝓏 = '+matrix([['c','−s',0],['s','c',0],[0,0,1]])
 const params=[['掩模 X',52],['掩模 Y',66],['掩模台 δY',80],['晶圆台 δY',20],['掩模台 Rz',5],['晶圆装夹 Rz',5],['晶圆台 Rx',10],['晶圆台 Ry',10],['晶圆台 Z ↑',200],['焦面 Z₀ ↓',200],['晶圆装夹 X',100],['晶圆装夹 Y',100]]
 const presets=[[32,16,12,2],[32,16,12,3],[40,20,0,0,0,2],[40,20,0,0,0,0,2,-1,-30,20],[32,16]]
@@ -3948,10 +3970,13 @@ function render(){
  const total=matrices.reduce((left,right)=>mul(right,left))
  const alt=mv(total,[...r,1]),err=Math.hypot(...minus(w,alt))*1e6
  const dx=(q[0]-x/4)*1e6,dy=(q[1]-y/4)*1e6,z=(focus+l)*1e6
- $('stations').innerHTML=[['RCS · RSCS',r],['RZCS · OPCS',o],['I · WZCS',i],['WSCS',a],['WCS · 最佳像点',w],['WCS · 胶面交点',q]].map(([name,row])=>'<tr><td>'+name+'</td>'+row.map(v=>'<td>'+v.toFixed(9)+'</td>').join('')+'</tr>').join('')
+ $('stations').innerHTML=[['RCS · RSCS',r],['RZCS · OPCS',o],['IPCS · WZCS',i],['WSCS',a],['WCS · 最佳像点',w],['WCS · 胶面交点',q]].map(([name,row])=>'<tr><td>'+name+'</td>'+row.map(v=>'<td>'+v.toFixed(9)+'</td>').join('')+'</tr>').join('')
  const M=[...matrices,total][$('mat').selectedIndex]
- $('numbers').innerHTML='H = '+matrix(M.map(row=>row.map(v=>+v.toFixed(10))))+'<br>线性部分 A = '+matrix(M.slice(0,3).map(row=>row.slice(0,3).map(v=>+v.toFixed(10))))+'　t / nm = '+matrix(M.slice(0,3).map(row=>[fmt(row[3]*1e6)]))
- $('verify').textContent='两种写法计算的最佳像点相差 '+err.toExponential(2)+' nm。矩阵最右列的长度单位为 mm。投影及整链的 A 含缩放，不是纯旋转。'
+ const idx=$('mat').selectedIndex,project=idx===1||idx===4
+ const [src,dst]=[['RSCS','RZCS'],['OPCS','IPCS'],['WZCS','WSCS'],['WSCS','WCS'],['RCS','WCS']][idx]
+ const symbol=k=>'<span class="cs123">'+k+'<span><sup>'+dst+'</sup><sub>'+src+'</sub></span></span>'
+ $('numbers').innerHTML=symbol(project?'Π':'H')+' = '+matrix(M.map(row=>row.map(v=>+v.toFixed(10))))+'<br>'+symbol(project?'P':'R')+' = '+matrix(M.slice(0,3).map(row=>row.slice(0,3).map(v=>+v.toFixed(10))))+'<br>'+symbol(project?'b':'t')+' / nm = '+matrix(M.slice(0,3).map(row=>[fmt(row[3]*1e6)]))
+ $('verify').textContent='两种写法计算的最佳像点相差 '+err.toExponential(2)+' nm。矩阵最右列的长度单位为 mm。'+(project?'P 含缩放，b 表示输入原点的像在 '+dst+' 中的位置。':'t 是 '+src+' 原点在 '+dst+' 中的坐标。')+''
  $('answer').textContent='落点偏差　ΔX '+fmt(dx)+' nm　ΔY '+fmt(dy)+' nm'
  $('answer').dataset.values=JSON.stringify([dx,dy,z,l*1e6,err])
  sign121.read('signhost122',z,focus*1e6,'nm','最佳焦面')
