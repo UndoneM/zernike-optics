@@ -3541,7 +3541,7 @@ w.oninput=p.oninput=draw;draw()
 <label>初始误差方案<select id="preset90"><option value="basic">基础 · 双台运动与晶圆弯曲</option><option value="full">综合 · 加入误差并开启补偿</option><option value="custom">自定义</option></select></label></div>
 <div style="border-left:4px solid #238277;padding:10px 14px;background:#edf7f4;border-radius:6px">
 <b>① 是对照组，② 至 ⑤ 是四种 ETC 补偿方案。</b>
-<p>① 保留正常扫描和初始对焦，关闭额外补偿。② 用晶圆台和掩模台修正位置、焦高和倾角。③ 在双台基础上，扫描前调好五块反射镜，扫描时保持镜片姿态不变。④ 先做同样的静态校正，扫描时继续微调五镜。⑤ 再加入变形镜，修正狭缝内不同位置的焦面差异。</p>
+<p>① 保留正常扫描和初始对焦，关闭额外补偿。② 仅双台按几何误差调节位置、焦高和倾角。规划保留狭缝光强权重，忽略低阶波像差和 12 A 的焦面设定。成像仍使用原光学配置。③ 在双台基础上，扫描前调好五块反射镜，扫描时保持镜片姿态不变。④ 先做同样的静态校正，扫描时继续微调五镜。⑤ 再加入变形镜，修正狭缝内不同位置的焦面差异。</p>
 <p>五组均关闭自动剂量修正，仍按设定剂量曝光。要单独调节双台、静态五镜或剂量修正，请选“自定义”并运行选定方案。“五组同条件复算”会依次计算①至⑤，忽略单项方案选择。</p>
 <div id="now108" role="status" style="font-weight:600"></div><a href="#lesson94">查看焦面动画与补偿原理 ↓</a></div>
 <details open><summary>补偿行程 · 双台六自由度与五镜</summary>
@@ -3848,8 +3848,8 @@ w.oninput=p.oninput=draw;draw()
 <div class="bar90" id="views95" style="display:flex;gap:5px;flex-wrap:wrap;margin:8px 0"><button type="button" aria-pressed="true">场均值</button><button type="button">逐点地图</button><button type="button">三维网格</button></div><div id="waferhost90"></div><div id="grid95" hidden></div></div>
 <div id="local90"><b id="shot90"></b><div id="map90"></div><p id="nce101"></p><details><summary>左右边缘的规划 MSD 为什么不同？</summary>
 <p>想象把一块镜面对称的晶圆放到物镜下。如果左侧视场的最佳焦面更高，调焦台就要多抬一点。沿狭缝扫过时，最佳焦面还会变化。边缘场只有部分狭缝照在晶圆上，左右两场参与拟合的列不同。</p>
-<p>默认的“低阶波像差反馈”让双台把各列的离焦项 <math><msub><mi>Z</mi><mn>4</mn></msub></math> 也纳入规划。几何残差只比较晶圆面形与台运动，所以台为补偿光学焦移做出的动作也体现在这里。固定偏移只改变 MA，随曝光时间变化的偏差才会改变 MSD。</p>
-<p><b>验证方法</b>　保留默认碗形面形和对称照明，将“低阶波像差反馈”切到“忽略”，再快速计算规划地图。比较同一 Y、相反 X 的两个点。若使用实测面形、非对称照明或不同缓冲距离，结果仍可能不对称。</p></details><button id="toggle101" type="button">展开本场三维网格</button><div id="single101" hidden></div><div id="errors90"></div></div></div>
+<p>② 仅双台采用几何规划。③ 至 ⑤ 开启“低阶波像差反馈”后，双台把各列的离焦项 <math><msub><mi>Z</mi><mn>4</mn></msub></math> 也纳入规划。几何残差只比较晶圆面形与台运动，所以台为补偿光学焦移做出的动作也体现在这里。固定偏移只改变 MA，随曝光时间变化的偏差才会改变 MSD。</p>
+<p><b>验证方法</b>　保留默认碗形面形和对称照明，选择② 仅双台，再快速计算规划地图。比较同一 Y、相反 X 的两个点。若使用实测面形、非对称照明或不同缓冲距离，结果仍可能不对称。</p></details><button id="toggle101" type="button">展开本场三维网格</button><div id="single101" hidden></div><div id="errors90"></div></div></div>
 <section id="panel129" hidden style="margin:14px 0;padding:14px;border:1px solid #bad4d0;border-radius:14px;background:#f4faf9">
 <div class="tools73"><b>光强加权 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi mathvariant="normal">NCE</mi><mi>z</mi></msub></mrow></math> · 规划与反馈</b><select id="region129" aria-label="NCEz 地图范围" style="width:auto"><option>整片逐点</option><option>当前场</option></select></div>
 <p id="desc129"></p><div id="maps129" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px"></div>
@@ -12401,6 +12401,8 @@ function power128(curve,u,d=0){
 function prepare91(env,job){
  const {o,columns}=env,{sign,start,step,turn}=job,c=columns[6],M=c.mag
  const enabled=k=>o[k]==='1',mov=enabled('servo')&&o.comp!=='off',P=Math.PI
+ // Scheme ② uses geometric inputs only. Keep c.focus and f.a intact for imaging.
+ const geometryOnly=String(o.scheme)==='1'
  const fieldX=job.X-job.x*13,fieldY=job.Y-job.y*16.5
  const T=(job.hi-job.lo)*1000/o.speed,entry=sign>0?job.lo:job.hi,groups=[]
  let seed=((o.seed99||0)^Math.imul(job.id,0x9e3779b1))>>>0
@@ -12445,16 +12447,16 @@ function prepare91(env,job){
  if(Math.abs(y)>1||Math.hypot(fieldX+13*x,fieldY+16.5*y)>150)continue
  const r=raw(t,x,y),w=f.w/total*r.I*blade92(o,M,sign,t,x,f.pos,entry,sign>0?job.hi:job.lo).value
  let xx=0,yy=0,zz=0
- if(enabled('lowOn'))for(let l=1;l<4;l++){
+ if(!geometryOnly&&enabled('lowOn'))for(let l=1;l<4;l++){
  const [n,m]=c.modes[l]
  if(n===1&&m===1)xx+=2*f.a[l]/c.na
  if(n===1&&m===-1)yy+=2*f.a[l]/c.na
  if(n===2&&m===0)zz-=4*Math.sqrt(3)*f.a[l]/c.na**2
  }
- const ax=13*x,ay=o.sag*x*x+f.pos*o.slit/2,az=c.focus+r.dz+zz
+ const ax=13*x,ay=o.sag*x*x+f.pos*o.slit/2,az=geometryOnly?r.dz:c.focus+r.dz+zz
  if(w>0)samples.push({x,y:f.pos,X:ax,Y:ay,h:az,w,dx:r.dx+xx,dy:r.dy+yy,f})
  spin+=w*(ax*(r.dy+yy)-ay*(r.dx+xx));U+=w*ax;V+=w*ay;UU+=w*ax*ax;VV+=w*ay*ay;UV+=w*ax*ay;UZ+=w*ax*az;VZ+=w*ay*az
- W+=w;X+=(r.dx+xx)*w;Y+=(r.dy+yy)*w;Z+=(c.focus+r.dz+zz)*w;B+=f.w/total;D+=w
+ W+=w;X+=(r.dx+xx)*w;Y+=(r.dy+yy)*w;Z+=az*w;B+=f.w/total;D+=w
  }}
  const a=UU*W-U*U+.02*W*W,b=VV*W-V*V+.02*W*W,d=UV*W-U*V,ex=UZ*W-U*Z,ey=VZ*W-V*Z,det=a*b-d*d
  const tx=det>1e-12&&enabled('tiltOn')?(ex*b-ey*d)/det:0,ty=det>1e-12&&enabled('tiltOn')?(ey*a-ex*d)/det:0
@@ -13568,6 +13570,13 @@ function info(){
  const custom=choice==='custom'&&!five&&!off
  const optics=fx78.get().aberration
  g('scheme').disabled=five
+ const geo=choice==='1'&&!five
+ const low=g('lowOn')
+ low.disabled=low.hidden=geo
+ let note=document.getElementById('lowNote135')
+ if(!note){note=document.createElement('small');note.id='lowNote135';low.after(note)}
+ note.hidden=!geo&&!five
+ note.textContent=geo?'② 固定忽略，仅在成像时计入。':'② 固定忽略，此项用于③至⑤。'
  for(const k of ['servo','doseOn','lensOn']){
  const el=g(k)
  el.disabled=!custom;el.hidden=!custom
@@ -13576,7 +13585,7 @@ function info(){
  hint.hidden=custom
  hint.textContent=off||k==='doseOn'?'关闭':k==='servo'?(five?'② 至 ⑤ 启用':'启用'):!optics?'波像差已关闭':five?'③ 至 ⑤ 启用':+choice>=2?'启用':'关闭'
  }
- q93('now108').textContent=(five?'当前将计算全部五组。':off?'当前只运行无额外补偿的对照组。':(action==='compare'?'当前将与无补偿对照组比较。':'当前运行选定方案。'))+(!optics&&(five||+choice>=2||custom&&g('lensOn').value==='1')?'12 A 已关闭波像差，静态五镜校正将跳过。':'')
+ q93('now108').textContent=(five?'当前将计算全部五组。② 使用几何规划。':geo&&!off?'② 仅双台按几何误差规划，不追踪波像差引起的焦移。':off?'当前只运行无额外补偿的对照组。':(action==='compare'?'当前将与无补偿对照组比较。':'当前运行选定方案。'))+(!optics&&(five||+choice>=2||custom&&g('lensOn').value==='1')?'12 A 已关闭波像差，静态五镜校正将跳过。':'')
 
  const o=settings(),n=13,m=o.mesh
  g('mesh').disabled=o.extent==='slit'
