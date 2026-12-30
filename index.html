@@ -3825,9 +3825,9 @@ w.oninput=p.oninput=draw;draw()
 <details><summary>规划轨迹为什么要看导数连续性？扫描 C⁵，转场 C⁴</summary>
 <p>位置连续只能保证台不会瞬移。如果接缝两侧速度不同，就需要瞬间加速。加速度决定惯性力，三阶导数决定惯性力变化有多快。高阶连续可减少指令在接缝处的突变，但仍要检查段内峰值和实际跟踪误差。</p>
 <p><b>扫描段用六次截断幂样条拟合。</b>把整场扫描时间缩放为 u ∈ [0,1]，每轴的补偿指令写成 q(u) = Σ₀⁶ aᵢuⁱ + Σⱼ bⱼ max(0,u − κⱼ)⁶。经过节点 κⱼ 后才加入对应项。它刚出现时，函数值及前五阶导数均为零，第六阶导数允许跳变。</p>
-<p>每场按约三个采样间隔划一段（16～64 段）。程序用截断幂的七阶差分构造局部基函数，对平滑限幅后的 ETC 样点做最小二乘拟合。两端分别约束六个系数相等，使补偿速度至五阶导数归零，名义扫描速度仍然保留。拟合不强制经过每个样点，拟合后的峰值可能超过原样点范围。</p>
+<p>沿晶圆侧 Y 将每场扫描行程 L 等分为 K 段。L 包括弧缝扫过场界的余量和入场、退场缓冲，不含稳定等待和转场。边缘裁剪先按晶圆交集缩短行程。取 K = max(7, ⌈L/4 mm⌉)，最多 10 段。保留至少 7 段，避免两端约束使短场的补偿退化成常数。程序用截断幂的七阶差分构造局部基函数，按实际照明权重做整场最小二乘拟合。调焦和两轴倾角共同拟合各受照点的高度，并惩罚相邻指令变化。片外点和无光时刻不给拟合目标增加权重。两端分别施加四个导数约束，使补偿速度至四阶导数归零，名义扫描速度仍然保留。拟合不强制经过每个样点，调焦与倾角的合成补偿在分配给双台之前限制样条控制系数。</p>
 <p>转场用九次 Bézier 曲线连接前后两场。两端各五个控制点按端点速度等间距排列，端点二至四阶导数为零。</p>
-<p>因此场内位置至五阶导数连续，涉及转场的接缝保证至四阶。该条件适用于连续时间规划指令。CSV 和折线图是离散采样，闭环反馈还受采样、外扰和执行器限制。</p></details><p id="legend126"></p><div id="pose93"></div><b>晶圆面形 · 直径 300 mm</b><div id="focusInfo100" style="font-weight:bold;color:#12675c"></div><div id="datumInfo100"></div><div id="fit93info"></div><div id="height93plot"></div><details><summary>拟合系数、采样范围与残差</summary><div id="equation93"></div></details></div><div id="slitPlot90"></div><details><summary>场序与路径图 · 青色为扫描，金色为换场</summary><div id="path90"></div></details><div id="trajectory90"></div><details><summary>计算路径、场间运动、地图读法与局限</summary>
+<p>因此场内位置至五阶导数连续，涉及转场的接缝保证至四阶。该条件适用于连续时间规划指令。CSV 和折线图是离散采样，闭环反馈还受采样、外扰和执行器限制。</p></details><div id="segments132" style="background:#edf7f5;padding:10px;border-radius:10px;margin:8px 0"></div><p id="legend126"></p><div id="pose93"></div><b>晶圆面形 · 直径 300 mm</b><div id="focusInfo100" style="font-weight:bold;color:#12675c"></div><div id="datumInfo100"></div><div id="fit93info"></div><div id="height93plot"></div><details><summary>拟合系数、采样范围与残差</summary><div id="equation93"></div></details></div><div id="slitPlot90"></div><details><summary>场序与路径图 · 青色为扫描，金色为换场</summary><div id="path90"></div></details><div id="trajectory90"></div><details><summary>计算路径、场间运动、地图读法与局限</summary>
 <p>沿狭缝取 13 列，第 7 列位于场中心 X = 0。相邻列间距 2 mm，最外列距场边各 1 mm。默认上下弧沿 Y 相距 2.5 mm，即中心线两侧各 1.25 mm。整版按 26 × 33 mm 像场抽样，4 倍缩小时对应掩模有效区 104 × 132 mm。横向坐标决定第 07 节的弧缝列，纵向坐标决定经过狭缝的时刻。12 A 选择实时弧场波像差时各列联动，单列快照和固定波前的初始系数沿列复用。五镜补偿后各列的灵敏度不同，波像差仍可能不同。默认沿用 12 A 的扫描权重，也可在 12 C 独立选择。光学设置、剂量和胶阈值来自 12 A。关闭扫描积分时只用一个瞬时位置。关闭扩展光源时，照明改为轴上单点。</p>
 <p>默认逐行折返，也可选论文最近邻法。Y 向按从下到上编号，正向扫描时晶圆上的同一个点先经过上侧行，反扫时顺序相反。默认五点相对中心弧为 −1、−0.5、0、+0.5、+1 mm。默认高斯光强的标准差取缝宽的四分之一。用指数衰减正弦近似转场后的横向振动，用衰减余弦模拟调焦残差。这两项视为晶圆侧执行后的附加位移，进入反馈与成像，不输入 ETC 或控制器。晶圆高度残差采用随半径平方变化的碗形。它们都是可改的示例参数，未拟合实机伺服数据。</p>
 <p>每个时刻把位移换算为频谱相位，把高度误差加到焦偏，再按扫描权重对各时刻的二维光强求和，最后用胶阈值求边缘。ΔX、ΔY 是平均同步偏差，虚化为偏差相对均值的二维均方根，离焦为计入 Z4 的近轴等效焦偏加权平均。ΔX、ΔY 包含栅格和非远心等横移项，未包含波像差自身引起的像移。零平均离焦也可能伴随成像退化。首场从匀速稳定段开始，未计入首场转场残振。轨迹图的修正前后是同一物镜状态下双台前馈前后的预测值。色块只表示该点，灰色可能是晶圆外、尚未计算或线条无法测量。不同场内地图独立定标，请按数值比较。</p>
@@ -12247,27 +12247,40 @@ function view94(root, frames) {
 if(typeof module!=='undefined' && module.exports) module.exports={view94}
 
 // Uniform degree-6 truncated powers, localized by seventh differences.
-// The first and last six coefficients are tied, so the end jets are flat.
-function fit128(series){
- const N=series.length-1,K=Math.min(64,Math.max(16,Math.round(N/3))),m=K-4
+// Endpoint control blocks span constant and fifth-power modes (C4 to the lead).
+function fit128(series,groups,o,mov){
+ const N=series.length-1,K=series.segments,m=K-2
  const choose=[1,6,15,20,15,6,1],diff=[1,-7,21,-35,35,-21,7,-1]
  const weights=choose.map((c,d)=>choose.map((_,i)=>{
   let z=0
   for(let j=0;j<=i;j++)z+=diff[j]*(i-j)**(6-d)
   return z*c/720
  }))
- const idx=(l,i)=>Math.min(m-1,Math.max(0,l+1-i))
+ // The six active cardinal coefficients at each end must annihilate
+ // derivatives 1..4. The fifth-power mode is the alternating reciprocal binomial.
+ const tail=[1,-.2,.1,-.1,.2,-1]
+ const basis=Array.from({length:K},(_,l)=>weights.map(w=>{
+  const row=new Float64Array(m)
+  for(let i=0;i<7;i++){
+   const t=l-i
+   if(t<0){row[0]+=w[i];row[1]+=w[i]*tail[-1-t]}
+   else if(t>=K-6){row[m-1]+=w[i];row[m-2]+=w[i]*tail[t-K+6]}
+   else row[t+2]+=w[i]
+  }
+  return row
+ }))
  const A=series.map((_,j)=>{
   const u=j*K/N,l=Math.min(K-1,Math.floor(u)),r=u-l,b=new Float64Array(m)
-  for(let i=0;i<choose.length;i++){
+  for(let i=0;i<m;i++){
    let h=0
-   for(let d=choose.length-1;d>=0;d--)h=h*r+weights[d][i]
-   b[idx(l,i)]+=h
+   for(let d=choose.length-1;d>=0;d--)h=h*r+basis[l][d][i]
+   b[i]=h
   }
   return b
  })
+ const lit=groups.map(g=>g.reduce((w,p)=>w+p.w,0))
  const L=Array.from({length:m},()=>new Float64Array(m))
- for(const b of A)for(let i=0;i<m;i++)if(b[i])for(let j=0;j<=i;j++)L[i][j]+=b[i]*b[j]
+ A.forEach((b,k)=>{for(let i=0;i<m;i++)if(b[i])for(let j=0;j<=i;j++)L[i][j]+=lit[k]*b[i]*b[j]})
  for(let i=0;i<m;i++)for(let j=0;j<=i;j++){
   let z=L[i][j]+(i===j?1e-9:0)
   for(let k=0;k<j;k++)z-=L[i][k]*L[j][k]
@@ -12276,14 +12289,69 @@ function fit128(series){
  const curves={}
  for(const key of ['rx','ret','maskZ','maskRx','maskRy','maskRz','sx','stage','z','ay','ax','waferRz']){
   const base=series[0][key],c=new Float64Array(m)
-  A.forEach((b,j)=>{for(let i=0;i<m;i++)c[i]+=b[i]*(series[j][key]-base)})
+  A.forEach((b,j)=>{for(let i=0;i<m;i++)c[i]+=lit[j]*b[i]*(series[j][key]-base)})
   for(let i=0;i<m;i++){for(let k=0;k<i;k++)c[i]-=L[i][k]*c[k];c[i]/=L[i][i]}
   for(let i=m-1;i>=0;i--){for(let k=i+1;k<m;k++)c[i]-=L[k][i]*c[k];c[i]/=L[i][i]}
-  curves[key]=Array.from({length:K},(_,l)=>weights.map((w,d)=>{
+  curves[key]=Array.from({length:K},(_,l)=>basis[l].map((w,d)=>{
    let z=d===0?base:0
-   for(let i=0;i<choose.length;i++)z+=c[idx(l,i)]*w[i]
+   for(let i=0;i<m;i++)z+=c[i]*w[i]
    return z
   }))
+ }
+ // Fit the entire illuminated footprint jointly. At a wafer edge, a small
+ // slope error and an intercept error are highly correlated.
+ if(mov&&lit.some(w=>w>0)){
+  const tilt=o.tiltOn==='1',dim=tilt?3:1,n=m*dim
+  const H=Array.from({length:n},()=>new Float64Array(n)),rhs=new Float64Array(n)
+  const bound=[o.limitZ,o.angleY103,o.angleLimit]
+  const active=Array.from({length:n},(_,i)=>bound[Math.floor(i/m)]>0)
+  for(let j=0;j<=N;j++){
+   if(!lit[j])continue
+   const b=A[j],G=new Float64Array(9),h=new Float64Array(3)
+   for(const p of groups[j]){
+    const t=[1,p.X,p.Y]
+    for(let a=0;a<dim;a++){
+     h[a]-=p.w*t[a]*p.h
+     for(let d=0;d<dim;d++)G[3*a+d]+=p.w*t[a]*t[d]
+    }
+   }
+   for(let i=0;i<n;i++){
+    if(!active[i])continue
+    const a=Math.floor(i/m),u=b[i%m]
+    rhs[i]+=u*h[a]
+    for(let k=0;k<=i;k++)if(active[k])H[i][k]+=u*b[k%m]*G[3*a+Math.floor(k/m)]
+   }
+  }
+  // Penalize variation of the commanded plane, not its absolute height.
+  for(let a=0;a<dim;a++)for(let j=1;j<=N;j++){
+   const w=o.smooth*(a===1?56:a===2?.6:1)*.08
+   for(let i=0;i<m;i++)for(let k=0;k<=i;k++)
+    H[a*m+i][a*m+k]+=w*(A[j][i]-A[j-1][i])*(A[j][k]-A[j-1][k])
+  }
+  for(let i=0;i<n;i++)for(let j=0;j<=i;j++){
+   let v=H[i][j]+(i===j?(i<m?1e-10:1e-5):0)
+   for(let k=0;k<j;k++)v-=H[i][k]*H[j][k]
+   H[i][j]=i===j?Math.sqrt(v):v/H[j][j]
+  }
+  for(let i=0;i<n;i++){for(let k=0;k<i;k++)rhs[i]-=H[i][k]*rhs[k];rhs[i]/=H[i][i]}
+  for(let i=n-1;i>=0;i--){for(let k=i+1;k<n;k++)rhs[i]-=H[k][i]*rhs[k];rhs[i]/=H[i][i]}
+  for(let a=0;a<dim;a++){
+   const c=rhs.subarray(a*m,(a+1)*m)
+   for(let i=0;i<m;i++)c[i]=Math.max(-bound[a],Math.min(bound[a],c[i]))
+   for(const j of [0,m-1]){
+    const k=j===0?1:m-2,margin=bound[a]-Math.abs(c[j])
+    c[k]=Math.max(-margin,Math.min(margin,c[k]))
+   }
+  }
+  const beta=o.shareZ/100,M=series.mag
+  for(const [key,a,factor] of [['z',0,1-beta],['maskZ',0,M*M*beta],['ax',1,1-beta],['maskRy',1,-M*beta],['ay',2,1-beta],['maskRx',2,M*beta]]){
+   curves[key]=Array.from({length:K},(_,l)=>basis[l].map(w=>{
+    if(a>=dim)return 0
+    let value=0
+    for(let i=0;i<m;i++)value+=w[i]*rhs[a*m+i]
+    return factor*value
+   }))
+  }
  }
  series.forEach((a,j)=>{
   for(const key in curves)a[key]=power128(curves[key],j/N)
@@ -12329,7 +12397,10 @@ function prepare91(env,job){
  const I=enabled('intOn')?1+.01*o.intAmp*(.55*x+.45*Math.sin(2*P*y)):1
  return {dx,dy,dz,I,surface}
  }
- const series=[],N=Math.max(64,Math.ceil(T*.96)) // Fixed ETC grid independent of execution errors
+ const length=job.hi-job.lo,K=Math.max(7,Math.ceil(length/4-1e-12))
+ if(K>10)throw Error('本场含缓冲的扫描行程为 '+length.toFixed(3)+' mm，10 段 × 4 mm 最多覆盖 40 mm。请缩短缓冲或调整缝宽、弓高。')
+ const series=[],N=K*Math.ceil(Math.max(64,T*.96,length*3)/K)
+ series.segments=K;series.lengthY=length
  for(let j=0;j<=N;j++){
  const samples=[];groups.push(samples);const t=o.wait+j*T/N
  let W=0,X=0,Y=0,Z=0,B=0,D=0,U=0,V=0,UU=0,VV=0,UV=0,UZ=0,VZ=0,spin=0
@@ -12376,7 +12447,7 @@ function prepare91(env,job){
  a.ax=mov?-(1-beta)*px[i]:0;a.ay=mov?-(1-beta)*py[i]:0;a.z=mov?-(1-beta)*zz[i]:0;a.dose=o.comp!=='off'&&enabled('doseOn')?1+dd[i]:1
  a.corrected=a.raw+a.ret/M-a.stage
  })
- series.mag=M;series.curves=fit128(series)
+ series.mag=M;series.curves=fit128(series,groups,o,mov)
  const frames=optics94(env,series,groups,T/N)
  function sample(t,x,y,f){
 
@@ -13578,6 +13649,11 @@ function compare129(o,rows){
 function show(id=active,jump=false,signOnly=false){
  active=id
  const s=shots[id-1];if(!s)return
+ const seq132=series93[id-1]
+ if(seq132){
+  const k=seq132.segments,L=seq132.lengthY,F=pathData.fields[id-1]
+  q93('segments132').textContent='第 '+id+' 场 · 沿 '+(F.sign>0?'+Y':'−Y')+' 扫描 · '+L.toFixed(3)+' mm ÷ '+k+' 段 = '+(L/k).toFixed(3)+' mm/段 · C⁵ 连续 · 有光采样 '+seq132.filter(r=>r.valid).length+' / '+seq132.length
+ }
  const quick=!!snapshot?.o.quick128,metric=g('metric'),nceKeys=snapshot?.o.response104?Object.keys(nceLabels128):['planMA','planMSD']
  for(const option of metric.options){
    option.hidden=option.disabled=(quick||option.value in nceLabels128)&&!nceKeys.includes(option.value)
