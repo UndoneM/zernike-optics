@@ -3578,7 +3578,7 @@ w.oninput=p.oninput=draw;draw()
 <p>先看同一时刻横跨狭缝的 13 列。晶圆台只能同时执行一组平移。左侧高 10 nm、右侧低 10 nm 时，整台上移会帮到一侧、伤到另一侧。程序用强度作权重，寻找共同的折中指令。场边界只保留实际照到的区域。</p>
 <p>① 先调整物镜。读取 07 的五镜灵敏度，沿窄缝方向插值。所有曝光场共用 M1–M4、M6 的 30 个静态位姿增量。最小化 Z2–Z64 加权残差平方均值，加上 0.002 倍归一化位姿平方和。只有本次扫描使用该增量，不回写 07。</p>
 <p>② 估计误差。令 x、y 为归一化场坐标。掩模栅格按 (x,y) 线性放大，除以缩小倍率 M，再减去晶圆栅格按全片坐标产生的偏移。掩模高度取 h = A(x²+y²−1)，以等效 Y 向主光线近似非远心偏移 h tan(α)/M，符号由倾角决定。没有追迹完整反射光路。光强倍率为 1 + ε[0.55x + 0.45 sin(2πy)]。</p>
-<p>③ 分配指令。每场至少取 65 个时刻，按最高设定振动频率每周期至少取 8 点。用狭缝加权平均的横向误差 e，在行程内近似最小化 Σ(eᵢ−uᵢ)² + λΣ(uᵢ−uᵢ₋₁)²。将校正量 u 按比例 a 拆给掩模台 −Mau 和晶圆台 (1−a)u，调焦时先拟合狭缝上的平面 z = z₀ + pX + qY，按光强加权，在两项斜率上各加 0.02 mm² 的正则项以稳定边缘场。再对高度和斜率分别限幅和平滑。坐标用 mm、高度用 nm，因此斜率数值对应 μrad。斜率服从双台开关。光强取加权平均的倒数再平滑，剂量倍率限于 0.8–1.2。可选低阶波像差反馈用 Z2、Z3 的斜率和 Z4 的近轴焦移估计，不把它们重复加到光场。</p>
+<p>③ 分配指令。每场至少取 65 个时刻，按最高设定振动频率每周期至少取 8 点。用狭缝加权平均的横向误差 e，在行程内近似最小化 Σ(eᵢ−uᵢ)² + λΣ(uᵢ−uᵢ₋₁)²。在机架物理坐标中，将校正量 u 按比例 a 拆给掩模台 −Mau 和晶圆台 (1−a)u。零转角时对应台读数为 +Mau 与 −(1−a)u。调焦时先拟合狭缝上的平面 z = z₀ + pX + qY，按光强加权，在两项斜率上各加 0.02 mm² 的正则项以稳定边缘场。再对高度和斜率分别限幅和平滑。坐标用 mm、高度用 nm，因此斜率数值对应 μrad。斜率服从双台开关。光强取加权平均的倒数再平滑，剂量倍率限于 0.8–1.2。可选低阶波像差反馈用 Z2、Z3 的斜率和 Z4 的近轴焦移估计，不把它们重复加到光场。</p>
 <p>④ 插值到实际曝光时刻，按补偿后的完整波像差、同步偏移和剂量重新衍射成像。补偿指令在场序确定后计算。可以按固定场序优化扫描方向，也可以用最近邻方法安排场序。规划时检查名义转场的速度、加速度和加加速度。闭环模型考虑了电机限幅，但不能据此判断整机是否稳定。五镜与双台分步求解，可能改善平均误差却使个别图形变差。</p>
 </details>
 <label>曝光时采用的跟踪模型<select id="loop10490"><option value="simple">原模型 · 正弦跟踪误差</option><option value="servo">双独立平衡台 + 六轴宏微台闭环</option></select></label><a href="#lesson105">进入 12 D · 双台控制试验与响应曲线 ↓</a><details open><summary>弧缝沿 Y 的相对光强 · 12 C</summary>
@@ -3603,8 +3603,8 @@ w.oninput=p.oninput=draw;draw()
 <p>这里的速度决定采样时刻，剂量仍按 12 A 的功率和速度比归一，等效于调节光功率保持剂量。双台单独建模，替代 12 A 的运动偏差。理想双台仍保留晶圆形貌和静态焦偏。频率高或扫描慢时应增加时间采样并对比结果。</p>
 </details>
 <details><summary>双台六自由度 · 初始误差与指令分配</summary>
-<p>两个台各有 X、Y、Z 三个平移量和绕三轴的 Rx、Ry、Rz。这里把旋转中心取在狭缝参考点。对于距离中心 (X,Y) mm 的点，小角度旋转产生的位移为 (−Rz·Y, Rz·X, Rx·Y−Ry·X) nm，角度单位为 μrad。横向按倍率 M 折算，物方轴向平移按近轴纵向倍率 1/M² 折算，倾角因物方力臂长 M 倍而按 1/M 折算。两台高度正方向均定义为增加像面焦偏。</p>
-<div class="line90"><label>掩模台 Z / nm<input id="zMask90" type="number" min="-500" max="500" step="any" value="0"></label><label>掩模台 Rx / μrad<input id="pitchM90" type="number" min="-5" max="5" step="any" value="0"></label><label>掩模台 Ry / μrad<input id="rollM90" type="number" min="-5" max="5" step="any" value="0"></label><label>掩模台 Rz / μrad<input id="yawM90" type="number" min="-2" max="2" step="any" value="0"></label><label>晶圆台 Z / nm<input id="zBias90" type="number" min="-300" max="300" step="any" value="0"></label><label>晶圆台 Rx / μrad<input id="pitchW90" type="number" min="-5" max="5" step="any" value="0"></label><label>晶圆台 Ry / μrad<input id="rollW90" type="number" min="-5" max="5" step="any" value="0"></label><label>晶圆台 Rz / μrad<input id="yawW90" type="number" min="-2" max="2" step="any" value="0"></label>
+<p>两个台各有 X、Y、Z 三个平移量和绕三轴的 Rx、Ry、Rz。这里把旋转中心取在狭缝参考点。对于距离中心 (X,Y) mm 的点，小角度旋转产生的位移为 (−Rz·Y, Rz·X, Rx·Y−Ry·X) nm，角度单位为 μrad。横向按倍率 M 折算，物方轴向平移按近轴纵向倍率 1/M² 折算，倾角因物方力臂长 M 倍而按 1/M 折算。两台机械 +Z 都竖直向上。默认光刻机定义下，中心离焦贡献为 z_ws − z_rs/M²。以晶圆侧 mm 表示位置，台倾角额外贡献为 (P_ws − P_rs/M)Y − (R_ws − R_rs/M)X，单位 nm。这里忽略二阶小量。</p>
+<div class="line90"><label>掩模台 z_rs ↑ / nm<input id="zMask90" type="number" min="-500" max="500" step="any" value="0"></label><label>掩模台 P(X) / μrad<input id="pitchM90" type="number" min="-5" max="5" step="any" value="0"></label><label>掩模台 R(Y) / μrad<input id="rollM90" type="number" min="-5" max="5" step="any" value="0"></label><label>掩模台 Yaw(Z) / μrad<input id="yawM90" type="number" min="-2" max="2" step="any" value="0"></label><label>晶圆台 z_ws ↑ / nm<input id="zBias90" type="number" min="-300" max="300" step="any" value="0"></label><label>晶圆台 P(X) / μrad<input id="pitchW90" type="number" min="-5" max="5" step="any" value="0"></label><label>晶圆台 R(Y) / μrad<input id="rollW90" type="number" min="-5" max="5" step="any" value="0"></label><label>晶圆台 Yaw(Z) / μrad<input id="yawW90" type="number" min="-2" max="2" step="any" value="0"></label>
 <label>掩模台分担调焦与调平 / %<input id="shareZ90" type="number" min="0" max="100" value="15"></label>
 <label>Rz 补偿<select id="yawOn90"><option value="1">加权拟合偏航</option><option value="0">忽略</option></select></label></div>
 <p>以上为固定装调偏差，理想双台只关闭振动项。试给掩模台 Rz 输入 0.2 μrad，在场边 X = 13 mm 处可引入 2.6 nm 纵移。偏航补偿按狭缝采样点做平移与转角的加权拟合，再把相对转角按横向分担比例拆给两个台。限幅为像方等效值。</p></details>
@@ -3794,7 +3794,7 @@ w.oninput=p.oninput=draw;draw()
 <textarea rows="2" id="zones90" placeholder="-13,0,-16.5,16.5,20,160"></textarea>
 
 </details>
-<div class="tools73"><button id="start90">▶ 计算扫描地图</button><button id="cancel90" disabled>停止</button><button id="save90" disabled>下载全部采样 CSV</button><button id="traj90" disabled>导出双台轨迹</button><button id="exportPath90" disabled>导出扫描与换场路径</button><button id="json90">保存 12 C 设置</button><button id="load90">导入 12 C 设置</button><input hidden type="file" id="file90" accept=".json"></div>
+<div class="tools73"><button id="start90">▶ 计算扫描地图</button><button id="cancel90" disabled>停止</button><button id="save90" disabled>下载全部采样 CSV</button><button id="traj90" disabled>导出局部六轴补偿</button><button id="exportPath90" disabled>导出扫描与换场路径（场坐标）</button><button id="json90">保存 12 C 设置</button><button id="load90">导入 12 C 设置</button><input hidden type="file" id="file90" accept=".json"></div>
 <small id="cost90"></small><progress style="width:100%" id="progress90" max="1" value="0"></progress><div role="status" id="state90"></div></div>
 <details><summary>NCEz 的 MA 和 MSD · 同一个点在曝光期间经历了什么？</summary>
 <p>想象晶圆上的一个点穿过亮缝。即使台面始终追着晶圆起伏运动，整条狭缝也只能共用一组台面姿态。本页将给定轨迹执行后仍剩下的几何高度差记为 NCEz。它随轨迹和约束变化，不代表所有可能轨迹的误差下限。</p>
@@ -3811,8 +3811,8 @@ w.oninput=p.oninput=draw;draw()
 <details><summary>为什么各场看起来相似？</summary>同一块掩模反复扫描，同一列也经过相同的弧缝位置，所以物镜像差、照明和图案会留下重复的空间分布。切换到场间残差，可从每点减去所有场在相同场内位置的有效均值，保留不同场之间的差异。至少需要两场有读数。场均值模式先逐点相减再取平均。显示的 RMS 按所有可比较点统计。边缘场只使用片内有效点。场内小图和 CSV 始终显示原始值，场内小图按本场范围着色。</details>
 <div class="bar90" id="views95" style="display:flex;gap:5px;flex-wrap:wrap;margin:8px 0"><button type="button" aria-pressed="true">场均值</button><button type="button">逐点地图</button><button type="button">三维网格</button></div><div id="waferhost90"></div><div id="grid95" hidden></div></div>
 <div id="local90"><b id="shot90"></b><div id="map90"></div><p id="nce101"></p><button id="toggle101" type="button">展开本场三维网格</button><div id="single101" hidden></div><div id="errors90"></div></div></div>
-<div id="graphs93" hidden><div class="tools73"><b>双台六自由度 · 名义运动与前馈指令</b><button id="csv93">下载两台 XYZ 与 Rx/Ry/Rz</button></div>
-<p>拖动旋转，滚轮缩放。切换全片与单场，查看曝光、换向和转场。掩模台主要沿 Y 扫描，X 只有微小校正。默认按各台当前范围分别缩放 X、Y、Z。图例给出原始量程与显示倍率，独立 Z 曲线以 nm 显示。选「两台 XYZ · 等比例」恢复真实比例。这里显示设定轨迹，不包含随机跟踪偏差或初始装调误差。关闭补偿时 Z 和角度指令为零，建议选择综合误差并开启补偿来观察曲线。切换复算方案后，轨迹和焦面图一起更新。</p>
+<div id="graphs93" hidden><div class="tools73"><b>双台六自由度 · 名义运动与前馈指令</b><button id="csv93">下载两台 xₛ yₛ zₛ 与 P R Yaw</button></div>
+<p>两台六轴均按 xₛ、yₛ、zₛ、P(X)、R(Y)、Yaw(Z) 排列。xₛ、yₛ、−zₛ 是固定基准原点在台坐标系里的坐标。机械 +Z 均向上。轨迹包含扫描、缓冲和转场的设定量，未叠加初始装调偏差及随机跟踪误差。沿机架 +Y 运动时，零转角下 yₛ 递减。三维图按各轴范围缩放，独立 zₛ 曲线用 nm，下载的平移用 mm。<a href="#pose125">查看双台定义与推导</a></p>
 <div id="pose93"></div><b>晶圆面形 · 直径 300 mm</b><div id="focusInfo100" style="font-weight:bold;color:#12675c"></div><div id="datumInfo100"></div><div id="fit93info"></div><div id="height93plot"></div><details><summary>拟合系数、采样范围与残差</summary><div id="equation93"></div></details></div><div id="slitPlot90"></div><details><summary>场序与路径图 · 青色为扫描，金色为换场</summary><div id="path90"></div></details><div id="trajectory90"></div><details><summary>计算路径、场间运动、地图读法与局限</summary>
 <p>沿狭缝取 13 列，第 7 列位于场中心 X = 0。相邻列间距 2 mm，最外列距场边各 1 mm。默认上下弧沿 Y 相距 2.5 mm，即中心线两侧各 1.25 mm。整版按 26 × 33 mm 像场抽样，4 倍缩小时对应掩模有效区 104 × 132 mm。横向坐标决定第 07 节的弧缝列，纵向坐标决定经过狭缝的时刻。12 A 选择实时弧场波像差时各列联动，单列快照和固定波前的初始系数沿列复用。五镜补偿后各列的灵敏度不同，波像差仍可能不同。默认沿用 12 A 的扫描权重，也可在 12 C 独立选择。光学设置、剂量和胶阈值来自 12 A。关闭扫描积分时只用一个瞬时位置。关闭扩展光源时，照明改为轴上单点。</p>
 <p>默认逐行折返，也可选论文最近邻法。用指数衰减正弦近似转场后的横向振动，用衰减余弦模拟调焦残差，晶圆高度残差采用随半径平方变化的碗形。它们都是可改的示例参数，未拟合实机伺服数据。</p>
@@ -3858,6 +3858,32 @@ w.oninput=p.oninput=draw;draw()
 <details><summary>第四步 · 怎么知道真的印得更好？</summary><p>把指令插值到每个曝光时刻，重新生成光瞳相位，再进行二维衍射、强度积分、胶扩散和显影。切换补偿方案时，保持曝光场和设计线宽不变。先核对有多少个点能测出开口宽度（CD），再比较实测宽度与设计值的偏差，最后看等效离焦。正负离焦可能抵消，让平均值接近零。另看离焦均方根，就能判断偏离焦面的幅度。出现断线的点不能算成零误差。动态模式可能改善离焦却损害图形，五组结果不保证依次变好。</p></details></div></section>
 <section id="lesson105" style="scroll-margin-top:120px">
 <h3>12 D　从坐标变换到双台同步控制</h3>
+<script>
+// [xs,ys,zs,P,R,Yaw] mm, µrad. Solver keeps its signed beam-height coordinates.
+window.stage125=(()=>{
+ function rot(p,r,y){
+  const a=Math.cos(p),b=Math.sin(p),c=Math.cos(r),d=Math.sin(r),e=Math.cos(y),f=Math.sin(y)
+  return [[e*c-f*b*d,-f*a,e*d+f*b*c],[f*c+e*b*d,e*a,f*d-e*b*c],[-a*d,b,a*c]]
+ }
+ function mv(A,p){return A.map(row=>row[0]*p[0]+row[1]*p[1]+row[2]*p[2])}
+ function origin([x,y,z,p,r,h]){
+  return mv(rot(p*1e-6,r*1e-6,h*1e-6),[-x,-y,z])
+ }
+ // Old scan coordinates are lateral chuck translations and an on-axis
+ // plane correction, NOT the height of the translated chuck origin.
+ function encode([X,Y,Z,P,R,H],ws){
+  const k=ws?-1:1,p=k*P,r=k*R,A=rot(p*1e-6,r*1e-6,H*1e-6)
+  const z=k*Z,T=(z-A[0][2]*X-A[1][2]*Y)/A[2][2]
+  return [0,1].map(j=>-(A[0][j]*X+A[1][j]*Y+A[2][j]*T)).concat(z,p,r,H)
+ }
+ function decode(q,ws){
+  const [X,Y]=origin(q),k=ws?-1:1
+  return [X,Y,k*q[2],k*q[3],k*q[4],q[5]]
+ }
+ const row=r=>({...r,mask:encode(r.mask,false),wafer:encode(r.wafer,true)})
+ return {rot,origin,encode,decode,row}
+})()
+</script>
 <article id="chain122" style="scroll-margin-top:110px">
 <style>
 #chain122{display:block;margin:14px 0 22px;padding:clamp(10px,2vw,24px);border:1px solid #bddcd7;border-radius:15px;background:#fff;color:#193f44;line-height:1.75;container-type:inline-size}
@@ -3911,11 +3937,23 @@ w.oninput=p.oninput=draw;draw()
 <p><b>WSCS · 晶圆台坐标系</b>　随台一起运动。固定在台上的一个标记在 WSCS 中坐标不变，在 WZCS 中会随扫描变化。</p>
 <p><b>WCS · 晶圆坐标系</b>　由晶圆上的对准标记确定。重新装片，即使台没动，晶圆也可能偏移或转过一个小角。对准系统要重新估计 WCS 到 WSCS 的关系。</p>
 <small>坐标系缩写沿用 TU/e 公开案例。图中把已标定的像面原点与 WZCS 原点对齐。通用公式会单独保留这一步标定。<a href="#refs76" onclick="document.getElementById('refs76').open=true">查看公开资料与简化条件</a></small></div></div>
-<p><b>先做一次心算。</b>同一时刻，掩模台沿 Y 多走 12 nm，晶圆台多走 2 nm。取同向的 4 倍缩小成像，图案的像多走了 3 nm。站在晶圆上看，它只多走了 3 − 2 = 1 nm。把晶圆台改成 3 nm，看看偏差是否消失。</p>
-<div class="btn122" id="cases122"><button type="button">双台不同步</button><button type="button">同步抵消</button><button type="button">晶圆转角</button><button type="button">倾斜与离焦</button><button type="button">全部对准</button></div>
+<details open id="pose125"><summary>先认清双台的六个数 · 读的是谁的原点？</summary>
+<p>把标尺固定在运动台上，在机架上固定一个十字。运动台沿机架 +Y 移动 2 nm，十字在随台标尺上的读数就减小 2 nm。两台都规定机械 +Z 竖直向上，但第三个平移量把标尺读数再取一次负号。</p>
+<div class="eq122"><span class="cs123">t<span><sup>RSCS</sup><sub>RZCS</sub></span></span> = (x<sub>rs</sub>, y<sub>rs</sub>, −z<sub>rs</sub>)ᵀ　　<span class="cs123">t<span><sup>WSCS</sup><sub>WZCS</sub></span></span> = (x<sub>ws</sub>, y<sub>ws</sub>, −z<sub>ws</sub>)ᵀ</div>
+<p>每侧的 ZCS 是对应的计量基准，SCS 固连该台。记 d = (x<sub>s</sub>, y<sub>s</sub>, −z<sub>s</sub>)ᵀ。旋转采用右手固定轴，依次绕 Y 转 Roll、绕 X 转 Pitch、绕 Z 转 Yaw。列向量最右边的矩阵先作用。</p>
+<div class="eq122"><span class="cs123">R<span><sup>ZCS</sup><sub>SCS</sub></span></span> = R𝓏(Yaw) Rₓ(Pitch) Rᵧ(Roll)<br>p<sub>ZCS</sub> = <span class="cs123">R<span><sup>ZCS</sup><sub>SCS</sub></span></span> (p<sub>SCS</sub> − d)　　p<sub>SCS</sub> = (<span class="cs123">R<span><sup>ZCS</sup><sub>SCS</sub></span></span>)ᵀ p<sub>ZCS</sub> + d<br><span class="cs123">t<span><sup>ZCS</sup><sub>SCS</sub></span></span> = −<span class="cs123">R<span><sup>ZCS</sup><sub>SCS</sub></span></span> d</div>
+<div class="eq122" id="stageH125"></div>
+<p>核对原点时，把 p<sub>ZCS</sub> 设为零，得到 p<sub>SCS</sub> = d。反过来，把 p<sub>SCS</sub> 设为零，台原点在机架中位于 −<span class="cs123">R<span><sup>ZCS</sup><sub>SCS</sub></span></span> d。只有零转角时才简化为 (−x<sub>s</sub>, −y<sub>s</sub>, z<sub>s</sub>)ᵀ。</p>
+<div class="eq122">小角下　<span class="cs123">R<span><sup>ZCS</sup><sub>SCS</sub></span></span> ≈ I + [ω]×，　ω = (Pitch, Roll, Yaw)ᵀ<br>台原点高度 ≈ z<sub>s</sub> − Pitch · y<sub>s</sub> + Roll · x<sub>s</sub><br>台面在机架横坐标 (X,Y) 的高度 ≈ z<sub>s</sub> + Pitch · Y − Roll · X</div>
+<p>[ω]× v 表示 ω 与 v 的叉积，角度用弧度。即使只有 1 μrad，乘以 100 mm 的力臂也会得到 100 nm。z<sub>s</sub> 是沿台面法向量得的有符号距离。若台面就是 SCS 的 z = 0 平面，机架中心轴与它的交点高度精确为 z<sub>s</sub> / (cos Pitch · cos Roll)。微小角度时可近似用 z<sub>s</sub>。</p>
+<p><b>看物面和像面的中心。</b>掩模台向上时远离物镜，晶圆台向上时靠近物镜。以各自名义中心面为零，减去固定装夹偏置。设 M 是缩小倍数，物像两侧介质相同，忽略像差和其他误差时，掩模上移使最佳像面向上移动约 z<sub>rs</sub>/M²。</p>
+<div class="eq122">D<sub>靠近为正</sub> ≈ z<sub>ws</sub> − z<sub>rs</sub>/M²　　M = 4 时，z<sub>rs</sub> = +16 nm 与 z<sub>ws</sub> = +1 nm 相互抵消。</div>
+<p>若按物方“靠近物镜为正”单独报告掩模离焦，则为 −z<sub>rs</sub>。顶部开关只换算光学读数，台六轴仍按上述定义。这里的双台约定用于本页工程算例。</p></details>
+<p><b>先做一次心算。</b>令 y<sub>rs</sub> = −12 nm、y<sub>ws</sub> = −2 nm。零转角时两台沿机架 +Y 分别多走 12 和 2 nm，图案相对晶圆偏移 +1 nm。把 y<sub>ws</sub> 改为 −3 nm，偏差归零。</p>
+<div class="btn122" id="cases122"><button type="button">双台不同步</button><button type="button">同步抵消</button><button type="button">晶圆转角</button><button type="button">倾斜与离焦</button><button type="button">全部对准</button><button type="button">掩模 +16 nm</button><button type="button">双台恢复对焦</button></div>
 <div class="panels122"><div class="pad122"><b>调节同一曝光时刻的误差</b><div class="ctrl122" id="knobs122"></div>
 <small>输入为相对名义轨迹的偏差。绕 X、Y、Z 正转遵循右手定则。1 μrad × 1 mm ≈ 1 nm。此算例独立运行，不会改写 12 C 的扫描指令。</small></div>
-<div><svg id="plot122" viewBox="0 0 460 278" role="img" aria-label="晶圆俯视落点偏差和侧视离焦"></svg><div id="answer122"></div><div id="signhost122"></div><small>晶圆台轴向位置（显示值） <b id="wafer124"></b> · 上方晶圆台 Z ↑ 滑块保留机械向上为正。</small></div></div>
+<div><svg id="plot122" viewBox="0 0 460 278" role="img" aria-label="晶圆俯视落点偏差和侧视离焦"></svg><div id="answer122"></div><div id="signhost122"></div><small>晶圆台轴向位置（显示值） <b id="wafer124"></b> · 两台 z 指令均向上为正。</small></div></div>
 <small>左图以目标为原点，自动放大平面偏差。右图从侧面观察高度差，横向与轴向使用独立标尺。橙色是光学像点，青色是晶圆或其目标。</small>
 <details open><summary>① 为什么要对晶圆台做逆变换？两种写法逐步对照</summary>
 <p><b>点看下标，变换从下往上读。</b>以安装晶圆为例，<span class="pt123">p<sub>WCS</sub></span> 是点在晶圆坐标系中的坐标，<span class="pt123">p<sub>WSCS</sub></span> 是同一点在晶圆台坐标系中的坐标。<span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span> 和 <span class="cs123">H<span><sup>WSCS</sup><sub>WCS</sub></span></span> 的下标 WCS 与右侧输入点的下标相同，上标 WSCS 与等号左侧输出点的下标相同。</p>
@@ -3931,7 +3969,7 @@ w.oninput=p.oninput=draw;draw()
 <div class="eq122"><span class="cs123">H<span><sup>WZCS</sup><sub>WCS</sub></span></span> = <span class="cs123">H<span><sup>WZCS</sup><sub>WSCS</sub></span></span> <span class="cs123">H<span><sup>WSCS</sup><sub>WCS</sub></span></span><br><span class="cs123">R<span><sup>WZCS</sup><sub>WCS</sub></span></span> = <span class="cs123">R<span><sup>WZCS</sup><sub>WSCS</sub></span></span> <span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span><br><span class="cs123">t<span><sup>WZCS</sup><sub>WCS</sub></span></span> = <span class="cs123">R<span><sup>WZCS</sup><sub>WSCS</sub></span></span> <span class="cs123">t<span><sup>WSCS</sup><sub>WCS</sub></span></span> + <span class="cs123">t<span><sup>WZCS</sup><sub>WSCS</sub></span></span></div>
 <small>最后一行求晶圆原点在计量基准中的位置。只有纯旋转能直接用转置求逆。含尺度或非正交修正时，应对整个可逆线性部分求逆。</small>
 <div id="rot122" class="eq122"></div>
-<p>本例使用右手坐标和列向量，按固定轴先转 X，再转 Y，最后转 Z。以晶圆台为例，<span class="cs123">R<span><sup>WZCS</sup><sub>WSCS</sub></span></span> = R𝓏(γ) Rᵧ(β) Rₓ(α)。这里的 Rₓ、Rᵧ、R𝓏 是构造旋转的基本算子，轴名只表示绕哪根轴转。矩阵中 c、s 分别表示该轴角度的余弦和正弦。角度很小时，位于 (x,y) 的点绕 Z 转 γ 后，位移约为 (−γy, γx)。试把掩模点从中心移到边缘，再调晶圆装夹角。</p>
+<p>本例使用右手坐标和列向量，按固定轴先转 Y，再转 X，最后转 Z。以晶圆台为例，<span class="cs123">R<span><sup>WZCS</sup><sub>WSCS</sub></span></span> = R𝓏(Yaw) Rₓ(Pitch) Rᵧ(Roll)。这里的 Rₓ、Rᵧ、R𝓏 是构造旋转的基本算子，轴名只表示绕哪根轴转。矩阵中 c、s 分别表示该轴角度的余弦和正弦。角度很小时，位于 (x,y) 的点绕 Z 转 γ 后，位移约为 (−γy, γx)。试把掩模点从中心移到边缘，再调晶圆装夹角。</p>
 </details>
 <details><summary>② 掩模点怎样进入最佳物面？对照 ASML 掩模调平专利</summary>
 <p>RCS 固连掩模，RSCS 固连掩模台，RZCS 是掩模侧计量基准，OPCS 是最佳物面坐标系。以下把专利 US7894038B2 的关系改写为本页统一记法。先看刚体部分，再加入标定修正。</p>
@@ -3940,12 +3978,12 @@ w.oninput=p.oninput=draw;draw()
 <div class="eq122"><span class="cs123">H<span><sup>OPCS</sup><sub>RZCS</sub></span></span> = (<span class="cs123">H<span><sup>RZCS</sup><sub>OPCS</sub></span></span>)⁻¹<br><span class="pt123">p̃<sub>OPCS</sub></span> = <span class="cs123">H<span><sup>OPCS</sup><sub>RZCS</sub></span></span> <span class="cs123">H<span><sup>RZCS</sup><sub>RSCS</sub></span></span> <span class="cs123">H<span><sup>RSCS</sup><sub>RCS</sub></span></span> <span class="pt123">p̃<sub>RCS</sub></span></div>
 <p><b>对应专利中的修正项。</b>设 M 为尺度修正，Cᵣ 为装夹偏置，YTZ[y] 为随扫描位置变化的高度。将装夹原点与局部形变分开写，避免把面形起伏当成原点平移。</p>
 <div class="eq122"><span class="pt123">p<sub>RSCS</sub></span> = M <span class="cs123">R<span><sup>RSCS</sup><sub>RCS</sub></span></span> (y) <span class="pt123">p<sub>RCS</sub></span> + <span class="cs123">t<span><sup>RSCS</sup><sub>RCS</sub></span></span> + YTZ[y] <span class="pt123">e<sub>RSCS</sub></span> (Z)<br><span class="cs123">t<span><sup>RSCS</sup><sub>RCS</sub></span></span> = Cᵣ<br><span class="cs123">R<span><sup>RZCS</sup><sub>RSCS</sub></span></span> = Tₑ T　　<span class="cs123">t<span><sup>RZCS</sup><sub>RSCS</sub></span></span> = <span class="cs123">R<span><sup>RZCS</sup><sub>RSCS</sub></span></span> (eᵣₛ − Mₜ t<sub>设定</sub>)<br><span class="cs123">R<span><sup>RZCS</sup><sub>OPCS</sub></span></span> = Rₒ　　<span class="cs123">t<span><sup>RZCS</sup><sub>OPCS</sub></span></span> = Cₒ</div>
-<p>这里 <span class="pt123">e<sub>RSCS</sub></span> (Z) 是掩模台 Z 轴单位向量。Mₜ、eᵣₛ、Tₑ 分别修正干涉仪尺度、调零偏置和调零旋转。T 是专利里的台姿态旋转。t<sub>设定</sub> 是专利定义的指令量，上方滑块直接输入台的物理位移。若 M 不等于单位阵，齐次矩阵的左上块要改用 M <span class="cs123">R<span><sup>RSCS</sup><sub>RCS</sub></span></span> (y)，局部高度另行叠加。</p>
+<p>这里 <span class="pt123">e<sub>RSCS</sub></span> (Z) 是掩模台 Z 轴单位向量。Mₜ、eᵣₛ、Tₑ 分别修正干涉仪尺度、调零偏置和调零旋转。T 是专利里的台姿态旋转。t<sub>设定</sub> 是专利定义的指令量，上方示例按双台读数定义输入，变换到机架时使用 −R d。若 M 不等于单位阵，齐次矩阵的左上块要改用 M <span class="cs123">R<span><sup>RSCS</sup><sub>RCS</sub></span></span> (y)，局部高度另行叠加。</p>
 <p>专利把绕 Y 的局部角写成 R<sub>y</sub> + y<sub>r</sub> R<sub>yy</sub> + YRY[y]。其中 y<sub>r</sub> 是狭缝中心在掩模上的扫描位置，R<sub>yy</sub> 是角度随 y 的线性变化率，YRY 是局部角度修正。它们描述这里的掩模面，不能直接当成晶圆面形的拟合系数。位置相关的变换要在每个采样点分别求值。</p></details>
 <details><summary>③ 跨过物镜，再用晶圆网格找到实际落点</summary>
 <p>本页用 <b>IPCS</b> 表示像面坐标系（Image Plane Coordinate System）。这是为了单独写出像面标定而引入的名称。WZCS 是晶圆侧计量基准，WSCS 固连晶圆台，WCS 固连晶圆。下式取机械 Z 向上，原始光轴位置 Z₀ 向下。</p>
 <div class="eq122"><span class="pt123">p<sub>IPCS</sub></span> = <span class="cs123">P<span><sup>IPCS</sup><sub>OPCS</sub></span></span> <span class="pt123">p<sub>OPCS</sub></span> + <span class="cs123">b<span><sup>IPCS</sup><sub>OPCS</sub></span></span><br><span class="cs123">P<span><sup>IPCS</sup><sub>OPCS</sub></span></span> = diag(¼, ¼, 0)　　<span class="cs123">b<span><sup>IPCS</sup><sub>OPCS</sub></span></span> = (δx, δy, −Z₀<sub>焦</sub>)ᵀ<br><span class="pt123">p<sub>WZCS</sub></span> = <span class="cs123">R<span><sup>WZCS</sup><sub>IPCS</sub></span></span> <span class="pt123">p<sub>IPCS</sub></span> + <span class="cs123">t<span><sup>WZCS</sup><sub>IPCS</sub></span></span><br><span class="pt123">p<sub>WSCS</sub></span> = <span class="cs123">R<span><sup>WSCS</sup><sub>WZCS</sub></span></span> <span class="pt123">p<sub>WZCS</sub></span> + <span class="cs123">t<span><sup>WSCS</sup><sub>WZCS</sub></span></span><br>　　　 = (<span class="cs123">R<span><sup>WZCS</sup><sub>WSCS</sub></span></span>)ᵀ (<span class="pt123">p<sub>WZCS</sub></span> − <span class="cs123">t<span><sup>WZCS</sup><sub>WSCS</sub></span></span>)<br><span class="pt123">p<sub>WCS</sub></span> = <span class="cs123">R<span><sup>WCS</sup><sub>WSCS</sub></span></span> <span class="pt123">p<sub>WSCS</sub></span> + <span class="cs123">t<span><sup>WCS</sup><sub>WSCS</sub></span></span><br>　　　 = (<span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span>)ᵀ (<span class="pt123">p<sub>WSCS</sub></span> − <span class="cs123">t<span><sup>WSCS</sup><sub>WCS</sub></span></span>)</div>
-<p>物镜把物点映射成另一个点。<span class="cs123">b<span><sup>IPCS</sup><sub>OPCS</sub></span></span> 是物面原点的<b>像</b>在 IPCS 中的坐标，不能当作物面原点本身的机械坐标。δx、δy 表示横向偏移，本例设为零。投影矩阵第三行清零，最佳焦面高度单独指定。此近似忽略物方非远心效应，不把掩模高度直接除以 4。</p>
+<p>物镜把物点映射成另一个点。<span class="cs123">b<span><sup>IPCS</sup><sub>OPCS</sub></span></span> 是物面原点的<b>像</b>在 IPCS 中的坐标，不能当作物面原点本身的机械坐标。δx、δy 表示横向偏移，本例设为零。逐点计算时，最佳面向下坐标 Z₀焦 = 额外焦移 − 物点机械高度 / 16。这里先求高度再填入 b，投影矩阵的第三行清零，以免重复计入。此近似忽略物方非远心效应，不把掩模高度直接除以 4。</p>
 <p><b>整条齐次变换链，从右向左读。</b>用 Π 专门标出不可逆的光学投影，其余 H 表示坐标变换。</p>
 <div class="eq122" id="projection123"></div>
 <div class="eq122"><span class="cs123">H<span><sup>WSCS</sup><sub>WZCS</sub></span></span> = (<span class="cs123">H<span><sup>WZCS</sup><sub>WSCS</sub></span></span>)⁻¹<br><span class="pt123">p̃<sub>WCS</sub></span> = <span class="cs123">H<span><sup>WCS</sup><sub>WSCS</sub></span></span> <span class="cs123">H<span><sup>WSCS</sup><sub>WZCS</sub></span></span> <span class="cs123">H<span><sup>WZCS</sup><sub>IPCS</sub></span></span> <span class="cs123">Π<span><sup>IPCS</sup><sub>OPCS</sub></span></span> <span class="cs123">H<span><sup>OPCS</sup><sub>RZCS</sub></span></span> <span class="cs123">H<span><sup>RZCS</sup><sub>RSCS</sub></span></span> <span class="cs123">H<span><sup>RSCS</sup><sub>RCS</sub></span></span> <span class="pt123">p̃<sub>RCS</sub></span></div>
@@ -3956,16 +3994,16 @@ w.oninput=p.oninput=draw;draw()
 <div class="eq122"><span class="pt123">p<sub>WSCS</sub></span> (j) ≈ k <span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span> <span class="pt123">p<sub>WCS</sub></span> (j) + <span class="cs123">t<span><sup>WSCS</sup><sub>WCS</sub></span></span><br><span class="pt123">p<sub>WCS</sub></span> (j) ≈ (<span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span>)ᵀ (<span class="pt123">p<sub>WSCS</sub></span> (j) − <span class="cs123">t<span><sup>WSCS</sup><sub>WCS</sub></span></span>) / k</div>
 <p>此处只取面内两个分量，k 为晶圆网格尺度，与物镜缩小倍率独立。扩展模型还可以包括两轴不同的尺度和非正交项。本例取 k = 1，以曝光场中心为局部原点。</p></details>
 <details><summary>④ 展开当前算例的逐站坐标与数值矩阵</summary>
-<p>点坐标统一用 mm，1 mm = 10⁶ nm。算例把掩模装夹、物面标定和像面标定设为单位变换。掩模台可绕 Z 转动，晶圆台可绕 X、Y 倾斜，晶圆相对台面还可绕 Z 转动。旋转中心取各自原点。</p>
+<p>点坐标统一用 mm，1 mm = 10⁶ nm。算例把掩模装夹、物面标定和像面标定设为单位变换。两台都可输入三项平移与三项固定轴转角。晶圆的装夹误差单独叠加。</p>
 <div class="scroll122"><table><thead><tr><th>坐标系</th><th>X / mm</th><th>Y / mm</th><th>Z / mm</th></tr></thead><tbody id="stations122"></tbody></table></div>
 <label>查看哪一步的矩阵　<select id="mat122"><option>RSCS → RZCS · 掩模台 → 物方基准</option><option>OPCS → IPCS · 物面 → 像面</option><option>WZCS → WSCS · 像方基准 → 晶圆台</option><option>WSCS → WCS · 晶圆台 → 晶圆</option><option>RCS → WCS · 整条链 · 掩模 → 最佳像点</option></select></label>
 <div id="numbers122" class="eq122"></div><small id="verify122"></small></details>
 <details><summary>⑤ 同一个落点，为什么换符号后仍然对焦或失焦？</summary>
 <p>像面位置看晶圆相对名义像面在哪里。离焦看它相对最佳像面差多远。“光刻机定义”取靠近物镜为正离焦，“一般光学定义”取远离物镜为正离焦。沿出射光方向，用 Z₀ 表示胶面位置，用 Z₀<sub>焦</sub> 表示最佳焦面位置。上一步求出的 ℓ 就是 Z₀ − Z₀<sub>焦</sub>。</p>
 <div class="eq122">z = s<sub>z</sub> Z₀，　D = s<sub>D</sub> (Z₀ − Z₀<sub>焦</sub>)<br>s<sub>D</sub> = +1（靠近为负）或 −1（靠近为正）</div>
-<p>若像面与离焦同向，s<sub>z</sub> = s<sub>D</sub>，否则 s<sub>z</sub> = −s<sub>D</sub>。点“倾斜与离焦”，再切换顶部两个按钮。橙色像点、青色胶面和相对距离都不会移动。若晶圆恰好在最佳面上，即使 z ≠ 0，D 仍为零。</p>
+<p>若像面与离焦同向，s<sub>z</sub> = s<sub>D</sub>，否则 s<sub>z</sub> = −s<sub>D</sub>。点“掩模 +16 nm”和“双台恢复对焦”，再点“倾斜与离焦”，再切换顶部两个按钮。橙色像点、青色胶面和相对距离都不会移动。若晶圆恰好在最佳面上，即使 z ≠ 0，D 仍为零。</p>
 <p>例如焦面在名义面下方 20 nm，晶圆在下方 10 nm。晶圆比焦面靠近物镜 10 nm，所以“靠近为正”读 +10 nm，“靠近为负”读 −10 nm。ASML 公开的台坐标定义不足以推断特定机型工艺界面的离焦符号。</p></details>
-<p><b>接到控制问题。</b>沿扫描方向，忽略转角时，落点偏差 e<sub>y</sub> = δy<sub>RS</sub>/4 − δy<sub>WS</sub>。对时间求导就得到相对速度误差。曝光期间偏差的加权平均会移动图案，随时间的波动会让边缘变模糊。下方实验继续看两台如何配合减小这两种误差。</p>
+<p><b>接到控制问题。</b>沿扫描方向，忽略转角时，落点偏差 e<sub>y</sub> = δy<sub>ws</sub> − δy<sub>rs</sub>/4。对时间求导就得到相对速度误差。曝光期间偏差的加权平均会移动图案，随时间的波动会让边缘变模糊。下方实验继续看两台如何配合减小这两种误差。</p>
 </article>
 <script>
 (()=>{
@@ -3975,28 +4013,31 @@ $('hom').innerHTML='<span class="pt123">p̃<sub>WSCS</sub></span> = <span class=
 $('inv').innerHTML=matrix([['(<span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span>)ᵀ','−(<span class="cs123">R<span><sup>WSCS</sup><sub>WCS</sub></span></span>)ᵀ <span class="cs123">t<span><sup>WSCS</sup><sub>WCS</sub></span></span>'],['0ᵀ','1']])
 document.getElementById('projection123').innerHTML='<span class="cs123">Π<span><sup>IPCS</sup><sub>OPCS</sub></span></span> = '+matrix([['<span class="cs123">P<span><sup>IPCS</sup><sub>OPCS</sub></span></span>','<span class="cs123">b<span><sup>IPCS</sup><sub>OPCS</sub></span></span>'],['0ᵀ','1']])
 $('rot').innerHTML='Rₓ = '+matrix([[1,0,0],[0,'c','−s'],[0,'s','c']])+'　Rᵧ = '+matrix([['c',0,'s'],[0,1,0],['−s',0,'c']])+'　R𝓏 = '+matrix([['c','−s',0],['s','c',0],[0,0,1]])
-const params=[['掩模 X',52],['掩模 Y',66],['掩模台 δY',80],['晶圆台 δY',20],['掩模台 Rz',5],['晶圆装夹 Rz',5],['晶圆台 Rx',10],['晶圆台 Ry',10],['晶圆台 Z ↑',200],['焦面 Z₀ ↓',200],['晶圆装夹 X',100],['晶圆装夹 Y',100]]
-const presets=[[32,16,12,2],[32,16,12,3],[40,20,0,0,0,2],[40,20,0,0,0,0,2,-1,-30,20],[32,16]]
-$('knobs').innerHTML=params.map(([name,m],i)=>'<label>'+name+'<output></output><input aria-label="'+name+'" type="range" min="'+(-m)+'" max="'+m+'" step="'+(i>=4&&i<8?.1:1)+'"></label>').join('')
+const params=[['掩模点 X',52],['掩模点 Y',66],['掩模台 y_rs',80],['晶圆台 y_ws',20],['掩模台 Yaw (Z)',5],['晶圆装夹角 Z',5],['晶圆台 P (X)',10],['晶圆台 R (Y)',10],['晶圆台 z_ws ↑',200],['额外焦移 Z₀ ↓',200],['晶圆装夹 X',100],['晶圆装夹 Y',100],['掩模台 x_rs',100],['掩模台 z_rs ↑',320],['掩模台 P (X)',10],['掩模台 R (Y)',10],['晶圆台 x_ws',100],['晶圆台 Yaw (Z)',5]]
+const angle125=i=>i>=4&&i<8||[14,15,17].includes(i)
+document.getElementById('stageH125').innerHTML='H<sup>ZCS</sup><sub>SCS</sub> = '+matrix([['R','−R d'],['0ᵀ','1']])+'　H<sup>SCS</sup><sub>ZCS</sub> = '+matrix([['Rᵀ','d'],['0ᵀ','1']])+'　其中 R 为 SCS 到 ZCS 的旋转矩阵。'
+const presets=[[32,16,-12,-2],[32,16,-12,-3],[40,20,0,0,0,2],[40,20,0,0,0,0,2,-1,-30,20],[32,16],[0,0,0,0,0,0,0,0,0,0,0,0,0,16],[0,0,0,0,0,0,0,0,1,0,0,0,0,16]]
+$('knobs').innerHTML=params.map(([name,m],i)=>'<label>'+name+'<output></output><input aria-label="'+name+'" type="range" min="'+(-m)+'" max="'+m+'" step="'+(angle125(i)?.1:1)+'"></label>').join('')
 const knobs=[...$('knobs').querySelectorAll('input')],btn=[...$('cases').children]
 const add=(a,b)=>a.map((v,i)=>v+b[i]),minus=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0)
 const tr=A=>A[0].map((_,i)=>A.map(r=>r[i])),mul=(A,B)=>A.map(r=>tr(B).map(c=>dot(r,c))),mv=(A,p)=>A.map(r=>dot(r,p))
 const H=(R,t)=>[...R.map((r,i)=>[...r,t[i]]),[0,0,0,1]]
 const inverse=(R,t)=>H(tr(R),mv(tr(R),t).map(v=>-v))
-function rotation(x,y,z){
- const c=Math.cos,s=Math.sin
- return mul(mul([[c(z),-s(z),0],[s(z),c(z),0],[0,0,1]],[[c(y),0,s(y)],[0,1,0],[-s(y),0,c(y)]]),[[1,0,0],[0,c(x),-s(x)],[0,s(x),c(x)]])
-}
+const rotation=stage125.rot
 const fmt=v=>String(+v.toFixed(4))
 function render(){
- const [x,y,rs,ws,rz,wz,rx,ry,height,focus,ox,oy]=knobs.map((knob,i)=>{
+ const [x,y,rs,ws,rz,wz,rx,ry,height,extraFocus,ox,oy,xrs,zrs,prs,rrs,xws,yws]=knobs.map((knob,i)=>{
   const v=+knob.value
-  knob.previousElementSibling.value=v+(i<2?' mm':i>=4&&i<8?' μrad':' nm')
+  knob.previousElementSibling.value=v+(i<2?' mm':angle125(i)?' μrad':' nm')
   return i<2?v:v*1e-6
  })
- const R=rotation(0,0,rz),A=rotation(rx,ry,0),C=rotation(0,0,wz),t=[0,rs,0],s=[0,ws,height],offset=[ox,oy,0]
+ const R=rotation(prs,rrs,rz),A=rotation(rx,ry,yws),C=rotation(0,0,wz),offset=[ox,oy,0]
+ const dr=[xrs,rs,-zrs],dw=[xws,ws,-height]
+ const t=mv(R,dr).map(v=>-v),s=mv(A,dw).map(v=>-v)
+ const maskPoint=mv(R,minus([x,y,0],dr))
+ const focus=extraFocus-maskPoint[2]/16
  const P=[[.25,0,0],[0,.25,0],[0,0,0]],b=[0,0,-focus]
- const r=[x,y,0],o=add(mv(R,r),t),i=add(mv(P,o),b),a=mv(tr(A),minus(i,s)),w=mv(tr(C),minus(a,offset))
+ const r=[x,y,0],o=maskPoint,i=add(mv(P,o),b),a=add(mv(tr(A),i),dw),w=mv(tr(C),minus(a,offset))
  const u=mv(tr(C),mv(tr(A),[0,0,-1])),l=-w[2]/u[2],q=add(w,u.map(v=>v*l))
  const matrices=[H(R,t),H(P,b),inverse(A,s),inverse(C,offset)]
  const total=matrices.reduce((left,right)=>mul(right,left))
@@ -4008,7 +4049,7 @@ function render(){
  const [src,dst]=[['RSCS','RZCS'],['OPCS','IPCS'],['WZCS','WSCS'],['WSCS','WCS'],['RCS','WCS']][idx]
  const symbol=k=>'<span class="cs123">'+k+'<span><sup>'+dst+'</sup><sub>'+src+'</sub></span></span>'
  $('numbers').innerHTML=symbol(project?'Π':'H')+' = '+matrix(M.map(row=>row.map(v=>+v.toFixed(10))))+'<br>'+symbol(project?'P':'R')+' = '+matrix(M.slice(0,3).map(row=>row.slice(0,3).map(v=>+v.toFixed(10))))+'<br>'+symbol(project?'b':'t')+' / nm = '+matrix(M.slice(0,3).map(row=>[fmt(row[3]*1e6)]))
- $('verify').textContent='两种写法计算的最佳像点相差 '+err.toExponential(2)+' nm。矩阵最右列的长度单位为 mm。'+(project?'P 含缩放，b 表示输入原点的像在 '+dst+' 中的位置。':'t 是 '+src+' 原点在 '+dst+' 中的坐标。')+''
+ $('verify').textContent='两种写法计算的最佳像点相差 '+err.toExponential(2)+' nm。矩阵最右列的长度单位为 mm。'+(project?'P 含缩放，b 表示冻结当前点的焦移后，输入原点的像在 '+dst+' 中的位置。':'t 是 '+src+' 原点在 '+dst+' 中的坐标。')+''
  $('answer').textContent='落点偏差　ΔX '+fmt(dx)+' nm　ΔY '+fmt(dy)+' nm'
  $('answer').dataset.values=JSON.stringify([dx,dy,z,l*1e6,err])
  sign121.read('signhost122',z,focus*1e6,'nm','最佳焦面')
@@ -4027,7 +4068,7 @@ choose(0)
 </script>
 <h4 id="sync122">双台控制试验 · 反力去了哪里？</h4>
  <details><summary>为什么交叉反馈能减小同步误差？这个模型能代表真机吗？</summary>
- <p>以 Y 轴为例，掩模与晶圆的行程比为 4。假设晶圆台比指令多走 2 nm，掩模台多走 12 nm。换到晶圆侧，掩模像多走 3 nm，相对晶圆超前 1 nm。控制器让晶圆台向前追，同时让掩模台少走一点。两侧的误差若恰好是 2 nm 和 8 nm，同步误差为零，各自的位置环仍要工作。</p>
+ <p>以下用机架物理运动说明反馈。以 Y 轴为例，掩模与晶圆的行程比为 4。假设晶圆台比指令多走 2 nm，掩模台多走 12 nm。换到晶圆侧，掩模像多走 3 nm，相对晶圆超前 1 nm。控制器让晶圆台向前追，同时让掩模台少走一点。两侧的误差若恰好是 2 nm 和 8 nm，同步误差为零，各自的位置环仍要工作。</p>
  <p>把两侧加速度修正写成 +u 和 −κu，代入同步误差的二阶导数，就得到 −κu/κ − u = −2u。因而本模型用一半的交叉增益乘以位置和速度误差反馈，修正方向会抵消偏差。这个推导只检查符号和尺度，不能证明带采样、延迟或限幅的系统一定稳定。</p>
  <p>Wang 等（2006）将晶圆台跟踪误差送给掩模台。ASML 专利 US10175587B2 图 4 和图 5 还展示了两台之间的双向补偿。这里把跨台通道简化成同步误差的比例和微分反馈，并保留每侧的加速度前馈和位置、速度反馈。两台之间没有照搬专利滤波器，也没有实现重复扫描的迭代学习。控制频率是增益的设计参数，不等于实测闭环带宽。没有实机辨识数据，不能据此推断设备精度或直接整定真机。可将最大控制周期依次改成 50、25、12.5 μs，复核同步误差与推力对采样的敏感性。</p></details><button class="jump34" type="button" data-watch34="108">▶ 六轴指令与交叉反馈</button><div class="from106" style="margin:10px 0 14px;padding:10px 14px;background:#edf7f4;color:#184d4c;border-left:4px solid #248579;border-radius:6px;font-size:14px;line-height:1.75"><b>可以独立运行</b>　不需要先做曝光。快捷试验使用示例指令，手动试验可下发六轴轨迹。若要联动曝光，请在 12 C 选择双独立平衡台闭环后重新计算。曝光使用扫描规划轨迹，独立试验指令不会替换它。</div>
 <p>两侧各有 15 个机械自由度。平衡台只沿 X、Y 平移并绕 Z 转动，宏台和微台各有 X、Y、Z、Rx、Ry、Rz 六个自由度。晶圆台 WS 和掩模台 RS 各有一块独立的反力平衡台。宏台电机向右推宏台，向左推本侧平衡台；微台电机则在微台与宏台之间施加一对反向力。两侧通过同步误差信号协调，模型不设跨台机械连接。</p>
@@ -4128,21 +4169,22 @@ choose(0)
 <details id="control104" open><summary>WS / RS 双台同步控制 · 六轴位置指令与宏微台响应</summary>
 
 <p>下面可以单独下发指令。选择闭环并运行扫描时，程序自动使用曝光场序、速度和转场曲线，叠加两台的 Y 向扰动（振幅设零可关闭），并把闭环残差传给每个曝光时刻。请保持场间运动为同步扫描模式。独立指令不会覆盖曝光路径。</p>
-<div class="line90"><label>独立试验<select id="input10490"><option value="step">目标位置 · 五次曲线</option><option value="path">自定轨迹 · 逐段到位</option><option value="six">六轴联动 · 13 列轨迹</option></select></label><label>指令轴<select id="select10690"><option value="0">X</option><option value="1" selected>Y</option><option value="2">Z</option><option value="3">Rx</option><option value="4">Ry</option><option value="5">Rz</option></select></label><label>WS 目标 / mm 或 μrad<input type="number" step="any" value="5" min="-100" max="100" id="target10490"></label><label>运动时长 / ms<input type="number" step="any" value="60" min="2" max="2000" id="duration10490"></label><label>独立指令缩小倍率 M<input type="number" step="any" value="4" min="1" max="10" id="ratio10490"></label></div>
+<p><b>指令与反馈的坐标。</b>旧版手输文件按旧物理轴编写，导入前请先换算。同一时刻两台 xₛ、yₛ 正值代表零转角时台向机架负方向移动，zₛ 正值均向上。转角输入顺序 P、R、Yaw 对应 X、Y、Z，实际固定轴旋转顺序为 R → P → Yaw。内部仍在原光轴修正与机械轴上做动力学积分。宏台、微台读数在同一时刻按各自姿态换算，显示同步误差为采样点上的 RS 跟踪误差除以 κ 再减 WS 跟踪误差。κ 按 xₛ、yₛ、zₛ、P、R、Yaw 依次为 M、M、M²、M、M、1。该差值是台读数差，落点与离焦仍按光学几何求取。支承位移、力和力矩保留物理轴向。</p>
+<div class="line90"><label>独立试验<select id="input10490"><option value="step">目标位置 · 五次曲线</option><option value="path">自定轨迹 · 逐段到位</option><option value="six">六轴联动 · 13 列轨迹</option></select></label><label>指令轴<select id="select10690"><option value="0">xₛ</option><option value="1" selected>yₛ</option><option value="2">zₛ</option><option value="3">P · X</option><option value="4">R · Y</option><option value="5">Yaw · Z</option></select></label><label>WS 目标 / mm 或 μrad<input type="number" step="any" value="5" min="-100" max="100" id="target10490"></label><label>运动时长 / ms<input type="number" step="any" value="60" min="2" max="2000" id="duration10490"></label><label>独立指令缩小倍率 M<input type="number" step="any" value="4" min="1" max="10" id="ratio10490"></label></div>
 <label id="pathbox104">时间 ms，WS 指令，RS 指令。平移用 mm，角度用 μrad。各节点速度、加速度为零。<textarea rows="4" id="path10490">0,0,0
 60,5,20
 120,5,20
 180,0,0</textarea></label>
-<label id="rows106">每行 13 列，依次为时间 ms、WS 六轴、RS 六轴。轴序 X Y Z Rx Ry Rz，单位 mm 和 μrad。各段用五次曲线连接，节点处速度与加速度为零。<textarea id="multi10690" rows="5">0,0,0,0,0,0,0,0,0,0,0,0,0
+<label id="rows106">每行 13 列，依次为时间 ms、WS 六轴、RS 六轴。轴序 xₛ yₛ zₛ P(X) R(Y) Yaw(Z)，单位 mm 和 μrad。每个节点先换算为动力学输入，再用五次曲线连接，节点处速度与加速度为零。<textarea id="multi10690" rows="5">0,0,0,0,0,0,0,0,0,0,0,0,0
 80,1,5,0.001,10,-5,2,4,20,-0.016,-40,20,2
 160,0,0,0,0,0,0,0,0,0,0,0,0</textarea></label>
 <details><summary>转动惯量、扭矩与扭转刚度</summary><div class="line90"><label>WS 宏台 Jx / kg·m²<input id="wc310690" type="number" step="any" min=".001" max="10000" value="1.4"></label><label>WS 宏台 Jy / kg·m²<input id="wc410690" type="number" step="any" min=".001" max="10000" value="1.6"></label><label>WS 宏台 Jz / kg·m²<input id="wc510690" type="number" step="any" min=".001" max="10000" value="2"></label><label>WS 微台 Jx / kg·m²<input id="wf310690" type="number" step="any" min=".001" max="10000" value="0.13"></label><label>WS 微台 Jy / kg·m²<input id="wf410690" type="number" step="any" min=".001" max="10000" value="0.14"></label><label>WS 微台 Jz / kg·m²<input id="wf510690" type="number" step="any" min=".001" max="10000" value="0.22"></label><label>RS 宏台 Jx / kg·m²<input id="rc310690" type="number" step="any" min=".001" max="10000" value="0.75"></label><label>RS 宏台 Jy / kg·m²<input id="rc410690" type="number" step="any" min=".001" max="10000" value="0.78"></label><label>RS 宏台 Jz / kg·m²<input id="rc510690" type="number" step="any" min=".001" max="10000" value="0.93"></label><label>RS 微台 Jx / kg·m²<input id="rf310690" type="number" step="any" min=".001" max="10000" value="0.04"></label><label>RS 微台 Jy / kg·m²<input id="rf410690" type="number" step="any" min=".001" max="10000" value="0.05"></label><label>RS 微台 Jz / kg·m²<input id="rf510690" type="number" step="any" min=".001" max="10000" value="0.08"></label><label>WS 平衡台 Jz / kg·m²<input id="wb510690" type="number" step="any" min=".001" max="10000" value="420"></label><label>RS 平衡台 Jz / kg·m²<input id="rb510690" type="number" step="any" min=".001" max="10000" value="180"></label><label>宏台扭矩上限 / N·m<input id="torqueC10690" type="number" step="any" min="0" max="100000" value="400"></label><label>微台扭矩上限 / N·m<input id="torqueF10690" type="number" step="any" min="0" max="100000" value="80"></label><label>扭转刚度 / N·m/rad<input id="kRot10690" type="number" step="any" min="0" max="100000" value="15"></label><label>宏微阻尼 / N·m·s/rad<input id="dRot10690" type="number" step="any" min="0" max="100000" value="0.1"></label><label>支承阻尼 / N·m·s/rad<input id="bRot10690" type="number" step="any" min="0" max="100000" value="0.3"></label></div></details>
 <details><summary>调控制器、质量、刚度、阻尼和推力</summary><div class="line90"><label>宏台频率 / Hz<input type="number" step="any" value="65" min="1" max="300" id="longHz10490"></label><label>WS 微台频率 / Hz<input type="number" step="any" value="220" min="10" max="1200" id="fineHz10490"></label><label>RS 微台频率 / Hz<input id="rsHz10490" type="number" min="10" max="1200" step="any" value="260"></label><label>阻尼比<input type="number" step="any" value="0.8" min="0.1" max="2" id="damp10490"></label><label>加速度前馈 / %<input type="number" step="any" value="99" min="0" max="120" id="ff10490"></label><label>同步交叉增益<input type="number" step="any" value="0.6" min="0" max="3" id="cross10490"></label><label>最大控制周期 / μs<input type="number" step="any" value="50" min="5" max="200" id="tick10490"></label><label>WS 宏台 / kg<input type="number" step="any" value="40" min="1" max="500" id="wsM10490"></label><label>WS 微台 / kg<input type="number" step="any" value="8" min="0.5" max="100" id="wsF10490"></label><label>RS 宏台 / kg<input type="number" step="any" value="22" min="1" max="500" id="rsM10490"></label><label>RS 微台 / kg<input type="number" step="any" value="4" min="0.5" max="100" id="rsF10490"></label><label>WS 平衡台 / kg<input type="number" step="any" value="2200" min="100" max="15000" id="baseMass10490"></label><label>WS 平衡台固有频率 / Hz<input type="number" step="any" value="3" min="0.1" max="100" id="baseHz10490"></label><label>WS 平衡台阻尼比<input type="number" step="any" value="0.35" min="0.01" max="3" id="baseZ10490"></label><label>WS 平衡台与宏台阻尼 / N·s/m<input type="number" step="any" value="12" min="0" max="500" id="baseDrag10490"></label><label>RS 平衡台 / kg<input type="number" id="rsBase10590" value="1200" min="100" max="15000" step="any"></label><label>RS 平衡台固有频率 / Hz<input type="number" id="rsSpring10590" value="4" min=".1" max="100" step="any"></label><label>RS 平衡台阻尼比<input type="number" id="rsZ10590" value=".4" min=".01" max="3" step="any"></label><label>RS 平衡台与宏台阻尼 / N·s/m<input type="number" id="rsDrag10590" value="8" min="0" max="500" step="any"></label><label>宏微台刚度 / N/m<input type="number" step="any" value="800" min="0" max="100000" id="link10490"></label><label>宏微台阻尼 / N·s/m<input type="number" step="any" value="10" min="0" max="500" id="drag10490"></label><label>宏台推力上限 / N<input type="number" step="any" value="9000" min="1" max="50000" id="longForce10490"></label><label>微台推力上限 / N<input type="number" step="any" value="1800" min="1" max="20000" id="fineForce10490"></label></div></details>
 <button type="button" style="background:#ffc854" id="run104">下发指令并仿真</button><output id="err104"></output>
-<div id="scope104" hidden><b>各轴同步误差 RMS · 点击切换</b><div id="results106"></div><label>查看轴<select id="view106"><option value="0">X</option><option value="1" selected>Y</option><option value="2">Z</option><option value="3">Rx</option><option value="4">Ry</option><option value="5">Rz</option></select></label><button id="allCsv106" type="button">导出六轴 CSV</button><p id="summary104"></p><canvas id="rig104" width="960" height="405" style="max-width:760px;width:100%;height:auto;display:block;margin:auto"></canvas><button type="button" id="play104">播放双台运动</button> <small>各轴用水平标尺显示有符号位移或角度。两条轨道按各台行程独立缩放，平衡台共用位移比例，微台相对偏移放大显示。滑动下方时间轴可逐点查看。</small><div id="curves104" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:8px"></div><label>联动读数 · <output id="clock104"></output><input id="time104" type="range" min="0" value="0" step="1"></label><button type="button" id="out104">下载响应 CSV</button></div>
+<div id="scope104" hidden><b>六轴反馈采样同步误差 RMS · 点击切换</b><div id="results106"></div><label>查看轴<select id="view106"><option value="0">xₛ</option><option value="1" selected>yₛ</option><option value="2">zₛ</option><option value="3">P · X</option><option value="4">R · Y</option><option value="5">Yaw · Z</option></select></label><button id="allCsv106" type="button">导出六轴 CSV</button><p id="summary104"></p><canvas id="rig104" width="960" height="405" style="max-width:760px;width:100%;height:auto;display:block;margin:auto"></canvas><button type="button" id="play104">播放双台运动</button> <small>台按六轴读数显示，支承和反力按物理轴显示。两条轨道按各台行程独立缩放，平衡台共用位移比例，微台相对偏移放大显示。滑动下方时间轴可逐点查看。</small><div id="curves104" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:8px"></div><label>联动读数 · <output id="clock104"></output><input id="time104" type="range" min="0" value="0" step="1"></label><button type="button" id="out104">下载响应 CSV</button></div>
 <details><summary>六个质量块怎样共同运动？</summary><p>WS 为晶圆台，RS 为掩模台。每套宏台负责长行程，微台承载工件并精确跟踪。微台电机对宏台施加等大反力，每套宏台电机反力传到各自的平衡台，两个平衡台各自通过等效弹簧和阻尼连接地面。</p>
 <p>设连接力 L = k(y微 − y宏) + c(v微 − v宏)，宏台净驱动力 D = F宏 − c基(v宏 − v基)。三类运动方程为 m微 a微 = F微 − L，m宏 a宏 = D − F微 + L，m基 a基 = −D − k基 y基 − c地 v基。</p>
-<p>下图中橙色支路先将微台实测位置减去本侧指令，再传递跟踪误差。图中的支承受力包含宏台电机反力和连接阻尼力，不等于传到地面的力。位置跟踪误差取实际减指令，先把掩模台的误差换算到晶圆侧，再减去晶圆台的误差，得到同步误差 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><msub><mi>e</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi></mrow></msub><mi mathvariant="normal">/</mi><mi>κ</mi><mo>−</mo><msub><mi>e</mi><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">S</mi></mrow></msub></mrow></semantics></math>。设缩小倍率为 M，按本模型的坐标约定，X、Y、Z、Rx、Ry、Rz 六轴的换算系数 κ 依次为 M、M、−M²、−M、−M、1。两台微台使用加速度前馈和位置、速度反馈。交叉控制将 e 及其变化率反馈到两台，若 WS 的修正加速度为 u，则 RS 的修正加速度为 −κu。增益为 0 时关闭交叉反馈。宏台反馈同时追踪指令和微台。反馈力按对应运动质量折算。交叉项用 WS 微台频率，两台微台可设不同带宽。频率 f 对应 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi></mrow></semantics></math>，位置和速度反馈系数为 ω² 与 2ζω。</p>
+<p>下图中橙色支路先将微台实测位置减去本侧指令，再传递跟踪误差。图中的支承受力包含宏台电机反力和连接阻尼力，不等于传到地面的力。位置跟踪误差取实际减指令，先把掩模台的误差换算到晶圆侧，再减去晶圆台的误差，得到同步误差 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><msub><mi>e</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi></mrow></msub><mi mathvariant="normal">/</mi><mi>κ</mi><mo>−</mo><msub><mi>e</mi><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">S</mi></mrow></msub></mrow></semantics></math>。设缩小倍率为 M，按内部光轴修正坐标（晶圆侧 Z、Rx、Ry 与台读数反向），X、Y、Z、Rx、Ry、Rz 六轴的换算系数 κ 依次为 M、M、−M²、−M、−M、1。两台微台使用加速度前馈和位置、速度反馈。交叉控制将 e 及其变化率反馈到两台，若 WS 的修正加速度为 u，则 RS 的修正加速度为 −κu。增益为 0 时关闭交叉反馈。宏台反馈同时追踪指令和微台。反馈力按对应运动质量折算。交叉项用 WS 微台频率，两台微台可设不同带宽。频率 f 对应 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi></mrow></semantics></math>，位置和速度反馈系数为 ω² 与 2ζω。</p>
 <p>首场假定已进入匀速，后续转场保留全部状态。用采样保持力和分步积分计算六轴轨迹跟踪误差，曝光时按时间插值。闭环曝光时，台面补偿和伺服指令均用五次多项式连接扫描节点，节点加速度取零。跟踪残差按控制采样时刻线性插值。每段等分为整数步，实际控制周期不超过设定值。转场按场端位置和速度重建，不能用名义转场约束代替对最终执行轨迹的校验。规划器不预知闭环残差，避免按未来误差提前抵消。六轴按主惯性轴分别积分，计入规划修正量。角度按小转角线性化，忽略陀螺项、偏心力矩和轴间柔性耦合。独立试验从首个指令位置静止启动。曲线与 CSV 最多约 12000 个显示样本，RMS 用全部控制采样。振幅扰动为加在微台上的等效外力除以质量，用对应带宽的平方乘给定振幅计算。无结构柔性模态、传感器噪声与电流环，不能用于实机稳定性认证。</p></details></details>
 <details id="flex115"><summary>EUV 晶圆台原型实验 · 六个音圈怎样兼顾定位和减振？</summary>
 <style>
@@ -10480,7 +10522,7 @@ function trace91(root, rows) {
   }
   const groups = [
     ['Y 误差 / nm', [['raw','修正前','#b55419'], ['corrected','修正后','#00776c']]],
-    ['补偿 / nm', [['ret','物方 Y','#7851ae'], ['stage','像方 Y','#1265ad'], ['z','像方 Z','#ac3867']]],
+    ['局部台修正 / nm', [['ret','δy_rs','#7851ae'], ['stage','δy_ws','#1265ad'], ['z','δz_ws','#ac3867']]],
     ['剂量因子', [['dose','剂量因子','#00776c']]]
   ];
   const last = data.length - 1;
@@ -10962,15 +11004,15 @@ function plot93(root, rows) {
     const card = document.createElement('section')
     card.innerHTML = `<strong>${i?'晶圆台 · Wafer':'掩模台 · Mask'}</strong>
       <small></small><canvas></canvas><small></small>
-      <b style="color:#058260">Z 位移 (nm)</b><canvas class="curve"></canvas>
-      <b>角度 (μrad)</b> ${colors.map((c,j)=>'<span style="color:'+c+'">━ R'+'xyz'[j]+'</span>').join(' ')}
+      <b style="color:#058260">zₛ 位移 (nm)</b><canvas class="curve"></canvas>
+      <b>角度 (μrad)</b> ${colors.map((c,j)=>'<span style="color:'+c+'">━ '+['P(X)','R(Y)','Yaw(Z)'][j]+'</span>').join(' ')}
       <canvas class="curve"></canvas>`
     box.querySelector('article').append(card)
     const [space,height,chart] = card.querySelectorAll('canvas')
     const [scale,values] = card.querySelectorAll('small')
     if(i){
      const line=document.createElement('small')
-     line.innerHTML='晶圆台轴向位置（显示值） <b data-wafer124="0"></b> · 轨迹图和下方曲线保留原始 Z₀'
+     line.innerHTML='晶圆台轴向位置（显示值） <b data-wafer124="0"></b> · 轨迹图与下方 zₛ 曲线固定向上为正'
      values.after(line)
     }
     return {key,space,height,chart,scale,values,rot:orientation(),zoom:1,panX:0,panY:0}
@@ -11044,7 +11086,7 @@ function plot93(root, rows) {
           const f=k/ticks,x=a[0]+dx*f,y=a[1]+dy*f
           line(c,[x,y],[x+nx*5,y+ny*5],colors[j])
           const unit=v.units[j],value=(min[j]+(max[j]-min[j])*f)*unit.factor
-          const text=(k===ticks?'XYZ'[j]+' ':'')+String(+value.toPrecision(5))+(k===ticks?' '+unit.name:'')
+          const text=(k===ticks?['xₛ','yₛ','zₛ'][j]+' ':'')+String(+value.toPrecision(5))+(k===ticks?' '+unit.name:'')
           labels.push({x:x+nx*14,y:y+ny*14,text,color:colors[j],priority:k===ticks?2:k===0?1:0})
         }
       }
@@ -11136,9 +11178,9 @@ function plot93(root, rows) {
       v.vertical(p)
       if(v.key==='wafer'){
        const val=v.values.nextElementSibling.querySelector('[data-wafer124]')
-       val.dataset.wafer124=p[2]*1e6;val.textContent=sign121.fmt(sign121.z(p[2]*1e6))+' nm'
+       val.dataset.wafer124=-p[2]*1e6;val.textContent=sign121.fmt(sign121.z(-p[2]*1e6))+' nm'
       }
-      v.values.textContent=p.map((x,j)=>['X','Y',v.key==='wafer'?'Z₀':'Z','Rx','Ry','Rz'][j]+' '+fmt(j===2?x*1e6:x)+(j===2?' nm':j<2?' mm':' μrad')).join('  ·  ')
+      v.values.textContent=p.map((x,j)=>['xₛ','yₛ','zₛ','P(X)','R(Y)','Yaw(Z)'][j]+' '+fmt(j===2?x*1e6:x)+(j===2?' nm':j<2?' mm':' μrad')).join('  ·  ')
     }
   }
   function stop(){
@@ -11189,7 +11231,7 @@ function plot93(root, rows) {
       Object.assign(v,{min,max,gain,units,low:low-pad,high:high+pad})
       v.scale.textContent=(equal?'XYZ 等比例':'三维各轴相对原比例')+' · '+min.map((u,j)=>{
         const {factor,name}=units[j]
-        return 'XYZ'[j]+' ['+fmt(u*factor)+', '+fmt(max[j]*factor)+'] '+name+
+        return ['xₛ','yₛ','zₛ'][j]+' ['+fmt(u*factor)+', '+fmt(max[j]*factor)+'] '+name+
           (ranges[j]?' ×'+fmt(gain[j]):' 恒定')
       }).join(' · ')+' · ΔZ '+fmt(ranges[2]*1e6)+' nm'
     }
@@ -12150,7 +12192,7 @@ function prepare91(env,job){
  const dx=-yaw*hy+g*x-h*X/150+(o.drive?o.shake*b*Math.sin(a)*turn:0)
  const dy=yaw*hx+g*y-h*Y/150+nt+(o.drive?o.response104?0:o.ret*Math.sin(p+o.phase*P/180)/M-o.stage*Math.sin(p):0)
  const surface=height(X,Y)
- const dz=surface+o.zBias+o.pitchW*hy-o.rollW*hx+(o.zMask+M*(o.pitchM*hy-o.rollM*hx))/(M*M)+(o.drive?o.z*b*Math.cos(a):0)
+ const dz=surface-o.zBias-o.pitchW*hy+o.rollW*hx+(o.zMask+M*(o.pitchM*hy-o.rollM*hx))/(M*M)+(o.drive?o.z*b*Math.cos(a):0)
  const I=enabled('intOn')?1+.01*o.intAmp*(.55*x+.45*Math.sin(2*P*y)):1
  return {dx,dy,dz,I,surface}
  }
@@ -12774,7 +12816,7 @@ let poseRows=[],series93=[]
 function render93(){
  const o=snapshot.o,M=snapshot.columns[0].mag,model=o.model
  series93=shots.map(s=>prepare91(current94(),s.rows[0]).series)
- poseRows=stage93(pathData,series93,M)
+ poseRows=stage93(pathData,series93,M).map(stage125.row)
  q93('graphs93').hidden=false
  plot93(q93('pose93'),poseRows)
  const menu=q93('pose93').querySelector('select')
@@ -12788,7 +12830,7 @@ function render93(){
  q93('fit93info').textContent=(o.surfaceOn==='1'?'':'面形已忽略 · ')+model.degree+' 阶以内 · '+model.count+' 个拟合点 · '+(model.count?'残差 RMS '+model.rms.toFixed(4)+' nm':model.terms.length&&o.form94!=='matrix'?'直接输入系数':'使用解析弯曲面形')
  q93('equation93').textContent=o.form94!=='matrix'?((stats98(o)?.summary||'直接输入')+' · u = X/150，v = Y/150，z / nm = '+model.coeff.map((a,i)=>Number(a.toPrecision(7))+' × '+basis98(model.terms[i])).join(' + ')):'u = X/150，v = Y/150。高度单位 nm。先用圆内点做 QR 最小二乘，点数或秩不足时改用整个矩阵。当前采用'+(model.count===model.rows*model.cols?'全矩阵或解析项':'圆内点')+'。z = '+model.bow+' (u² + v²) '+model.coeff.map((a,i)=>Math.abs(a)<1e-9?'':(a<0?' − ':' + ')+Math.abs(a).toPrecision(5)+' u^'+model.terms[i][0]+' v^'+model.terms[i][1]).join('')
 }
-q93('csv93').onclick=()=>download('stages-6dof.csv','shot,segment,time_ms,'+['mask','wafer'].flatMap(s=>['X_mm','Y_mm','Z_mm','Rx_urad','Ry_urad','Rz_urad'].map(k=>s+'_'+k)).join(',')+'\n'+poseRows.map(r=>[r.id,r.segment,r.time,...r.mask,...r.wafer].join(',')).join('\n'),'text/csv')
+q93('csv93').onclick=()=>download('stages-6dof.csv','shot,segment,time_ms,'+['mask','wafer'].flatMap(s=>['xs_mm','ys_mm','zs_mm','P_X_urad','R_Y_urad','Yaw_Z_urad'].map(k=>s+'_'+k)).join(',')+'\n'+poseRows.map(r=>[r.id,r.segment,r.time,...r.mask,...r.wafer].join(',')).join('\n'),'text/csv')
 function table(s,n){
  if(!s.trim())return []
  return s.trim().split(/\r?\n/).filter(v=>v.trim()).map(v=>{
@@ -12859,7 +12901,30 @@ function command104(o){
  if(a.length<2||a[0][0]!==0||a.some(([t],i)=>i&&t<=a[i-1][0]))throw Error('请从 0 ms 开始，输入至少两个时刻，时间严格递增。')
  return a.slice(1).map(([t,w,r],j)=>({end:t/1000,ws:[a[j][1]/1000,w/1000,0,0],rs:[a[j][2]/1000,r/1000,0,0]}))
 }
-const axes106=['X','Y','Z','Rx','Ry','Rz']
+const axes106=['xs','ys','zs','P_X','R_Y','Yaw_Z']
+const ratios125=M=>[M,M,M*M,M,M,1]
+// Convert all axes of each sampled body at the same instant. Never write
+// converted feedback back into the mechanical integrator or optical residuals.
+function feedback125(bundle){
+ const M=bundle[0].options106.ratio104,ratios=ratios125(M)
+ const out=bundle.map(r=>({...r,traces:[],sync:new Float64Array(r.traces.length)}))
+ for(let j=0;j<bundle[0].traces.length;j++){
+  const rows=bundle.map(r=>r.traces[j])
+  const pose=k=>stage125.encode(rows.map((row,i)=>row[k]*(i<3?1:1000)),k<=3)
+  const bodies=[1,2,3,4,5,6].map(pose)
+  for(let i=0;i<6;i++){
+   const v=rows[i].slice(),scale=i<3?1:.001
+   for(let k=0;k<6;k++)v[k+1]=bodies[k][i]*scale
+   v[8]=(v[3]-v[2])*1000;v[9]=(v[6]-v[5])*1000
+   v[10]=(v[3]-v[1])*1e6;v[11]=(v[6]-v[4])*1e6/ratios[i]
+   v[12]=v[11]-v[10]
+   out[i].sync[j]=v[12]
+   out[i].traces.push(v)
+  }
+ }
+ for(const r of out)r.peak=r.traces.reduce((m,v)=>Math.max(m,Math.abs(v[8]),Math.abs(v[9])),0)*1e-6
+ return out
+}
 function ratio106(M,i){return [M,M,-M*M,-M,-M,1][i]}
 function axisParams106(o,i){
  const rot=i>2,free=i<2||i===5
@@ -12878,7 +12943,7 @@ function blocks106(){
  const o=bundle106?.[0].options106||settings(),i=q93('axis106').selectedIndex,rs=q93('side106').selectedIndex,a=axisParams106(o,i)
  const M=o.ratio104,k=ratio106(M,i),v=x=>Number(x.toPrecision(5))
  const C=f=>v((2*Math.PI*f)**2)+' + '+v(4*Math.PI*f*o.damp104)+' s'
- q93('gain106').innerHTML='<b>'+(bundle106?'本次运行 · ':'当前设置 · ')+axes106[i]+' · '+(rs?'RS':'WS')+' · '+(a.free?'平衡台参与':'固定支承，yb = 0')+'</b><br>J<sub>c</sub> = '+(rs?a.rsM104:a.wsM104)+'，J<sub>f</sub> = '+(rs?a.rsF104:a.wsF104)+(a.free?'，J<sub>b</sub> = '+(rs?a.rsBase105:a.baseMass104):'')+(a.rot?' kg·m²':' kg')+'。α = '+o.ff104/100+'，κ = '+k+'，β = '+(rs?-k:1)+'<br>C<sub>c</sub>(s) = '+C(a.longHz104)+'　 C<sub>f</sub>(s) = '+C(rs?a.rsHz104:a.fineHz104)+'<br>C×(s) = '+v(o.cross104/2)+' × ('+C(o.fineHz104)+')。同步通道的 κ 按 X、Y、Z、Rx、Ry、Rz 依次取 M、M、−M²、−M、−M、1。'
+ q93('gain106').innerHTML='<b>'+(bundle106?'本次运行 · ':'当前设置 · ')+axes106[i]+' · '+(rs?'RS':'WS')+' · '+(a.free?'平衡台参与':'固定支承，yb = 0')+'</b><br>J<sub>c</sub> = '+(rs?a.rsM104:a.wsM104)+'，J<sub>f</sub> = '+(rs?a.rsF104:a.wsF104)+(a.free?'，J<sub>b</sub> = '+(rs?a.rsBase105:a.baseMass104):'')+(a.rot?' kg·m²':' kg')+'。α = '+o.ff104/100+'，κ = '+k+'，β = '+(rs?-k:1)+'<br>C<sub>c</sub>(s) = '+C(a.longHz104)+'　 C<sub>f</sub>(s) = '+C(rs?a.rsHz104:a.fineHz104)+'<br>C×(s) = '+v(o.cross104/2)+' × ('+C(o.fineHz104)+')。框图使用内部动力学变量，晶圆侧高度和两个倾角按光轴修正方向计，内部 κ 依次取 M、M、−M²、−M、−M、1。换回两台向上为正的六轴读数后，κ 依次为 M、M、M²、M、M、1。'
 }
 q93('side106').onchange=q93('axis106').onchange=blocks106
 q93('diagram106').ontoggle=blocks106
@@ -12890,11 +12955,12 @@ function sixRun106(o,M,make){
  })
 }
 function manual106(o){
- const seg=o.input104==="six"?[]:command104(o),k=+o.select106
+ const seg=o.input104==='six'?[]:command104(o),k=+o.select106
  let rows
  if(o.input104==='six'){
  rows=table(o.multi106,13)
  if(rows.length<2||rows[0][0]!==0||rows.some((a,i)=>i&&a[0]<=rows[i-1][0]))throw Error('六轴指令需要至少两行，时间从 0 开始严格递增。')
+  rows=rows.map(v=>[v[0],...stage125.decode(v.slice(1,7),true),...stage125.decode(v.slice(7,13),false)])
  }
  return sixRun106(o,o.ratio104,i=>{
  if(rows){
@@ -12903,7 +12969,8 @@ function manual106(o){
  }
  return seg.map(s=>{
  const factor=i!==k?0:i<3?1:.001
- return {end:s.end,ws:s.ws.map(v=>v*factor),rs:s.rs.map(v=>v*factor*(o.input104==='step'?ratio106(o.ratio104,i)/o.ratio104:1))}
+ const signWS=i<5?-1:1,signRS=i<2?-1:1
+ return {end:s.end,ws:s.ws.map(v=>v*factor*signWS),rs:s.rs.map(v=>v*factor*signRS*(o.input104==='step'?ratios125(o.ratio104)[i]/o.ratio104:1))}
  })
  })
 }
@@ -12924,7 +12991,8 @@ function exposure106(o,M,route,rows){
  })
 }
 let bundle106,title106
-function display106(bundle,title,index=1){
+function display106(rawBundle,title,index=1){
+ const bundle=feedback125(rawBundle)
  bundle106=bundle;title106=title;blocks106()
  q93('view106').selectedIndex=index
  q93('results106').innerHTML=bundle.map((r,i)=>{
@@ -13018,7 +13086,7 @@ function run105(id){
  o.baseMass104*=scale
  q93('massInfo105').textContent=scale+' × · WS 平衡台 '+o.baseMass104+' kg'
  if(id==='manual'){q93('run104').click();return}
- Object.assign(o,{ratio104:4,stage:0,ret:0,input104:'step',duration104:60,target104:5,cross104:id==='single105'?0:.6})
+ Object.assign(o,{ratio104:4,stage:0,ret:0,input104:'step',duration104:60,target104:-5,cross104:id==='single105'?0:.6})
  const seg=command104(o)
  if(id!=='both105')for(const p of seg)p.rs=[0,0,0,0]
  try{
@@ -13040,7 +13108,7 @@ function display104(result,title){
  for(const e of sync){sum+=e*e;pk=Math.max(pk,Math.abs(e))}
  const fmt=v=>String(+v.toPrecision(5))
  root.hidden=false
- q93('summary104').textContent=title+' · 全程同步误差 RMS '+fmt(Math.sqrt(sum/sync.length))+' nm · 峰值 '+fmt(pk)+' nm · 最大相对行程 '+fmt(peak*1e6)+' μm · 微台峰值推力 '+fmt(peakF)+' N · 限力 '+clipped+'/'+steps+' 步'
+ q93('summary104').textContent=title+' · 反馈采样同步误差 RMS '+fmt(Math.sqrt(sum/sync.length))+' nm · 峰值 '+fmt(pk)+' nm · 最大相对行程 '+fmt(peak*1e6)+' μm · 微台峰值推力 '+fmt(peakF)+' N · 限力 '+clipped+'/'+steps+' 步'
  q93('summary104').textContent=units(q93('summary104').textContent)
  const panels=[['WS · 晶圆台 / mm',[1,2,3],['指令','宏台','微台']],['RS · 掩模台 / mm',[4,5,6],['指令','宏台','微台']],['平衡台位移 / μm',[7,17],['WS','RS']],['微台相对宏台 / μm',[8,9],['WS','RS']],['平衡台反力 / N',[18,19],['WS','RS']],['跟踪与同步误差 / nm',[10,11,12],['WS','RS / M','RS / M − WS']],['宏台电机力 / N',[13,15],['WS','RS']],['微台电机力 / N',[14,16],['WS','RS']]]
  for(const p of panels){p[0]=units(p[0]).replace('平衡台反力',fixed?'固定支承反力':'平衡台反力');if(rot)p[0]=p[0].replace('电机力','电机扭矩')}
@@ -13230,10 +13298,15 @@ g('file').onchange=async e=>{
 g('exportPath').onclick=()=>{
  if(pathData)download('scan-path.csv','shot,sign,time_ms,scan_X_mm,scan_Y_mm,mask_scan_Y_mm,segment\n'+pathData.fields.flatMap((f,i)=>f.points.map(p=>[i+1,f.sign,...p].join(','))).join('\n'),'text/csv')
 }
+function correction125(v){
+ const rs=stage125.encode([v.rx,v.ret,v.maskZ,v.maskRx,v.maskRy,v.maskRz],false)
+ const ws=stage125.encode([v.sx,v.stage,v.z,v.ay,-v.ax,v.waferRz],true)
+ return [...rs,...ws]
+}
 g('traj').onclick=()=>{
  if(!snapshot)return
- const keys=['time','ret','stage','rx','sx','z','ax','ay','dose','raw','corrected']
- download('trajectory.csv','shot,time_ms,mask_Y_nm,wafer_Y_nm,mask_X_nm,wafer_X_nm,wafer_Z_nm,slopeX_urad,slopeY_urad,dose_factor,estY_before_nm,estY_after_nm\n'+shots.flatMap(s=>series93[s.id-1].map(v=>[s.id,...keys.map(k=>v[k])].join(','))).join('\n'),'text/csv')
+ const keys=['dose','raw','corrected']
+ download('trajectory.csv','shot,time_ms,'+['mask','wafer'].flatMap(a=>['dxs_nm','dys_nm','dzs_nm','P_X_urad','R_Y_urad','Yaw_Z_urad'].map(k=>a+'_'+k)).join(',')+',dose_factor,estY_before_nm,estY_after_nm\n'+shots.flatMap(s=>series93[s.id-1].map(v=>[s.id,v.time,...correction125(v),...keys.map(k=>v[k])].join(','))).join('\n'),'text/csv')
 }
 g('save').onclick=()=>{
  const fields=['id','x','y','X','Y','time','dose',...keys,'reason']
@@ -13309,7 +13382,7 @@ function show(id=active,jump=false,signOnly=false){
  view94(q93('field94'),prepare91({...chosen,animate94:true},s.rows[0]).frames)
  g('mirror').hidden=chosen.o.comp==='off'||+chosen.o.scheme<2
  }
- const series=series93[active-1]
+ const series=series93[active-1].map(v=>{const a=correction125(v);return {...v,ret:a[1],stage:a[7],z:a[8]}})
  if(!signOnly&&(!running||jump||!g('trajectory').firstChild))trace91(g('trajectory'),series)
  if(snapshot.o.comp==='five'){
  const complete=s.rows.filter(r=>r.results),paired=complete.filter(r=>r.results.every(v=>Number.isFinite(v.cd)))
