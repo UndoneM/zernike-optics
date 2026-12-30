@@ -3820,12 +3820,12 @@ w.oninput=p.oninput=draw;draw()
 <p id="desc129"></p><div id="maps129" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px"></div>
 </section><div id="graphs93" hidden><div class="tools73"><b>双台六自由度 · ETC 规划与闭环跟踪</b><button id="csv93">下载规划指令 CSV</button><button id="paired126" hidden>下载规划与反馈 CSV</button></div>
 <p>三维轨迹画的是 (xₛ, yₛ, −zₛ)，即 RZCS 原点在 RSCS、WZCS 原点在 WSCS 中的运动。左上角标出随视角旋转的台坐标轴，+X × +Y = +Z。两台零姿态时 +Z 均向上。−zₛ 是原点沿台 +Z 轴的坐标值，负号来自台读数定义。轨迹包含扫描、缓冲和转场的设定量，未叠加初始装调偏差及随机跟踪误差。沿机架 +Y 运动时，零转角下 yₛ 递减。三维图按各轴范围缩放，独立 −zₛ 曲线用 nm。CSV 保留台指令 xₛ、yₛ、zₛ（mm），第三列平移量与图中高度反号。<a href="#pose125">查看双台定义与推导</a></p>
-<details><summary>规划轨迹为什么要看导数连续性？扫描 C⁶，转场 C⁴</summary>
+<details><summary>规划轨迹为什么要看导数连续性？扫描 C⁵，转场 C⁴</summary>
 <p>位置连续只能保证台不会瞬移。如果接缝两侧速度不同，就需要瞬间加速。加速度决定惯性力，三阶导数决定惯性力变化有多快。高阶连续可减少指令在接缝处的突变，但仍要检查段内峰值和实际跟踪误差。</p>
-<p><b>扫描段用七次截断幂样条拟合。</b>把整场扫描时间缩放为 u ∈ [0,1]，每轴的补偿指令写成 q(u) = Σ₀⁷ aᵢuⁱ + Σⱼ bⱼ max(0,u − κⱼ)⁷。经过节点 κⱼ 后才加入对应项。它刚出现时，函数值及前六阶导数均为零，所以经过节点时不会突跳。</p>
-<p>每场按约三个采样间隔划一段（16～64 段）。程序用截断幂的八阶差分构造局部基函数，对平滑限幅后的 ETC 样点做最小二乘拟合。两端分别约束七个系数相等，使补偿速度至六阶导数归零，名义扫描速度仍然保留。拟合不强制经过每个样点，拟合后的峰值可能超过原样点范围。</p>
+<p><b>扫描段用六次截断幂样条拟合。</b>把整场扫描时间缩放为 u ∈ [0,1]，每轴的补偿指令写成 q(u) = Σ₀⁶ aᵢuⁱ + Σⱼ bⱼ max(0,u − κⱼ)⁶。经过节点 κⱼ 后才加入对应项。它刚出现时，函数值及前五阶导数均为零，第六阶导数允许跳变。</p>
+<p>每场按约三个采样间隔划一段（16～64 段）。程序用截断幂的七阶差分构造局部基函数，对平滑限幅后的 ETC 样点做最小二乘拟合。两端分别约束六个系数相等，使补偿速度至五阶导数归零，名义扫描速度仍然保留。拟合不强制经过每个样点，拟合后的峰值可能超过原样点范围。</p>
 <p>转场用九次 Bézier 曲线连接前后两场。两端各五个控制点按端点速度等间距排列，端点二至四阶导数为零。</p>
-<p>因此场内位置至六阶导数连续，涉及转场的接缝保证至四阶。该条件适用于连续时间规划指令。CSV 和折线图是离散采样，闭环反馈还受采样、外扰和执行器限制。</p></details><p id="legend126"></p><div id="pose93"></div><b>晶圆面形 · 直径 300 mm</b><div id="focusInfo100" style="font-weight:bold;color:#12675c"></div><div id="datumInfo100"></div><div id="fit93info"></div><div id="height93plot"></div><details><summary>拟合系数、采样范围与残差</summary><div id="equation93"></div></details></div><div id="slitPlot90"></div><details><summary>场序与路径图 · 青色为扫描，金色为换场</summary><div id="path90"></div></details><div id="trajectory90"></div><details><summary>计算路径、场间运动、地图读法与局限</summary>
+<p>因此场内位置至五阶导数连续，涉及转场的接缝保证至四阶。该条件适用于连续时间规划指令。CSV 和折线图是离散采样，闭环反馈还受采样、外扰和执行器限制。</p></details><p id="legend126"></p><div id="pose93"></div><b>晶圆面形 · 直径 300 mm</b><div id="focusInfo100" style="font-weight:bold;color:#12675c"></div><div id="datumInfo100"></div><div id="fit93info"></div><div id="height93plot"></div><details><summary>拟合系数、采样范围与残差</summary><div id="equation93"></div></details></div><div id="slitPlot90"></div><details><summary>场序与路径图 · 青色为扫描，金色为换场</summary><div id="path90"></div></details><div id="trajectory90"></div><details><summary>计算路径、场间运动、地图读法与局限</summary>
 <p>沿狭缝取 13 列，第 7 列位于场中心 X = 0。相邻列间距 2 mm，最外列距场边各 1 mm。默认上下弧沿 Y 相距 2.5 mm，即中心线两侧各 1.25 mm。整版按 26 × 33 mm 像场抽样，4 倍缩小时对应掩模有效区 104 × 132 mm。横向坐标决定第 07 节的弧缝列，纵向坐标决定经过狭缝的时刻。12 A 选择实时弧场波像差时各列联动，单列快照和固定波前的初始系数沿列复用。五镜补偿后各列的灵敏度不同，波像差仍可能不同。默认沿用 12 A 的扫描权重，也可在 12 C 独立选择。光学设置、剂量和胶阈值来自 12 A。关闭扫描积分时只用一个瞬时位置。关闭扩展光源时，照明改为轴上单点。</p>
 <p>默认逐行折返，也可选论文最近邻法。用指数衰减正弦近似转场后的横向振动，用衰减余弦模拟调焦残差，晶圆高度残差采用随半径平方变化的碗形。它们都是可改的示例参数，未拟合实机伺服数据。</p>
 <p>每个时刻把位移换算为频谱相位，把高度误差加到焦偏，再按扫描权重对各时刻的二维光强求和，最后用胶阈值求边缘。ΔX、ΔY 是平均同步偏差，虚化为偏差相对均值的二维均方根，离焦为计入 Z4 的近轴等效焦偏加权平均。ΔX、ΔY 包含栅格和非远心等横移项，未包含波像差自身引起的像移。零平均离焦也可能伴随成像退化。首场从匀速稳定段开始，未计入首场转场残振。轨迹图的修正前后是同一物镜状态下双台前馈前后的预测值。色块只表示该点，灰色可能是晶圆外、尚未计算或线条无法测量。不同场内地图独立定标，请按数值比较。</p>
@@ -4197,7 +4197,7 @@ choose(0)
 <details><summary>六个质量块怎样共同运动？</summary><p>WS 为晶圆台，RS 为掩模台。每套宏台负责长行程，微台承载工件并精确跟踪。微台电机对宏台施加等大反力，每套宏台电机反力传到各自的平衡台，两个平衡台各自通过等效弹簧和阻尼连接地面。</p>
 <p>设连接力 L = k(y微 − y宏) + c(v微 − v宏)，宏台净驱动力 D = F宏 − c基(v宏 − v基)。三类运动方程为 m微 a微 = F微 − L，m宏 a宏 = D − F微 + L，m基 a基 = −D − k基 y基 − c地 v基。</p>
 <p>下图中橙色支路先将微台实测位置减去本侧指令，再传递跟踪误差。图中的支承受力包含宏台电机反力和连接阻尼力，不等于传到地面的力。位置跟踪误差取实际减指令，先把掩模台的误差换算到晶圆侧，再减去晶圆台的误差，得到同步误差 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><msub><mi>e</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi></mrow></msub><mi mathvariant="normal">/</mi><mi>κ</mi><mo>−</mo><msub><mi>e</mi><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">S</mi></mrow></msub></mrow></semantics></math>。设缩小倍率为 M，按内部光轴修正坐标（晶圆侧 Z、Rx、Ry 与台读数反向），X、Y、Z、Rx、Ry、Rz 六轴的换算系数 κ 依次为 M、M、−M²、−M、−M、1。两台微台使用加速度前馈和位置、速度反馈。交叉控制将 e 及其变化率反馈到两台，若 WS 的修正加速度为 u，则 RS 的修正加速度为 −κu。增益为 0 时关闭交叉反馈。宏台反馈同时追踪指令和微台。反馈力按对应运动质量折算。交叉项用 WS 微台频率，两台微台可设不同带宽。频率 f 对应 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi></mrow></semantics></math>，位置和速度反馈系数为 ω² 与 2ζω。</p>
-<p>首场假定已进入匀速，后续转场保留全部状态。用采样保持力和分步积分计算六轴轨迹跟踪误差，曝光时按时间插值。曝光指令在场内采用七次截断幂样条（C⁶），转场用九次曲线（C⁴）。跟踪残差按控制采样时刻线性插值。每段等分为整数步，实际控制周期不超过设定值。转场按场端位置和速度重建，不能用名义转场约束代替对最终执行轨迹的校验。规划器不预知闭环残差，避免按未来误差提前抵消。六轴按主惯性轴分别积分，计入规划修正量。角度按小转角线性化，忽略陀螺项、偏心力矩和轴间柔性耦合。独立试验从首个指令位置静止启动。曲线与 CSV 最多约 12000 个显示样本，RMS 用全部控制采样。振幅扰动为加在微台上的等效外力除以质量，用对应带宽的平方乘给定振幅计算。无结构柔性模态、传感器噪声与电流环，不能用于实机稳定性认证。</p></details></details>
+<p>首场假定已进入匀速，后续转场保留全部状态。用采样保持力和分步积分计算六轴轨迹跟踪误差，曝光时按时间插值。曝光指令在场内采用六次截断幂样条（C⁵），转场用九次曲线（C⁴）。跟踪残差按控制采样时刻线性插值。每段等分为整数步，实际控制周期不超过设定值。转场按场端位置和速度重建，不能用名义转场约束代替对最终执行轨迹的校验。规划器不预知闭环残差，避免按未来误差提前抵消。六轴按主惯性轴分别积分，计入规划修正量。角度按小转角线性化，忽略陀螺项、偏心力矩和轴间柔性耦合。独立试验从首个指令位置静止启动。曲线与 CSV 最多约 12000 个显示样本，RMS 用全部控制采样。振幅扰动为加在微台上的等效外力除以质量，用对应带宽的平方乘给定振幅计算。无结构柔性模态、传感器噪声与电流环，不能用于实机稳定性认证。</p></details></details>
 <details id="flex115"><summary>EUV 晶圆台原型实验 · 六个音圈怎样兼顾定位和减振？</summary>
 <style>
 #flex115{scroll-margin-top:110px;line-height:1.75;color:#143c49}
@@ -12247,22 +12247,22 @@ function view94(root, frames) {
 }
 if(typeof module!=='undefined' && module.exports) module.exports={view94}
 
-// Uniform degree-7 truncated powers, localized by eighth differences.
-// The first and last seven coefficients are tied, so the end jets are flat.
+// Uniform degree-6 truncated powers, localized by seventh differences.
+// The first and last six coefficients are tied, so the end jets are flat.
 function fit128(series){
- const N=series.length-1,K=Math.min(64,Math.max(16,Math.round(N/3))),m=K-5
- const choose=[1,7,21,35,35,21,7,1],diff=[1,-8,28,-56,70,-56,28,-8,1]
+ const N=series.length-1,K=Math.min(64,Math.max(16,Math.round(N/3))),m=K-4
+ const choose=[1,6,15,20,15,6,1],diff=[1,-7,21,-35,35,-21,7,-1]
  const weights=choose.map((c,d)=>choose.map((_,i)=>{
   let z=0
-  for(let j=0;j<=i;j++)z+=diff[j]*(i-j)**(7-d)
-  return z*c/5040
+  for(let j=0;j<=i;j++)z+=diff[j]*(i-j)**(6-d)
+  return z*c/720
  }))
  const idx=(l,i)=>Math.min(m-1,Math.max(0,l+1-i))
  const A=series.map((_,j)=>{
   const u=j*K/N,l=Math.min(K-1,Math.floor(u)),r=u-l,b=new Float64Array(m)
-  for(let i=0;i<8;i++){
+  for(let i=0;i<choose.length;i++){
    let h=0
-   for(let d=7;d>=0;d--)h=h*r+weights[d][i]
+   for(let d=choose.length-1;d>=0;d--)h=h*r+weights[d][i]
    b[idx(l,i)]+=h
   }
   return b
@@ -12282,7 +12282,7 @@ function fit128(series){
   for(let i=m-1;i>=0;i--){for(let k=i+1;k<m;k++)c[i]-=L[k][i]*c[k];c[i]/=L[i][i]}
   curves[key]=Array.from({length:K},(_,l)=>weights.map((w,d)=>{
    let z=d===0?base:0
-   for(let i=0;i<8;i++)z+=c[idx(l,i)]*w[i]
+   for(let i=0;i<choose.length;i++)z+=c[idx(l,i)]*w[i]
    return z
   }))
  }
@@ -12295,7 +12295,7 @@ function fit128(series){
 function power128(curve,u,d=0){
  const K=curve.length,t=Math.max(0,Math.min(K,u*K)),l=Math.min(K-1,Math.floor(t)),a=curve[l]
  let v=0
- for(let i=7;i>=d;i--)v=v*(t-l)+a[i]*(d===0?1:d===1?i:i*(i-1))
+ for(let i=a.length-1;i>=d;i--)v=v*(t-l)+a[i]*(d===0?1:d===1?i:i*(i-1))
  return v*K**d
 }
 function prepare91(env,job){
