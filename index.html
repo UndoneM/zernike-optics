@@ -3536,6 +3536,8 @@ w.oninput=p.oninput=draw;draw()
 
 
 <label>相邻指令平滑权重<input id="smooth90" type="number" min="0" max="20" step=".1" value="1.5"></label></div>
+<p><b>面形与台运动怎么对应？</b>晶圆中心为 WCS 的平面原点，图上向右为 +X，向上为 +Y。高度 h 沿机械 +Z 向上，越大越靠近物镜。地图显示原始高度，调焦使用 Δh = h − 基准高度。忽略转角及其他误差，按光刻机正向，中心离焦 D = Δh + z<sub>ws</sub> − z<sub>rs</sub>/M²。</p>
+<p>例如狭缝覆盖区比基准高 25 nm，掩模台固定、仅晶圆台调焦时，晶圆台下移 25 nm，z<sub>ws</sub> = −25 nm。此时最佳焦面在 WSCS 中的高度为 +25 nm，正好与轨迹图上的 −z<sub>ws</sub> 一致。若整片等高且按中心预对焦，Δh 为零。双台分担或狭缝内高低不一时，单台曲线不必等于某一点的面形。</p>
 <div class="line90"><label>扫描前初始对焦<select id="datum10090"><option value="center">按晶圆中心高度对焦</option><option value="zero">固定零位 · 不预对焦</option><option value="manual">指定基准高度</option></select></label><label>基准 / nm<input type="number" step="any" value="1000" id="origin10090"></label></div>
 <p>先用一次粗调消除整片高度偏置，再由双台跟踪起伏。所有补偿方案共用同一初始对焦。面形图保留绝对高度，轨迹 Z 是相对粗调零位的增量。若输入已是相对离焦量，请选固定零位。</p>
 <p>例如表面高 1030 nm，基准为 1000 nm，双台合计修正 −28 nm，忽略其他误差时只剩 2 nm 离焦。精调到达行程上限时，仍可能失焦。这里假定粗调能到达指定基准。</p>
@@ -3812,7 +3814,7 @@ w.oninput=p.oninput=draw;draw()
 <div class="bar90" id="views95" style="display:flex;gap:5px;flex-wrap:wrap;margin:8px 0"><button type="button" aria-pressed="true">场均值</button><button type="button">逐点地图</button><button type="button">三维网格</button></div><div id="waferhost90"></div><div id="grid95" hidden></div></div>
 <div id="local90"><b id="shot90"></b><div id="map90"></div><p id="nce101"></p><button id="toggle101" type="button">展开本场三维网格</button><div id="single101" hidden></div><div id="errors90"></div></div></div>
 <div id="graphs93" hidden><div class="tools73"><b>双台六自由度 · 名义运动与前馈指令</b><button id="csv93">下载两台 xₛ yₛ zₛ 与 P R Yaw</button></div>
-<p>两台六轴均按 xₛ、yₛ、zₛ、P(X)、R(Y)、Yaw(Z) 排列。xₛ、yₛ、−zₛ 是固定基准原点在台坐标系里的坐标。机械 +Z 均向上。轨迹包含扫描、缓冲和转场的设定量，未叠加初始装调偏差及随机跟踪误差。沿机架 +Y 运动时，零转角下 yₛ 递减。三维图按各轴范围缩放，独立 zₛ 曲线用 nm，下载的平移用 mm。<a href="#pose125">查看双台定义与推导</a></p>
+<p>三维轨迹画的是 (xₛ, yₛ, −zₛ)，即 RZCS 原点在 RSCS、WZCS 原点在 WSCS 中的运动。机械 +Z 均向上。轨迹包含扫描、缓冲和转场的设定量，未叠加初始装调偏差及随机跟踪误差。沿机架 +Y 运动时，零转角下 yₛ 递减。三维图按各轴范围缩放，独立 −zₛ 曲线用 nm。CSV 保留台指令 xₛ、yₛ、zₛ（mm），第三列平移量与图中高度反号。<a href="#pose125">查看双台定义与推导</a></p>
 <div id="pose93"></div><b>晶圆面形 · 直径 300 mm</b><div id="focusInfo100" style="font-weight:bold;color:#12675c"></div><div id="datumInfo100"></div><div id="fit93info"></div><div id="height93plot"></div><details><summary>拟合系数、采样范围与残差</summary><div id="equation93"></div></details></div><div id="slitPlot90"></div><details><summary>场序与路径图 · 青色为扫描，金色为换场</summary><div id="path90"></div></details><div id="trajectory90"></div><details><summary>计算路径、场间运动、地图读法与局限</summary>
 <p>沿狭缝取 13 列，第 7 列位于场中心 X = 0。相邻列间距 2 mm，最外列距场边各 1 mm。默认上下弧沿 Y 相距 2.5 mm，即中心线两侧各 1.25 mm。整版按 26 × 33 mm 像场抽样，4 倍缩小时对应掩模有效区 104 × 132 mm。横向坐标决定第 07 节的弧缝列，纵向坐标决定经过狭缝的时刻。12 A 选择实时弧场波像差时各列联动，单列快照和固定波前的初始系数沿列复用。五镜补偿后各列的灵敏度不同，波像差仍可能不同。默认沿用 12 A 的扫描权重，也可在 12 C 独立选择。光学设置、剂量和胶阈值来自 12 A。关闭扫描积分时只用一个瞬时位置。关闭扩展光源时，照明改为轴上单点。</p>
 <p>默认逐行折返，也可选论文最近邻法。用指数衰减正弦近似转场后的横向振动，用衰减余弦模拟调焦残差，晶圆高度残差采用随半径平方变化的碗形。它们都是可改的示例参数，未拟合实机伺服数据。</p>
@@ -10939,6 +10941,9 @@ function plot93(root, rows) {
     root.textContent = '暂无轨迹数据'
     return
   }
+  // Plot the fixed origin in each moving stage frame. Keep the command rows intact.
+  const originPath = p => [p[0],p[1],-p[2],p[3],p[4],p[5]]
+  rows=rows.map(r=>({...r,mask:originPath(r.mask),wafer:originPath(r.wafer)}))
   const box = document.createElement('div')
   box.className = 'p93'
   box.innerHTML = `
@@ -10956,7 +10961,7 @@ function plot93(root, rows) {
       .p93 output{display:block;margin-top:6px;overflow-wrap:anywhere}
     </style>
     <header><select aria-label="范围"><option>全片</option></select>
-      <label>Z 放大 <select><option value="0">自动</option>${[1,10,100,1000,10000,100000,1000000].map(n=>'<option value="'+n+'">×'+n+'</option>').join('')}</select></label>
+      <label>−zₛ 放大 <select><option value="0">自动</option>${[1,10,100,1000,10000,100000,1000000].map(n=>'<option value="'+n+'">×'+n+'</option>').join('')}</select></label>
       <button>重置视角</button><span style="color:#007e83">━ 曝光</span><span style="color:#b65913">┄ 转场</span>
       <small>左拖旋转 · 右拖或 Shift 平移 · 滚轮缩放 · 双击复位 · 拖曲线定位</small>
     </header>
@@ -11004,7 +11009,7 @@ function plot93(root, rows) {
     const card = document.createElement('section')
     card.innerHTML = `<strong>${i?'晶圆台 · Wafer':'掩模台 · Mask'}</strong>
       <small></small><canvas></canvas><small></small>
-      <b style="color:#058260">zₛ 位移 (nm)</b><canvas class="curve"></canvas>
+      <b style="color:#058260">基准原点坐标 −zₛ (nm)</b><canvas class="curve"></canvas>
       <b>角度 (μrad)</b> ${colors.map((c,j)=>'<span style="color:'+c+'">━ '+['P(X)','R(Y)','Yaw(Z)'][j]+'</span>').join(' ')}
       <canvas class="curve"></canvas>`
     box.querySelector('article').append(card)
@@ -11012,7 +11017,7 @@ function plot93(root, rows) {
     const [scale,values] = card.querySelectorAll('small')
     if(i){
      const line=document.createElement('small')
-     line.innerHTML='晶圆台轴向位置（显示值） <b data-wafer124="0"></b> · 轨迹图与下方 zₛ 曲线固定向上为正'
+     line.innerHTML='晶圆台轴向位置（显示值） <b data-wafer124="0"></b> · 图中 −zₛ 为 WZCS 原点在 WSCS 的高度'
      values.after(line)
     }
     return {key,space,height,chart,scale,values,rot:orientation(),zoom:1,panX:0,panY:0}
@@ -11086,7 +11091,7 @@ function plot93(root, rows) {
           const f=k/ticks,x=a[0]+dx*f,y=a[1]+dy*f
           line(c,[x,y],[x+nx*5,y+ny*5],colors[j])
           const unit=v.units[j],value=(min[j]+(max[j]-min[j])*f)*unit.factor
-          const text=(k===ticks?['xₛ','yₛ','zₛ'][j]+' ':'')+String(+value.toPrecision(5))+(k===ticks?' '+unit.name:'')
+          const text=(k===ticks?['xₛ','yₛ','−zₛ'][j]+' ':'')+String(+value.toPrecision(5))+(k===ticks?' '+unit.name:'')
           labels.push({x:x+nx*14,y:y+ny*14,text,color:colors[j],priority:k===ticks?2:k===0?1:0})
         }
       }
@@ -11178,9 +11183,9 @@ function plot93(root, rows) {
       v.vertical(p)
       if(v.key==='wafer'){
        const val=v.values.nextElementSibling.querySelector('[data-wafer124]')
-       val.dataset.wafer124=-p[2]*1e6;val.textContent=sign121.fmt(sign121.z(-p[2]*1e6))+' nm'
+       val.dataset.wafer124=p[2]*1e6;val.textContent=sign121.fmt(sign121.z(p[2]*1e6))+' nm'
       }
-      v.values.textContent=p.map((x,j)=>['xₛ','yₛ','zₛ','P(X)','R(Y)','Yaw(Z)'][j]+' '+fmt(j===2?x*1e6:x)+(j===2?' nm':j<2?' mm':' μrad')).join('  ·  ')
+      v.values.textContent=p.map((x,j)=>['xₛ','yₛ','−zₛ','P(X)','R(Y)','Yaw(Z)'][j]+' '+fmt(j===2?x*1e6:x)+(j===2?' nm':j<2?' mm':' μrad')).join('  ·  ')
     }
   }
   function stop(){
@@ -11231,7 +11236,7 @@ function plot93(root, rows) {
       Object.assign(v,{min,max,gain,units,low:low-pad,high:high+pad})
       v.scale.textContent=(equal?'XYZ 等比例':'三维各轴相对原比例')+' · '+min.map((u,j)=>{
         const {factor,name}=units[j]
-        return ['xₛ','yₛ','zₛ'][j]+' ['+fmt(u*factor)+', '+fmt(max[j]*factor)+'] '+name+
+        return ['xₛ','yₛ','−zₛ'][j]+' ['+fmt(u*factor)+', '+fmt(max[j]*factor)+'] '+name+
           (ranges[j]?' ×'+fmt(gain[j]):' 恒定')
       }).join(' · ')+' · ΔZ '+fmt(ranges[2]*1e6)+' nm'
     }
@@ -12191,7 +12196,7 @@ function prepare91(env,job){
  const yaw=o.yawM-o.yawW
  const dx=-yaw*hy+g*x-h*X/150+(o.drive?o.shake*b*Math.sin(a)*turn:0)
  const dy=yaw*hx+g*y-h*Y/150+nt+(o.drive?o.response104?0:o.ret*Math.sin(p+o.phase*P/180)/M-o.stage*Math.sin(p):0)
- const surface=height(X,Y)
+ const surface=-height(X,Y) // WCS height is positive up, internal optical dz is positive down.
  const dz=surface-o.zBias-o.pitchW*hy+o.rollW*hx+(o.zMask+M*(o.pitchM*hy-o.rollM*hx))/(M*M)+(o.drive?o.z*b*Math.cos(a):0)
  const I=enabled('intOn')?1+.01*o.intAmp*(.55*x+.45*Math.sin(2*P*y)):1
  return {dx,dy,dz,I,surface}
