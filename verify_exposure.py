@@ -9,7 +9,7 @@ with sync_playwright() as pw:
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
  # Instrument only the in-memory test page.
- html=Path(__file__).with_name('index.html').read_text('utf8').replace('function engine68(c){','window.run119=engine68;window.params119=params;window.grid119=()=>({cfg,grid,optimal78});function engine68(c){')
+ html=Path(__file__).with_name('index.html').read_text('utf8').replace('function engine68(c){','window.run119=engine68;window.params119=params;window.grid119=()=>({cfg,grid,optimal78,result,measure,aimed78});function engine68(c){')
  html=html.replace("function render16(){","window.inspect119=()=>({curve:curve16,sets:sets16.map(s=>s.w),flat:flatK21,thick:thickK21,norm:norm17,pitch:pitch17});function render16(){")
  p.route('http://localhost:19119/',lambda route:route.fulfill(body=html,content_type='text/html'))
  p.goto('http://localhost:19119/',wait_until='domcontentloaded')
@@ -87,5 +87,25 @@ with sync_playwright() as pw:
  p.wait_for_function("!!inspect68.querySelector('table')")
  assert snapshot()==optimum
  print('Joint sweep and return to optimum OK')
+ ev("lo78.value=1;hi78.value=2;step78.value=.1;mode120.value='auto';mode120.dispatchEvent(new Event('input',{bubbles:true}));run68.click()")
+ p.wait_for_function("status68.innerText.includes('已完成') && grid119().cfg.auto120",timeout=120000)
+ assert ev("manual120.hidden && !help120.hidden")
+ for aim in ['HV','H','V']:
+  p.select_option('#target78',aim,force=True)
+  answer=ev("""()=>{
+   const {cfg,result,optimal78:o,aimed78,measure}=grid119()
+   let min=Infinity
+   for(const f of result.all){
+    const lines=aimed78(f.data)
+    for(let k=200;k<=800;k++){
+     const m=lines.map(d=>measure(d.line,k/10))
+     if(m.every(d=>d.pass))min=Math.min(min,Math.max(...m.map(d=>d.worst)))
+    }
+   }
+   return [cfg.doses78[o.j],o.cd,min,o.ok,result.all[o.i].z,cfg.aim78]
+  }""")
+  print(aim,answer,flush=True)
+  E,cd,dense,ok,z,selected=answer
+  assert selected==aim and E>2 and ok and cd<=dense+1e-7
  assert not errors,errors
  b.close()

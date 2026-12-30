@@ -196,7 +196,66 @@ html{scroll-padding-top:calc(var(--guide76,68px) + 6px)}
 #guide a:focus-visible{outline:2px solid #00665b;outline-offset:-2px}
 #hero13 strong.nav76{color:#bc4900;font-weight:800}
 #opt #apo63,#opt #flare68,#block68 #lab68{scroll-margin-top:0!important}
-</style><nav id="guide" aria-label="章节导航"><div id="row76"><a href="#field">01 成像基础</a><a href="#wave13a">02 波前与视场</a><a href="#sim">03 像差与位移</a><a href="#orders">04 多项式</a><a href="#lineLab">05 成像与曝光</a><a href="#euv">06 六镜物镜</a><a href="#arc18">07 弧缝优化</a><a href="#mask21">08 掩模 3D</a><a href="#apo63">09 切趾</a><a href="#flare68">10 杂散光</a><a href="#old">11 圆镜校正</a></div><a href="#lab68">12 简易计算光刻（非工业）</a></nav><style>#opt #sol23 canvas{max-width:240px;cursor:default;touch-action:auto;margin:auto}#sol23[hidden],#compare23[hidden]{display:none!important}#contrib23 tfoot{background:#d8f1ea}</style><style>#contrib23.hide24 .zero24{display:none}#contrib23 thead th{position:sticky;top:0;background:#edf6f5}#contrib23 tfoot th{position:sticky;bottom:0;background:#d8f1ea}#quick24 button{font-size:14px;padding:3px 8px}</style><style>
+</style><nav id="guide" aria-label="章节导航"><div id="row76"><a href="#field">01 成像基础</a><a href="#wave13a">02 波前与视场</a><a href="#sim">03 像差与位移</a><a href="#orders">04 多项式</a><a href="#lineLab">05 成像与曝光</a><a href="#euv">06 六镜物镜</a><a href="#arc18">07 弧缝优化</a><a href="#mask21">08 掩模 3D</a><a href="#apo63">09 切趾</a><a href="#flare68">10 杂散光</a><a href="#old">11 圆镜校正</a></div><a href="#lab68">12 简易计算光刻（非工业）</a>
+<div id="sign121" role="group" aria-label="像方坐标显示">
+<button type="button" id="def121"></button><button type="button" id="pos121"></button>
+</div></nav>
+<style>
+#sign121{position:absolute;right:0;bottom:3px;display:flex;gap:4px;align-items:center}
+#sign121 button{font:600 13px/1.4 system-ui;color:#145850;background:white;border:1px solid #92bdb7;border-radius:7px;padding:4px 8px;white-space:nowrap;cursor:pointer}
+#sign121 button[aria-pressed=true]{background:#115e57;color:white}
+#guide{container-type:inline-size}
+@container(max-width:880px){#sign121 button{font-size:12px;padding:4px}#guide>a[href="#lab68"]{padding-inline:8px}}
+@container(max-width:720px){#guide>a[href="#lab68"]{margin-right:110px}#sign121 .full121{display:none}}
+@container(max-width:505px){#guide>a[href="#lab68"]{font-size:0;padding-inline:8px;margin-right:82px;align-content:center}#guide>a[href="#lab68"]::before{content:"12 曝光仿真";font:700 12px/26px system-ui}#sign121 button{padding:4px 3px}#sign121{gap:2px}}
+@container(max-width:349px){#guide>a[href="#lab68"]{margin-right:66px}#guide>a[href="#lab68"]::before{content:"12 仿真"}}
+body .read121{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 14px;padding:7px 11px;margin:6px 0;background:#eef7f5;border-left:3px solid #258477;color:#204b4c;font:14px/1.6 system-ui;font-variant-numeric:tabular-nums}
+body .read121 strong{font:600 15px/1.6 system-ui;color:#085d54}
+body .read121 em{font:600 15px/1.6 system-ui;color:#984609}
+body .read121 small{color:#455f64;font:13px/1.5 system-ui}
+</style>
+<script>
+window.sign121=(()=>{
+ let d=1,relative=1
+ const get=id=>document.getElementById(id)
+ try{const code=localStorage.getItem('optical-sign121');if(code){d=code[0]==='1'?-1:1;relative=code[1]==='1'?-1:1}}catch{}
+ const z=x=>x*d*relative,D=x=>x*d
+ const fmt=x=>Number.isFinite(x)?(x>0.0005?'+':'')+Number(x.toFixed(3)):'—'
+ const views=new Map()
+ function paint(box,v){
+  const [x,ref,unit,label]=v,valid=Number.isFinite(ref)
+  box.innerHTML='<strong>像面 z '+fmt(z(x))+' '+unit+'</strong>　<em>离焦 D '+(valid?fmt(D(x-ref))+' '+unit:'未定义')+'</em>　<small>'+label+(valid?' '+fmt(z(ref))+' '+unit:'不可测')+'</small>'
+ }
+ function read(id,x,ref,unit,label='参考焦面'){
+  const scope=typeof id==='string'?document:id.getRootNode()
+  const key=typeof id==='string'?id:id.id
+  let box=scope.getElementById('read121_'+key)
+  if(!box){const host=typeof id==='string'?get(id):id;if(!host)return;box=document.createElement('div');box.className='read121';box.id='read121_'+key;host.after(box)}
+  for(const old of views.keys())if(!old.isConnected)views.delete(old)
+  const v=[x,ref,unit,label];views.set(box,v);paint(box,v)
+ }
+ function refresh(){
+  const a=get('def121'),b=get('pos121'),near=d===1?'−':'+'
+  a.innerHTML='<span class="full121">靠近物镜</span>离焦 '+near
+  b.innerHTML='像面<span class="full121">与离焦</span>'+(relative===1?'同向':'反向')
+  a.title='靠近物镜为'+(d===1?'负':'正')+'离焦，点击反转'
+  b.title='靠近物镜时像面位置 z '+(z(1)>0?'减小':'增大')+'，点击切换与离焦的方向关系'
+  for(const [e,on] of [[a,d<0],[b,relative<0]]){e.setAttribute('aria-pressed',on);e.setAttribute('aria-label',e.title)}
+  for(const [box,v] of views)if(box.isConnected)paint(box,v);else views.delete(box)
+  document.querySelectorAll('[data-z121]').forEach(e=>e.textContent=fmt(z(+e.dataset.z121)))
+  if(get('rule121'))get('rule121').textContent='当前 D = '+(relative===1?'z − z参考':'z参考 − z')+'。靠近物镜时，z '+(z(1)>0?'减小':'增大')+'，D '+(d===1?'减小':'增大')+'。'
+  document.dispatchEvent(new Event('sign121'))
+ }
+ function toggle(which){
+  if(which)d=-d;else relative=-relative
+  try{localStorage.setItem('optical-sign121',Number(d<0)+''+Number(relative<0))}catch{}
+  refresh()
+ }
+ get('def121').onclick=()=>toggle(true);get('pos121').onclick=()=>toggle(false)
+ refresh();document.addEventListener('DOMContentLoaded',refresh)
+ return {z,D,fmt,read}
+})()
+</script><style>#opt #sol23 canvas{max-width:240px;cursor:default;touch-action:auto;margin:auto}#sol23[hidden],#compare23[hidden]{display:none!important}#contrib23 tfoot{background:#d8f1ea}</style><style>#contrib23.hide24 .zero24{display:none}#contrib23 thead th{position:sticky;top:0;background:#edf6f5}#contrib23 tfoot th{position:sticky;bottom:0;background:#d8f1ea}#quick24 button{font-size:14px;padding:3px 8px}</style><style>
 canvas[hidden],.bar25 button[hidden]{display:none!important}
 #opt canvas.rot25,#old canvas.rot25{display:block;cursor:grab!important;touch-action:none!important;max-width:440px;margin:auto;aspect-ratio:1}
 #opt canvas.rot25:active,#old canvas.rot25:active{cursor:grabbing!important}
@@ -273,7 +332,7 @@ canvas[hidden],.bar25 button[hidden]{display:none!important}
 <a href="#tools72"><b>12 A</b><span>调波长、照明和像差，扫焦、扫剂量，找出横线与竖线都能印清的范围，比较线宽和焦深。</span></a>
 <a href="#custom73"><b>12 B</b><span>自绘版图，尝试光源与掩模联合优化（SMO）、光学邻近校正（OPC）和辅助图形（SRAF），对比显影轮廓。</span></a>
 <a href="#scan90"><b>12 C</b><span>导入晶圆面形，模拟四刀片遮光和全片扫描。用焦面动画对比不补偿与 4 种曝光轨迹补偿（ETC）方案，再从晶圆地图查看残余离焦、线宽和各场重复出现的误差。</span></a>
-<a href="#lesson105"><b>12 D</b><span>设定双台六轴轨迹，调节控制器，观察宏台、微台和平衡台如何配合，比较同步误差与电机负载。</span></a>
+<a href="#lesson105"><b>12 D</b><span>从掩模点算到晶圆落点，分清像面位置与离焦。设定双台六轴轨迹，比较同步误差和电机负载。</span></a>
 </div></div><button id="watch34" type="button" aria-controls="course34" aria-expanded="false"><svg aria-hidden="true" class="beam" viewBox="0 0 190 120" preserveAspectRatio="none"><defs><linearGradient id="ray59"><stop stop-color="#44dacc" stop-opacity="0"/><stop offset=".7" stop-color="#67f6dc" stop-opacity=".65"/><stop offset="1" stop-color="#61d5bf" stop-opacity=".2"/></linearGradient><radialGradient id="flare59"><stop stop-color="#fff"/><stop offset=".16" stop-color="#ffdf80"/><stop offset="1" stop-color="#ffcb71" stop-opacity="0"/></radialGradient></defs><g fill="none"><path d="M0 4 H52 L146 60 L190 86.3" stroke="url(#ray59)"/><path d="M0 14 H52 L146 60 L190 81.6" stroke="url(#ray59)"/><path d="M0 24 H52 L146 60 L190 76.9" stroke="url(#ray59)"/><path d="M0 34 H52 L146 60 L190 72.2" stroke="url(#ray59)"/><path d="M0 44 H52 L146 60 L190 67.5" stroke="url(#ray59)"/><path d="M0 54 H52 L146 60 L190 62.8" stroke="url(#ray59)"/><path d="M0 64 H52 L146 60 L190 58.1" stroke="url(#ray59)"/><path d="M0 74 H52 L146 60 L190 53.4" stroke="url(#ray59)"/><path d="M0 84 H52 L146 60 L190 48.7" stroke="url(#ray59)"/><path d="M0 94 H52 L146 60 L190 44.0" stroke="url(#ray59)"/><path d="M0 104 H52 L146 60 L190 39.3" stroke="url(#ray59)"/><path d="M0 114 H52 L146 60 L190 34.6" stroke="url(#ray59)"/></g><path d="M52 2 Q23 60 52 118 Q81 60 52 2" fill="#68fbe3" fill-opacity=".09" stroke="#83eada" stroke-opacity=".45"/><circle cx="146" cy="60" r="14" fill="url(#flare59)"/></svg><span class="play" aria-hidden="true"></span><span class="caption"><span class="cap">播放示教视频</span><span class="meta">可选 4K · 44 分 07 秒 · 112 节</span></span></button><div class="jump22"><button id="saveFull" class="jump34">下载离线完整版</button><a href="#bench">调节 64 项像差</a><a href="#scan16">扫描积分与 DOF</a><a href="#arc18">五镜联合优化</a><button id="open22">展开全部讲解</button><button id="close22">收起讲解</button></div></header><style>
 #course34{margin:12px auto 22px;max-width:1380px;background:#102d39;color:#effaf8;border-radius:16px;padding:16px}
 #course34[hidden],#course34 [hidden]{display:none!important}
@@ -467,6 +526,9 @@ body:not(.open79) :is(#old,#block68,#guide69){max-width:1580px!important}
 @media(max-width:480px){#opt #intro110>summary{padding:11px!important}#opt #intro110>summary:after{content:"＋"}#opt #intro110[open]>summary:after{content:"−"}}
 </style><h2 id="field">01　从物点到像面</h2><div class="mini22"><button class="jump34" data-watch34="3">▶ 光点的位置与清晰度</button><a href="#pupil">光阑与光瞳</a><a href="#tele">远心性</a></div><section><h3>选一个物点，追踪它的理想像</h3><p>想象相机正对一张发光的十字靶。靶上选中的亮点叫物点 P。理想镜头把它发出的光会聚到像点 Q。试着改变 P 的位置，看看 Q 往哪边移动。</p>
 <p><b>物面</b>是十字靶所在的平面。<b>镜头</b>改变光的方向，把来自同一个点的光重新聚拢。<b>探测器</b>就是接收光的相机芯片。把芯片的设计安装平面称为<b>名义像面</b>，记作 z = 0。沿镜头中心指向芯片的基准线叫<b>光轴</b>，光传播方向为 +Z。</p>
+<details class="read"><summary>像面位置和离焦为什么有时符号不同？</summary>
+<p id="rule121"></p><p>像面位置 z 以设计安装面为零。原始位置 Z₀ 沿出射光传播方向为正。离焦 D 以当前实验的参考焦面为零。例如最佳焦面在名义面下方 20 nm，晶圆在下方 10 nm，晶圆相对最佳焦面就靠近物镜 10 nm。用默认约定读数，z = +10 nm，D = −10 nm。</p>
+<p>右上角两个按钮只改变读数方向。标为 Z₀ 的光学滑块、公式、示教视频和光学导出数据保持原光轴坐标（沿光传播方向为正）。ΔZ 是最佳焦面的物理位移，Z4 是波像差系数。机械台、面形高度和运动轨迹保持原机械坐标。切换后不用重新曝光。</p></details>
 <p><b>视场</b>是镜头能看到的范围，其中的每个位置都叫视场点。要说明选的是靶上的哪个点，可以报出它在物面上的坐标。要指明远处的一颗星，通常说望远镜要朝哪个方向转、转多少度。本例只沿竖直方向选点。镜头成等大的倒像，所以物点和像点到光轴的距离相等，方向相反。</p>
 <div id="fields"><button>下端 −5 mm</button><button>中心 0 mm</button><button>上端 +5 mm</button></div>
 <svg viewBox="0 0 720 216" style="background:#102931;border-radius:12px;margin-top:12px">
@@ -496,7 +558,7 @@ body:not(.open79) :is(#old,#block68,#guide69){max-width:1580px!important}
 <p>把芯片想成一张能前后移动的白纸。左图从侧面看三束光怎样照到纸上，右图从正面看同色光斑落在哪里。按播放或拖动左图的橙色竖线，观察哪些光斑的中心会移动。</p>
 <div id="teleModes"><button>普通镜头</button><button>理想像方远心</button><button>残余远心误差</button></div>
 <div class="twin12"><svg viewBox="0 0 580 360" id="side12" aria-label="侧面看光束和移动的芯片"></svg><svg viewBox="0 0 400 360" id="front12" aria-label="正面看五个像点的漂移"></svg></div>
-<div id="bar12"><button id="run12">▶ 播放一次</button><button id="back12">−100</button><button id="mid12">回零</button><button id="next12">+100</button><label>芯片 z / μm<input type="range" id="slide12" min="-200" max="200" step="any"><output></output></label></div>
+<div id="bar12"><button id="run12">▶ 播放一次</button><button id="back12">−100</button><button id="mid12">回零</button><button id="next12">+100</button><label>芯片 Z₀ / μm<input type="range" id="slide12" min="-200" max="200" step="any"><output></output></label></div>
 <label id="res12">边缘斜率 mrad<input id="err12" type="range" min="-10" max="10" step=".5" value="2"><output></output></label>
 <div id="read12" class="read"></div>
 <p>空心圈标出芯片在 z = 0 时各光斑的中心，实心点标出当前位置的光斑中心。淡色区域表示芯片偏离焦面后光斑散开的范围。五束光采用相同的波前误差。每束光都以自己的初始质心（光线落点的平均位置）为起点，只显示芯片移动引起的位移。左图显示竖直方向的三点，右图还包括左右两点。为了看清微米级漂移，图中夸大了间距、角度和光斑大小。</p>
@@ -547,7 +609,7 @@ body:not(.open79) :is(#old,#block68,#guide69){max-width:1580px!important}
 <p>第 01 节中，换一个物点，理想像点 Q 就会移动几毫米。为了看清微米级误差，下面把每个视场自己的 Q 放在图框中心，再放大周围的光斑。比较时看光斑偏离各自中心多少。</p>
 <div class="modes11"><button id="auto11">各视场用各自的示例系数</button><button id="hold11">三个视场共用当前波前</button></div>
 <div id="cards11"></div>
-<label>芯片 z / μm<input id="focus11" type="range" step="any"><output></output></label>
+<label>芯片 Z₀ / μm<input id="focus11" type="range" step="any"><output></output></label>
 <button id="zero11">z = 0</button><button id="far11">z = +100 μm</button> <a href="#bench">编辑像差系数 ↓</a>
 <p id="tip11" class="read"></p><p id="legend11"></p>
 <details><summary>分清光束倾斜与视场像差</summary>
@@ -631,7 +693,7 @@ body:not(.open79) :is(#old,#block68,#guide69){max-width:1580px!important}
 <div class="pair"><aside>出瞳 · 光程差 W 与局部梯度<canvas id="wave" width="460" height="460"></canvas><span id="legend"></span><a id="read83" href="#rms83" title="展开 RMS 计算说明"></a></aside>
 <aside>探测面 · 几何点列图<canvas id="spot" width="460" height="460"></canvas><span id="scale"></span></aside></div>
 <div id="story" class="note"></div>
-<div id="values" hidden style="display:none!important"></div><div id="three"></div><label>探测面 z / μm<input id="plane" type="range" min="-200" max="200" step="any" value="0"><output id="zval"></output></label>
+<div id="values" hidden style="display:none!important"></div><div id="three"></div><label>探测面 Z₀ / μm<input id="plane" type="range" min="-200" max="200" step="any" value="0"><output id="zval"></output></label>
 <button id="focus">移到最佳焦面</button><button id="resetZ">回到名义像面</button>
 <span id="nowZ"></span><div id="focusPanel"><svg id="curve" viewBox="0 0 720 235" style="background:#102931;border-radius:12px"></svg></div></section>
 <section><div id="mix"><select id="gallery" aria-label="图谱编号" style="font-size:14px"><option value="F">Fringe 64</option><option value="O">OSA/ANSI 64</option></select><label><input type="checkbox" id="add" checked> 连续叠加</label><button id="clear">清零全部系数</button><span id="count"></span></div><div style="font-size:13px">点击图项可添加或移除该项。在数字框输入系数（μm），可填负数。各基函数的 RMS 均为 1。</div><div id="coeff"></div><div id="atlas"></div><button id="preview25">查看 64 项三维图谱</button>
@@ -642,7 +704,7 @@ body:not(.open79) :is(#old,#block68,#guide69){max-width:1580px!important}
 </div><p>在上方拖动探测面滑块或点击移到最佳焦面。<a href="#live">返回控制区</a></p><div id="report"></div>
 <details><summary>三种测量截面的区别</summary>
 <p>① 固定相机测位置时，先看名义像面这一行。以设计像点 Q 为原点，ΔX 向右为正，ΔY 向上为正。用 √(ΔX²+ΔY²) 计算总横向误差。</p>
-<p>② 调焦时，读最佳焦面那一行的 z。正值表示芯片要沿光传播方向远离镜头。移动到最佳焦面后，光斑仍可能偏心，也可能还有宽度。</p>
+<p>② 调焦时，读最佳焦面那一行的 Z₀。表中 Z₀ 为正表示芯片沿光传播方向远离镜头。移动到最佳焦面后，光斑仍可能偏心，也可能还有宽度。</p>
 <p>③ “当前芯片”这一行模拟芯片沿导轨移动时的实际读数。普通模式下，离轴光束斜着射来，芯片前后移动时光斑也会横移。表中一直以名义像点 Q 的横纵坐标为基准。若想知道光斑相对同一 z 处的理想光束偏了多少，要先扣除这部分几何漂移。</p></details>
 <details><summary>几何光斑与真实衍射斑</summary><p>这套模型把光当成直线。真实光通过有限开口会发生衍射，光波还会相互增强或抵消。一个点形成的亮度分布叫点扩散函数（PSF）。即便理想镜头也会形成有限宽度的亮斑。真实芯片还把亮度分到有限大小的像素里。最亮像素、亮度质心与这里的等权光线质心可能不同。</p></details>
 <details><summary>多视场如何选焦面？</summary><p>每个视场都可能有自己的最佳 z。若中心清晰时边缘需要把芯片移远，最佳像面就可能像一只浅碗，这叫场曲。平面芯片通常只能装在一个 z 位置。要兼顾各处的清晰度，可以试几个安装位置。每试一次，把各视场的光斑 RMS 半径分别平方，乘以各自的权重后相加。越重要的视场给越大的权重，最后选总和最小的位置。本例的三组系数是人为构造的，不能据此判断你的实际镜头。</p></details><h3>各项贡献</h3><a href="#math">查看计算过程 ↓</a><p id="selection" style="max-height:11em;overflow:auto"></p><details><summary>本节参数与近轴假设</summary><p>当光线与光轴的夹角很小时，可以用角度的弧度值近似它的正切，这就是这里用的近轴近似。本例介质为空气，出瞳半径 R = 10 mm，出瞳到参考像面的距离 L = 100 mm。圆瞳内没有遮挡，面积相同的区域权重相同。系数单位为 μm。色标和点列图会自动缩放，箭头长度按本图最大梯度归一化。跨图比较时请看数值。几何点列图只计算光线落点，未计算衍射、干涉或真实亮度。</p></details></section>
@@ -750,7 +812,7 @@ body:not(.open79) :is(#old,#block68,#guide69){max-width:1580px!important}
 <details><summary>为什么不能只数镜子？</summary>想象把曲折的光路沿传播方向展开。这里规定物面和像面的 +X 都向右、+Y 都向上，不单独翻转掩模背面的观察方向。单透镜的倍率为 −1×，物点在右上方，像点就在左下方。六镜示例假设前后两段各形成一次倒置实像，两个负倍率相乘为正。总倍率为 +¼×，所以右上方的物点仍成像在右上方，到中心的距离缩为原来的四分之一。中间像的大小仅为示意。若改变坐标方向、折叠方式或设计，方向可能不同。仅凭 NA、镜片数和缩小倍数无法确认某台设备的有符号倍率。</details>
 <style>#opt .pick67{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0}#opt .pick67 select{padding:6px 10px;border-radius:8px;border:1px solid #95bcb5;background:white;color:#08453f}#opt .img67{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;text-align:center}#opt .img67 canvas{display:block;width:min(200px,36vw);height:auto;border-radius:8px;margin:6px auto;cursor:default}#opt .hvgrid [hidden]{display:none!important}</style><div class="row63 pick67">成像目标 <select aria-label="成像目标" id="shapeA67" class=""><option value="both">H + V 组合</option><option value="dot">圆点</option><option value="H">H 横线</option><option value="V">V 竖线</option></select><label class="dim119"><span id="labelA119"></span><input id="cdA119" type="number" step=".1"></label><small id="hintA119"></small></div><div class="lineGrid"><aside>物面 · 发光图形<canvas id="obj10" width="400" height="400"></canvas><span id="os10"></span></aside><aside>理想像 · 名义像面<canvas id="ideal10" width="400" height="400"></canvas><span id="is10"></span></aside><aside>当前像面 · 光线落点密度<canvas id="real10" width="400" height="400"></canvas><span id="rs10"></span></aside></div>
 <div id="sixctl15" hidden><button id="flat15">六镜归零</button><button id="bend15">M4 弯曲</button><button id="fix15">M6 补偿</button>　<a href="#euv">修改六镜参数 ↓</a><p id="sum15"></p></div><div id="quick10"></div>
-<div class="pair"><div><label>物方长度 μm<input id="len10" type="range" min="10" max="120" value="40"><output></output></label><label>物方宽度 μm<input id="wid10" type="range" min=".5" max="8" step=".5" value="3"><output></output></label></div><div><label>探测面 z / μm<input id="z10" type="range" step="any"><output></output></label><button id="nom10">回名义面</button><button id="best10">最佳点焦</button><button id="ref10">隐藏理想轮廓</button></div></div>
+<div class="pair"><div><label>物方长度 μm<input id="len10" type="range" min="10" max="120" value="40"><output></output></label><label>物方宽度 μm<input id="wid10" type="range" min=".5" max="8" step=".5" value="3"><output></output></label></div><div><label>探测面 Z₀ / μm<input id="z10" type="range" step="any"><output></output></label><button id="nom10">回名义面</button><button id="best10">最佳点焦</button><button id="ref10">隐藏理想轮廓</button></div></div>
 <p id="stat10" class="read"></p>
 <div id="tune10"></div><p id="help15">单透镜与第 03 节共用一组波前误差系数（μm）。在 03 A 用 μm 输入 Z5=0.10，取消合并和自动换算后应用。回到这里选单透镜和 H + V，先把 z 调到 +49 μm，比较横线和竖线的宽度。再调到 −49 μm，看看更窄的是哪一条线。横线的宽度沿 Y 量，竖线的宽度沿 X 量，两者最清楚的位置可能不同。金色虚线表示理想轮廓，每张图都把自身最亮处显示为最高亮度，显示范围也会自动调整。比较时请看宽度读数，不能直接比较屏幕上的像素数。</p>
 <details><summary>怎样从一个点推到两条线？</summary>在选中视场附近取很小的物面区域，假定两条线共用相同的波前误差。沿每条线的长度和宽度取样。先以图中原点为基准，把每个采样点的 X、Y 坐标分别乘以所选倍率，保留倍率的正负号。比如选 −1× 时，两个坐标都反号，就得到了理想像点的位置。再从这个物点追踪穿过光瞳不同位置的 4608 条光线。在理想像点坐标上加上每条光线的横向误差和主光线的漂移量，就得到实际落点。把落入同一像素的贡献相加，就形成右图。六镜模型假设像方远心，主光线平行于光轴，移动像面时不会产生这部分漂移。这里用落点在线宽方向上的标准差衡量分布有多宽。它与图形两条边之间的距离含义不同。即使成像完全理想，宽度为 D 的均匀亮条也有 D/√12 的标准差。这里忽略小区域内放大率随 z 的变化。此处是几何成像实验，未计算掩模衍射、部分相干或光刻胶曝光。</details></section><section id="scan16"><h3>05 B　多视场曝光积分与焦深</h3><button class="jump34" data-watch34="35">▶ 扫描曝光与光强积分</button>
@@ -779,7 +841,7 @@ body:not(.open79) :is(#old,#block68,#guide69){max-width:1580px!important}
 
 <div class="lineGrid"><aside>几何落点 · 加权积分<canvas id="geo16" width="256" height="256"></canvas></aside><aside>当前场 · 衍射光强<canvas id="one16" width="128" height="128"></canvas></aside><aside>总曝光 · 衍射积分<canvas id="all16" width="128" height="128"></canvas></aside></div>
 <p class="mut16">三图均显示晶圆面中心附近约 245 nm × 245 nm。十字为理想像点。第一张几何图把本图最亮处作为亮度基准，因此不能凭亮暗直接和后两图比较。后两图共用一个基准，即同尺寸理想图形的中心光强，显示时先对相对光强开平方。平方根色阶只把弱光显示得更明显。下方计算仍用原来的线性光强，不能直接把屏幕亮度相加。</p>
-<label>轴向 z / nm<input id="plane16" type="range" min="-600" max="600" step="1" value="0"><output></output></label>
+<label>轴向 Z₀ / nm<input id="plane16" type="range" min="-600" max="600" step="1" value="0"><output></output></label>
 <div class="tools16"><button id="best16">移到积分最佳焦面</button><button id="zero16">回到 z = 0</button> 判据 ≥ 理想中心光强的 <select id="cut16"><option>80</option><option>70</option><option>60</option><option>50</option><option>90</option></select>%</div>
 <svg id="plot16" viewBox="0 0 850 238" style="background:#102931;border-radius:12px"></svg>
 <div class="note" id="answer16"></div>
@@ -932,7 +994,7 @@ body:not(.open79) :is(#old,#block68,#guide69){max-width:1580px!important}
 <h3 class="topic22" id="result22">08.2　固定各视场的波前系数和曝光权重，只改变掩模高度</h3>
 <div id="source21" class="read"></div><div class="row63 pick67">成像目标 <select aria-label="成像目标" id="maskTarget67" class="target67"><option value="dot">圆点</option><option value="H">H 横线</option><option value="V">V 竖线</option></select></div>
 <div class="lineGrid"><aside>掩模俯视 · 青色可见 / 橙色遮挡<canvas id="top21" width="300" height="300"></canvas></aside><aside>平面掩模 · 晶圆光强<canvas id="flat21" width="128" height="128"></canvas></aside><aside>有限高度 · 晶圆光强<canvas id="thick21" width="128" height="128"></canvas></aside></div>
-<label>晶圆 z / nm<input id="z21" type="range" min="-600" max="600" step="1"><output></output></label>
+<label>晶圆 Z₀ / nm<input id="z21" type="range" min="-600" max="600" step="1"><output></output></label>
 <div class="tools16"><button id="focus21">移到有限高度最佳面</button><button id="nom21">回名义面</button><button id="toggle21">在 05 B 使用有限高度</button><a href="#scan16">查看 05 B 的积分结果 ↑</a><a href="#arc18">去 07 调镜 ↑</a></div>
 <p id="read21" class="note"></p>
 <svg id="curve21" viewBox="0 0 800 235" style="background:#102931;border-radius:12px"></svg>
@@ -1254,11 +1316,12 @@ el("nowZ").textContent="还需移动 "+(best-z).toFixed(2)+" μm";report(z);el('
 el('plane').oninput=scatter;el('focus').onclick=()=>{el('plane').value=best;scatter()};el('resetZ').onclick=()=>{el('plane').value=0;scatter()};el('clear').onclick=()=>el('examples').firstChild.click()
 function report(z){
 let D=+el('plane').max,s=slope12(field)
+sign121.read('three',z,best,'μm','几何最佳面')
 let min=Math.sqrt(data.reduce((sum,[u,v,a,b])=>sum+(a-cx-best*u/10)**2+(b-cy-best*v/10)**2,0)/data.length)
 let radius=t=>hyp(min,(t-best)/Math.sqrt(200)),max=Math.max(radius(-D),radius(D)),X=t=>384+300*t/D,Y=t=>177-135*radius(t)/max
 let path=Array.from({length:201},(_,i)=>{let t=D*(i/100-1);return X(t)+','+Y(t)}).join(' ')
-el('curve').innerHTML='<g fill="white" font-size="16"><text x="16" y="24">RMS 半径 / μm</text><text x="10" y="49">'+max.toFixed(2)+'</text><text x="58" y="182">0</text><text x="68" y="206">−'+D+'</text><text x="377" y="206">0</text><text x="640" y="206">+'+D+'</text><text x="295" y="228">芯片位置 z / μm</text><text x="442" y="24" fill="#7ce6d1">最佳 z = '+best.toFixed(3)+' μm</text></g><path d="M84 42V177H684M384 42V177" stroke="#779999" fill="none"/><path stroke="#7ce6d1" stroke-dasharray="5 4" d="M'+X(best)+' 42V177"/><polyline fill="none" stroke="#d2eeee" stroke-width="3" points="'+path+'"/><circle fill="#ffab56" r="7" cx="'+X(z)+'" cy="'+Y(z)+'"/>'
-el('report').innerHTML='<p class="read">当前物高 '+field+' mm，设计 Q 的 Y = '+(-field*1000)+' μm。固定芯片上实际质心 Y = '+(-field*1000+cy).toFixed(3)+' μm。横向总误差 '+hyp(cx,cy).toFixed(3)+' μm。</p>';el('three').innerHTML='<b>同一束光的三次测量 · μm</b><table><tr><th>截面</th><th>z</th><th>ΔX</th><th>ΔY</th><th>RMS</th></tr>'+[0,z,best].map((t,i)=>'<tr><td>'+['名义像面','当前芯片','最佳焦面'][i]+'</td>'+[t,cx,cy+s*t,radius(t)].map(v=>'<td>'+v.toFixed(3)+'</td>').join('')+'</tr>').join('')+'</table>';el('report').innerHTML+='<p>你的调焦动作还需 '+(best-z).toFixed(3)+' μm。当前沿主光线附带的 Y 漂移 = '+s.toFixed(5)+' × '+z.toFixed(3)+' = '+(s*z).toFixed(3)+' μm。</p>'
+el('curve').innerHTML='<g fill="white" font-size="16"><text x="16" y="24">RMS 半径 / μm</text><text x="10" y="49">'+max.toFixed(2)+'</text><text x="58" y="182">0</text><text x="68" y="206">−'+D+'</text><text x="377" y="206">0</text><text x="640" y="206">+'+D+'</text><text x="295" y="228">芯片位置 z / μm</text><text x="442" y="24" fill="#7ce6d1">最佳 Z₀ = '+best.toFixed(3)+' μm</text></g><path d="M84 42V177H684M384 42V177" stroke="#779999" fill="none"/><path stroke="#7ce6d1" stroke-dasharray="5 4" d="M'+X(best)+' 42V177"/><polyline fill="none" stroke="#d2eeee" stroke-width="3" points="'+path+'"/><circle fill="#ffab56" r="7" cx="'+X(z)+'" cy="'+Y(z)+'"/>'
+el('report').innerHTML='<p class="read">当前物高 '+field+' mm，设计 Q 的 Y = '+(-field*1000)+' μm。固定芯片上实际质心 Y = '+(-field*1000+cy).toFixed(3)+' μm。横向总误差 '+hyp(cx,cy).toFixed(3)+' μm。</p>';el('three').innerHTML='<b>同一束光的三次测量 · μm</b><table><tr><th>截面</th><th>Z₀</th><th>ΔX</th><th>ΔY</th><th>RMS</th></tr>'+[0,z,best].map((t,i)=>'<tr><td>'+['名义像面','当前芯片','最佳焦面'][i]+'</td>'+[t,cx,cy+s*t,radius(t)].map(v=>'<td>'+v.toFixed(3)+'</td>').join('')+'</tr>').join('')+'</table>';el('report').innerHTML+='<p>你的调焦动作还需 '+(best-z).toFixed(3)+' μm。当前沿主光线附带的 Y 漂移 = '+s.toFixed(5)+' × '+z.toFixed(3)+' = '+(s*z).toFixed(3)+' μm。</p>'
 }
 
 let mode12=0,anim12=0
@@ -1288,6 +1351,7 @@ let r=el('slide12');r.min=-L;r.max=L;r.value=z;r.nextElementSibling.value=z.toFi
 el('res12').style.display=mode12===2?'grid':'none';el('err12').nextElementSibling.value=el('err12').value
 Array.from(el('teleModes').children).forEach((b,i)=>b.classList.toggle('active',i===mode12))
 el('read12').textContent='像方上端  δY = '+s.toFixed(4)+' × '+z.toFixed(1)+' = '+d.toFixed(3)+' μm。'+(s===0?'中心不动。拖动芯片，观察淡色光斑变宽。':d===0?'现在芯片与名义面重合。点 +100 看光点分开。':d>0?'四周的像点向外走，中心不动。':'四周的像点向内收，中心不动。')
+sign121.read('read12',z,0,'μm','名义面')
 }
 function stop12(){cancelAnimationFrame(anim12);anim12=0;el('run12').textContent='▶ 播放一次'}
 function move12(z){el('plane').value=z;scatter()}
@@ -1326,6 +1390,7 @@ let rms=sq(D.reduce((t,[a,b])=>t+(a-x)**2+(b-y)**2,0)/D.length)
 g.strokeStyle='#ffb660';g.lineWidth=2;g.beginPath();g.arc(150+x*k,150-y*k,6,0,pi*2);g.stroke()
 btn.lastChild.textContent='质心 Y '+y.toFixed(2)+' · RMS '+rms.toFixed(2)+(locked11?'':' · Z8 '+m.get(7).toFixed(2))})
 el('legend11').textContent='三图同尺度 ±'+M+' μm。白十字为名义 Q，橙圈为质心，青点为光线。RMS 是相对质心的均方根半径。点图即可切换物点。'
+sign121.read('tip11',z,best,'μm','当前物点几何最佳面')
 el('tip11').textContent=locked11?'波前已锁定。上、下端相对中心分别漂移 '+(-z*tilt12()).toFixed(2)+' 和 '+(z*tilt12()).toFixed(2)+' μm。手动修改的系数会随你切换物点一起保留。':'示例模式。当前物高 '+field+' mm。两端的 Z8 符号相反，比较两张图中光线密集的方向。切换到共用模式会把当前物点的系数复制给另两个视场。'
 el('mode11').textContent='三视场对比 ↑'
 el('switch13').value=locked11?'1':'0'
@@ -1371,7 +1436,7 @@ function switch15(v){
 dims17[+six15]=['len10','wid10'].map(id=>+el(id).value)
 for(let [i,id] of ['len10','wid10'].entries()){
 let c=el(id);c.min=v?[120,8][i]:[10,.5][i];c.max=v?[720,400][i]:[120,8][i];c.step=v?[4,.4][i]:[1,.1][i];c.value=dims17[+v][i];c.parentNode.firstChild.nodeValue=(i?'物方宽度 ':'物方长度 ')+(v?'nm':'μm')}
-el('z10').parentNode.firstChild.nodeValue='探测面 z / '+(v?'nm':'μm')
+el('z10').parentNode.firstChild.nodeValue='探测面 Z₀ / '+(v?'nm':'μm')
 six15=v;stop12()
 Array.from(el('sys15').children).forEach((b,i)=>b.classList.toggle('active',i===+v))
 for(let id of ['quick10','tune10','help15'])el(id).style.display=v?'none':''
@@ -1401,6 +1466,7 @@ points=rays16.map(([u,v,x,y])=>[x-330*z15*u,y-330*z15*v])
 el('sum15').textContent='物方 '+L+' × '+w+' nm → 理想像 '+L/4+' × '+w/4+' nm。第 06 节视场 H = '+el('euH').value+'，偏移 ΔX = '+(dx15*1000).toFixed(3)+' nm，最佳焦移 '+(dz15*1000).toFixed(3)+' nm。纳米漂移可能小于一个显示像素。此处用出瞳光程差的斜率估算，未逐面追迹。'
 }else for(let k of ['min','max','value'])s[k]=z[k]
 s.nextElementSibling.value=(+s.value).toFixed(six15?3:2)
+sign121.read('stat10',+s.value,six15?dz15*1000:best,six15?'nm':'μm','几何最佳面')
 let M=L*mag*.9,xx=0,yy=0,mx=0,my=0
 for(let [x,y] of points){M=Math.max(M,Math.max(Math.abs(x),Math.abs(y))+.8*L*mag);mx+=x;my+=y}
 mx/=points.length;my/=points.length
@@ -1654,9 +1720,10 @@ el('source21').textContent=el('source18').textContent+' · '+sets16.length+' 场
 let curves=['flatCurve','thickCurve'].map(k=>Array.from({length:601},(_,i)=>sets16.reduce((t,s)=>t+s.w*s[k][i],0)/W))
 let X=i=>55+700*i/600,Y=v=>187-148*v
 el('curve21').innerHTML='<path stroke="#9bb6ba" stroke-dasharray="5 4" d="M55 '+Y(cut)+'H755 M'+X((z+600)/2)+' 28V187"/><path stroke="white" d="M55 30V187H755" fill="none"/>'+curves.map((v,j)=>'<polyline stroke="'+(j?'#ffbc67':'#7de4d3')+'" stroke-width="3" fill="none" points="'+v.map((p,i)=>X(i)+','+Y(p)).join(' ')+'"/>').join('')+'<g fill="white" font-size="15"><text x="56" y="21">中心光强　青 · 平面　金 · 有限高度</text><text x="7" y="'+Y(cut)+'">'+(100*cut)+'%</text><text x="40" y="213">−600</text><text x="390" y="213">0 nm</text><text x="710" y="213">+600</text></g>'
-el('table21').innerHTML='<table><tr><th>掩模</th><th>当前中心</th><th>峰值</th><th>最佳 z</th><th>DOF</th></tr>'+curves.map((v,j)=>{
+el('table21').innerHTML='<table><tr><th>掩模</th><th>当前中心</th><th>峰值</th><th>最佳 Z₀</th><th>DOF</th></tr>'+curves.map((v,j)=>{
 let f=Math.max(...v),p=v.indexOf(f),l=p,r=p
 if(j){peak21=p;el('focus21').disabled=f<1e-12}
+sign121.read(j?'read21':'source21',z,f<1e-12?null:p*2-600,'nm',j?'有限高度峰值面':'平面掩模峰值面')
 while(l&&v[l-1]>=cut)l--
 while(r<600&&v[r+1]>=cut)r++
 let cross=(i,k)=>i+(k-i)*(v[i]-cut)/(v[i]-v[k])
@@ -2027,7 +2094,10 @@ function draw(){
  for(let s of sets16){if(!s.w)continue;let q=psf16(s,z,a);for(let i=0;i<B.length;i++)B[i]+=s.w/W*q[i]}
  let u=image17(P,thickK21),v=image17(B,thickK21),m=Math.max(...u),n=Math.max(...v),sep=E('view63').selectedIndex
  heat16(E('base63'),u,sep?m:Math.max(m,n),32);heat16(E('new63'),v,sep?n:Math.max(m,n),32)
- E('result63').textContent=(m?'如果左图最亮处收到 100 份光，右图最亮处就收到 '+(100*n/m).toFixed(1)+' 份。':'当前图案没有有效信号，请检查第 08 节的遮挡。')+(sep?'此时两图已分别调亮，只能比较轮廓。':'两图使用同一亮度标尺，暗部略有提亮。')+' 这是最亮位置的读数，不代表整幅图的总光量。当前累加 '+sets16.length+' 个扫描位置，离焦 '+z+' nm，图宽约 245 nm。'
+ const scanPeak=sets16.reduce((v,s)=>{for(let i=0;i<v.length;i++)v[i]+=s.thickCurve[i]*s.w;return v},new Float64Array(601))
+ const top121=Math.max(...scanPeak)
+ sign121.read('result63',z,top121>1e-12?scanPeak.indexOf(top121)*2-600:null,'nm','切趾前有限高度峰值面')
+ E('result63').textContent=(m?'如果左图最亮处收到 100 份光，右图最亮处就收到 '+(100*n/m).toFixed(1)+' 份。':'当前图案没有有效信号，请检查第 08 节的遮挡。')+(sep?'此时两图已分别调亮，只能比较轮廓。':'两图使用同一亮度标尺，暗部略有提亮。')+' 这是最亮位置的读数，不代表整幅图的总光量。当前累加 '+sets16.length+' 个扫描位置，光轴位置 Z₀ '+z+' nm，图宽约 245 nm。'
 
 }
 function refresh(){cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}
@@ -2138,6 +2208,7 @@ if(x>=0&&x<256&&y>=0&&y<256)G[256*y+x]+=w}
 el('geo16').rays71=()=>rays71(z,W);el('all16').fine71=()=>fine71(P21,offsets17,norm17);compare21(P21,z,cut,W);updateApo63(P21,z,W);G=maskOn21?geo21(G):geo17(G);el('flow16').innerHTML=flow+'</g>';heat16(el('all16'),A,1,32);heat16(el('geo16'),G,G.reduce((a,b)=>Math.max(a,b)),256)
 section119('all16',[['当前场',el('one16').map71[0]],['积分',A]])
 let peak=Math.max(...curve16);peak16=curve16.indexOf(peak);el("best16").disabled=peak<1e-12
+sign121.read('answer16',z,peak<1e-12?null:peak16*2-600,'nm','积分峰值面')
 let lo=peak16,hi=peak16
 while(lo>0&&curve16[lo-1]>=cut)lo--
 while(hi<600&&curve16[hi+1]>=cut)hi++
@@ -2145,7 +2216,7 @@ let cross=(i,j)=>2*i-600+2*(j-i)*(curve16[i]-cut)/(curve16[i]-curve16[j])
 let good=peak>=cut,l=good&&lo?cross(lo,lo-1):-600,r=good&&hi<600?cross(hi,hi+1):600
 let Y=t=>192-157*t,X=t=>430+t*.62,poly=(c,color,width)=>'<polyline fill="none" stroke="'+color+'" stroke-width="'+width+'" points="'+c.map((v,i)=>X(2*i-600)+','+Y(v)).join(' ')+'"/>'
 el('plot16').innerHTML=(good?'<rect x="'+X(l)+'" y="35" width="'+(r-l)*.62+'" height="157" fill="#12bd863d"/>':'')+sets16.map(s=>poly(s.curve,'#68828a',1)).join('')+poly(curve16,'#7efbd8',3)+'<path d="M58 '+Y(cut)+'H802 M430 35V192 M58 192H802" stroke="#ffcca0" stroke-dasharray="5 5"/><circle cx="'+X(z)+'" cy="'+Y(A[8256])+'" r="6" fill="#ffb357"/><g fill="white" font-size="15"><text x="20" y="22">中心光强 / 理想峰值</text><text x="12" y="'+Y(cut)+'">'+cut*100+'%</text><text x="45" y="216">−600</text><text x="407" y="216">0 nm</text><text x="776" y="216">+600</text></g>'
-el('answer16').textContent='当前中心光强 '+(100*A[8256]).toFixed(2)+'%　峰值 '+(100*peak).toFixed(2)+'%　最佳 z = '+(peak<1e-12?'未定义':(peak16*2-600)+' nm')+'。'+(good?'合格范围 '+l.toFixed(1)+' 至 '+r.toFixed(1)+' nm，DOF '+(!lo||hi===600?'至少 ':'≈ ')+(r-l).toFixed(1)+' nm。':'未达到阈值，无合格区间。')
+el('answer16').textContent='当前中心光强 '+(100*A[8256]).toFixed(2)+'%　峰值 '+(100*peak).toFixed(2)+'%　最佳 Z₀ = '+(peak<1e-12?'未定义':(peak16*2-600)+' nm')+'。'+(good?'合格范围 '+l.toFixed(1)+' 至 '+r.toFixed(1)+' nm，DOF '+(!lo||hi===600?'至少 ':'≈ ')+(r-l).toFixed(1)+' nm。':'未达到阈值，无合格区间。')
 }
 let mi=3,ms=[.44,.72,.76,.50,.53,.65],md=[-.46,-.1,.04,.30,-.32,.08],T=ms.map(()=>0),F=T.slice()
 function num(id){let c=el(id);c.nextElementSibling.value=(+c.value).toFixed(2);return +c.value}
@@ -2182,6 +2253,7 @@ el('mirrorInfo').textContent='M'+(mi+1)+'　足迹中心 d = '+(H*md[mi]).toFixe
 dx15=tx/1000;dz15=tz/1000;if(six15)lines10(last10)
 el('budget').textContent='基础机械项 (a₂, a₄) / nm　'+(rows.join('　')||'全部为零')+'。波前 RMS 为 '+(hyp(...total16.slice(1))/13.5).toFixed(5)+' 个波长。'
 el('euResults').innerHTML=['Σ a₂','Σ a₄','估计 ΔX','估计 ΔZ'].map((n,i)=>'<div>'+n+' / nm<strong>'+[total16[1],total16[3],tx,tz][i].toFixed(4)+'</strong></div>').join('')
+sign121.read('euResults',0,tz,'nm','几何最佳面估计')
 }
 for(let id of ['euT','euB','euH','euU'])el(id).oninput=mirror
 el('flat').onclick=()=>{T.fill(0);F.fill(0);pickM(mi)}
@@ -2391,6 +2463,7 @@ let a=wf16(f.raw),b=wf16(f.now)
 for(let [x,y] of pupil16)max=Math.max(max,Math.abs(a(x,y)),Math.abs(b(x,y)))
 later67();paint(el('wa18'),a,max||1);paint(el('wb18'),b,max||1)
 el('spot18').textContent='坐标 ('+f.X.toFixed(2)+', '+f.Y.toFixed(2)+') mm · 色标 ±'+max.toFixed(2)+' nm。RMS '+f.b[0].toFixed(3)+' → '+f.c[0].toFixed(3)+' nm。当前 ΔX、ΔY、ΔZ 为 '+metrics16(f.now).map(x=>x.toFixed(2)).join('、')+' nm。'
+sign121.read('spot18',0,metrics16(f.now)[2],'nm','所选场几何最佳面估计')
 let top=Math.max(...f.raw.map(Math.abs),...f.now.map(Math.abs),1e-9)
 el('bars18').innerHTML='<path stroke="#8aaaad" d="M15 70H545"/>'+f.raw.map((v,i)=>'<g><title>Z'+(i+1)+' · '+v.toFixed(4)+' → '+f.now[i].toFixed(4)+' nm</title><path stroke-width="3" stroke="#ffbc65" d="M'+(19+8.2*i)+' 70v'+(-v/top*56)+'"/><path stroke-width="3" stroke="#75ecda" d="M'+(22+8.2*i)+' 70v'+(-f.now[i]/top*56)+'"/></g>').join('')+'<text fill="white" x="18" y="145" font-size="14">Z1　　　　Z16　　　　　 Z32　　　　　 Z48　　　　　 Z64</text>'
 let q=q18.slice(pick18*6,pick18*6+6)
@@ -3122,13 +3195,19 @@ html:has(#source72[open]){overflow:hidden}
 <select id="target78" style="width:auto;max-width:100%"><option value="HV">H 与 V 共同达标</option><option value="H">仅 H · 横线</option><option value="V">仅 V · 竖线</option></select></label>
 <small>选「仅 H」时，只用横线判定焦面和剂量是否合格，并据此计算窗口与焦深。选「仅 V」时只检查竖线。选共同达标时两组都要通过。无论选哪项，仍显示两组图。自绘图按整张版图计算。</small>
 <label style="display:flex;align-items:center;gap:7px"><input type="checkbox" id="joint78" style="width:auto"> 扫焦同时搜索最佳剂量</label>
-<div id="range78" hidden><p>有效剂量 / mJ·cm⁻²。点下方的 ±30% 按钮，程序先按 H/V 的功率和扫描速度换算剂量，再据此填写上下限。12 B 启用分面镜损耗时，实际基准剂量还会降低，搜索上下限仍为此处输入的有效剂量。</p>
+<div id="range78" hidden>
+<label style="display:flex;align-items:center;gap:8px;margin:10px 0;flex-wrap:wrap">剂量搜索方式
+<select id="mode120" style="width:auto;max-width:100%"><option value="manual">手动指定范围</option><option value="auto">自动寻找最佳焦面与剂量</option></select></label>
+<div id="help120" hidden style="line-height:1.7;padding:10px;background:white;border-radius:8px">
+<b>自动搜索 · 12 A</b>　不用填剂量上下限。选好 H、V 或共同达标，设置扫焦范围和步距，点击“开始扫描曝光”。
+<details><summary>怎样找到合适的剂量？</summary>剂量太小，线条中心还没达到显影阈值。剂量过大，相邻开口可能连通。程序在每个采样焦面上，根据胶内曝光剖面找出能分开各条线的区间，再细调剂量。优先选全部达标且最大相对线宽误差最小的组合，平局时比较边缘位置误差。若没有合格组合，会标出最接近的可测结果。只比较已采样的焦面，未考虑实际设备的功率限制。12 B 自绘版图仍按自身的剂量偏移设置分析。</details></div>
+<div id="manual120"><p>有效剂量 / mJ·cm⁻²。点下方的 ±30% 按钮，程序先按 H/V 的功率和扫描速度换算剂量，再据此填写上下限。12 B 启用分面镜损耗时，实际基准剂量还会降低，搜索上下限仍为此处输入的有效剂量。</p>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px">
 <label>下限<input id="lo78" type="number" min=".001" max="10000" step="any" value="30"></label>
 <label>上限<input id="hi78" type="number" min=".001" max="10000" step="any" value="60"></label>
 <label>步长<input id="step78" type="number" min=".001" max="10000" step="any" value="1"></label></div>
 <button id="around78" type="button">按 H/V 基准剂量取 ±30%</button>
-<small style="display:block;line-height:1.6">最多 201 档，包含上下限。点击“开始扫描曝光”，先筛出所选方向每根线都合格的组合。对每个合格的焦面与剂量组合，先找出所选线条中最大的相对线宽误差（取绝对值），再选出这个最大误差最小的组合。若并列，再比较边缘位置误差。若无法达标，显示最接近的可测组合。12 B 分析模式沿用此剂量范围，在其 5 个焦面中按最小错印面积选点。若并列优先接近设定焦面和基准剂量的组合。仅在设置范围内寻找，未覆盖的工况仍可能更好。</small>
+<small style="display:block;line-height:1.6">最多 201 档，包含上下限。点击“开始扫描曝光”，先筛出所选方向每根线都合格的组合。对每个合格的焦面与剂量组合，先找出所选线条中最大的相对线宽误差（取绝对值），再选出这个最大误差最小的组合。若并列，再比较边缘位置误差。若无法达标，显示最接近的可测组合。12 B 分析模式沿用此剂量范围，在其 5 个焦面中按最小错印面积选点。若并列优先接近设定焦面和基准剂量的组合。仅在设置范围内寻找，未覆盖的工况仍可能更好。</small></div>
 </div></div>
 <div class="action run85"><button id="run68" class="go">开始扫描曝光</button><button id="cancel68">停止</button><button id="save68">导出结果 CSV</button><button id="export69">保存参数与结果 JSON</button></div>
 <p class="status" id="status68" role="status"></p>
@@ -3691,7 +3770,7 @@ w.oninput=p.oninput=draw;draw()
 <p><b>曝光权重</b> wᵢ ∝ Iᵢ Δtᵢ。按狭缝光强、积分区间、挡板透光率、强度变化和剂量指令计算，再除以该点总权重。匀速扫描时区间宽度正比于停留时间。无光点留空。只有一个有效时刻时不报 MSD。</p>
 <p><b><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi></mrow><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><msub><mi>e</mi><mi>i</mi></msub></mrow></semantics></math></b>，带正负号。<b><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi></mrow><mo>=</mo><msqrt><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>e</mi><mi>i</mi></msub><mo>−</mo><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi></mrow><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mrow></semantics></math></b>，单位都是 nm。若一半曝光量在 +10 nm，另一半在 −10 nm，MA 为 0，MSD 为 10 nm。若全程保持 +10 nm，则 MA 为 10 nm，MSD 为 0。场均值图会平均不同位置的结果，正负偏差可能相抵，建议结合逐点图和本场空间 RMS 阅读。</p>
 <p>参考资料区的 US6924884B2 提供扫描调平背景。这里的双台折算与离散光强权重为本页的仿真约定，未按具体机型标定。</p></details>
-<div id="summary94" style="overflow:auto"></div><div id="mirror90"></div><div class="tools73" hidden id="comparison90"><b>同一输入 · 显示</b><select style="width:auto" id="side90"><option value="after">补偿后</option><option value="before">补偿前</option></select><span id="delta90"></span></div><div class="pair90"><div id="whole90" hidden><label>整片晶圆 · 显示指标<select id="metric90"><option value="cd">CD</option><option value="ler">LER</option><option value="lwr">LWR</option><option value="blur">运动虚化</option><option value="focus">离焦</option><option value="dx">ΔX</option><option value="dy">ΔY</option><option value="nceMA">NCEz MA · 平均残差</option><option value="nceMSD">NCEz MSD · 曝光内波动</option><option value="focusMSD">总离焦 MSD</option></select></label><label>整片数值<select id="res99"><option value="0">原始值</option><option value="1">场间残差 · 扣除共同指纹</option></select></label><div id="stats99" style="font-size:14px;margin:6px 0"></div>
+<div id="summary94" style="overflow:auto"></div><div id="mirror90"></div><div class="tools73" hidden id="comparison90"><b>同一输入 · 显示</b><select style="width:auto" id="side90"><option value="after">补偿后</option><option value="before">补偿前</option></select><span id="delta90"></span></div><div class="pair90"><div id="whole90" hidden><label>整片晶圆 · 显示指标<select id="metric90"><option value="cd">CD</option><option value="ler">LER</option><option value="lwr">LWR</option><option value="blur">运动虚化</option><option value="focus">离焦 D</option><option value="dx">ΔX</option><option value="dy">ΔY</option><option value="nceMA">NCEz MA · 平均残差</option><option value="nceMSD">NCEz MSD · 曝光内波动</option><option value="focusMSD">总离焦 MSD</option></select></label><label>整片数值<select id="res99"><option value="0">原始值</option><option value="1">场间残差 · 扣除共同指纹</option></select></label><div id="stats99" style="font-size:14px;margin:6px 0"></div>
 <div id="bias104"></div><details id="print104"><summary>提取场内指纹 · 查看逐场误差表</summary>
 <select id="type104"><option value="4">共同指纹 · 去全局均值</option><option value="3">各场同位置均值</option><option value="5">各场同位置标准差</option><option value="6">当前场减共同均值</option></select>
 <p id="fp104"></p><canvas id="pattern104" width="650" style="width:100%;max-width:460px;height:auto;display:block;margin:auto"></canvas><div id="fpRange104"></div><output id="fpRead104"></output>
@@ -3746,7 +3825,148 @@ w.oninput=p.oninput=draw;draw()
 <p>这是分步的受限最小二乘前馈。动态联合更新的是双台高度与物镜；其他台自由度沿用前一级拟合。没有直接优化 CD 或随机粗糙度，也没有求解柔性结构动力学、执行器力矩或闭环稳定性。镜片位姿和带宽参数均为教学假设。</p></details>
 <details><summary>第四步 · 怎么知道真的印得更好？</summary><p>把指令插值到每个曝光时刻，重新生成光瞳相位，再进行二维衍射、强度积分、胶扩散和显影。切换补偿方案时，保持曝光场和设计线宽不变。先核对有多少个点能测出开口宽度（CD），再比较实测宽度与设计值的偏差，最后看等效离焦。正负离焦可能抵消，让平均值接近零。另看离焦均方根，就能判断偏离焦面的幅度。出现断线的点不能算成零误差。动态模式可能改善离焦却损害图形，五组结果不保证依次变好。</p></details></div></section>
 <section id="lesson105" style="scroll-margin-top:120px">
-<h3>12 D　双台控制试验 · 反力去了哪里？</h3>
+<h3>12 D　从坐标变换到双台同步控制</h3>
+<article id="chain122" style="scroll-margin-top:110px">
+<style>
+#chain122{display:block;margin:14px 0 22px;padding:clamp(10px,2vw,24px);border:1px solid #bddcd7;border-radius:15px;background:#fff;color:#193f44;line-height:1.75;container-type:inline-size}
+#chain122 h4{font-size:1.22em;line-height:1.5;color:#105d54;margin:0 0 8px}
+#chain122 .panels122{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#chain122 .pad122{background:#edf7f4;border-radius:10px;padding:12px;min-width:0}
+#chain122 .ctrl122{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+#chain122 label{display:block;font-size:14px;color:#193f44;margin:0}
+#chain122 input{width:100%;margin:0;accent-color:#007468}
+#chain122 output{float:right;color:#085f56;font-weight:700}
+#chain122 svg{display:block;width:100%;height:auto;background:#102c36;border-radius:10px}
+#chain122 .btn122{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+#chain122 button{font:600 14px system-ui;border:1px solid #91bbb5;background:white;color:#155650;border-radius:7px;padding:7px 10px;cursor:pointer}
+#chain122 button:hover,#chain122 button[aria-pressed=true]{background:#08695e;color:white}
+#chain122 .eq122{font:1.06em/1.85 STIX109,"Cambria Math",system-ui;overflow:auto;padding:7px 10px;border-left:3px solid #23897a;background:#f1f8f6;margin:7px 0;font-variant-numeric:tabular-nums}
+#chain122 .mx122{display:inline-grid;vertical-align:middle;position:relative;margin:4px 6px;padding:2px 10px;gap:0 12px;line-height:1.45;text-align:right;white-space:nowrap}
+#chain122 .mx122:before,#chain122 .mx122:after{position:absolute;content:"";top:0;bottom:0;width:5px;border:1.5px solid currentColor}
+#chain122 .mx122:before{left:0;border-right:none}#chain122 .mx122:after{right:0;border-left:none}
+#chain122 details{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid #c7dfdb;background:#fbfdfc}
+#chain122 summary{color:#135f57;cursor:pointer;font-weight:700}
+#chain122 table{width:100%;border-collapse:collapse;font:14px/1.6 system-ui;font-variant-numeric:tabular-nums}
+#chain122 td,#chain122 th{white-space:nowrap;text-align:right;padding:6px 9px;border-bottom:1px solid #cfe3df}
+#chain122 th:first-child,#chain122 td:first-child{text-align:left}
+#chain122 .scroll122{overflow:auto}
+#chain122 small{display:block;line-height:1.65;font-size:14px;color:#395b60}
+#chain122 #answer122{font-size:16px;color:#114d4c;font-weight:600}
+@container(max-width:750px){#chain122 .panels122{grid-template-columns:1fr}}
+@container(max-width:410px){#chain122 .ctrl122{grid-template-columns:1fr}#chain122 .eq122{font-size:15px}}
+</style>
+<h4 id="point122">12 D · 从掩模上的一个点，算到晶圆上的落点</h4>
+<p>把掩模和晶圆想成两件分别装夹的工件。掩模台报告自己走了多少，晶圆台也报告自己走了多少。要判断曝光有没有对准，还得知道图案刻在掩模哪里、晶圆怎样装在台上，以及物镜把图案缩小了多少。</p>
+<div class="panels122">
+<div>
+<svg viewBox="0 0 460 338" role="img" aria-label="对照掩模、物镜投影与晶圆定位的两条坐标链">
+<defs><marker id="arr122" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#8de3d3" d="M0 0L10 5L0 10Z"/></marker></defs>
+<g stroke="#8de3d3" stroke-width="2" marker-end="url(#arr122)" fill="none"><path d="M117 48H163"/><path d="M284 48H330"/><path d="M390 78V117"/><path d="M390 177V232"/><path d="M330 265H284"/><path d="M163 265H117"/></g>
+<g fill="#1f4952" stroke="#63bbaf"><rect x="10" y="18" width="107" height="60" rx="9"/><rect x="165" y="18" width="119" height="60" rx="9"/><rect x="332" y="18" width="116" height="60" rx="9"/><rect x="332" y="119" width="116" height="58" rx="9"/><rect x="332" y="234" width="116" height="60" rx="9"/><rect x="165" y="234" width="119" height="60" rx="9"/><rect x="10" y="234" width="107" height="60" rx="9"/></g>
+<g text-anchor="middle" fill="#fff" font-size="15"><text x="64" y="42">掩模点</text><text x="225" y="42">掩模台</text><text x="390" y="42">物方基准</text><text x="390" y="143">最佳物面</text><text x="390" y="258">像方基准</text><text x="225" y="258">晶圆台</text><text x="64" y="258">晶圆落点</text>
+<g fill="#93eddb"><text x="64" y="65">RCS</text><text x="225" y="65">RSCS</text><text x="390" y="65">RZCS</text><text x="390" y="165">OPCS</text><text x="390" y="282">WZCS</text><text x="225" y="282">WSCS</text><text x="64" y="282">WCS</text></g>
+<g fill="#ffd08a" font-size="14"><text x="140" y="36">装夹</text><text x="308" y="36">位姿</text><text x="351" y="103">换基</text><text x="327" y="210">投影 ¼</text><text x="308" y="250">逆变换</text><text x="140" y="250">逆变换</text></g></g>
+<g font-size="15" fill="#d6ecee"><text x="18" y="115">上排　跟着图案走到物镜前</text><text x="18" y="148">右侧　跨过物镜，得到理想像点</text><text x="18" y="181">下排　倒着查晶圆的装夹关系</text><text x="18" y="321" fill="#ffc779">从左上读到左下，箭头表示计算顺序。</text></g></svg>
+</div>
+<div class="pad122"><b>晶圆台在哪里？晶圆又在哪里？</b>
+<p><b>WZCS · 晶圆侧计量基准</b>　想象固定在机架上的一把尺。台的位置传感器和台面基准标记把运动台的位置联系到这把尺上。</p>
+<p><b>WSCS · 晶圆台坐标系</b>　随台一起运动。固定在台上的一个标记在 WSCS 中坐标不变，在 WZCS 中会随扫描变化。</p>
+<p><b>WCS · 晶圆坐标系</b>　由晶圆上的对准标记确定。重新装片，即使台没动，晶圆也可能偏移或转过一个小角。对准系统要重新估计 WCS 到 WSCS 的关系。</p>
+<small>坐标系缩写沿用 TU/e 公开案例。图中把已标定的像面原点与 WZCS 原点对齐。通用公式会单独保留这一步标定。<a href="#refs76" onclick="document.getElementById('refs76').open=true">查看公开资料与简化条件</a></small></div></div>
+<p><b>先做一次心算。</b>同一时刻，掩模台沿 Y 多走 12 nm，晶圆台多走 2 nm。取同向的 4 倍缩小成像，图案的像多走了 3 nm。站在晶圆上看，它只多走了 3 − 2 = 1 nm。把晶圆台改成 3 nm，看看偏差是否消失。</p>
+<div class="btn122" id="cases122"><button type="button">双台不同步</button><button type="button">同步抵消</button><button type="button">晶圆转角</button><button type="button">倾斜与离焦</button><button type="button">全部对准</button></div>
+<div class="panels122"><div class="pad122"><b>调节同一曝光时刻的误差</b><div class="ctrl122" id="knobs122"></div>
+<small>输入为相对名义轨迹的偏差。绕 X、Y、Z 正转遵循右手定则。1 μrad × 1 mm ≈ 1 nm。此算例独立运行，不会改写 12 C 的扫描指令。</small></div>
+<div><svg id="plot122" viewBox="0 0 460 278" role="img" aria-label="晶圆俯视落点偏差和侧视离焦"></svg><div id="answer122"></div><div id="signhost122"></div></div></div>
+<small>左图以目标为原点，自动放大平面偏差。右图从侧面观察高度差，横向与轴向使用独立标尺。橙色是光学像点，青色是晶圆或其目标。</small>
+<details open><summary>① 为什么要对晶圆台做逆变换？两种写法逐步对照</summary>
+<p>把一个点的三个坐标竖着排成列向量。下标 B←A 表示拿到 A 系读数，求同一点的 B 系读数。R 的三列是 A 的三个单位轴在 B 中的方向，t 是 A 原点在 B 中的位置。</p>
+<div class="panels122"><div><b>旋转矩阵与平移向量</b><div class="eq122">p<sub>B</sub> = R<sub>B←A</sub> p<sub>A</sub> + t<sub>B←A</sub><br>p<sub>A</sub> = R<sub>B←A</sub>ᵀ (p<sub>B</sub> − t<sub>B←A</sub>)</div>先把已经移动的原点减掉，再把坐标轴转回去。只把平移取负，会漏掉对平移向量的旋转。</div>
+<div><b>齐次变换矩阵</b><div class="eq122" id="hom122"></div>在点坐标末尾添 1，矩阵最右一列便会加到结果中。若表示方向，末尾添 0，平移不会影响方向。</div></div>
+<p>两次变换合并时，先发生的那一步写在右边。若先经过 (R₁, t₁)，再经过 (R₂, t₂)，合成旋转为 R₂R₁，合成平移为 R₂t₁ + t₂。上一步的平移也要换到新坐标系。</p>
+<div class="eq122">H<sub>C←A</sub> = H<sub>C←B</sub> H<sub>B←A</sub>　　H⁻¹ = <span id="inv122"></span></div>
+<small>Rᵀ = R⁻¹ 只适用于正交旋转。含倍率、热胀或非正交修正的矩阵要用实际逆矩阵。</small>
+<div id="rot122" class="eq122"></div>
+<p>本例使用右手坐标和列向量，按固定轴先转 X，再转 Y，最后转 Z。通式 R = R<sub>z</sub>(γ) R<sub>y</sub>(β) R<sub>x</sub>(α)。矩阵中 c、s 分别表示该轴角度的余弦和正弦。角度很小时，位于 (x,y) 的点绕 Z 转 γ 后，位移约为 (−γy, γx)。试把掩模点从中心移到边缘，再调晶圆装夹角。</p>
+</details>
+<details><summary>② 掩模点怎样进入最佳物面？对照 ASML 掩模调平专利</summary>
+<p>用 R、S、F、O 依次简记 RCS、RSCS、RZCS、OPCS。RCS 固连掩模，RSCS 固连掩模台，RZCS 是掩模侧计量基准，OPCS 是物镜希望掩模图案所在的物面坐标系。下列关系按 US7894038B2 的记号整理，方括号表示随位置变化。</p>
+<div class="eq122">p<sub>S</sub> = M R[y] p<sub>R</sub> + C<sub>r</sub> + YTZ[y] e<sub>z</sub><br>p<sub>F</sub> = T<sub>e</sub> T (p<sub>S</sub> − M<sub>t</sub> t + e<sub>rs</sub>)<br>p<sub>O</sub> = R<sub>o</sub>ᵀ (p<sub>F</sub> − C<sub>o</sub>)</div>
+<p>第一行把掩模装到台上。M 修正尺度，C<sub>r</sub> 给装夹偏置，YTZ[y] 表示沿扫描位置变化的高度。第二行纳入干涉仪尺度 M<sub>t</sub>、调零偏置 e<sub>rs</sub> 和调零旋转 T<sub>e</sub>。专利中的设定量 t 按其参考点定义出现在减号后面。上面的滑块直接输入台的物理位移，已经换过符号。第三行把专利给出的 p<sub>F</sub> = R<sub>o</sub>p<sub>O</sub> + C<sub>o</sub> 反解回物面。</p>
+<div class="eq122">H<sub>S←R</sub>(y) = H(M R[y], C<sub>r</sub> + YTZ[y] e<sub>z</sub>)<br>H<sub>F←S</sub> = H(T<sub>e</sub>T, T<sub>e</sub>T(e<sub>rs</sub> − M<sub>t</sub>t))<br>p̃<sub>O</sub> = H<sub>F←O</sub>⁻¹ H<sub>F←S</sub> H<sub>S←R</sub>(y) p̃<sub>R</sub></div>
+<p>专利把绕 Y 的局部角写成 R<sub>y</sub> + y<sub>r</sub> R<sub>yy</sub> + YRY[y]。其中 y<sub>r</sub> 是狭缝中心在掩模上的扫描位置，R<sub>yy</sub> 是角度随 y 的线性变化率，YRY 是局部角度修正。它们描述这里的掩模面，不能直接当成晶圆面形的拟合系数。位置相关的变换要在每个采样点分别求值。</p></details>
+<details><summary>③ 跨过物镜，再用晶圆网格找到实际落点</summary>
+<p>设 I 为像面系，B、T、W 分别为 WZCS、WSCS、WCS。先做物镜横向投影，再用像面标定把像点放进 B。机械 Z 向上，沿末段光线向下的光轴坐标 Z₀ 与它反向。</p>
+<div class="eq122">p<sub>I</sub> = P p<sub>O</sub> + b，　P = diag(¼, ¼, 0)，　b = (δx, δy, −Z₀<sub>焦</sub>)ᵀ<br>p<sub>B</sub> = R<sub>B←I</sub> p<sub>I</sub> + t<sub>B←I</sub><br>p<sub>T</sub> = R<sub>B←T</sub>ᵀ (p<sub>B</sub> − t<sub>B←T</sub>)<br>p<sub>W</sub> = R<sub>T←W</sub>ᵀ (p<sub>T</sub> − t<sub>T←W</sub>)</div>
+<p>这里的 p<sub>W</sub> 是最佳像点在晶圆系中的三维坐标。P 的第三行清零，因为这里只投影物面内的位置。最佳焦面高度另由 b 给出，δx、δy 可放入标定畸变。本例忽略物方高度引起的非远心偏移，取 δx = δy = 0。P 不可逆，也不能把掩模高度直接除以 4。</p>
+<div class="eq122">p̃<sub>W</sub> = H<sub>T←W</sub>⁻¹ H<sub>B←T</sub>⁻¹ H<sub>B←I</sub> H(P,b) H<sub>F←O</sub>⁻¹ H<sub>F←S</sub> H<sub>S←R</sub> p̃<sub>R</sub></div>
+<p><b>晶圆倾斜时还差一步。</b>沿像方主光线求它与胶面的交点。取远心近似，在 B 中主光线沿 −Z。把方向换到晶圆系得到 u<sub>W</sub> = R<sub>T←W</sub>ᵀ R<sub>B←T</sub>ᵀ (0,0,−1)ᵀ。晶圆局部平面为 z = 0，沿光线的有符号距离 ℓ = −p<sub>W,z</sub> / u<sub>W,z</sub>。实际几何落点 q<sub>W</sub> = p<sub>W</sub> + ℓu<sub>W</sub>。有面形时改求 q<sub>W,z</sub> = h(q<sub>W,x</sub>,q<sub>W,y</sub>)。</p>
+<p><b>实际晶圆网格。</b>ASML 专利 NL2025260A 第 63–66 段说明了如何测量晶圆相对台的位置并拟合晶圆网格。设片上第 j 个标记的设计坐标为 wⱼ，测得的台面坐标为 tⱼ。四参数模型含 X、Y 平移、面内转角和统一缩放。用多个标记做最小二乘拟合，求出这四个参数。</p><div class="eq122">tⱼ ≈ k R₂(γ) wⱼ + c　　wⱼ ≈ R₂(γ)ᵀ (tⱼ − c) / k</div><p>这里 R₂ 是二维旋转，k 是晶圆网格尺度，c 是装片偏移。这个 k 与物镜的缩小倍率是两个独立的量。扩展时还可分别估计两个方向的尺度及非正交项。本例把尺度设为 1，选一个曝光场作为局部原点，省去场中心的整段平移。</p></details>
+<details><summary>④ 展开当前算例的逐站坐标与数值矩阵</summary>
+<p>点坐标统一用 mm，1 mm = 10⁶ nm。算例把掩模装夹、物面标定和像面标定设为单位变换。掩模台可绕 Z 转动，晶圆台可绕 X、Y 倾斜，晶圆相对台面还可绕 Z 转动。旋转中心取各自原点。</p>
+<div class="scroll122"><table><thead><tr><th>坐标系</th><th>X / mm</th><th>Y / mm</th><th>Z / mm</th></tr></thead><tbody id="stations122"></tbody></table></div>
+<label>查看哪一步的矩阵　<select id="mat122"><option>掩模台 → 物方基准</option><option>物面 → 像面</option><option>像方基准 → 晶圆台</option><option>晶圆台 → 晶圆</option><option>整条链 · 掩模 → 最佳像点</option></select></label>
+<div id="numbers122" class="eq122"></div><small id="verify122"></small></details>
+<details><summary>⑤ 同一个落点，为什么换符号后仍然对焦或失焦？</summary>
+<p>像面位置看晶圆相对名义像面在哪里。离焦看它相对最佳像面差多远。沿出射光方向，用 Z₀ 表示胶面位置，用 Z₀<sub>焦</sub> 表示最佳焦面位置。上一步求出的 ℓ 就是 Z₀ − Z₀<sub>焦</sub>。</p>
+<div class="eq122">z = s<sub>z</sub> Z₀，　D = s<sub>D</sub> (Z₀ − Z₀<sub>焦</sub>)<br>s<sub>D</sub> = +1（靠近为负）或 −1（靠近为正）</div>
+<p>若像面与离焦同向，s<sub>z</sub> = s<sub>D</sub>，否则 s<sub>z</sub> = −s<sub>D</sub>。点“倾斜与离焦”，再切换顶部两个按钮。橙色像点、青色胶面和相对距离都不会移动。若晶圆恰好在最佳面上，即使 z ≠ 0，D 仍为零。</p>
+<p>例如焦面在名义面下方 20 nm，晶圆在下方 10 nm。晶圆比焦面靠近物镜 10 nm，所以“靠近为正”读 +10 nm，“靠近为负”读 −10 nm。ASML 公开的台坐标定义不足以推断特定机型工艺界面的离焦符号。</p></details>
+<p><b>接到控制问题。</b>沿扫描方向，忽略转角时，落点偏差 e<sub>y</sub> = δy<sub>RS</sub>/4 − δy<sub>WS</sub>。对时间求导就得到相对速度误差。曝光期间偏差的加权平均会移动图案，随时间的波动会让边缘变模糊。下方实验继续看两台如何配合减小这两种误差。</p>
+</article>
+<script>
+(()=>{
+const $=id=>document.getElementById(id+'122')
+const matrix=rows=>'<span class="mx122" style="grid-template-columns:repeat('+rows[0].length+',auto)">'+rows.flat().map(x=>'<span>'+x+'</span>').join('')+'</span>'
+$('hom').innerHTML='p̃<sub>B</sub> = H<sub>B←A</sub> p̃<sub>A</sub><br>H(R,t) = '+matrix([['R','t'],['0ᵀ','1']])+'　p̃ = '+matrix([['p'],['1']])
+$('inv').innerHTML=matrix([['Rᵀ','−Rᵀt'],['0ᵀ','1']])
+$('rot').innerHTML='Rₓ = '+matrix([[1,0,0],[0,'c','−s'],[0,'s','c']])+'　Rᵧ = '+matrix([['c',0,'s'],[0,1,0],['−s',0,'c']])+'　R𝓏 = '+matrix([['c','−s',0],['s','c',0],[0,0,1]])
+const params=[['掩模 X',52],['掩模 Y',66],['掩模台 δY',80],['晶圆台 δY',20],['掩模台 Rz',5],['晶圆装夹 Rz',5],['晶圆台 Rx',10],['晶圆台 Ry',10],['晶圆台 Z ↑',200],['焦面 Z₀ ↓',200],['晶圆装夹 X',100],['晶圆装夹 Y',100]]
+const presets=[[32,16,12,2],[32,16,12,3],[40,20,0,0,0,2],[40,20,0,0,0,0,2,-1,-30,20],[32,16]]
+$('knobs').innerHTML=params.map(([name,m],i)=>'<label>'+name+'<output></output><input aria-label="'+name+'" type="range" min="'+(-m)+'" max="'+m+'" step="'+(i>=4&&i<8?.1:1)+'"></label>').join('')
+const knobs=[...$('knobs').querySelectorAll('input')],btn=[...$('cases').children]
+const add=(a,b)=>a.map((v,i)=>v+b[i]),minus=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0)
+const tr=A=>A[0].map((_,i)=>A.map(r=>r[i])),mul=(A,B)=>A.map(r=>tr(B).map(c=>dot(r,c))),mv=(A,p)=>A.map(r=>dot(r,p))
+const H=(R,t)=>[...R.map((r,i)=>[...r,t[i]]),[0,0,0,1]]
+const inverse=(R,t)=>H(tr(R),mv(tr(R),t).map(v=>-v))
+function rotation(x,y,z){
+ const c=Math.cos,s=Math.sin
+ return mul(mul([[c(z),-s(z),0],[s(z),c(z),0],[0,0,1]],[[c(y),0,s(y)],[0,1,0],[-s(y),0,c(y)]]),[[1,0,0],[0,c(x),-s(x)],[0,s(x),c(x)]])
+}
+const fmt=v=>String(+v.toFixed(4))
+function render(){
+ const [x,y,rs,ws,rz,wz,rx,ry,height,focus,ox,oy]=knobs.map((knob,i)=>{
+  const v=+knob.value
+  knob.previousElementSibling.value=v+(i<2?' mm':i>=4&&i<8?' μrad':' nm')
+  return i<2?v:v*1e-6
+ })
+ const R=rotation(0,0,rz),A=rotation(rx,ry,0),C=rotation(0,0,wz),t=[0,rs,0],s=[0,ws,height],offset=[ox,oy,0]
+ const P=[[.25,0,0],[0,.25,0],[0,0,0]],b=[0,0,-focus]
+ const r=[x,y,0],o=add(mv(R,r),t),i=add(mv(P,o),b),a=mv(tr(A),minus(i,s)),w=mv(tr(C),minus(a,offset))
+ const u=mv(tr(C),mv(tr(A),[0,0,-1])),l=-w[2]/u[2],q=add(w,u.map(v=>v*l))
+ const matrices=[H(R,t),H(P,b),inverse(A,s),inverse(C,offset)]
+ const total=matrices.reduce((left,right)=>mul(right,left))
+ const alt=mv(total,[...r,1]),err=Math.hypot(...minus(w,alt))*1e6
+ const dx=(q[0]-x/4)*1e6,dy=(q[1]-y/4)*1e6,z=(focus+l)*1e6
+ $('stations').innerHTML=[['RCS · RSCS',r],['RZCS · OPCS',o],['I · WZCS',i],['WSCS',a],['WCS · 最佳像点',w],['WCS · 胶面交点',q]].map(([name,row])=>'<tr><td>'+name+'</td>'+row.map(v=>'<td>'+v.toFixed(9)+'</td>').join('')+'</tr>').join('')
+ const M=[...matrices,total][$('mat').selectedIndex]
+ $('numbers').innerHTML='H = '+matrix(M.map(row=>row.map(v=>+v.toFixed(10))))+'<br>线性部分 A = '+matrix(M.slice(0,3).map(row=>row.slice(0,3).map(v=>+v.toFixed(10))))+'　t / nm = '+matrix(M.slice(0,3).map(row=>[fmt(row[3]*1e6)]))
+ $('verify').textContent='两种写法计算的最佳像点相差 '+err.toExponential(2)+' nm。矩阵最右列的长度单位为 mm。投影及整链的 A 含缩放，不是纯旋转。'
+ $('answer').textContent='落点偏差　ΔX '+fmt(dx)+' nm　ΔY '+fmt(dy)+' nm'
+ $('answer').dataset.values=JSON.stringify([dx,dy,z,l*1e6,err])
+ sign121.read('signhost122',z,focus*1e6,'nm','最佳焦面')
+ const scale=Math.max(1,Math.abs(dx),Math.abs(dy)),Z=Math.max(10,Math.abs(z),Math.abs(focus*1e6))
+ const X=117+dx/scale*74,Y=138-dy/scale*74,F=138+focus*1e6/Z*68,Q=138+z/Z*68
+ $('plot').innerHTML='<g fill="white" font-size="16" text-anchor="middle"><text x="117" y="28">俯视 · 相对目标</text><text x="346" y="28">侧视 · 上方为物镜</text><path stroke="#729798" fill="none" d="M25 138H210M117 46V227M230 12V258M254 138H437" stroke-dasharray="4 4"/><text x="134" y="55">+Y</text><text x="201" y="127">+X</text><path d="M117 138L'+X+' '+Y+'" stroke="#ffc164" stroke-width="2"/><circle cx="117" cy="138" r="8" stroke="#80ebd7" stroke-width="2" fill="none"/><circle cx="'+X+'" cy="'+Y+'" r="5" fill="#ffbf63"/><text x="117" y="252">轴上刻度 ±'+fmt(scale)+' nm</text><path d="M310 49L346 '+F+'L382 49 M346 49V226" stroke="#ffcf90" fill="none"/><path d="M257 '+Q+'H435" stroke="#72eed5" stroke-width="4"/><circle cx="346" cy="'+F+'" r="6" fill="#ffb75c"/><text x="346" y="252">Z₀ 向下 · ±'+fmt(Z)+' nm</text></g>'
+}
+function choose(i){knobs.forEach((e,j)=>e.value=presets[i][j]||0);btn.forEach((e,j)=>e.setAttribute('aria-pressed',i===j));render()}
+btn.forEach((e,i)=>e.onclick=()=>choose(i))
+$('knobs').oninput=()=>{btn.forEach(e=>e.setAttribute('aria-pressed','false'));render()}
+$('mat').onchange=render
+choose(0)
+})()
+</script>
+<h4 id="sync122">双台控制试验 · 反力去了哪里？</h4>
  <details><summary>为什么交叉反馈能减小同步误差？这个模型能代表真机吗？</summary>
  <p>以 Y 轴为例，掩模与晶圆的行程比为 4。假设晶圆台比指令多走 2 nm，掩模台多走 12 nm。换到晶圆侧，掩模像多走 3 nm，相对晶圆超前 1 nm。控制器让晶圆台向前追，同时让掩模台少走一点。两侧的误差若恰好是 2 nm 和 8 nm，同步误差为零，各自的位置环仍要工作。</p>
  <p>把两侧加速度修正写成 +u 和 −κu，代入同步误差的二阶导数，就得到 −κu/κ − u = −2u。因而本模型用一半的交叉增益乘以位置和速度误差反馈，修正方向会抵消偏差。这个推导只检查符号和尺度，不能证明带采样、延迟或限幅的系统一定稳定。</p>
@@ -4242,6 +4462,11 @@ update()
 <p>对于自绘图案，程序先把弧线和斜边切成窄条，在带留白的周期区域内计算成像，再对中心整幅版图评分。以 1024 nm 版图为例，默认计算周期为 1536 nm。细化网格主要改善边缘取样，扩大计算区域则能检查周围重复图形对结果的影响。两种测试回答的问题不同。</p>
 </details>
 <details id="refs76"><summary>10　资料来源与模型取舍</summary>
+<h3>物面、像面与离焦的符号</h3>
+<p><b>12 D · 掩模到晶圆。</b>　<a href="https://pure.tue.nl/ws/portalfiles/portal/47036964/799513-1.pdf#page=30" target="_blank" rel="noopener">TU/e 第 3.2 节、表 3.1 与第 5.2.3 节</a> 给出两侧六个坐标系的二维变换顺序。<a href="https://patents.google.com/patent/US7894038B2/en" target="_blank" rel="noopener">ASML US7894038B2，图 5 及式 (1) 前的三维变换</a>说明掩模台、掩模和最佳物面的关系。<a href="https://patents.google.com/patent/NL2025260A/en" target="_blank" rel="noopener">ASML NL2025260A</a> 第 63–66 段介绍晶圆相对晶圆台的对准和换台后的定位。<a href="https://patents.google.com/patent/WO2020224879A1/nl" target="_blank" rel="noopener">WO2020224879A1，步骤 202–208</a> 说明晶圆对准、面形测量与曝光站之间的数据传递。网页将这些关系组合成三维刚体和理想投影算例，未使用 NXE:3300 实机标定参数。</p>
+<p><b>物方看掩模相对最佳物面的位置。</b>ASML 在 <a href="https://patents.google.com/patent/WO2008111839A1/en" target="_blank" rel="noopener">WO2008111839A1，图 2、4、5</a> 中分别定义掩模坐标系 RCS、掩模台坐标系 RSCS、掩模零位坐标系 RZCS 和最佳物面坐标系 OPCS。可以把掩模台当作夹具。先将掩模面形和最佳物面换算到同一个夹具坐标系，才能计算高度差与倾角。</p>
+<p><b>像方看晶圆相对投影系统的位置。</b><a href="https://patents.google.com/patent/WO2020200664A1/en" target="_blank" rel="noopener">WO2020200664A1，第 40–42 段</a> 的示例中，Y 沿扫描方向，X 横跨扫描方向，物镜在晶圆上方。<a href="https://patents.google.com/patent/US20120044471A1/en" target="_blank" rel="noopener">US20120044471A1</a> 采用竖直向上的 Z 轴。机械台的正方向本身无法确定工艺软件中离焦误差的减法顺序。</p>
+<p><b>对照两种符号。</b><a href="https://scif.ucmerced.edu/sites/g/files/ufvvjh1611/f/page/documents/micron-fabrication-intro-to-photolithography-presentation.pdf#page=30" target="_blank" rel="noopener">Micron 光刻教材第 30 页</a>把胶面过于靠近镜头标为正离焦。要按这张图阅读，点右上角切换为“靠近物镜离焦 +”。本页默认沿末段光传播方向为正。两种符号都不能据此认定为 NXE:3300 的设备接口定义。</p>
  <div id="refs115" style="scroll-margin-top:110px"><b>12 D · 从公开实验和专利追溯晶圆台控制模型</b>
  <p><a href="https://arxiv.org/pdf/2408.03642" target="_blank" rel="noopener">Broens、Butler、Kamidi、Verkerk、Weiland（2024） · Active Compensation of Position Dependent Flexible Dynamics in High-Precision Mechatronics</a>。图 3 与 4.1 节介绍原型；式（6）是模态观测器，式（12）到（14）给出反馈和增益。4.2 节讨论带通与实验，图 4 和表 1 给出共振峰与 MSD。网页另建固定位置、单模态算例，论文采用九个局部观测器。<a href="#flex115" onclick="document.getElementById('flex115').open=true">返回原型实验</a></p>
  <p><a href="https://patents.google.com/patent/WO2015090841A1/en" target="_blank" rel="noopener">ASML Netherlands B.V. · WO2015090841A1</a>，同族 <a href="https://patents.google.com/patent/NL2013842A/en" target="_blank" rel="noopener">NL2013842A</a>、<a href="https://patentimages.storage.googleapis.com/f7/5c/79/904be5c8156206/US10175587.pdf#page=6" target="_blank" rel="noopener">US10175587B2 图 4、5</a>。两台的跟踪误差可跨台形成附加驱动量。专利公开了可选结构，不能据此确认哪一款量产机采用了哪组参数。</p>
@@ -4323,7 +4548,7 @@ const groups=[
  ['wave','基础波前误差来源',{now:'07 当前位姿',raw:'07 初始位姿',ref74:'仿现实 · 五点基准插值',ideal:'基础光程差为零',scan:'05 多视场点扫描',single:'03 单场系数 · μm 转 nm'}],
  ['points80','扫描积分点数（沿扫描方向取样）',{'p5':'5 点','p2':'2 点','p3':'3 点','p4':'4 点','p6':'6 点','p7':'7 点','p8':'8 点','p9':'9 点'}],['col','弧缝列号（1～13）',7,1,13],['profile','曝光权重分布',{trap:'梯形',uniform:'均匀',gauss:'高斯',manual:'手动各场',scan:'05 扫描权重'}],
  ['scale','基础光程差放大倍数',1,0,10],['weights','手动输入各场权重（光强 × 驻留时间，沿 +Y 依次填写，用空格分隔）','0.5 1 1 1 0.5'],
- ['jx','晶圆台 X 向抖动均方根 / nm',0,0,50],['jy','晶圆台 Y 向抖动均方根 / nm',0,0,50],['tilt','焦移半程值（带符号）/ nm',0,-300,300],['driftX','X 漂移半程值（带符号）/ nm',0,-100,100],['driftY','Y 漂移半程值（带符号）/ nm',0,-100,100],
+ ['jx','晶圆台 X 向抖动均方根 / nm',0,0,50],['jy','晶圆台 Y 向抖动均方根 / nm',0,0,50],['tilt','光轴 Z₀ 半程值（带符号）/ nm',0,-300,300],['driftX','X 漂移半程值（带符号）/ nm',0,-100,100],['driftY','Y 漂移半程值（带符号）/ nm',0,-100,100],
  ['coeff','各场共用的附加 Fringe 系数 Z1～Z64 / nm，按「项号:系数」填写，如 5:0.2 7:-0.4','']]],
 ['04　掩模 3D 阴影',[
  ['height','掩模侧结构高度 / nm',24,0,160],['mag','尺寸比（掩模侧 ÷ 晶圆侧）',window.optics119.mag,1,10],['alpha','入射光与法线夹角 α / °',6,0,30],['beta','收集光与法线夹角 β / °',6,0,30],['axis','入射面方向',{x:'X–Z',y:'Y–Z'}]]],
@@ -4332,7 +4557,7 @@ const groups=[
 ['06　曝光剂量与正胶',[
  ['dose','基准曝光剂量 / mJ·cm⁻²',46,1,500],['power','相对光源功率 / %',100,1,500],['speed','相对扫描速度 / %',100,1,500],['threshold','正胶开口剂量阈值 / mJ·cm⁻²',14,0.001,500],['diff','胶内扩散标准差 σ / nm',2,0,40]]],
 ['07　扫焦范围',[
- ['focus','扫焦中心位置 z / nm',0,-1000,1000],['dz','相邻焦面间距 / nm',5,.1,100],['steps','中心两侧各取的点数（不含中心）',16,2,80]]]]
+ ['focus','扫焦中心位置 Z₀ / nm',0,-1000,1000],['dz','相邻焦面间距 / nm',5,.1,100],['steps','中心两侧各取的点数（不含中心）',16,2,80]]]]
 form.innerHTML=groups.map(([name,rows],i)=>'<details '+(i===0?'open':'')+'><summary>'+name+'</summary><div class="sg">'+rows.map(([k,l,v,min,max])=>'<label class="'+(typeof v==='string'?'wide':'')+'">'+l+(typeof v==='object'?'<select name="'+k+'">'+Object.entries(v).map(([val,name])=>'<option value="'+val+'">'+name+'</option>').join('')+'</select>':typeof v==='number'?'<input required type="number" step="any" name="'+k+'" value="'+v+'" min="'+min+'" max="'+max+'">':'<input name="'+k+'" value="'+v+'">')+'</label>').join('')+'</div></details>').join('')
 
 let result,cfg,worker,focusIndex,doseIndex=15,stamp=0
@@ -4895,6 +5120,7 @@ function run(view70){by72('compare87').hidden=true;invalidate73();limits70();syn
  if(data.progress){status('扫描焦面中 · '+Math.round(data.progress*100)+'%');return}
  stop();q69('check69').replaceChildren();result=data.answer;cfg=c;focusIndex=Array.isArray(view70)?Math.min(view70[0]??c.steps,2*c.steps):c.steps;doseIndex=Array.isArray(view70)?view70[1]:15
  $('scrub').max=result.all.length-1
+ if(c.auto120)autoDoses120()
  calculate();joint78();compare87(view70);render();status('已完成 · '+result.all.length+' 个焦面 × '+result.src.length+' 个方向 × '+cfg.fields.filter(f=>f.w>0).length+' 个有效场')
  }
  worker.postMessage(c)
@@ -5321,7 +5547,7 @@ function brief75(root, key) {
     })
     plots([['wave','出瞳波像差'],['spot','几何点列']])
     box=row()
-    bind(box,'探测面 z / μm','plane')
+    bind(box,'探测面 Z₀ / μm','plane')
     actions(box,'focus','resetZ')
     read(()=>Array.from(by('values').children,n=>n.firstChild.textContent+' '+n.lastChild.textContent).join('　'))
   } else if(key==='05') {
@@ -5363,7 +5589,7 @@ function brief75(root, key) {
     const length=bind(box,'线长 / nm','long17')
     sync.push(()=>length.hidden=by('target17').value==='dot')
     box=row()
-    bind(box,'预览 z / nm','plane16')
+    bind(box,'预览 Z₀ / nm','plane16')
     bind(box,'中心光强阈值 / %','cut16')
     actions(box,'best16','zero16')
     read(()=>by('answer16').textContent)
@@ -5670,7 +5896,7 @@ function save72(){
  const inputs=Object.fromEntries(inputs72().map(e=>[e.name,e.value]))
  const base=data72(c.col-1)
  const fields=c.fields.map(({w,pos},i)=>({w,pos,a:Array.from(c.wave==='ideal'?Array(64).fill(0):c.wave==='scan'?base.scan[i].a:c.wave==='single'?base.single:base.arc[i][c.wave])}))
- const spec=current78();if(!spec.values[0]&&spec.values.slice(1,4).some(x=>!x||+x<=0))spec.values.splice(1,3,...initial78.values.slice(1,4));const payload={format:'Zernike-Exposure-1',setup78:spec,inputs,fields,custom:config73(),rough:rough72().map(e=>e.value)}
+ const spec=current78();if((spec.auto120||!spec.values[0])&&spec.values.slice(1,4).some(x=>!x||+x<=0))spec.values.splice(1,3,...initial78.values.slice(1,4));const payload={format:'Zernike-Exposure-1',setup78:spec,inputs,fields,custom:config73(),rough:rough72().map(e=>e.value)}
  validate72(payload)
  a.download='Zernike-曝光配置-'+Date.now()+'.json'
  a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);mode72('配置已生成。')
@@ -6034,7 +6260,7 @@ function plots(row){
  g.restore()
  line(g,X(focusIndex),86,X(focusIndex),350,'white')
  for(let i=0;i<5;i++){let x=Math.round(i*(n-1)/4);txt(g,X(x),376,fmt(result.all[x].z,2))}
- txt(g,600,410,'晶圆 z / nm　·　绿色带内为 CD 允许范围',jade)
+ txt(g,600,410,'晶圆 Z₀ / nm　·　绿色带内为 CD 允许范围',jade)
  g=ctx('window')
  txt(g,180,30,'剂量 / mJ·cm⁻²');txt(g,550,30,name78()+'合格',jade);if(cfg.aim78==='HV'){txt(g,760,30,'仅 H',gold);txt(g,910,30,'仅 V',blue)}
  const w=990/n,h=279/grid.length,last=grid.length-1
@@ -6045,7 +6271,7 @@ function plots(row){
  for(let j of new Set(Array.from({length:7},(_,i)=>Math.round(last*i/6))))txt(g,50,62+(last-j+.5)*h,fmt(doseAt(j),cfg.doses78?5:2))
  g.strokeStyle='white';g.lineWidth=3;g.strokeRect(103+w*focusIndex,58+(last-doseIndex)*h,w,h)
  for(let i=0;i<5;i++){let k=Math.round((n-1)*i/4);txt(g,103+(k+.5)*w,360,fmt(result.all[k].z,2))}
- txt(g,600,390,'晶圆 z / nm',jade)
+ txt(g,600,390,'晶圆 Z₀ / nm',jade)
 }
 function table(head,rows){
  return '<table><thead><tr>'+head.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
@@ -6073,10 +6299,12 @@ function render(){
  if(!same119){spotToken++;if(spotWorker){spotWorker.terminate();spotWorker=null}}
  const c=cfg,row=grid[doseIndex],p=row[focusIndex],f=result.all[focusIndex],E=doseAt(doseIndex),n=row.length
  const pass=t=>aimed78(t).every(d=>d.pass),span=longest(row.map(pass)),b=best(row),z=i=>result.all[i].z,ex=longest(grid.map(r=>pass(r[focusIndex])))
+ const reference121=optimal78?.i??b
+ sign121.read('browse119',f.z,reference121<0?null:z(reference121),'nm',optimal78?(optimal78.ok?'联合最佳面':'最接近的可测面'):'当前剂量下最佳面')
  $('scrub').value=focusIndex
  const doseControl=by72('doseScrub119'),joint=!!cfg.doses78
  $('scrub').disabled=false
- $('focus').textContent='焦面 z = '+fmt(f.z,4)+' nm'+(joint?'':' · '+fmt(E,5)+' mJ/cm²')
+ $('focus').textContent='光轴 Z₀ = '+fmt(f.z,4)+' nm'+(joint?'':' · '+fmt(E,5)+' mJ/cm²')
  $('scrub').setAttribute('aria-valuetext',fmt(f.z,4)+' nm')
  by72('doseRow119').hidden=!joint
  doseControl.max=grid.length-1;doseControl.value=doseIndex
@@ -6087,7 +6315,7 @@ function render(){
  let dof=span?span[1]===span[0]?'单点，待细扫':((span[0]===0||span[1]===n-1)?'≥ ':'')+fmt(z(span[1])-z(span[0]))+' nm':'无合格区间'
  $('kpi').innerHTML=['H 参考开口','V 参考开口',name78()+'焦深 DOF'].map((s,i)=>'<div>'+s+'<b>'+(i===2?dof:fmt(p[i].cd)+(Number.isFinite(p[i].cd)?' nm':''))+'</b></div>').join('')
  $('tips').textContent='参考第 '+((c.count>>1)+1)+' 根，共 '+c.count+' 根，节距 '+fmt(c.pitch)+' nm。'+(c.orders==='all'?'':'已启用频带过滤，仅供诊断。')+(c.fields.some(v=>Math.hypot(...v.a.slice(1))>c.lambda/3)?'强像差，可能超出周期视野。请检查视场与采样。 ':'')+(pass(p)?name78()+'全部开口合格。':aimed78(p).some(r=>!isFinite(r.worst))?'此焦面有开口消失、相连或偏出测量区。请检查照明、焦面与阈值。':'此焦面至少一根线超出 CD 或边缘位置公差。')+' 每根开口需在 '+fmt(c.width*(1-c.tol/100))+' ～ '+fmt(c.width*(1+c.tol/100))+' nm 内。单图宽 '+fmt(result.D)+' nm。'+(result.dx>Math.min(c.pitch-c.width,c.width)/6?' 当前采样偏粗，建议加密。':'')
- $('summary').textContent=name78()+'焦段 '+windowText(span,z,n-1,'nm')+'。当前剂量下最佳采样面 '+(b<0?'未找到完整图形':fmt(z(b))+' nm')+'。当前焦面的最长合格剂量段 '+windowText(ex,doseAt,grid.length-1,'mJ/cm²')+'。焦面步距 '+fmt(c.dz)+' nm。'+(cfg.doses78?'使用自定义有效剂量范围，共 '+grid.length+' 档。':'剂量步距为基准有效剂量的 2%。')
+ $('summary').textContent=name78()+'焦段 '+windowText(span,z,n-1,'nm')+'。当前剂量下最佳采样面 '+(b<0?'未找到完整图形':fmt(z(b))+' nm')+'。当前焦面的最长合格剂量段 '+windowText(ex,doseAt,grid.length-1,'mJ/cm²')+'。焦面步距 '+fmt(c.dz)+' nm。'+(cfg.auto120?'剂量滑条展示自动选点附近的采样，窗口按这些档位估算。':cfg.doses78?'使用自定义有效剂量范围，共 '+grid.length+' 档。':'剂量步距为基准有效剂量的 2%。')
  $('metrics').innerHTML=table(['方向','参考 CD / nm','最差 CD 误差','NILS','单向焦深 / nm'],p.map((m,j)=>{
  let a=f.data[j].air,dx=result.dx
  let slope=x=>Math.abs(sample(a,x+dx)-sample(a,x-dx))*c.width/(2*dx*Math.max(1e-10,sample(a,x)))
@@ -8831,6 +9059,7 @@ async function process77(root,input,r,simulate,signal) {
         grid[j][i] = {over:over*pixel,under:under*pixel,error,peak:maximum88/theta,pass:error<=limit.valueAsNumber&&(!bars88.length||maximum88<theta)}
       })
     }
+    let ref121=2
     function draw() {
       const [j,i] = selected
       $('#summary').textContent=done?(grid[j][i].pass?'所选点 DOF '+span(grid[j],focuses,' nm',1)+'　曝光裕量 '+span(grid.map(row=>row[i]),doses,'%',100/doses[j]):'所选点超限，无包含此点的合格窗口。'):'工艺窗口计算中…'
@@ -8843,8 +9072,10 @@ async function process77(root,input,r,simulate,signal) {
         img.data[4*k+3]=255
       })
       ctx.putImageData(img,0,0)
-      $('figcaption').textContent = fmt(focuses[i])+' nm · '+fmt(doses[j])+' mJ/cm² · '+(p.pass?'合格':'超限')+
+      $('figcaption').textContent = 'Z₀ '+fmt(focuses[i])+' nm · '+fmt(doses[j])+' mJ/cm² · '+(p.pass?'合格':'超限')+
         '｜多印 '+fmt(p.over)+'，漏印 '+fmt(p.under)+' nm²'+note88(p)
+      const tag=document.createElement('span');tag.id='cadFocus121';$('figcaption').append(tag)
+      sign121.read(tag,focuses[i],focuses[ref121],'nm',done&&input.c.doses78?'版图选优面':'设定中心面')
     }
     function span(line,values,unit,scale) {
       let a=values===doses?selected[0]:selected[1],b=a
@@ -8883,7 +9114,7 @@ async function process77(root,input,r,simulate,signal) {
           if(!best||p.pass&&!best.p.pass||p.pass===best.p.pass&&(p.error<best.p.error||p.error===best.p.error&&(Math.abs(i-2)<Math.abs(best.i-2)||Math.abs(i-2)===Math.abs(best.i-2)&&Math.abs(doses[j]-E)<Math.abs(doses[best.j]-E))))best={p,j,i}
         }))
         const {p,j,i}=best
-        selected=[j,i]
+        ref121=i;selected=[j,i]
         $('#joint').textContent=(p.pass?'最小错印面积的合格组合':'无合格组合，最低错印面积对应')+' · '+fmt(focuses[i])+' nm，'+fmt(doses[j])+' mJ/cm²，错印 '+fmt(p.error)+' nm²'
       }
       draw()
@@ -9223,7 +9454,11 @@ const fx78=modules78(panel78,()=>change()),all78=fx78.get()
 const config78=['joint','lo','hi','step','serif','size','budget','robust','df','de'].map(k=>by72(k+'78'))
 function aimed78(p){return cfg.aim78==='H'?[p[0]]:cfg.aim78==='V'?[p[1]]:p}
 function name78(){return cfg.aim78==='HV'?'H/V 共同':cfg.aim78+' 向'}
-function current78(){return {aim:by72('target78').value,effects:fx78.get(),values:config78.map(e=>e.type==='checkbox'?e.checked:e.value)}}
+function mode120UI(){
+ const auto=by72('mode120').value==='auto'
+ by72('manual120').hidden=auto;by72('help120').hidden=!auto
+}
+function current78(){return {auto120:by72('mode120').value==='auto',aim:by72('target78').value,effects:fx78.get(),values:config78.map(e=>e.type==='checkbox'?e.checked:e.value)}}
 const initial78=current78()
 function validate78(data){
  if(data===undefined)return
@@ -9234,9 +9469,10 @@ function validate78(data){
  if(e.type==='checkbox')return typeof v==='boolean'
  a.value=v;return typeof v==='string'&&a.value&&a.validity.valid
  }))throw Error('请检查搜索范围和校正参数。')
- if(data.values[0])range78(...data.values.slice(1,4).map(Number))
+ if(data.values[0]&&!data.auto120)range78(...data.values.slice(1,4).map(Number))
 }
 function restore78(data=initial78){
+ by72('mode120').value=data.auto120?'auto':'manual';mode120UI()
  by72('target78').value=data.aim;fx78.set(data.effects)
  config78.forEach((e,i)=>e.type==='checkbox'?e.checked=data.values[i]:e.value=data.values[i])
  by72('range78').hidden=!by72('joint78').checked
@@ -9250,7 +9486,8 @@ function range78(a,b,d){
 function effective78(){
  const c=fx78.apply(params())
  c.effects=fx78.get();c.aim78=by72('target78').value
- if(by72('joint78').checked)c.doses78=range78(...config78.slice(1,4).map(e=>e.valueAsNumber))
+ if(by72('joint78').checked&&by72('mode120').value==='auto')c.auto120=true
+ else if(by72('joint78').checked)c.doses78=range78(...config78.slice(1,4).map(e=>e.valueAsNumber))
  return c
 }
 function around78(){
@@ -9259,8 +9496,10 @@ function around78(){
 }
 by72('around78').onclick=()=>{around78();change()}
 by72('dose78').oninput=e=>{
+ mode120UI()
  if(e.target.id==='target78')by72('compare87').hidden=true; if(e.target.id==='target78'&&result&&!worker&&!$('status').textContent.includes('设置已变')){
  cfg.aim78=e.target.value
+ if(cfg.auto120){autoDoses120();calculate()}
  joint78()
  if(!cfg.doses78){const i=best(grid[doseIndex]);if(i>=0)focusIndex=i}
  render();return
@@ -9269,11 +9508,64 @@ by72('dose78').oninput=e=>{
 by72('opts78').oninput=invalidate73
 function correction78(){
  const state=current78()
- if(!state.values[0])state.values.splice(1,3,...initial78.values.slice(1,4))
+ if(state.auto120||!state.values[0])state.values.splice(1,3,...initial78.values.slice(1,4))
  validate78(state)
  return {serif:by72('serif78').checked,size:+by72('size78').value,cornerBudget:+by72('budget78').value,robust:by72('robust78').checked,df:+by72('df78').value,de:+by72('de78').value}
 }
 let optimal78=null
+// T = threshold / dose. Between adjacent extrema of the interpolated
+// profile, the connected openings can only expand as T falls.
+function autoDoses120(){
+ let winner=null
+ const better=(a,b)=>{for(let k=0;k<a.length;k++)if(Math.abs(a[k]-b[k])>1e-10)return a[k]<b[k];return false}
+ for(const [index,f] of result.all.entries()){
+  const lines=aimed78(f.data).map(d=>d.line)
+  let high=Infinity,low=0
+  const events=[]
+  for(const line of lines){
+   for(const x of result.centers){
+    high=Math.min(high,sample(line,x))
+    for(const edge of [x-cfg.pitch/2,x+cfg.pitch/2])low=Math.max(low,sample(line,edge))
+   }
+   low=Math.max(low,line[0],line.at(-1))
+   for(let i=1;i<line.length-1;i++){
+    const a=line[i-1],b=line[i],c=line[i+1]
+    if((a<b&&b>=c)||(a>b&&b<=c))events.push(b)
+   }
+  }
+  if(!(high>low))continue
+  const cuts=[low,...new Set(events.filter(x=>x>low&&x<high).sort((a,b)=>a-b)),high]
+  function score(T){
+   if(!(T>0))return null
+   const E=cfg.threshold/T
+   if(!Number.isFinite(E))return null
+   const m=lines.map(line=>measure(line,E))
+   if(m.some(d=>!Number.isFinite(d.worst)))return null
+   const cd=Math.max(...m.map(d=>d.worst)),ep=Math.max(...m.map(d=>d.epe))
+   const violation=Math.max(0,cd*100/cfg.tol-1,cfg.epeMax?ep/cfg.epeMax-1:0)
+   const key=[m.every(d=>d.pass)?0:1,violation,cd,ep,Math.abs(index-cfg.steps),Math.abs(E-cfg.E)]
+   if(!winner||better(key,winner.key))winner={key,E}
+   return key
+  }
+  for(let k=1;k<cuts.length;k++){
+   let a=cuts[k-1],b=cuts[k]
+   score(b)
+   if(!score((a+b)/2))continue
+   // On each valid interval CD and edge errors have nested sublevel sets.
+   for(let it=0;it<50;it++){
+    const u=(2*a+b)/3,v=(a+2*b)/3
+    const A=score(u),B=score(v)
+    if(!A||!B)break
+    if(better(A,B))b=v
+    else a=u
+   }
+   score((a+b)/2)
+  }
+ }
+ // These are display samples, not search bounds. Preserve the exact winner.
+ const E=winner?.E||cfg.E
+ cfg.doses78=Array.from({length:101},(_,i)=>i===50?E:E*(.5+i/100))
+}
 function joint78(){
  const button=by72('back78'),out=by72('result78')
  optimal78=null;button.hidden=true;button.style.display='none';out.textContent=''
@@ -9287,10 +9579,10 @@ function joint78(){
  const key=[ok?0:1,violation,cd,ep,Math.abs(i-cfg.steps),Math.abs(doseAt(j)-cfg.E)]
  if(!bestKey||better(key,bestKey)){bestKey=key;optimal78={i,j,ok,cd,ep}}
  }))
- if(!optimal78){doseIndex=center78();out.textContent='搜索范围内所选方向没有完整分开的图形，无法确定最佳组合。';return}
+ if(!optimal78){doseIndex=center78();out.textContent='所选方向没有完整分开的图形，无法确定最佳组合。可尝试扩大扫焦范围或增大线间距。';return}
  const {i,j,ok,cd,ep}=optimal78
  focusIndex=i;doseIndex=j
- out.textContent=name78()+' · '+(ok?'联合搜索 · 最佳合格采样点':'未达标 · 最接近的可测组合')+'　z = '+fmt(result.all[i].z,4)+' nm，剂量 '+fmt(doseAt(j),5)+' mJ/cm²，最差 CD 偏差 '+fmt(100*cd,3)+'%，最大 EPE '+fmt(ep,3)+' nm。共 '+grid.length+' 档 × '+result.all.length+' 面。'+((!j||j===grid.length-1||!i||i===result.all.length-1)?'选点触边，建议扩扫。':'')
+ out.textContent=name78()+(cfg.auto120?' · 自动':'')+' · '+(ok?'联合搜索 · 最佳合格采样点':'未达标 · 最接近的可测组合')+'　Z₀ = '+fmt(result.all[i].z,4)+' nm，剂量 '+fmt(doseAt(j),5)+' mJ/cm²，最差 CD 偏差 '+fmt(100*cd,3)+'%，最大 EPE '+fmt(ep,3)+' nm。'+(cfg.auto120?'已逐面优化 '+result.all.length+' 个焦面。滑条仅用于浏览，范围不限制搜索。':'共 '+grid.length+' 档 × '+result.all.length+' 面。')+((!j||j===grid.length-1||!i||i===result.all.length-1)?'选点触边，建议扩扫。':'')
  button.hidden=false;button.style.display='inline-block'
  button.textContent=ok?'返回最佳焦面与最佳剂量':'返回最接近的可测组合'
  button.onclick=()=>{focusIndex=i;doseIndex=j;render()}
@@ -9745,6 +10037,7 @@ function render73(r,input){
  const points=input.source.map(([x,y],i)=>[x,y,weights[i]]).filter(p=>p[2]>0)
  const start=history[0],f=v=>v.toFixed(4)
  st73.textContent='错印面积 '+start.error.toFixed(1)+' → '+final.error.toFixed(1)+' nm²　·　平滑损失 '+f(start.loss)+' → '+f(final.loss)+'　·　网格 '+(D/N).toFixed(2)+' nm　·　焦面 '+input.c.focus+' nm　·　剂量 '+input.c.E.toFixed(2)+' mJ/cm²'
+ sign121.read('report73',input.c.focus,0,'nm','名义面')
  const maps=id73('maps')
  maps.replaceChildren()
  const assistHost=document.getElementById('assistResult88')
@@ -9920,7 +10213,7 @@ function metrics90(r, rects, orientation) {
 // maps90(container, samples, 'mask' | 'slit') — one sample per grid site.
 function maps90(root, rows, mode = 'mask',startKey='cd') {
   const slit = mode === 'slit';
-  const labels = {cd:'CD', ler:'LER', lwr:'LWR', blur:'虚化', focus:'离焦', dx:'ΔX', dy:'ΔY', nceMA:'NCEz MA', nceMSD:'NCEz MSD', focusMSD:'总离焦 MSD'};
+  const labels = {cd:'CD', ler:'LER', lwr:'LWR', blur:'虚化', focus:'离焦 D', dx:'ΔX', dy:'ΔY', nceMA:'NCEz MA', nceMSD:'NCEz MSD', focusMSD:'总离焦 MSD'};
   const keys = Object.keys(labels);
   const finite = Number.isFinite;
   const fmt = n => finite(n) ? String(+n.toPrecision(5)) : '—';
@@ -10041,7 +10334,7 @@ function maps90(root, rows, mode = 'mask',startKey='cd') {
 
 /* Shot centers in mm, +Y upwards. The caller owns the selected id. */
 function wafer90(root, shots, key, select, active,residual=false) {
-  const labels = {cd:'CD', ler:'LER', lwr:'LWR', focus:'离焦', blur:'虚化', dx:'ΔX', dy:'ΔY', nceMA:'NCEz MA', nceMSD:'NCEz MSD', focusMSD:'总离焦 MSD'};
+  const labels = {cd:'CD', ler:'LER', lwr:'LWR', focus:'离焦 D', blur:'虚化', dx:'ΔX', dy:'ΔY', nceMA:'NCEz MA', nceMSD:'NCEz MSD', focusMSD:'总离焦 MSD'};
   const metric = (residual?'场间残差 ':'')+(labels[key] || key);
   const fmt = n => String(+n.toPrecision(7));
   const box = document.createElement('div');
@@ -11635,6 +11928,7 @@ function view94(root, frames) {
     return 'rgb('+[247,248,243].map((c,j)=>Math.round(c+(end[j]-c)*Math.abs(i-256)/256)).join(',')+')'
   })
   let index=0, points=[], selected=null, raf=null, origin, started
+  box.refreshSign121=()=>draw()
   // Use sample midpoints for cell boundaries. Missing grid sites stay gray.
   function bounds(axis) {
     const a=[...new Set(points.map(p=>p[axis]))].sort((x,y)=>x-y)
@@ -11651,7 +11945,7 @@ function view94(root, frames) {
       return selected.x>=l && selected.x<=r && selected.y>=b && selected.y<=t
     })
     info.textContent=!points.length?'当前帧无采样点':hit?
-      'X '+fmt(hit.x)+' · Y '+fmt(hit.y)+' ｜ '+fields.map((k,j)=>labels[j]+' '+fmt(hit[k])).join(' · ')+' nm':
+      'X '+fmt(hit.x)+' · Y '+fmt(hit.y)+' ｜ '+fields.map((k,j)=>labels[j]+' '+fmt(k==='res'?sign121.D(hit[k]):hit[k])).join(' · ')+' nm':
       '点击热图查看同一位置的四项读数'
     maps.forEach((canvas,j)=>{
       const w=canvas.clientWidth,h=canvas.clientHeight,d=window.devicePixelRatio||1
@@ -11665,7 +11959,7 @@ function view94(root, frames) {
       c.fillRect(24,9,w-32,h-28)
       let min=Infinity,max=-Infinity
       for(const p of points){
-        const v=p[k]
+        const v=k==='res'&&Number.isFinite(p[k])?sign121.D(p[k]):p[k]
         if(!Number.isFinite(v))continue
         min=Math.min(min,v)
         max=Math.max(max,v)
@@ -12877,7 +13171,14 @@ g('save').onclick=()=>{
  const fields=['id','x','y','X','Y','time','dose',...keys,'reason']
  download('exposure-map.csv','\uFEFFstate,shot,centerX_mm,centerY_mm,xNorm,yNorm,X_mm,Y_mm,time_ms,dose_mJ_cm2,CD_nm,LER_nm,LWR_nm,blur_nm,focus_nm,dx_nm,dy_nm,NCEz_MA_nm,NCEz_MSD_nm,focus_MSD_nm,reason\n'+shots.flatMap(s=>s.rows.flatMap(r=>(r.results?r.results.map((v,i)=>[names94[i],v]):r.before?[['before',r.before],['after',r]]:[['single',r]]).map(([name,v])=>[name,s.id,s.x,s.y,...fields.slice(1).map(k=>v[k])].join(',')))).join('\n'),'text/csv')
 }
-function selected91(s){if(snapshot?.o.comp==='five')return s.rows.map(r=>r.results?.[+g('side').value]||r);return g('side').value==='before'?s.rows.map(r=>r.before||r):s.rows}
+function rawSelected121(s){if(snapshot?.o.comp==='five')return s.rows.map(r=>r.results?.[+g('side').value]||r);return g('side').value==='before'?s.rows.map(r=>r.before||r):s.rows}
+function selected91(s){
+ const rows=rawSelected121(s)
+ return sign121.D(1)>0?rows:rows.map(r=>Number.isFinite(r.focus)?{...r,focus:sign121.D(r.focus)}:r)
+}
+document.addEventListener('sign121',()=>{
+ if(shots.length)show(active,false,true);q93('field94').querySelector('.focus94')?.refreshSign121?.()
+})
 q93('res99').onchange=()=>show()
 q93('toggle101').onclick=()=>{
  const root=q93('single101');root.hidden=!root.hidden
@@ -12890,7 +13191,7 @@ tabs95.forEach((b,k)=>b.onclick=()=>{
  mode95=k;tabs95.forEach((el,i)=>el.setAttribute('aria-pressed',i===k))
  g('waferhost').hidden=!!k;q93('grid95').hidden=!k;show()
 })
-function show(id=active,jump=false){
+function show(id=active,jump=false,signOnly=false){
  active=id
  const s=shots[id-1];if(!s)return
  const key=g('metric').value
@@ -12929,7 +13230,7 @@ function show(id=active,jump=false){
  else wafer90(g('waferhost'),shots.map((a,i)=>({...a,[key]:mean(maps[i],key)})),key,i=>show(i,true),active,residual)
  }
  if(snapshot){
- if(!running||jump||!g('path').firstChild||g('path').dataset.key!==id+'-'+g('side').value){g('path').dataset.key=id+'-'+g('side').value;
+ if(!signOnly&&(!running||jump||!g('path').firstChild||g('path').dataset.key!==id+'-'+g('side').value)){g('path').dataset.key=id+'-'+g('side').value;
  view92(g('path'),pathData,active,i=>show(i,true))
  if(snapshot.o.blade==='1'){
  g('slitPlot').innerHTML='<a href="#inspect106">查看四刀片轨迹和开闭动画 ↑</a>'
@@ -12941,7 +13242,7 @@ function show(id=active,jump=false){
  g('mirror').hidden=chosen.o.comp==='off'||+chosen.o.scheme<2
  }
  const series=series93[active-1]
- if(!running||jump||!g('trajectory').firstChild)trace91(g('trajectory'),series)
+ if(!signOnly&&(!running||jump||!g('trajectory').firstChild))trace91(g('trajectory'),series)
  if(snapshot.o.comp==='five'){
  const complete=s.rows.filter(r=>r.results),paired=complete.filter(r=>r.results.every(v=>Number.isFinite(v.cd)))
  const fmt=n=>Number.isFinite(n)?n.toFixed(3):'—'
@@ -12950,7 +13251,7 @@ function show(id=active,jump=false){
  return '<tr style="background:'+(+g('side').value===i?'#ffefbd':'transparent')+'"><td>'+name+'</td><td>'+rows.filter(r=>Number.isFinite(r.cd)).length+'</td>'+['cd','ler','lwr'].map(k=>'<td>'+fmt(mean(p,k))+'</td>').join('')+'<td>'+fmt(Math.sqrt(f.reduce((a,v)=>a+v.focus*v.focus,0)/f.length))+'</td></tr>'
  }).join('')+'</table><small>共同可测 '+paired.length+' 点。离焦 RMS 按各位置的时间平均离焦计算。</small>'
  }else if(!g('comparison').hidden){
- const fmt=v=>v==null?'—':v.toFixed(3)
+ const fmt=v=>v==null?'—':(key==='focus'?sign121.D(v):v).toFixed(3)
  const paired=s.rows.filter(r=>Number.isFinite(r.before?.[key])&&Number.isFinite(r[key]))
  g('delta').textContent='本场 '+key.toUpperCase()+' 配对均值 · '+fmt(mean(paired.map(r=>r.before),key))+' → '+fmt(mean(paired,key))+' nm · '+paired.length+' 对'
  }
@@ -13501,7 +13802,7 @@ toggle.id='toggle79';toggle.type='button';toggle.setAttribute('aria-controls',to
 toggle.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="1.5" y="2.5" width="17" height="15" rx="2"/><path d="M7 3v14m3-10h6m-6 4h6"/></svg><span>目录</span>'
 guide.append(toggle);guide.after(toc)
 const [close,here,all,none]=toc.querySelectorAll('button'),search=toc.querySelector('input'),list=id('list79')
-const extras={hero13:'首页 · 内容简介',rand14:'随机混合波像差',bench:'波像差与几何点列',atlas:'Z1–Z64 波像差图谱',atlas05:'所选视场的系数与图谱',panel26:'六镜模型与初始误差',tools72:'实验配置 · 导入与下载',modules78:'物理效应开关',dose78:'选焦与最佳剂量搜索',custom73:'12 B　自绘版图与 SMO / OPC / SRAF',cad73:'绘制目标版图',fly73:'照明瞳与光源权重',facet77:'弧形场分面镜与照明通道',sraf88:'SMO / OPC / SRAF 联合优化',scan90:'12 C　扫描、补偿与晶圆地图',lesson94:'　动态焦面与 ETC 补偿',lesson105:'12 D　双台控制试验',flex115:'六音圈与柔性模态反馈',opts78:'角点补偿与跨工况优化',opts73:'求解参数与运行',controls77:'教学与计算光刻分析模式',status73:'校正结果与分析',title18:'选中视场的波像差对比'}
+const extras={chain122:'掩模到晶圆的坐标变换',control104:'六轴指令与双台响应',hero13:'首页 · 内容简介',rand14:'随机混合波像差',bench:'波像差与几何点列',atlas:'Z1–Z64 波像差图谱',atlas05:'所选视场的系数与图谱',panel26:'六镜模型与初始误差',tools72:'实验配置 · 导入与下载',modules78:'物理效应开关',dose78:'选焦与最佳剂量搜索',custom73:'12 B　自绘版图与 SMO / OPC / SRAF',cad73:'绘制目标版图',fly73:'照明瞳与光源权重',facet77:'弧形场分面镜与照明通道',sraf88:'SMO / OPC / SRAF 联合优化',scan90:'12 C　扫描、补偿与晶圆地图',lesson94:'　动态焦面与 ETC 补偿',lesson105:'12 D　坐标变换与双台控制',chain122:'掩模到晶圆的坐标变换',control104:'六轴指令与双台响应',flex115:'六音圈与柔性模态反馈',opts78:'角点补偿与跨工况优化',opts73:'求解参数与运行',controls77:'教学与计算光刻分析模式',status73:'校正结果与分析',title18:'选中视场的波像差对比'}
 const chapters=[...guide.querySelectorAll('a')],sections=[],entries=[],byHash=new Map()
 function link(node,title,box){
  const a=document.createElement('a');a.textContent=title.trim().replace(/\s+/g,' ');a.href='#'+node.id;box.append(a)
@@ -13552,7 +13853,7 @@ const focus81=[
  {1:'切趾怎样改变点像',4:'横线与竖线的对比',6:'切趾与扫描曝光'},
  {1:'杂散光 Flare',oob68:'带外光 OOB',try69:'比较暗区曝光量'},
  {1:'圆镜面形与系数',3:'沿圆周观察形状',4:'从测点拟合面形',5:'用执行器校正面形',6:'面形误差如何影响成像'},
- {audit77:'模型用途与局限',tools72:'12 A　扫描曝光与工艺窗口',dose78:'扫焦与剂量搜索',30:'焦深与工艺窗口',custom73:'12 B　版图与联合优化',sraf88:'SMO / OPC / SRAF 联合优化',scan90:'12 C　扫描、补偿与晶圆地图',lesson94:'　动态焦面与 ETC 补偿',lesson105:'12 D　双台控制试验',flex115:'六音圈与柔性模态反馈','guide69-title':'操作指南与计算原理',refs76:'资料来源'}
+ {audit77:'模型用途与局限',tools72:'12 A　扫描曝光与工艺窗口',dose78:'扫焦与剂量搜索',30:'焦深与工艺窗口',custom73:'12 B　版图与联合优化',sraf88:'SMO / OPC / SRAF 联合优化',scan90:'12 C　扫描、补偿与晶圆地图',lesson94:'　动态焦面与 ETC 补偿',lesson105:'12 D　坐标变换与双台控制',chain122:'掩模到晶圆的坐标变换',control104:'六轴指令与双台响应',flex115:'六音圈与柔性模态反馈','guide69-title':'操作指南与计算原理',refs76:'资料来源'}
 ]
 const aliases81={atlas:'波像差 Z1 Z64 系数',dose78:'最佳焦面 H V',custom73:'CAD 光源 弧形小镜',sraf88:'SMO OPC SARF 辅助条 光源掩模联合优化 邻近效应 角点',tools72:'仿真配置 开关 NA 波长',audit77:'工业计算光刻 差距'}
 for(const s of sections){
