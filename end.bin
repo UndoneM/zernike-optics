@@ -61,4 +61,23 @@ input.onchange=()=>{let f=input.files[0];if(!f)return;film.src=URL.createObjectU
 active(0)
 })()
 </script>
+<style id="reading118">
+#hero13 .intro59{min-width:0;container-type:inline-size}
+#hero13 .intro59 h1{font-size:clamp(20px,8.5cqi,42px)!important;line-height:1.32}
+#hero13 .intro59 h1 span{display:block}
+#hero13 .intro59 .nav76{font-size:clamp(15px,5.1cqi,23px)!important;line-height:1.45;margin:16px 0 9px;text-wrap:balance}
+#hero13 .intro59 .quick108{gap:8px;line-height:1.7}
+#hero13 .intro59 .quick108 a{grid-template-columns:3.35em 1fr}
+#hero13 .quick108 a:hover b,#hero13 .quick108 a:focus-visible b{color:#a74600}
+#sim68 .resolution118>strong{display:block;color:#105e56!important;font:700 19px/1.55 system-ui;margin-bottom:7px}
+#sim68 .resolution118 #state68{display:block;color:#34595a!important;font:400 14px/1.7 system-ui;letter-spacing:normal}
+#sim68 .resolution118 .action{background:transparent;padding-inline:0;gap:7px}
+#sim68 .resolution118 #limit68{font-size:15px;line-height:1.65;margin:6px 0}
+#hero13 #watch34 .caption .meta{white-space:normal;overflow:visible;line-height:1.55;text-wrap:balance}
+#hero13 .intro59 p,#hero13 .intro59 .quick108 a span,body :is(h2,h3,summary){text-wrap:pretty}
+#hero13 .intro59 .quick108 a span{text-wrap:balance}
+
+body :is(button,summary,a,input,select,textarea):focus-visible{outline:3px solid #bb6100;outline-offset:2px}
+@media(max-width:540px){body #hero13 .intro59 .quick108{font-size:14px}body #hero13 .intro59 h1{letter-spacing:0}body #hero13 .intro59 .quick108 a{grid-template-columns:3em 1fr}}
+</style>
 </html>
