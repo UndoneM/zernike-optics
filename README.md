@@ -23,11 +23,21 @@
 | 离线阅读和仿真，不带视频 | [下载 index.html 原文件](https://raw.githubusercontent.com/UndoneM/zernike-optics/main/index.html)，保存后用浏览器打开。无需编译或安装依赖。 |
 | 离线阅读并看 4K 视频 | 在[在线版](https://undonem.github.io/zernike-optics/)点“下载离线网页与视频”，浏览器会拼装并校验 `Zernike-Full.html`（约 700 MiB）。保存这一个文件即可断网使用。 |
 
-网页上的 Windows 安装包和免安装 ZIP 属于独立的[计算光刻桌面工具](https://github.com/UndoneM/litho-desktop)。本仓库提供网页版教程、教学媒体和测试。
+## 计算光刻研究工具 V2.2
+
+[桌面版源码](https://github.com/UndoneM/litho-desktop) · [V2.2 用户手册](https://github.com/UndoneM/litho-desktop/blob/v2.2/docs/RESEARCH_22.md) · [Windows x64 安装包](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Setup-x64.exe) · [免安装 ZIP](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Windows-x64.zip)
+
+桌面版 V2.2 支持扫描缓冲区外拓和双台转场，可调整六次分段多项式参数并导出系数表。还可开展伴随优化和全芯片分块计算。
+
+- **RCWA 求解**　可选多源 CPU 并行，按照明方向分配任务。GPU 路径已在实机验证，支持通过 cuSOLVER Xgeev 进行 CPU/GPU 混合特征分解。实际后端与并行度可在日志中查看，耗时取决于矩阵规模、照明点数和硬件。
+- **动态六镜镀膜与掩模缺陷**　按场点和镜面姿态更新各镜的入射角、复反射和偏振响应，可分别研究掩模边缘粗糙度与埋藏缺陷对局部成像的影响。
+- **制造规则研究检查**　在版图 CAD 中按晶圆侧尺寸设置阈值，分别检查栅格和原始矢量图元，按规则定位违规点并导出 CSV 或 JSON。结果用于研究初筛，不能用于制造签核。
+
+安装包和免安装 ZIP 链接指向桌面项目的最新发布版，下载时请核对版本。教程离线包包含网页和教学资料，桌面软件需另行下载。
 
 ## 桌面版算例图集
 
-在首页“计算光刻工具”卡片上选择曝光成像、联合优化或扫描曝光。点图可放大，左右箭头、键盘方向键或水平滑动可以换图。第 13 章的“查看 11 张算例图”也能打开同一组结果。图片已内嵌，可离线浏览。
+在首页“计算光刻研究工具”卡片上选择曝光成像、联合优化或扫描曝光。点图可放大，左右箭头、键盘方向键或水平滑动可以换图。第 13 章的“查看 11 张 V1.96 实算图”也能打开同一组结果。图片已内嵌，可离线浏览。
 
 | 想核对的结果 | 在桌面版 V1.96 中复算 |
 | --- | --- |
