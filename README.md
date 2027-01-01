@@ -23,13 +23,13 @@
 | 离线阅读和仿真，不带视频 | [下载 index.html 原文件](https://raw.githubusercontent.com/UndoneM/zernike-optics/main/index.html)，保存后用浏览器打开。无需编译或安装依赖。 |
 | 离线阅读并看 4K 视频 | 在[在线版](https://undonem.github.io/zernike-optics/)点“下载离线网页与视频”，浏览器会拼装并校验 `Zernike-Full.html`（约 700 MiB）。保存这一个文件即可断网使用。 |
 
-## 计算光刻研究工具 V2.22
+## 计算光刻研究工具 V2.23
 
-[桌面版源码](https://github.com/UndoneM/litho-desktop) · [V2.22 用户手册](https://github.com/UndoneM/litho-desktop/blob/v2.22/docs/RESEARCH_22.md) · [Windows x64 安装包](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Setup-x64.exe) · [免安装 ZIP](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Windows-x64.zip)
+[桌面版源码](https://github.com/UndoneM/litho-desktop) · [V2.23 用户手册](https://github.com/UndoneM/litho-desktop/blob/v2.23/docs/RESEARCH_22.md) · [Windows x64 安装包](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Setup-x64.exe) · [免安装 ZIP](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Windows-x64.zip)
 
-桌面版 V2.22 的匀速稳定段默认为 6 ms。网页教学仿真的「转场后等待」仍默认为 5 ms。桌面版支持扫描缓冲区外拓和双台转场，可调整六次分段多项式参数并导出系数表。全片可按统一的自定义频率导出双台六轴参考指令 CSV，扫描、转场和稳定阶段均可采样（非闭环反馈）。还可开展伴随优化和全芯片分块计算。
+桌面版 V2.23 的匀速稳定段默认为 6 ms。网页教学仿真的「转场后等待」仍默认为 5 ms。桌面版支持扫描缓冲区外拓和双台转场，可调整六次分段多项式参数并导出系数表。全片可按统一的自定义频率导出双台六轴参考指令 CSV，扫描、转场和稳定阶段均可采样（非闭环反馈）。还可开展伴随优化和全芯片分块计算。
 
-- **RCWA 求解**　新工程 RCWA 默认自适应增阶，上限 h=10。「小窗口算例」（benchmark）使用单点照明，默认固定为 h=5。要比较并行性能，请选用多个照明点。选择 GPU 时可对多个照明点的 RCWA 矩阵运算使用独立 CUDA 流，实际性能取决于阶数和硬件。多源 CPU 并行按照明方向分配任务，cuSOLVER Xgeev 采用 CPU/GPU 混合特征分解。可在日志中核对实际后端、并行度和收敛情况。
+- **RCWA 求解**　新工程 RCWA 光源并行数默认 20，可手动设为 1～64，设为 0 时自动分配。实际并发数受光源数、可用内存和显存限制。RCWA 默认自适应增阶，上限 h=10。「小窗口算例」（benchmark）使用单点照明，默认固定为 h=5。要比较并行性能，请选用多个照明点。GPU 可为不同照明点使用独立 CUDA 流。多源 CPU 并行按照明方向分配任务，cuSOLVER Xgeev 采用 CPU/GPU 混合特征分解。可在日志中核对实际后端、并行度和收敛情况。
 - **动态六镜镀膜与掩模缺陷**　按场点和镜面姿态更新各镜的入射角、复反射和偏振响应，可分别研究掩模边缘粗糙度与埋藏缺陷对局部成像的影响。
 - **制造规则研究检查**　在版图 CAD 中按晶圆侧尺寸设置阈值，分别检查栅格和原始矢量图元，按规则定位违规点并导出 CSV 或 JSON。结果用于研究初筛，不能用于制造签核。
 
