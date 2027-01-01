@@ -32,8 +32,8 @@ async function streamVideo(req,q){
  const i=Math.floor(pos/step),offset=pos%step
  remaining=Math.min(step-offset,end-pos+1)
  // A cached media.json may still contain bare filenames.
- const r=await fetch(clipPath(parts[i]),offset?{headers:{Range:'bytes='+offset+'-'+(offset+remaining-1)}}:{})
- if(!r.ok)throw Error('Video unavailable')
+ const length=Math.min(step,size-i*step)
+ const r=await readClip(clipPath(parts[i]),offset,remaining,length)
  skip=r.status===206?0:offset
  reader=r.body.getReader()
  if(stopped){reader.cancel();return}
@@ -51,4 +51,25 @@ async function streamVideo(req,q){
  }
  },cancel(){stopped=true;return reader?.cancel()}})
  return new Response(body,{status:range?206:200,headers})
+}
+
+// Positions in media.json refer to decoded MP4 bytes. A CDN may serve a range
+// of an encoded representation instead, or reject a valid offset with 416.
+async function readClip(path,offset,count,length){
+ if(!offset)return fullClip(path)
+ const last=offset+count-1
+ let part
+ try{
+  part=await fetch(path,{headers:{Range:`bytes=${offset}-${last}`}})
+  if(part.status===200)return part
+  if(part.status===206 && part.headers.get('Content-Range')===`bytes ${offset}-${last}/${length}` &&
+     (!part.headers.has('Content-Encoding')||part.headers.get('Content-Encoding')==='identity'))return part
+ }catch{ /* Retry below with a fresh, un-ranged response. */ }
+ if(part?.body)await part.body.cancel().catch(()=>{})
+ return fullClip(path,'reload')
+}
+async function fullClip(path,cache='default'){
+ const response=await fetch(path,{cache})
+ if(response.status!==200)throw Error('Video clip unavailable: '+response.status)
+ return response
 }
