@@ -1,9 +1,22 @@
 self.oninstall=()=>self.skipWaiting()
 self.onactivate=e=>e.waitUntil(clients.claim())
+// Pages cached before the move still request root-level clips.
+const scope=new URL(self.registration.scope)
+function clipPath(path){
+ return /^clip-[0-9a-f]{20}\.bin$/.test(path)?'media/clips/'+path:path
+}
 self.onfetch=e=>{
  const u=new URL(e.request.url)
- if(u.href.split('?')[0]!==new URL('course.mp4',registration.scope).href)return
- e.respondWith(streamVideo(e.request,u.search))
+ if(u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return
+ const path=u.pathname.slice(scope.pathname.length)
+ if(path==='course.mp4'){
+  e.respondWith(streamVideo(e.request,u.search))
+  return
+ }
+ const mapped=clipPath(path)
+ if(mapped!==path&&['GET','HEAD'].includes(e.request.method)){
+  e.respondWith(fetch(mapped+u.search,{method:e.request.method,headers:e.request.headers}))
+ }
 }
 async function streamVideo(req,q){
  const [parts,size,step]=await (await fetch('media.json'+q)).json()
@@ -18,7 +31,8 @@ async function streamVideo(req,q){
  if(!reader){
  const i=Math.floor(pos/step),offset=pos%step
  remaining=Math.min(step-offset,end-pos+1)
- const r=await fetch(parts[i],offset?{headers:{Range:'bytes='+offset+'-'+(offset+remaining-1)}}:{})
+ // A cached media.json may still contain bare filenames.
+ const r=await fetch(clipPath(parts[i]),offset?{headers:{Range:'bytes='+offset+'-'+(offset+remaining-1)}}:{})
  if(!r.ok)throw Error('Video unavailable')
  skip=r.status===206?0:offset
  reader=r.body.getReader()

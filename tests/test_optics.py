@@ -1,4 +1,4 @@
-"""Run python test_optics.py beside index.html. Requires Node.js and NumPy."""
+"""Run python tests/test_optics.py from the repository root. Requires Node.js and NumPy."""
 import json
 import subprocess
 import unittest
@@ -111,7 +111,7 @@ def reference(name):
 class Physics(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        run = subprocess.run(['node', '-e', NODE, str(Path(__file__).with_name('index.html'))],
+        run = subprocess.run(['node', '-e', NODE, str(Path(__file__).resolve().parents[1] / 'index.html')],
                              input=json.dumps(list(CASES.values())), text=True,
                              stdout=subprocess.PIPE, check=True, timeout=60)
         cls.images, cls.meta = {}, {}

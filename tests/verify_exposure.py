@@ -1,4 +1,4 @@
-"""Run beside index.html with Python, NumPy, Playwright and Edge. BROWSER_CHANNEL can select chrome."""
+"""Run python tests/verify_exposure.py with NumPy, Playwright and Edge. BROWSER_CHANNEL can select chrome."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import numpy as np
@@ -9,7 +9,7 @@ with sync_playwright() as pw:
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
  # Instrument only the in-memory test page.
- html=Path(__file__).with_name('index.html').read_text('utf8').replace('function engine68(c){','window.run119=engine68;window.params119=params;window.grid119=()=>({cfg,grid,optimal78,result,measure,aimed78});function engine68(c){')
+ html=(Path(__file__).resolve().parents[1] / 'index.html').read_text('utf8').replace('function engine68(c){','window.run119=engine68;window.params119=params;window.grid119=()=>({cfg,grid,optimal78,result,measure,aimed78});function engine68(c){')
  html=html.replace("function render16(){","window.inspect119=()=>({curve:curve16,sets:sets16.map(s=>s.w),flat:flatK21,thick:thickK21,norm:norm17,pitch:pitch17});function render16(){")
  p.route('http://localhost:19119/',lambda route:route.fulfill(body=html,content_type='text/html'))
  p.goto('http://localhost:19119/',wait_until='domcontentloaded')

@@ -6,7 +6,7 @@ with sync_playwright() as playwright:
  p=b.new_page()
  errors=[]
  p.on('pageerror',lambda e:(errors.append(str(e)),print(e.stack)))
- p.goto(Path(__file__).with_name('index.html').resolve().as_uri(),wait_until='domcontentloaded')
+ p.goto((Path(__file__).resolve().parents[1] / 'index.html').as_uri(),wait_until='domcontentloaded')
  p.wait_for_timeout(950)
  ev=p.evaluate
  assert ev("sign121.D(-10)===10 && sign121.z(-10)===10")

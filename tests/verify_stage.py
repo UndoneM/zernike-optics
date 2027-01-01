@@ -8,7 +8,7 @@ with sync_playwright() as pw:
  p=b.new_page()
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
- p.goto(sys.argv[1] if len(sys.argv)>1 else Path(__file__).with_name('index.html').as_uri(),wait_until='domcontentloaded',timeout=90000)
+ p.goto(sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1] / 'index.html').as_uri(),wait_until='domcontentloaded',timeout=90000)
  ev=p.evaluate
  p.wait_for_function("!!window.stage125",timeout=12000)
  for i,z in [(5,1),(6,0)]:
