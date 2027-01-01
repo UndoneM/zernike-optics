@@ -23,11 +23,11 @@
 | 离线阅读和仿真，不带视频 | [下载 index.html 原文件](https://raw.githubusercontent.com/UndoneM/zernike-optics/main/index.html)，保存后用浏览器打开。无需编译或安装依赖。 |
 | 离线阅读并看 4K 视频 | 在[在线版](https://undonem.github.io/zernike-optics/)点“下载离线网页与视频”，浏览器会拼装并校验 `Zernike-Full.html`（约 700 MiB）。保存这一个文件即可断网使用。 |
 
-## 计算光刻研究工具 V2.2
+## 计算光刻研究工具 V2.21
 
-[桌面版源码](https://github.com/UndoneM/litho-desktop) · [V2.2 用户手册](https://github.com/UndoneM/litho-desktop/blob/v2.2/docs/RESEARCH_22.md) · [Windows x64 安装包](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Setup-x64.exe) · [免安装 ZIP](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Windows-x64.zip)
+[桌面版源码](https://github.com/UndoneM/litho-desktop) · [V2.21 用户手册](https://github.com/UndoneM/litho-desktop/blob/v2.21/docs/RESEARCH_22.md) · [Windows x64 安装包](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Setup-x64.exe) · [免安装 ZIP](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Windows-x64.zip)
 
-桌面版 V2.2 支持扫描缓冲区外拓和双台转场，可调整六次分段多项式参数并导出系数表。还可开展伴随优化和全芯片分块计算。
+桌面版 V2.21 支持扫描缓冲区外拓和双台转场，可调整六次分段多项式参数并导出系数表。全片可按统一的自定义频率导出双台六轴参考指令 CSV，扫描、转场和稳定阶段均可采样（非闭环反馈）。还可开展伴随优化和全芯片分块计算。
 
 - **RCWA 求解**　可选多源 CPU 并行，按照明方向分配任务。GPU 路径已在实机验证，支持通过 cuSOLVER Xgeev 进行 CPU/GPU 混合特征分解。实际后端与并行度可在日志中查看，耗时取决于矩阵规模、照明点数和硬件。
 - **动态六镜镀膜与掩模缺陷**　按场点和镜面姿态更新各镜的入射角、复反射和偏振响应，可分别研究掩模边缘粗糙度与埋藏缺陷对局部成像的影响。
