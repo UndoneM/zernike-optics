@@ -11,6 +11,8 @@
 
 `sw.js` 中的 `streamVideo()` 读取 [media.json](../media.json) 的 `[clips, total, step]`。`clips` 是有序路径列表，`total` 是整段视频的字节数，`step` 是分片步长。拖动进度条时，播放器用 `Range` 请求一段字节。起始位置除以 `step`，商的整数部分是从零开始的分片下标，余数是片内偏移。请求跨界时，脚本接着读下一片，返回 `206 Partial Content`。
 
+分片偏移量按原始 MP4 字节计算。若服务器返回的范围或总长度与清单不符，或拒绝了有效的偏移量，播放器会重新请求完整的那一片，跳过前面已读的字节，再接着播放。单次回退最多需要多读取一个分片。
+
 ## “下载离线网页与视频”怎样生成单文件
 
 下载按钮直接使用 [index.html](../index.html) 内的 `[clips, total, step, digest, version]`。无需先播放视频或切到 4K，也不经过 `course.mp4`。
