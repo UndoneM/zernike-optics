@@ -23,19 +23,21 @@
 | 离线阅读和仿真，不带视频 | [下载 index.html 原文件](https://raw.githubusercontent.com/UndoneM/zernike-optics/main/index.html)，保存后用浏览器打开。无需编译或安装依赖。 |
 | 离线阅读并看 4K 视频 | 在[在线版](https://undonem.github.io/zernike-optics/)点“下载离线网页与视频”，浏览器会拼装并校验 `Zernike-Full.html`（约 700 MiB）。保存这一个文件即可断网使用。 |
 
-## 计算光刻研究工具 V2.27
+## 计算光刻研究工具 V2.28
 
-[桌面版源码](https://github.com/UndoneM/litho-desktop) · [V2.27 用户手册](https://github.com/UndoneM/litho-desktop/blob/v2.27/docs/RESEARCH_22.md) · [Windows x64 安装包](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Setup-x64.exe) · [免安装 ZIP](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Windows-x64.zip)
+[桌面版源码](https://github.com/UndoneM/litho-desktop) · [V2.28 用户手册](https://github.com/UndoneM/litho-desktop/blob/v2.28/docs/RESEARCH_22.md) · [Windows x64 安装包](https://github.com/UndoneM/litho-desktop/releases/download/v2.28/LithoDesktop-Setup-x64.exe) · [免安装 ZIP](https://github.com/UndoneM/litho-desktop/releases/download/v2.28/LithoDesktop-Windows-x64.zip)
+
+**瞳面能量与切趾**　曝光前可预览照明，计算后可对照入瞳和出瞳的圆形二维热图。图中保留原始离散衍射级次，悬停可读数。出瞳图显示通过物镜后的能量分布，单独的切趾图显示物镜对瞳面各位置的振幅或强度加权。启用实测振幅表后，切趾图也计入表中数据。两类图均可导出为 PNG。
 
 RCWA 自适应增阶时，逐源比较增阶前后的通光复谱。每个照明点的复谱变化连续两次满足容差，才确认该点收敛。照明权重仅用于汇总未确认收敛的源所占的比例。还可对比两个阶数的成像结果。曝光成像、光源与掩模优化、扫描曝光三个主界面的示教同步更新。
 
-首页和第 13 章默认显示本版更新。下拉选版本可直接查看摘要，也可左右滑动或用箭头逐条翻阅。聚焦卡片后按 Home 回到本版，End 跳到最早记录。点「发布页」查看所选版本的完整说明和附件，卡片外的下载按钮始终指向最新发布版。离线可看全部摘要，访问外部链接需要联网。
+首页和第 13 章默认显示本版更新。下拉选版本可直接查看摘要，也可左右滑动或用箭头逐条翻阅。聚焦卡片后按 Home 回到本版，End 跳到最早记录。点「发布页」查看所选版本的完整说明和附件，卡片外的下载按钮始终指向 V2.28。离线可看全部摘要，访问外部链接需要联网。
 
 公开发布记录始于 V1.3。V1.2 和 V1.1 仅有源码标签，V1.0 见项目的复算记录。三者在列表末尾单列，链接指向相应的源码或复算资料。
 
-桌面版 V2.27 的匀速稳定段默认为 6 ms。网页教学仿真的「转场后等待」仍默认为 5 ms。桌面版支持扫描缓冲区外拓和双台转场，可调整六次分段多项式参数并导出系数表。全片可按统一的自定义频率导出双台六轴参考指令 CSV，扫描、转场和稳定阶段均可采样（非闭环反馈）。还可开展伴随优化和全芯片分块计算。
+桌面版 V2.28 的匀速稳定段默认为 6 ms。网页教学仿真的「转场后等待」仍默认为 5 ms。桌面版支持扫描缓冲区外拓和双台转场，可调整六次分段多项式参数并导出系数表。全片可按统一的自定义频率导出双台六轴参考指令 CSV，扫描、转场和稳定阶段均可采样（非闭环反馈）。还可开展伴随优化和全芯片分块计算。
 
-桌面版支持曝光前预览照明与瞳面能量、计算后查看入瞳和出瞳的能量分布。成像 ETC 可分别给平均离焦 MA 和垂向虚化 MSD 设置权重。点『检查更新』可在软件内下载并核验官方安装包，确认后打开安装向导。
+成像 ETC 可分别给平均离焦 MA 和垂向虚化 MSD 设置权重。点『检查更新』可在软件内下载并核验官方安装包，确认后打开安装向导。
 
 桌面版在曝光成像后点『光学虚化』可查看狭缝逐点 XYZ、加权平均与标准差、波像差等分项贡献，还可以按实际版图做逐点衍射复算。
 
@@ -44,7 +46,7 @@ RCWA 自适应增阶时，逐源比较增阶前后的通光复谱。每个照明
 - **动态六镜镀膜与掩模缺陷**　按场点和镜面姿态更新各镜的入射角、复反射和偏振响应，可分别研究掩模边缘粗糙度与埋藏缺陷对局部成像的影响。
 - **制造规则研究检查**　在版图 CAD 中按晶圆侧尺寸设置阈值，分别检查栅格和原始矢量图元，按规则定位违规点并导出 CSV 或 JSON。结果用于研究初筛，不能用于制造签核。
 
-安装包和免安装 ZIP 链接指向桌面项目的最新发布版，下载时请核对版本。教程离线包包含网页和教学资料，桌面软件需另行下载。
+教程离线包包含网页和教学资料，桌面软件需另行下载。
 
 ## 桌面版算例图集
 
@@ -102,7 +104,7 @@ python -m http.server 8000 --bind 127.0.0.1
 ## 维护页面
 
 - **桌面版更新卡片**　用 `gh release list --repo UndoneM/litho-desktop --limit 100 --exclude-drafts` 核对发布记录，用 `gh release view 标签 --repo UndoneM/litho-desktop` 核对正文。把新条目放到 `releases226` 数组首位，格式为 `["版本号", "简短更新"]`。版本号按标签去掉 v，保留末尾的 0。每条建议不超过 48 字，两处卡片共用，不改 `cases184` 图集。发布页按版本生成，发布前检查预留标签，发布后逐一核对手册和下载地址。
-- **同步离线版**　同步改首页和第 13 章的版本标记、手册与对照说明，再按[拼装方法](media/README.md)更新 `start.bin` 和完整 HTML。将完整 HTML 的 SHA-256 回填到 `index.html` 的 `digest`，保留视频版本号。校验在线下载与桌面完整版逐字节一致，复查两份轻量网页及教学包 ZIP。
+- **同步离线版**　同步改首页和第 13 章的版本标记、手册与对照说明，更新两处安装包和 ZIP 链接、算例大图中的安装包链接及 README 下载地址，再按[拼装方法](media/README.md)更新 `start.bin` 和完整 HTML。将完整 HTML 的 SHA-256 回填到 `index.html` 的 `digest`，保留视频版本号。校验在线下载与桌面完整版逐字节一致，复查两份轻量网页及教学包 ZIP。
 
 - **标题与书签**　在 [index.html](index.html) 中，`data-paper` 标记层级，`.secNo` 提供编号，`data-nav` 可指定节或小节的目录短标题，未设置时使用正文标题。`data-target` 可指定实际跳转的容器。保留已有锚点和播放器使用的目标 ID。新增标题时设置独立的 `id` 和 `data-new-heading`，避免改变历史 `part79-*` 书签的顺序。
 - **仿真计算**　`compute73` 中的 `solve73`、`opc73`、`serif78` 分别优化光源权重、移动掩模边缘、补偿角点与线端。计算密集的部分在 Web Worker 里运行。
