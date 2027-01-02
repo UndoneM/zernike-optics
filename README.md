@@ -23,11 +23,13 @@
 | 离线阅读和仿真，不带视频 | [下载 index.html 原文件](https://raw.githubusercontent.com/UndoneM/zernike-optics/main/index.html)，保存后用浏览器打开。无需编译或安装依赖。 |
 | 离线阅读并看 4K 视频 | 在[在线版](https://undonem.github.io/zernike-optics/)点“下载离线网页与视频”，浏览器会拼装并校验 `Zernike-Full.html`（约 700 MiB）。保存这一个文件即可断网使用。 |
 
-## 计算光刻研究工具 V2.24
+## 计算光刻研究工具 V2.25
 
-[桌面版源码](https://github.com/UndoneM/litho-desktop) · [V2.24 用户手册](https://github.com/UndoneM/litho-desktop/blob/v2.24/docs/RESEARCH_22.md) · [Windows x64 安装包](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Setup-x64.exe) · [免安装 ZIP](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Windows-x64.zip)
+[桌面版源码](https://github.com/UndoneM/litho-desktop) · [V2.25 用户手册](https://github.com/UndoneM/litho-desktop/blob/v2.25/docs/RESEARCH_22.md) · [Windows x64 安装包](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Setup-x64.exe) · [免安装 ZIP](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Windows-x64.zip)
 
-桌面版 V2.24 的匀速稳定段默认为 6 ms。网页教学仿真的「转场后等待」仍默认为 5 ms。桌面版支持扫描缓冲区外拓和双台转场，可调整六次分段多项式参数并导出系数表。全片可按统一的自定义频率导出双台六轴参考指令 CSV，扫描、转场和稳定阶段均可采样（非闭环反馈）。还可开展伴随优化和全芯片分块计算。
+桌面版 V2.25 的匀速稳定段默认为 6 ms。网页教学仿真的「转场后等待」仍默认为 5 ms。桌面版支持扫描缓冲区外拓和双台转场，可调整六次分段多项式参数并导出系数表。全片可按统一的自定义频率导出双台六轴参考指令 CSV，扫描、转场和稳定阶段均可采样（非闭环反馈）。还可开展伴随优化和全芯片分块计算。
+
+桌面版在曝光成像后点『光学虚化』可查看狭缝逐点 XYZ、加权平均与标准差、波像差等分项贡献，还可以按实际版图做逐点衍射复算。
 
 - **RCWA 求解**　并行 RCWA 计算与界面分别在两个进程中运行。新工程 RCWA 光源并行数默认 20，可手动设为 1～64，设为 0 时自动分配。实际并发数受光源数、可用内存和显存限制。RCWA 默认自适应增阶，上限 h=10。「小窗口算例」（benchmark）使用单点照明，默认固定为 h=5。要比较并行性能，请选用多个照明点。GPU 可为不同照明点使用独立 CUDA 流。多源 CPU 并行按照明方向分配任务，cuSOLVER Xgeev 采用 CPU/GPU 混合特征分解。可在日志中核对实际后端、并行度和收敛情况。
 - **穿焦漂移对照**　默认的六镜多层膜参考模型（TMM）未经机台标定。瞳面正、负 Y 两侧的透射功率不等时，线条在穿焦过程中可能沿 Y 方向漂移。扫焦后，点击「穿焦漂移」→「计算关闭六镜镀膜的对照」。对照只关闭「六镜投影镀膜（TMM）」，保留掩模 RCWA 和原有结果，可同时查看空中像重心与 H 线显影中心。
