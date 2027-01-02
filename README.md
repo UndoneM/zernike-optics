@@ -23,11 +23,13 @@
 | 离线阅读和仿真，不带视频 | [下载 index.html 原文件](https://raw.githubusercontent.com/UndoneM/zernike-optics/main/index.html)，保存后用浏览器打开。无需编译或安装依赖。 |
 | 离线阅读并看 4K 视频 | 在[在线版](https://undonem.github.io/zernike-optics/)点“下载离线网页与视频”，浏览器会拼装并校验 `Zernike-Full.html`（约 700 MiB）。保存这一个文件即可断网使用。 |
 
-## 计算光刻研究工具 V2.25
+## 计算光刻研究工具 V2.26
 
-[桌面版源码](https://github.com/UndoneM/litho-desktop) · [V2.25 用户手册](https://github.com/UndoneM/litho-desktop/blob/v2.25/docs/RESEARCH_22.md) · [Windows x64 安装包](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Setup-x64.exe) · [免安装 ZIP](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Windows-x64.zip)
+[桌面版源码](https://github.com/UndoneM/litho-desktop) · [V2.26 用户手册](https://github.com/UndoneM/litho-desktop/blob/v2.26/docs/RESEARCH_22.md) · [Windows x64 安装包](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Setup-x64.exe) · [免安装 ZIP](https://github.com/UndoneM/litho-desktop/releases/latest/download/LithoDesktop-Windows-x64.zip)
 
-桌面版 V2.25 的匀速稳定段默认为 6 ms。网页教学仿真的「转场后等待」仍默认为 5 ms。桌面版支持扫描缓冲区外拓和双台转场，可调整六次分段多项式参数并导出系数表。全片可按统一的自定义频率导出双台六轴参考指令 CSV，扫描、转场和稳定阶段均可采样（非闭环反馈）。还可开展伴随优化和全芯片分块计算。
+桌面版 V2.26 的匀速稳定段默认为 6 ms。网页教学仿真的「转场后等待」仍默认为 5 ms。桌面版支持扫描缓冲区外拓和双台转场，可调整六次分段多项式参数并导出系数表。全片可按统一的自定义频率导出双台六轴参考指令 CSV，扫描、转场和稳定阶段均可采样（非闭环反馈）。还可开展伴随优化和全芯片分块计算。
+
+桌面版支持曝光前预览照明与瞳面能量、计算后查看入瞳和出瞳的能量分布。成像 ETC 可分别给平均离焦 MA 和垂向虚化 MSD 设置权重。点『检查更新』可在软件内下载并核验官方安装包，确认后打开安装向导。
 
 桌面版在曝光成像后点『光学虚化』可查看狭缝逐点 XYZ、加权平均与标准差、波像差等分项贡献，还可以按实际版图做逐点衍射复算。
 
@@ -92,6 +94,8 @@ python -m http.server 8000 --bind 127.0.0.1
 用 Edge 或 Chrome 打开 <http://127.0.0.1:8000/>。本地测试 4K 播放和离线下载请使用这个地址，部署到远程站点请用 HTTPS。直接双击 `index.html` 时，`file://` 无法注册播放 4K 所需的 Service Worker。
 
 ## 维护页面
+
+- **桌面版更新卡片**　保持两处功能简介固定。每次发布只在 `releases226` 数组首位加一张 `[版本号, 简短更新]` 卡片，版本号写成字符串，正文控制在 65 字以内。首页与第 13 章共用这份数据，默认显示首张。按左右方向键或滑动翻页，Home 返回最新。同步版本标记、手册链接、离线模板和单文件摘要，保留独立的 `cases184` 算例图集。
 
 - **标题与书签**　在 [index.html](index.html) 中，`data-paper` 标记层级，`.secNo` 提供编号，`data-nav` 可指定节或小节的目录短标题，未设置时使用正文标题。`data-target` 可指定实际跳转的容器。保留已有锚点和播放器使用的目标 ID。新增标题时设置独立的 `id` 和 `data-new-heading`，避免改变历史 `part79-*` 书签的顺序。
 - **仿真计算**　`compute73` 中的 `solve73`、`opc73`、`serif78` 分别优化光源权重、移动掩模边缘、补偿角点与线端。计算密集的部分在 Web Worker 里运行。
